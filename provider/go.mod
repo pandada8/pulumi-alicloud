@@ -319,4 +319,6 @@ require (
 	sigs.k8s.io/yaml v1.3.0 // indirect
 )
 
-replace github.com/hashicorp/terraform-plugin-sdk/v2 => github.com/pulumi/terraform-plugin-sdk/v2 v2.0.0-20250923233607-7f1981c8674a
+replace github.com/hashicorp/terraform-plugin-sdk/v2 => github.com/pulumi/terraform-plugin-sdk/v2 v2.0.0-20250530111747-935112552988
+
+replace github.com/aliyun/terraform-provider-alicloud => github.com/pandada8/terraform-provider-alicloud v0.0.0-20251110081648-8ccdcd4df9a4
