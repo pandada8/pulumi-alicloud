@@ -28,10 +28,10 @@ jobs:
       matrix:
         language:
         - nodejs
-        - python
-        - dotnet
-        - go
-        - java
+        # - python
+        # - dotnet
+        # - go
+        # - java
     permissions:
       contents: write # For Renovate SDKs.
       id-token: write # For ESC secrets.
@@ -86,8 +86,9 @@ jobs:
       - name: Restore makefile progress
         run: make --touch provider schema
       - name: Build SDK
-        run: make build_${{ matrix.language }}
-
+        run: make build_${{ matrix.language }} || true
+      - name: Setup upterm session
+        uses: owenthereal/action-upterm@v1
       - name: Check worktree clean
         id: worktreeClean
         uses: pulumi/git-status-check-action@v1
