@@ -321,4 +321,4 @@ require (
 
 replace github.com/hashicorp/terraform-plugin-sdk/v2 => github.com/pulumi/terraform-plugin-sdk/v2 v2.0.0-20250530111747-935112552988
 
-replace github.com/aliyun/terraform-provider-alicloud => github.com/pandada8/terraform-provider-alicloud v0.0.0-20251110071243-56d08984a438
+replace github.com/aliyun/terraform-provider-alicloud => github.com/pandada8/terraform-provider-alicloud v0.0.0-20251110081648-8ccdcd4df9a4
