@@ -28,12 +28,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultCertificate = new alicloud.cas.Certificate("default", {
- *     name: `tf-example-${_default.result}`,
+ *     name: pulumi.interpolate`tf-example-${_default.result}`,
  *     cert: `-----BEGIN CERTIFICATE-----
  * MIIDeDCCAmCgAwIBAgIEN3ZT6zANBgkqhkiG9w0BAQsFADBVMQswCQYDVQQGEwJD
  * TjEVMBMGA1UEAwwMKi50ZnRlc3QudG9wMRAwDgYDVQQIDAdCZWlKaW5nMRAwDgYD
@@ -122,28 +122,28 @@ export class Certificate extends pulumi.CustomResource {
     /**
      * Cert of the Certificate in which the Certificate will add.
      */
-    declare public readonly cert: pulumi.Output<string | undefined>;
-    declare public readonly certificateName: pulumi.Output<string>;
-    declare public readonly encryptCert: pulumi.Output<string | undefined>;
-    declare public readonly encryptPrivateKey: pulumi.Output<string | undefined>;
+    public readonly cert!: pulumi.Output<string | undefined>;
+    public readonly certificateName!: pulumi.Output<string>;
+    public readonly encryptCert!: pulumi.Output<string | undefined>;
+    public readonly encryptPrivateKey!: pulumi.Output<string | undefined>;
     /**
      * Key of the Certificate in which the Certificate will add.
      */
-    declare public readonly key: pulumi.Output<string | undefined>;
+    public readonly key!: pulumi.Output<string | undefined>;
     /**
      * @deprecated Field 'lang' has been deprecated from provider version 1.260.1 and it will be removed in the future version.
      */
-    declare public readonly lang: pulumi.Output<string | undefined>;
+    public readonly lang!: pulumi.Output<string | undefined>;
     /**
      * Name of the Certificate. This name must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
      *
      * @deprecated Field 'name' has been deprecated from provider version 1.129.0 and it will be removed in the future version. Please use the new attribute 'certificate_name' instead.
      */
-    declare public readonly name: pulumi.Output<string>;
-    declare public readonly resourceGroupId: pulumi.Output<string>;
-    declare public readonly signCert: pulumi.Output<string | undefined>;
-    declare public readonly signPrivateKey: pulumi.Output<string | undefined>;
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly name!: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
+    public readonly signCert!: pulumi.Output<string | undefined>;
+    public readonly signPrivateKey!: pulumi.Output<string | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a Certificate resource with the given unique name, arguments, and options.
@@ -161,30 +161,30 @@ export class Certificate extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as CertificateState | undefined;
-            resourceInputs["cert"] = state?.cert;
-            resourceInputs["certificateName"] = state?.certificateName;
-            resourceInputs["encryptCert"] = state?.encryptCert;
-            resourceInputs["encryptPrivateKey"] = state?.encryptPrivateKey;
-            resourceInputs["key"] = state?.key;
-            resourceInputs["lang"] = state?.lang;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["signCert"] = state?.signCert;
-            resourceInputs["signPrivateKey"] = state?.signPrivateKey;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["cert"] = state ? state.cert : undefined;
+            resourceInputs["certificateName"] = state ? state.certificateName : undefined;
+            resourceInputs["encryptCert"] = state ? state.encryptCert : undefined;
+            resourceInputs["encryptPrivateKey"] = state ? state.encryptPrivateKey : undefined;
+            resourceInputs["key"] = state ? state.key : undefined;
+            resourceInputs["lang"] = state ? state.lang : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["signCert"] = state ? state.signCert : undefined;
+            resourceInputs["signPrivateKey"] = state ? state.signPrivateKey : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as CertificateArgs | undefined;
-            resourceInputs["cert"] = args?.cert;
-            resourceInputs["certificateName"] = args?.certificateName;
-            resourceInputs["encryptCert"] = args?.encryptCert;
+            resourceInputs["cert"] = args ? args.cert : undefined;
+            resourceInputs["certificateName"] = args ? args.certificateName : undefined;
+            resourceInputs["encryptCert"] = args ? args.encryptCert : undefined;
             resourceInputs["encryptPrivateKey"] = args?.encryptPrivateKey ? pulumi.secret(args.encryptPrivateKey) : undefined;
             resourceInputs["key"] = args?.key ? pulumi.secret(args.key) : undefined;
-            resourceInputs["lang"] = args?.lang;
-            resourceInputs["name"] = args?.name;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["signCert"] = args?.signCert;
+            resourceInputs["lang"] = args ? args.lang : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["signCert"] = args ? args.signCert : undefined;
             resourceInputs["signPrivateKey"] = args?.signPrivateKey ? pulumi.secret(args.signPrivateKey) : undefined;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["tags"] = args ? args.tags : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["encryptPrivateKey", "key", "signPrivateKey"] };

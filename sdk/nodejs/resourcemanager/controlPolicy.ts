@@ -84,35 +84,35 @@ export class ControlPolicy extends pulumi.CustomResource {
      * The new name of the access control policy.
      * The name must be 1 to 128 characters in length. The name can contain letters, digits, and hyphens (-) and must start with a letter.
      */
-    declare public readonly controlPolicyName: pulumi.Output<string>;
+    public readonly controlPolicyName!: pulumi.Output<string>;
     /**
      * The time when the access control policy was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The new description of the access control policy.
      * The description must be 1 to 1,024 characters in length. The description can contain letters, digits, underscores (\_), and hyphens (-) and must start with a letter.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The effective scope of the access control policy. Valid values:
      *
      * - All: The access control policy is in effect for Alibaba Cloud accounts, RAM users, and RAM roles.
      * - RAM: The access control policy is in effect only for RAM users and RAM roles.
      */
-    declare public readonly effectScope: pulumi.Output<string>;
+    public readonly effectScope!: pulumi.Output<string>;
     /**
      * The new document of the access control policy.
      * The document can be a maximum of 4,096 characters in length.
      * For more information about the languages of access control policies, see [Languages of access control policies](https://www.alibabacloud.com/help/en/doc-detail/179096.html).
      * For more information about the examples of access control policies, see [Examples of custom access control policies](https://www.alibabacloud.com/help/en/doc-detail/181474.html).
      */
-    declare public readonly policyDocument: pulumi.Output<string>;
+    public readonly policyDocument!: pulumi.Output<string>;
     /**
      * The tags.
      * You can specify a maximum of 20 tags.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a ControlPolicy resource with the given unique name, arguments, and options.
@@ -127,28 +127,28 @@ export class ControlPolicy extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ControlPolicyState | undefined;
-            resourceInputs["controlPolicyName"] = state?.controlPolicyName;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["effectScope"] = state?.effectScope;
-            resourceInputs["policyDocument"] = state?.policyDocument;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["controlPolicyName"] = state ? state.controlPolicyName : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["effectScope"] = state ? state.effectScope : undefined;
+            resourceInputs["policyDocument"] = state ? state.policyDocument : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as ControlPolicyArgs | undefined;
-            if (args?.controlPolicyName === undefined && !opts.urn) {
+            if ((!args || args.controlPolicyName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'controlPolicyName'");
             }
-            if (args?.effectScope === undefined && !opts.urn) {
+            if ((!args || args.effectScope === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'effectScope'");
             }
-            if (args?.policyDocument === undefined && !opts.urn) {
+            if ((!args || args.policyDocument === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'policyDocument'");
             }
-            resourceInputs["controlPolicyName"] = args?.controlPolicyName;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["effectScope"] = args?.effectScope;
-            resourceInputs["policyDocument"] = args?.policyDocument;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["controlPolicyName"] = args ? args.controlPolicyName : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["effectScope"] = args ? args.effectScope : undefined;
+            resourceInputs["policyDocument"] = args ? args.policyDocument : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

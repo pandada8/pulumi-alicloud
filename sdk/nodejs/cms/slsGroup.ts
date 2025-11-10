@@ -29,16 +29,16 @@ import * as utilities from "../utilities";
  * const defaultGetRegions = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultUuid = new random.index.Uuid("default", {});
- * const defaultProject = new alicloud.log.Project("default", {projectName: std.replace({
- *     text: defaultUuid.result,
+ * const defaultRandomUuid = new random.RandomUuid("default", {});
+ * const defaultProject = new alicloud.log.Project("default", {projectName: std.replaceOutput({
+ *     text: defaultRandomUuid.result,
  *     search: "-",
  *     replace: "",
- * }).then(invoke => std.substr({
+ * }).apply(invoke => std.substrOutput({
  *     input: `tf-example-${invoke.result}`,
  *     offset: 0,
  *     length: 16,
- * })).then(invoke => invoke.result)});
+ * })).apply(invoke => invoke.result)});
  * const defaultStore = new alicloud.log.Store("default", {
  *     projectName: defaultProject.projectName,
  *     logstoreName: name,
@@ -98,15 +98,15 @@ export class SlsGroup extends pulumi.CustomResource {
     /**
      * The Config of the Sls Group. You can specify up to 25 Config. See `slsGroupConfig` below.
      */
-    declare public readonly slsGroupConfigs: pulumi.Output<outputs.cms.SlsGroupSlsGroupConfig[]>;
+    public readonly slsGroupConfigs!: pulumi.Output<outputs.cms.SlsGroupSlsGroupConfig[]>;
     /**
      * The Description of the Sls Group.
      */
-    declare public readonly slsGroupDescription: pulumi.Output<string | undefined>;
+    public readonly slsGroupDescription!: pulumi.Output<string | undefined>;
     /**
      * The name of the resource. The name must be `2` to `32` characters in length, and can contain letters, digits and underscores (_). It must start with a letter.
      */
-    declare public readonly slsGroupName: pulumi.Output<string>;
+    public readonly slsGroupName!: pulumi.Output<string>;
 
     /**
      * Create a SlsGroup resource with the given unique name, arguments, and options.
@@ -121,20 +121,20 @@ export class SlsGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SlsGroupState | undefined;
-            resourceInputs["slsGroupConfigs"] = state?.slsGroupConfigs;
-            resourceInputs["slsGroupDescription"] = state?.slsGroupDescription;
-            resourceInputs["slsGroupName"] = state?.slsGroupName;
+            resourceInputs["slsGroupConfigs"] = state ? state.slsGroupConfigs : undefined;
+            resourceInputs["slsGroupDescription"] = state ? state.slsGroupDescription : undefined;
+            resourceInputs["slsGroupName"] = state ? state.slsGroupName : undefined;
         } else {
             const args = argsOrState as SlsGroupArgs | undefined;
-            if (args?.slsGroupConfigs === undefined && !opts.urn) {
+            if ((!args || args.slsGroupConfigs === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'slsGroupConfigs'");
             }
-            if (args?.slsGroupName === undefined && !opts.urn) {
+            if ((!args || args.slsGroupName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'slsGroupName'");
             }
-            resourceInputs["slsGroupConfigs"] = args?.slsGroupConfigs;
-            resourceInputs["slsGroupDescription"] = args?.slsGroupDescription;
-            resourceInputs["slsGroupName"] = args?.slsGroupName;
+            resourceInputs["slsGroupConfigs"] = args ? args.slsGroupConfigs : undefined;
+            resourceInputs["slsGroupDescription"] = args ? args.slsGroupDescription : undefined;
+            resourceInputs["slsGroupName"] = args ? args.slsGroupName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(SlsGroup.__pulumiType, name, resourceInputs, opts);

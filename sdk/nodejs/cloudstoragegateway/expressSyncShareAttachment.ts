@@ -23,32 +23,32 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const _default = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultUuid = new random.index.Uuid("default", {});
- * const defaultStorageBundle = new alicloud.cloudstoragegateway.StorageBundle("default", {storageBundleName: std.replace({
- *     text: defaultUuid.result,
+ * const defaultRandomUuid = new random.RandomUuid("default", {});
+ * const defaultStorageBundle = new alicloud.cloudstoragegateway.StorageBundle("default", {storageBundleName: std.replaceOutput({
+ *     text: defaultRandomUuid.result,
  *     search: "-",
  *     replace: "",
- * }).then(invoke => std.substr({
+ * }).apply(invoke => std.substrOutput({
  *     input: `tf-example-${invoke.result}`,
  *     offset: 0,
  *     length: 16,
- * })).then(invoke => invoke.result)});
- * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: std.replace({
- *     text: defaultUuid.result,
+ * })).apply(invoke => invoke.result)});
+ * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: std.replaceOutput({
+ *     text: defaultRandomUuid.result,
  *     search: "-",
  *     replace: "",
- * }).then(invoke => std.substr({
+ * }).apply(invoke => std.substrOutput({
  *     input: `tf-example-${invoke.result}`,
  *     offset: 0,
  *     length: 16,
- * })).then(invoke => invoke.result)});
+ * })).apply(invoke => invoke.result)});
  * const defaultBucketAcl = new alicloud.oss.BucketAcl("default", {
  *     bucket: defaultBucket.bucket,
  *     acl: "public-read-write",
@@ -101,7 +101,7 @@ import * as utilities from "../utilities";
  *     bucketName: defaultGatewayFileShare.ossBucketName,
  *     bucketRegion: _default.then(_default => _default.regions?.[0]?.id),
  *     description: name,
- *     expressSyncName: `${name}-${defaultInteger.result}`,
+ *     expressSyncName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * const defaultExpressSyncShareAttachment = new alicloud.cloudstoragegateway.ExpressSyncShareAttachment("default", {
  *     expressSyncId: defaultExpressSync.id,
@@ -149,15 +149,15 @@ export class ExpressSyncShareAttachment extends pulumi.CustomResource {
     /**
      * The ID of the ExpressSync.
      */
-    declare public readonly expressSyncId: pulumi.Output<string>;
+    public readonly expressSyncId!: pulumi.Output<string>;
     /**
      * The ID of the Gateway.
      */
-    declare public readonly gatewayId: pulumi.Output<string>;
+    public readonly gatewayId!: pulumi.Output<string>;
     /**
      * The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
      */
-    declare public readonly shareName: pulumi.Output<string>;
+    public readonly shareName!: pulumi.Output<string>;
 
     /**
      * Create a ExpressSyncShareAttachment resource with the given unique name, arguments, and options.
@@ -172,23 +172,23 @@ export class ExpressSyncShareAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ExpressSyncShareAttachmentState | undefined;
-            resourceInputs["expressSyncId"] = state?.expressSyncId;
-            resourceInputs["gatewayId"] = state?.gatewayId;
-            resourceInputs["shareName"] = state?.shareName;
+            resourceInputs["expressSyncId"] = state ? state.expressSyncId : undefined;
+            resourceInputs["gatewayId"] = state ? state.gatewayId : undefined;
+            resourceInputs["shareName"] = state ? state.shareName : undefined;
         } else {
             const args = argsOrState as ExpressSyncShareAttachmentArgs | undefined;
-            if (args?.expressSyncId === undefined && !opts.urn) {
+            if ((!args || args.expressSyncId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'expressSyncId'");
             }
-            if (args?.gatewayId === undefined && !opts.urn) {
+            if ((!args || args.gatewayId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'gatewayId'");
             }
-            if (args?.shareName === undefined && !opts.urn) {
+            if ((!args || args.shareName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'shareName'");
             }
-            resourceInputs["expressSyncId"] = args?.expressSyncId;
-            resourceInputs["gatewayId"] = args?.gatewayId;
-            resourceInputs["shareName"] = args?.shareName;
+            resourceInputs["expressSyncId"] = args ? args.expressSyncId : undefined;
+            resourceInputs["gatewayId"] = args ? args.gatewayId : undefined;
+            resourceInputs["shareName"] = args ? args.shareName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ExpressSyncShareAttachment.__pulumiType, name, resourceInputs, opts);

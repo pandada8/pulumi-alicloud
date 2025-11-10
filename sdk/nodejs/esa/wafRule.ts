@@ -90,31 +90,31 @@ export class WafRule extends pulumi.CustomResource {
     /**
      * The specific configuration of the WAF rule. See `config` below.
      */
-    declare public readonly config: pulumi.Output<outputs.esa.WafRuleConfig | undefined>;
+    public readonly config!: pulumi.Output<outputs.esa.WafRuleConfig | undefined>;
     /**
      * The phase in which the WAF processes this rule.
      */
-    declare public readonly phase: pulumi.Output<string>;
+    public readonly phase!: pulumi.Output<string>;
     /**
      * The ID of the WAF ruleset, which can be obtained by calling the [ListWafRulesets](https://www.alibabacloud.com/help/en/doc-detail/2850233.html) operation.
      */
-    declare public readonly rulesetId: pulumi.Output<number | undefined>;
+    public readonly rulesetId!: pulumi.Output<number | undefined>;
     /**
      * Shared configuration attributes used across multiple rules. **Note: The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.** See `shared` below.
      */
-    declare public readonly shared: pulumi.Output<outputs.esa.WafRuleShared | undefined>;
+    public readonly shared!: pulumi.Output<outputs.esa.WafRuleShared | undefined>;
     /**
      * The unique identifier of the website, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
     /**
      * The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
      */
-    declare public readonly siteVersion: pulumi.Output<number | undefined>;
+    public readonly siteVersion!: pulumi.Output<number | undefined>;
     /**
      * The unique identifier of the WAF rule.
      */
-    declare public /*out*/ readonly wafRuleId: pulumi.Output<number>;
+    public /*out*/ readonly wafRuleId!: pulumi.Output<number>;
 
     /**
      * Create a WafRule resource with the given unique name, arguments, and options.
@@ -129,27 +129,27 @@ export class WafRule extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as WafRuleState | undefined;
-            resourceInputs["config"] = state?.config;
-            resourceInputs["phase"] = state?.phase;
-            resourceInputs["rulesetId"] = state?.rulesetId;
-            resourceInputs["shared"] = state?.shared;
-            resourceInputs["siteId"] = state?.siteId;
-            resourceInputs["siteVersion"] = state?.siteVersion;
-            resourceInputs["wafRuleId"] = state?.wafRuleId;
+            resourceInputs["config"] = state ? state.config : undefined;
+            resourceInputs["phase"] = state ? state.phase : undefined;
+            resourceInputs["rulesetId"] = state ? state.rulesetId : undefined;
+            resourceInputs["shared"] = state ? state.shared : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
+            resourceInputs["siteVersion"] = state ? state.siteVersion : undefined;
+            resourceInputs["wafRuleId"] = state ? state.wafRuleId : undefined;
         } else {
             const args = argsOrState as WafRuleArgs | undefined;
-            if (args?.phase === undefined && !opts.urn) {
+            if ((!args || args.phase === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'phase'");
             }
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            resourceInputs["config"] = args?.config;
-            resourceInputs["phase"] = args?.phase;
-            resourceInputs["rulesetId"] = args?.rulesetId;
-            resourceInputs["shared"] = args?.shared;
-            resourceInputs["siteId"] = args?.siteId;
-            resourceInputs["siteVersion"] = args?.siteVersion;
+            resourceInputs["config"] = args ? args.config : undefined;
+            resourceInputs["phase"] = args ? args.phase : undefined;
+            resourceInputs["rulesetId"] = args ? args.rulesetId : undefined;
+            resourceInputs["shared"] = args ? args.shared : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
+            resourceInputs["siteVersion"] = args ? args.siteVersion : undefined;
             resourceInputs["wafRuleId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

@@ -22,12 +22,12 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const domainName = config.get("domainName") || "tf-example.com";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const example = new alicloud.dcdn.Domain("example", {
- *     domainName: `${domainName}-${_default.result}`,
+ *     domainName: pulumi.interpolate`${domainName}-${_default.result}`,
  *     scope: "overseas",
  *     sources: [{
  *         content: "1.1.1.1",
@@ -82,11 +82,11 @@ export class WafDomain extends pulumi.CustomResource {
     /**
      * The client ip tag.
      */
-    declare public readonly clientIpTag: pulumi.Output<string | undefined>;
+    public readonly clientIpTag!: pulumi.Output<string | undefined>;
     /**
      * The accelerated domain name.
      */
-    declare public readonly domainName: pulumi.Output<string>;
+    public readonly domainName!: pulumi.Output<string>;
 
     /**
      * Create a WafDomain resource with the given unique name, arguments, and options.
@@ -101,15 +101,15 @@ export class WafDomain extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as WafDomainState | undefined;
-            resourceInputs["clientIpTag"] = state?.clientIpTag;
-            resourceInputs["domainName"] = state?.domainName;
+            resourceInputs["clientIpTag"] = state ? state.clientIpTag : undefined;
+            resourceInputs["domainName"] = state ? state.domainName : undefined;
         } else {
             const args = argsOrState as WafDomainArgs | undefined;
-            if (args?.domainName === undefined && !opts.urn) {
+            if ((!args || args.domainName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'domainName'");
             }
-            resourceInputs["clientIpTag"] = args?.clientIpTag;
-            resourceInputs["domainName"] = args?.domainName;
+            resourceInputs["clientIpTag"] = args ? args.clientIpTag : undefined;
+            resourceInputs["domainName"] = args ? args.domainName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(WafDomain.__pulumiType, name, resourceInputs, opts);

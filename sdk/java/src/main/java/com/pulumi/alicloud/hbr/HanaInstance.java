@@ -39,8 +39,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
  * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.hbr.Vault;
  * import com.pulumi.alicloud.hbr.VaultArgs;
  * import com.pulumi.alicloud.hbr.HanaInstance;
@@ -62,18 +62,18 @@ import javax.annotation.Nullable;
  *             .status("OK")
  *             .build());
  * 
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var exampleVault = new Vault("exampleVault", VaultArgs.builder()
- *             .vaultName(String.format("terraform-example-%s", default_.result()))
+ *             .vaultName(default_.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .build());
  * 
  *         var exampleHanaInstance = new HanaInstance("exampleHanaInstance", HanaInstanceArgs.builder()
  *             .alertSetting("INHERITED")
- *             .hanaName(String.format("terraform-example-%s", default_.result()))
+ *             .hanaName(default_.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .host("1.1.1.1")
  *             .instanceNumber(1)
  *             .password("YouPassword123")
@@ -337,6 +337,7 @@ public class HanaInstance extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .additionalSecretOutputs(List.of(
                 "password"
             ))

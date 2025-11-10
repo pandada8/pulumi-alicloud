@@ -61,7 +61,7 @@ import * as utilities from "../utilities";
  *     protocol: "TCPSSL",
  *     serverGroupName: name,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -88,14 +88,14 @@ import * as utilities from "../utilities";
  * IX3OTy5aL4Ue8nBip3bVw+V/9L9xhmXbex6IMwwvrWI4OfMt6ECifQ==
  * -----END CERTIFICATE-----
  * `,
- *     certificateName: std.join({
+ *     certificateName: std.joinOutput({
  *         separator: "-",
  *         input: [
  *             name,
- *             defaultInteger.result,
+ *             defaultRandomInteger.result,
  *             "0",
  *         ],
- *     }).then(invoke => invoke.result),
+ *     }).apply(invoke => invoke.result),
  *     key: `-----BEGIN RSA PRIVATE KEY-----
  * MIIEogIBAAKCAQEArhS59fJ20ll5bqVf1VqFUiSJ9uVgJWQVwWh16sXYW0PkB4xk
  * n6/5yEdztGJX5Ts/ejQXOT5yDs4v11IRgGvAcrj3ILBT8y/4j8qxLwaOtEw4+Nut
@@ -155,14 +155,14 @@ import * as utilities from "../utilities";
  * DUBTxOAvSYfXTtI90EAxEG/bJJyOm5LqoiA=
  * -----END CERTIFICATE-----
  * `,
- *     certificateName: std.join({
+ *     certificateName: std.joinOutput({
  *         separator: "-",
  *         input: [
  *             name,
- *             defaultInteger.result,
+ *             defaultRandomInteger.result,
  *             "1",
  *         ],
- *     }).then(invoke => invoke.result),
+ *     }).apply(invoke => invoke.result),
  *     key: `-----BEGIN RSA PRIVATE KEY-----
  * MIICXAIBAAKBgQDO0kt3vfjY9BygLEbiAzUrEt1Cum/utmEG9rroSq6dRzKzsetV
  * kg0dqpAJwXKBtNFM9/BBPvQy2DVFUASu2koCz+TNQJOMK+BqhsgoI3o884dw7IVM
@@ -225,19 +225,19 @@ export class ListenerAdditionalCertificateAttachment extends pulumi.CustomResour
     /**
      * The ID of additional certificates.
      */
-    declare public readonly certificateId: pulumi.Output<string>;
+    public readonly certificateId!: pulumi.Output<string>;
     /**
      * Specifies whether to perform a dry run, without performing the actual request. Valid values:
      */
-    declare public readonly dryRun: pulumi.Output<boolean | undefined>;
+    public readonly dryRun!: pulumi.Output<boolean | undefined>;
     /**
      * The listener ID. You must specify the ID of a listener that uses SSL over TCP.
      */
-    declare public readonly listenerId: pulumi.Output<string>;
+    public readonly listenerId!: pulumi.Output<string>;
     /**
      * The status of the resource
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a ListenerAdditionalCertificateAttachment resource with the given unique name, arguments, and options.
@@ -252,21 +252,21 @@ export class ListenerAdditionalCertificateAttachment extends pulumi.CustomResour
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ListenerAdditionalCertificateAttachmentState | undefined;
-            resourceInputs["certificateId"] = state?.certificateId;
-            resourceInputs["dryRun"] = state?.dryRun;
-            resourceInputs["listenerId"] = state?.listenerId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["certificateId"] = state ? state.certificateId : undefined;
+            resourceInputs["dryRun"] = state ? state.dryRun : undefined;
+            resourceInputs["listenerId"] = state ? state.listenerId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as ListenerAdditionalCertificateAttachmentArgs | undefined;
-            if (args?.certificateId === undefined && !opts.urn) {
+            if ((!args || args.certificateId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'certificateId'");
             }
-            if (args?.listenerId === undefined && !opts.urn) {
+            if ((!args || args.listenerId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'listenerId'");
             }
-            resourceInputs["certificateId"] = args?.certificateId;
-            resourceInputs["dryRun"] = args?.dryRun;
-            resourceInputs["listenerId"] = args?.listenerId;
+            resourceInputs["certificateId"] = args ? args.certificateId : undefined;
+            resourceInputs["dryRun"] = args ? args.dryRun : undefined;
+            resourceInputs["listenerId"] = args ? args.listenerId : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

@@ -43,9 +43,9 @@ import (
 // if param := cfg.Get("name"); param != ""{
 // name = param
 // }
-// defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-// Min: 10000,
-// Max: 99999,
+// defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+// Min: pulumi.Int(10000),
+// Max: pulumi.Int(99999),
 // })
 // if err != nil {
 // return err
@@ -58,7 +58,9 @@ import (
 // vpc, err := vpc.NewNetwork(ctx, "vpc", &vpc.NetworkArgs{
 // Description: pulumi.String("api-resource-test1-hz"),
 // CidrBlock: pulumi.String("192.168.0.0/16"),
-// VpcName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// VpcName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // })
 // if err != nil {
 // return err
@@ -66,7 +68,9 @@ import (
 // vswitch, err := vpc.NewSwitch(ctx, "vswitch", &vpc.SwitchArgs{
 // Description: pulumi.String("api-resource-test1-hz"),
 // VpcId: vpc.ID(),
-// VswitchName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// VswitchName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // ZoneId: pulumi.String(enhanced.Zones[0].ZoneId),
 // CidrBlock: pulumi.String(vpc.CidrBlock.ApplyT(func(cidrBlock string) (std.CidrsubnetResult, error) {
 // return std.CidrsubnetResult(interface{}(std.CidrsubnetOutput(ctx, std.CidrsubnetOutputArgs{
@@ -82,7 +86,9 @@ import (
 // return err
 // }
 // _, err = ecs.NewSnapshotPolicy(ctx, "default", &ecs.SnapshotPolicyArgs{
-// Name: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // RepeatWeekdays: pulumi.StringArray{
 // pulumi.String("1"),
 // pulumi.String("2"),
@@ -108,7 +114,9 @@ import (
 // }, nil))), nil
 // }).(ecs.GetInstanceTypesResultOutput)
 // defaultManagedKubernetes, err := cs.NewManagedKubernetes(ctx, "default", &cs.ManagedKubernetesArgs{
-// Name: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // ClusterSpec: pulumi.String("ack.pro.small"),
 // Version: pulumi.String("1.24.6-aliyun.1"),
 // NewNatGateway: pulumi.Bool(true),
@@ -124,7 +132,9 @@ import (
 // return err
 // }
 // defaultKeyPair, err := ecs.NewKeyPair(ctx, "default", &ecs.KeyPairArgs{
-// KeyPairName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// KeyPairName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // })
 // if err != nil {
 // return err
@@ -150,7 +160,9 @@ import (
 // }
 // defaultEnvironment, err := arms.NewEnvironment(ctx, "default", &arms.EnvironmentArgs{
 // EnvironmentType: pulumi.String("CS"),
-// EnvironmentName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// EnvironmentName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // BindResourceId: defaultNodePool.ClusterId,
 // EnvironmentSubType: pulumi.String("ManagedKubernetes"),
 // })

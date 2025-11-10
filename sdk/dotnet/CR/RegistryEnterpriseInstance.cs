@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.CR
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000000,
     ///         Max = 99999999,
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.CR
     ///         RenewPeriod = 1,
     ///         RenewalStatus = "AutoRenewal",
     ///         InstanceType = "Advanced",
-    ///         InstanceName = $"{name}-{@default.Result}",
+    ///         InstanceName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     /// });
@@ -223,6 +223,7 @@ namespace Pulumi.AliCloud.CR
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "password",

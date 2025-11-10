@@ -25,19 +25,19 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const adminCode = config.get("adminCode") || "role_project_admin";
  * const name = config.get("name") || "tf_example";
- * const randint = new random.index.Integer("randint", {
+ * const randint = new random.RandomInteger("randint", {
  *     max: 999,
  *     min: 1,
  * });
  * const defaultKCTrB2 = new alicloud.ram.User("defaultKCTrB2", {
- *     displayName: `${name}${randint.id}`,
- *     name: `${name}${randint.id}`,
+ *     displayName: pulumi.interpolate`${name}${randint.id}`,
+ *     name: pulumi.interpolate`${name}${randint.id}`,
  * });
  * const _default = alicloud.resourcemanager.getResourceGroups({});
  * const defaultQeRfvU = new alicloud.dataworks.Project("defaultQeRfvU", {
  *     status: "Available",
  *     description: "tf_desc",
- *     projectName: `${name}${randint.id}`,
+ *     projectName: pulumi.interpolate`${name}${randint.id}`,
  *     paiTaskEnabled: false,
  *     displayName: "tf_new_api_display",
  *     devRoleDisabled: true,
@@ -92,19 +92,19 @@ export class ProjectMember extends pulumi.CustomResource {
     /**
      * Project ID
      */
-    declare public readonly projectId: pulumi.Output<number>;
+    public readonly projectId!: pulumi.Output<number>;
     /**
      * List of roles owned by members. See `roles` below.
      */
-    declare public readonly roles: pulumi.Output<outputs.dataworks.ProjectMemberRole[] | undefined>;
+    public readonly roles!: pulumi.Output<outputs.dataworks.ProjectMemberRole[] | undefined>;
     /**
      * The status of the user in project
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The user ID of the member.
      */
-    declare public readonly userId: pulumi.Output<string>;
+    public readonly userId!: pulumi.Output<string>;
 
     /**
      * Create a ProjectMember resource with the given unique name, arguments, and options.
@@ -119,21 +119,21 @@ export class ProjectMember extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ProjectMemberState | undefined;
-            resourceInputs["projectId"] = state?.projectId;
-            resourceInputs["roles"] = state?.roles;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["userId"] = state?.userId;
+            resourceInputs["projectId"] = state ? state.projectId : undefined;
+            resourceInputs["roles"] = state ? state.roles : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["userId"] = state ? state.userId : undefined;
         } else {
             const args = argsOrState as ProjectMemberArgs | undefined;
-            if (args?.projectId === undefined && !opts.urn) {
+            if ((!args || args.projectId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'projectId'");
             }
-            if (args?.userId === undefined && !opts.urn) {
+            if ((!args || args.userId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'userId'");
             }
-            resourceInputs["projectId"] = args?.projectId;
-            resourceInputs["roles"] = args?.roles;
-            resourceInputs["userId"] = args?.userId;
+            resourceInputs["projectId"] = args ? args.projectId : undefined;
+            resourceInputs["roles"] = args ? args.roles : undefined;
+            resourceInputs["userId"] = args ? args.userId : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

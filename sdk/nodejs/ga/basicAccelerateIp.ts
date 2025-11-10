@@ -80,19 +80,19 @@ export class BasicAccelerateIp extends pulumi.CustomResource {
     /**
      * The address of the Basic Accelerate IP.
      */
-    declare public /*out*/ readonly accelerateIpAddress: pulumi.Output<string>;
+    public /*out*/ readonly accelerateIpAddress!: pulumi.Output<string>;
     /**
      * The ID of the Basic GA instance.
      */
-    declare public readonly acceleratorId: pulumi.Output<string>;
+    public readonly acceleratorId!: pulumi.Output<string>;
     /**
      * The ID of the Basic Ip Set.
      */
-    declare public readonly ipSetId: pulumi.Output<string>;
+    public readonly ipSetId!: pulumi.Output<string>;
     /**
      * The status of the Basic Accelerate IP instance.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a BasicAccelerateIp resource with the given unique name, arguments, and options.
@@ -107,20 +107,20 @@ export class BasicAccelerateIp extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BasicAccelerateIpState | undefined;
-            resourceInputs["accelerateIpAddress"] = state?.accelerateIpAddress;
-            resourceInputs["acceleratorId"] = state?.acceleratorId;
-            resourceInputs["ipSetId"] = state?.ipSetId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["accelerateIpAddress"] = state ? state.accelerateIpAddress : undefined;
+            resourceInputs["acceleratorId"] = state ? state.acceleratorId : undefined;
+            resourceInputs["ipSetId"] = state ? state.ipSetId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as BasicAccelerateIpArgs | undefined;
-            if (args?.acceleratorId === undefined && !opts.urn) {
+            if ((!args || args.acceleratorId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'acceleratorId'");
             }
-            if (args?.ipSetId === undefined && !opts.urn) {
+            if ((!args || args.ipSetId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ipSetId'");
             }
-            resourceInputs["acceleratorId"] = args?.acceleratorId;
-            resourceInputs["ipSetId"] = args?.ipSetId;
+            resourceInputs["acceleratorId"] = args ? args.acceleratorId : undefined;
+            resourceInputs["ipSetId"] = args ? args.ipSetId : undefined;
             resourceInputs["accelerateIpAddress"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

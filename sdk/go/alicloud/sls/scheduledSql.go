@@ -44,16 +44,20 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultKIe4KV, err := log.NewProject(ctx, "defaultKIe4KV", &log.ProjectArgs{
-//				Description: pulumi.Sprintf("%v-%v", name, _default.Result),
-//				ProjectName: pulumi.Sprintf("%v-%v", name, _default.Result),
+//				Description: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
+//				ProjectName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
@@ -63,7 +67,9 @@ import (
 //				RetentionPeriod: pulumi.Int(30),
 //				ShardCount:      pulumi.Int(2),
 //				ProjectName:     defaultKIe4KV.ProjectName,
-//				LogstoreName:    pulumi.Sprintf("%v-%v", name, _default.Result),
+//				LogstoreName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err

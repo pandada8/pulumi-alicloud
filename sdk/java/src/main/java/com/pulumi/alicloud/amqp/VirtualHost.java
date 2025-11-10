@@ -10,7 +10,9 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Boolean;
 import java.lang.String;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -33,8 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.amqp.Instance;
  * import com.pulumi.alicloud.amqp.InstanceArgs;
  * import com.pulumi.alicloud.amqp.VirtualHost;
@@ -54,13 +56,13 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
- *             .instanceName(String.format("%s-%s", name,default_.result()))
+ *             .instanceName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .instanceType("enterprise")
  *             .maxTps("3000")
  *             .maxConnections(2000)
@@ -74,7 +76,7 @@ import javax.annotation.Nullable;
  * 
  *         var defaultVirtualHost = new VirtualHost("defaultVirtualHost", VirtualHostArgs.builder()
  *             .instanceId(defaultInstance.id())
- *             .virtualHostName(String.format("%s-%s", name,default_.result()))
+ *             .virtualHostName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .build());
  * 
  *     }
@@ -93,6 +95,12 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="alicloud:amqp/virtualHost:VirtualHost")
 public class VirtualHost extends com.pulumi.resources.CustomResource {
+    @Export(name="forceDelete", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> forceDelete;
+
+    public Output<Optional<Boolean>> forceDelete() {
+        return Codegen.optional(this.forceDelete);
+    }
     /**
      * InstanceId.
      * 
@@ -161,6 +169,7 @@ public class VirtualHost extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

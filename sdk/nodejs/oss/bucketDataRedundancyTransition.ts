@@ -22,13 +22,13 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const createBucket = new alicloud.oss.Bucket("CreateBucket", {
  *     storageClass: "Standard",
- *     bucket: `${name}-${_default.result}`,
+ *     bucket: pulumi.interpolate`${name}-${_default.result}`,
  * });
  * const defaultBucketDataRedundancyTransition = new alicloud.oss.BucketDataRedundancyTransition("default", {bucket: createBucket.bucket});
  * ```
@@ -72,19 +72,19 @@ export class BucketDataRedundancyTransition extends pulumi.CustomResource {
     /**
      * Storage space name.
      */
-    declare public readonly bucket: pulumi.Output<string>;
+    public readonly bucket!: pulumi.Output<string>;
     /**
      * Stores the creation time of the redundant transformation task.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * Unique identification of the storage redundancy conversion task.
      */
-    declare public /*out*/ readonly taskId: pulumi.Output<string>;
+    public /*out*/ readonly taskId!: pulumi.Output<string>;
 
     /**
      * Create a BucketDataRedundancyTransition resource with the given unique name, arguments, and options.
@@ -99,16 +99,16 @@ export class BucketDataRedundancyTransition extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BucketDataRedundancyTransitionState | undefined;
-            resourceInputs["bucket"] = state?.bucket;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["taskId"] = state?.taskId;
+            resourceInputs["bucket"] = state ? state.bucket : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["taskId"] = state ? state.taskId : undefined;
         } else {
             const args = argsOrState as BucketDataRedundancyTransitionArgs | undefined;
-            if (args?.bucket === undefined && !opts.urn) {
+            if ((!args || args.bucket === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucket'");
             }
-            resourceInputs["bucket"] = args?.bucket;
+            resourceInputs["bucket"] = args ? args.bucket : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["taskId"] = undefined /*out*/;

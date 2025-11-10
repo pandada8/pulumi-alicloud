@@ -70,23 +70,23 @@ export class MonitorGroup extends pulumi.CustomResource {
     /**
      * The alert group to which alert notifications will be sent.
      */
-    declare public readonly contactGroups: pulumi.Output<string[] | undefined>;
+    public readonly contactGroups!: pulumi.Output<string[] | undefined>;
     /**
      * The name of the application group.
      */
-    declare public readonly monitorGroupName: pulumi.Output<string>;
+    public readonly monitorGroupName!: pulumi.Output<string>;
     /**
      * The ID of the resource group.
      */
-    declare public readonly resourceGroupId: pulumi.Output<string | undefined>;
+    public readonly resourceGroupId!: pulumi.Output<string | undefined>;
     /**
      * The name of the resource group.
      */
-    declare public readonly resourceGroupName: pulumi.Output<string | undefined>;
+    public readonly resourceGroupName!: pulumi.Output<string | undefined>;
     /**
      * A mapping of tags to assign to the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a MonitorGroup resource with the given unique name, arguments, and options.
@@ -101,18 +101,18 @@ export class MonitorGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as MonitorGroupState | undefined;
-            resourceInputs["contactGroups"] = state?.contactGroups;
-            resourceInputs["monitorGroupName"] = state?.monitorGroupName;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["resourceGroupName"] = state?.resourceGroupName;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["contactGroups"] = state ? state.contactGroups : undefined;
+            resourceInputs["monitorGroupName"] = state ? state.monitorGroupName : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["resourceGroupName"] = state ? state.resourceGroupName : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as MonitorGroupArgs | undefined;
-            resourceInputs["contactGroups"] = args?.contactGroups;
-            resourceInputs["monitorGroupName"] = args?.monitorGroupName;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["resourceGroupName"] = args?.resourceGroupName;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["contactGroups"] = args ? args.contactGroups : undefined;
+            resourceInputs["monitorGroupName"] = args ? args.monitorGroupName : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["resourceGroupName"] = args ? args.resourceGroupName : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(MonitorGroup.__pulumiType, name, resourceInputs, opts);

@@ -106,48 +106,48 @@ export class WaitingRoom extends pulumi.CustomResource {
     /**
      * Custom Cookie name.
      */
-    declare public readonly cookieName: pulumi.Output<string>;
+    public readonly cookieName!: pulumi.Output<string>;
     /**
      * User-defined waiting room page content, when the waiting room type is custom type, you need to enter. The incoming content needs to be base64 encoded.
      */
-    declare public readonly customPageHtml: pulumi.Output<string | undefined>;
+    public readonly customPageHtml!: pulumi.Output<string | undefined>;
     /**
      * Waiting room description.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * Disable session renewal. Value:
      * -'on': open.
      * -'off': closed.
      */
-    declare public readonly disableSessionRenewalEnable: pulumi.Output<string | undefined>;
+    public readonly disableSessionRenewalEnable!: pulumi.Output<string | undefined>;
     /**
      * Host name and path. See `hostNameAndPath` below.
      */
-    declare public readonly hostNameAndPaths: pulumi.Output<outputs.esa.WaitingRoomHostNameAndPath[]>;
+    public readonly hostNameAndPaths!: pulumi.Output<outputs.esa.WaitingRoomHostNameAndPath[]>;
     /**
      * The JSON response. If the accept request header contains "application/json", JSON data is returned. Value:
      * -'on': open.
      * -'off': closed.
      */
-    declare public readonly jsonResponseEnable: pulumi.Output<string | undefined>;
+    public readonly jsonResponseEnable!: pulumi.Output<string | undefined>;
     /**
      * The language of the waiting room page. When the waiting room type is the default type, it needs to be passed in. The following types are supported:
      * -'enus': English.
      * -'zhcn': Simplified Chinese.
      * -'zhhk': Traditional Chinese.
      */
-    declare public readonly language: pulumi.Output<string | undefined>;
+    public readonly language!: pulumi.Output<string | undefined>;
     /**
      * Number of new users per minute.
      */
-    declare public readonly newUsersPerMinute: pulumi.Output<string>;
+    public readonly newUsersPerMinute!: pulumi.Output<string>;
     /**
      * All in line. Value:
      * -'on': open.
      * -'off': closed.
      */
-    declare public readonly queueAllEnable: pulumi.Output<string | undefined>;
+    public readonly queueAllEnable!: pulumi.Output<string | undefined>;
     /**
      * Way of queuing. Value:
      * -'random': random.
@@ -155,46 +155,46 @@ export class WaitingRoom extends pulumi.CustomResource {
      * -'Passthrough ': through.
      * -'Reject-all': reject all.
      */
-    declare public readonly queuingMethod: pulumi.Output<string>;
+    public readonly queuingMethod!: pulumi.Output<string>;
     /**
      * Waiting room status code. Value:
      * -'200'
      * -'202'
      * -'429'
      */
-    declare public readonly queuingStatusCode: pulumi.Output<string>;
+    public readonly queuingStatusCode!: pulumi.Output<string>;
     /**
      * Session duration in minutes.
      */
-    declare public readonly sessionDuration: pulumi.Output<string>;
+    public readonly sessionDuration!: pulumi.Output<string>;
     /**
      * The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
     /**
      * Waiting room enabled status. Value:
      * -'on': Enable waiting room
      * -'off': disabled waiting room
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
     /**
      * Total number of active users.
      */
-    declare public readonly totalActiveUsers: pulumi.Output<string>;
+    public readonly totalActiveUsers!: pulumi.Output<string>;
     /**
      * The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
      */
-    declare public /*out*/ readonly waitingRoomId: pulumi.Output<string>;
+    public /*out*/ readonly waitingRoomId!: pulumi.Output<string>;
     /**
      * The name of the waiting room.
      */
-    declare public readonly waitingRoomName: pulumi.Output<string>;
+    public readonly waitingRoomName!: pulumi.Output<string>;
     /**
      * Waiting room type, support:
      * -'default': Indicates the default type.
      * -'custom': indicates a custom type.
      */
-    declare public readonly waitingRoomType: pulumi.Output<string>;
+    public readonly waitingRoomType!: pulumi.Output<string>;
 
     /**
      * Create a WaitingRoom resource with the given unique name, arguments, and options.
@@ -209,76 +209,76 @@ export class WaitingRoom extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as WaitingRoomState | undefined;
-            resourceInputs["cookieName"] = state?.cookieName;
-            resourceInputs["customPageHtml"] = state?.customPageHtml;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["disableSessionRenewalEnable"] = state?.disableSessionRenewalEnable;
-            resourceInputs["hostNameAndPaths"] = state?.hostNameAndPaths;
-            resourceInputs["jsonResponseEnable"] = state?.jsonResponseEnable;
-            resourceInputs["language"] = state?.language;
-            resourceInputs["newUsersPerMinute"] = state?.newUsersPerMinute;
-            resourceInputs["queueAllEnable"] = state?.queueAllEnable;
-            resourceInputs["queuingMethod"] = state?.queuingMethod;
-            resourceInputs["queuingStatusCode"] = state?.queuingStatusCode;
-            resourceInputs["sessionDuration"] = state?.sessionDuration;
-            resourceInputs["siteId"] = state?.siteId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["totalActiveUsers"] = state?.totalActiveUsers;
-            resourceInputs["waitingRoomId"] = state?.waitingRoomId;
-            resourceInputs["waitingRoomName"] = state?.waitingRoomName;
-            resourceInputs["waitingRoomType"] = state?.waitingRoomType;
+            resourceInputs["cookieName"] = state ? state.cookieName : undefined;
+            resourceInputs["customPageHtml"] = state ? state.customPageHtml : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["disableSessionRenewalEnable"] = state ? state.disableSessionRenewalEnable : undefined;
+            resourceInputs["hostNameAndPaths"] = state ? state.hostNameAndPaths : undefined;
+            resourceInputs["jsonResponseEnable"] = state ? state.jsonResponseEnable : undefined;
+            resourceInputs["language"] = state ? state.language : undefined;
+            resourceInputs["newUsersPerMinute"] = state ? state.newUsersPerMinute : undefined;
+            resourceInputs["queueAllEnable"] = state ? state.queueAllEnable : undefined;
+            resourceInputs["queuingMethod"] = state ? state.queuingMethod : undefined;
+            resourceInputs["queuingStatusCode"] = state ? state.queuingStatusCode : undefined;
+            resourceInputs["sessionDuration"] = state ? state.sessionDuration : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["totalActiveUsers"] = state ? state.totalActiveUsers : undefined;
+            resourceInputs["waitingRoomId"] = state ? state.waitingRoomId : undefined;
+            resourceInputs["waitingRoomName"] = state ? state.waitingRoomName : undefined;
+            resourceInputs["waitingRoomType"] = state ? state.waitingRoomType : undefined;
         } else {
             const args = argsOrState as WaitingRoomArgs | undefined;
-            if (args?.cookieName === undefined && !opts.urn) {
+            if ((!args || args.cookieName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'cookieName'");
             }
-            if (args?.hostNameAndPaths === undefined && !opts.urn) {
+            if ((!args || args.hostNameAndPaths === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'hostNameAndPaths'");
             }
-            if (args?.newUsersPerMinute === undefined && !opts.urn) {
+            if ((!args || args.newUsersPerMinute === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'newUsersPerMinute'");
             }
-            if (args?.queuingMethod === undefined && !opts.urn) {
+            if ((!args || args.queuingMethod === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'queuingMethod'");
             }
-            if (args?.queuingStatusCode === undefined && !opts.urn) {
+            if ((!args || args.queuingStatusCode === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'queuingStatusCode'");
             }
-            if (args?.sessionDuration === undefined && !opts.urn) {
+            if ((!args || args.sessionDuration === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'sessionDuration'");
             }
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            if (args?.status === undefined && !opts.urn) {
+            if ((!args || args.status === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'status'");
             }
-            if (args?.totalActiveUsers === undefined && !opts.urn) {
+            if ((!args || args.totalActiveUsers === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'totalActiveUsers'");
             }
-            if (args?.waitingRoomName === undefined && !opts.urn) {
+            if ((!args || args.waitingRoomName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'waitingRoomName'");
             }
-            if (args?.waitingRoomType === undefined && !opts.urn) {
+            if ((!args || args.waitingRoomType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'waitingRoomType'");
             }
-            resourceInputs["cookieName"] = args?.cookieName;
-            resourceInputs["customPageHtml"] = args?.customPageHtml;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["disableSessionRenewalEnable"] = args?.disableSessionRenewalEnable;
-            resourceInputs["hostNameAndPaths"] = args?.hostNameAndPaths;
-            resourceInputs["jsonResponseEnable"] = args?.jsonResponseEnable;
-            resourceInputs["language"] = args?.language;
-            resourceInputs["newUsersPerMinute"] = args?.newUsersPerMinute;
-            resourceInputs["queueAllEnable"] = args?.queueAllEnable;
-            resourceInputs["queuingMethod"] = args?.queuingMethod;
-            resourceInputs["queuingStatusCode"] = args?.queuingStatusCode;
-            resourceInputs["sessionDuration"] = args?.sessionDuration;
-            resourceInputs["siteId"] = args?.siteId;
-            resourceInputs["status"] = args?.status;
-            resourceInputs["totalActiveUsers"] = args?.totalActiveUsers;
-            resourceInputs["waitingRoomName"] = args?.waitingRoomName;
-            resourceInputs["waitingRoomType"] = args?.waitingRoomType;
+            resourceInputs["cookieName"] = args ? args.cookieName : undefined;
+            resourceInputs["customPageHtml"] = args ? args.customPageHtml : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["disableSessionRenewalEnable"] = args ? args.disableSessionRenewalEnable : undefined;
+            resourceInputs["hostNameAndPaths"] = args ? args.hostNameAndPaths : undefined;
+            resourceInputs["jsonResponseEnable"] = args ? args.jsonResponseEnable : undefined;
+            resourceInputs["language"] = args ? args.language : undefined;
+            resourceInputs["newUsersPerMinute"] = args ? args.newUsersPerMinute : undefined;
+            resourceInputs["queueAllEnable"] = args ? args.queueAllEnable : undefined;
+            resourceInputs["queuingMethod"] = args ? args.queuingMethod : undefined;
+            resourceInputs["queuingStatusCode"] = args ? args.queuingStatusCode : undefined;
+            resourceInputs["sessionDuration"] = args ? args.sessionDuration : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
+            resourceInputs["totalActiveUsers"] = args ? args.totalActiveUsers : undefined;
+            resourceInputs["waitingRoomName"] = args ? args.waitingRoomName : undefined;
+            resourceInputs["waitingRoomType"] = args ? args.waitingRoomType : undefined;
             resourceInputs["waitingRoomId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

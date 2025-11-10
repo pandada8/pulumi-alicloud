@@ -37,7 +37,7 @@ namespace Pulumi.AliCloud.Cas
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.Cas
     /// 
     ///     var defaultCertificate = new AliCloud.Cas.Certificate("default", new()
     ///     {
-    ///         Name = $"tf-example-{@default.Result}",
+    ///         Name = @default.Result.Apply(result =&gt; $"tf-example-{result}"),
     ///         Cert = @"-----BEGIN CERTIFICATE-----
     /// MIIDeDCCAmCgAwIBAgIEN3ZT6zANBgkqhkiG9w0BAQsFADBVMQswCQYDVQQGEwJD
     /// TjEVMBMGA1UEAwwMKi50ZnRlc3QudG9wMRAwDgYDVQQIDAdCZWlKaW5nMRAwDgYD
@@ -171,6 +171,7 @@ namespace Pulumi.AliCloud.Cas
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "encryptPrivateKey",

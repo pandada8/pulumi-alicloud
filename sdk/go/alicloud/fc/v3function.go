@@ -46,12 +46,14 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewUuid(ctx, "default", nil)
+//			_default, err := random.NewRandomUuid(ctx, "default", nil)
 //			if err != nil {
 //				return err
 //			}
 //			defaultBucket, err := oss.NewBucket(ctx, "default", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("%v-%v", name, _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result string) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
@@ -115,7 +117,9 @@ import (
 //				},
 //				Cpu:                 pulumi.Float64(0.5),
 //				InstanceConcurrency: pulumi.Int(2),
-//				FunctionName:        pulumi.Sprintf("%v-%v", name, _default.Result),
+//				FunctionName: _default.Result.ApplyT(func(result string) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				EnvironmentVariables: pulumi.StringMap{
 //					"EnvKey": pulumi.String("EnvVal"),
 //				},

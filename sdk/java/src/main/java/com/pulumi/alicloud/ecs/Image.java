@@ -58,8 +58,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.ecs.InstanceArgs;
  * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
  * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.ecs.Image;
  * import com.pulumi.alicloud.ecs.ImageArgs;
  * import java.util.List;
@@ -118,14 +118,14 @@ import javax.annotation.Nullable;
  *         final var defaultGetResourceGroups = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
  *             .build());
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var defaultImage = new Image("defaultImage", ImageArgs.builder()
  *             .instanceId(defaultInstance.id())
- *             .imageName(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .imageName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .description("terraform-example")
  *             .architecture("x86_64")
  *             .resourceGroupId(defaultGetResourceGroups.ids()[0])
@@ -516,6 +516,7 @@ public class Image extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

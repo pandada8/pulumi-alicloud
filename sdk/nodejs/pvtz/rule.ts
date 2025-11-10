@@ -25,7 +25,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "example_value";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -56,7 +56,7 @@ import * as utilities from "../utilities";
  *     name: name,
  * });
  * const defaultEndpoint = new alicloud.pvtz.Endpoint("default", {
- *     endpointName: `${name}-${defaultInteger.result}`,
+ *     endpointName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     securityGroupId: defaultSecurityGroup.id,
  *     vpcId: defaultNetwork.id,
  *     vpcRegionId: defaultGetRegions.then(defaultGetRegions => defaultGetRegions.regions?.[0]?.id),
@@ -75,7 +75,7 @@ import * as utilities from "../utilities";
  * });
  * const defaultRule = new alicloud.pvtz.Rule("default", {
  *     endpointId: defaultEndpoint.id,
- *     ruleName: `${name}-${defaultInteger.result}`,
+ *     ruleName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     type: "OUTBOUND",
  *     zoneName: name,
  *     forwardIps: [{
@@ -124,23 +124,23 @@ export class Rule extends pulumi.CustomResource {
     /**
      * The ID of the Endpoint.
      */
-    declare public readonly endpointId: pulumi.Output<string>;
+    public readonly endpointId!: pulumi.Output<string>;
     /**
      * Forwarding target. See `forwardIps` below.
      */
-    declare public readonly forwardIps: pulumi.Output<outputs.pvtz.RuleForwardIp[]>;
+    public readonly forwardIps!: pulumi.Output<outputs.pvtz.RuleForwardIp[]>;
     /**
      * The name of the resource.
      */
-    declare public readonly ruleName: pulumi.Output<string>;
+    public readonly ruleName!: pulumi.Output<string>;
     /**
      * The type of the rule. Valid values: `OUTBOUND`.
      */
-    declare public readonly type: pulumi.Output<string | undefined>;
+    public readonly type!: pulumi.Output<string | undefined>;
     /**
      * The name of the forwarding zone.
      */
-    declare public readonly zoneName: pulumi.Output<string>;
+    public readonly zoneName!: pulumi.Output<string>;
 
     /**
      * Create a Rule resource with the given unique name, arguments, and options.
@@ -155,30 +155,30 @@ export class Rule extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as RuleState | undefined;
-            resourceInputs["endpointId"] = state?.endpointId;
-            resourceInputs["forwardIps"] = state?.forwardIps;
-            resourceInputs["ruleName"] = state?.ruleName;
-            resourceInputs["type"] = state?.type;
-            resourceInputs["zoneName"] = state?.zoneName;
+            resourceInputs["endpointId"] = state ? state.endpointId : undefined;
+            resourceInputs["forwardIps"] = state ? state.forwardIps : undefined;
+            resourceInputs["ruleName"] = state ? state.ruleName : undefined;
+            resourceInputs["type"] = state ? state.type : undefined;
+            resourceInputs["zoneName"] = state ? state.zoneName : undefined;
         } else {
             const args = argsOrState as RuleArgs | undefined;
-            if (args?.endpointId === undefined && !opts.urn) {
+            if ((!args || args.endpointId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'endpointId'");
             }
-            if (args?.forwardIps === undefined && !opts.urn) {
+            if ((!args || args.forwardIps === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'forwardIps'");
             }
-            if (args?.ruleName === undefined && !opts.urn) {
+            if ((!args || args.ruleName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ruleName'");
             }
-            if (args?.zoneName === undefined && !opts.urn) {
+            if ((!args || args.zoneName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'zoneName'");
             }
-            resourceInputs["endpointId"] = args?.endpointId;
-            resourceInputs["forwardIps"] = args?.forwardIps;
-            resourceInputs["ruleName"] = args?.ruleName;
-            resourceInputs["type"] = args?.type;
-            resourceInputs["zoneName"] = args?.zoneName;
+            resourceInputs["endpointId"] = args ? args.endpointId : undefined;
+            resourceInputs["forwardIps"] = args ? args.forwardIps : undefined;
+            resourceInputs["ruleName"] = args ? args.ruleName : undefined;
+            resourceInputs["type"] = args ? args.type : undefined;
+            resourceInputs["zoneName"] = args ? args.zoneName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Rule.__pulumiType, name, resourceInputs, opts);

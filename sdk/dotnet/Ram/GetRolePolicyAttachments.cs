@@ -51,7 +51,7 @@ namespace Pulumi.AliCloud.Ram
         ///         Description = "this is a role test.",
         ///     });
         /// 
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.Ram
         /// 
         ///     var policy = new AliCloud.Ram.Policy("policy", new()
         ///     {
-        ///         PolicyName = $"tf-example-{defaultInteger.Result}",
+        ///         PolicyName = defaultRandomInteger.Result.Apply(result =&gt; $"tf-example-{result}"),
         ///         PolicyDocument = @"  {
         ///     \""Statement\"": [
         ///       {
@@ -146,7 +146,7 @@ namespace Pulumi.AliCloud.Ram
         ///         Description = "this is a role test.",
         ///     });
         /// 
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.Ram
         /// 
         ///     var policy = new AliCloud.Ram.Policy("policy", new()
         ///     {
-        ///         PolicyName = $"tf-example-{defaultInteger.Result}",
+        ///         PolicyName = defaultRandomInteger.Result.Apply(result =&gt; $"tf-example-{result}"),
         ///         PolicyDocument = @"  {
         ///     \""Statement\"": [
         ///       {
@@ -241,7 +241,7 @@ namespace Pulumi.AliCloud.Ram
         ///         Description = "this is a role test.",
         ///     });
         /// 
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -249,7 +249,7 @@ namespace Pulumi.AliCloud.Ram
         /// 
         ///     var policy = new AliCloud.Ram.Policy("policy", new()
         ///     {
-        ///         PolicyName = $"tf-example-{defaultInteger.Result}",
+        ///         PolicyName = defaultRandomInteger.Result.Apply(result =&gt; $"tf-example-{result}"),
         ///         PolicyDocument = @"  {
         ///     \""Statement\"": [
         ///       {

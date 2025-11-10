@@ -47,9 +47,9 @@ import (
 //			if param := cfg.Get("displayName"); param != "" {
 //				displayName = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
@@ -59,8 +59,10 @@ import (
 //				return err
 //			}
 //			_, err = resourcemanager.NewAccount(ctx, "example", &resourcemanager.AccountArgs{
-//				DisplayName: pulumi.Sprintf("%v-%v", displayName, _default.Result),
-//				FolderId:    pulumi.String(example.Ids[0]),
+//				DisplayName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", displayName, result), nil
+//				}).(pulumi.StringOutput),
+//				FolderId: pulumi.String(example.Ids[0]),
 //			})
 //			if err != nil {
 //				return err

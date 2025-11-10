@@ -24,16 +24,16 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const defaultyk84Hc = new alicloud.hbr.Vault("defaultyk84Hc", {
  *     vaultType: "STANDARD",
- *     vaultName: `example-value-${_default.result}`,
+ *     vaultName: pulumi.interpolate`example-value-${_default.result}`,
  * });
  * const defaultoqWvHQ = new alicloud.hbr.Policy("defaultoqWvHQ", {
- *     policyName: `example-value-${_default.result}`,
+ *     policyName: pulumi.interpolate`example-value-${_default.result}`,
  *     rules: [{
  *         ruleType: "BACKUP",
  *         backupType: "COMPLETE",
@@ -85,25 +85,25 @@ export class Policy extends pulumi.CustomResource {
     /**
      * Policy creation time
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The policy description.
      */
-    declare public readonly policyDescription: pulumi.Output<string | undefined>;
+    public readonly policyDescription!: pulumi.Output<string | undefined>;
     /**
      * Policy Name
      */
-    declare public readonly policyName: pulumi.Output<string | undefined>;
+    public readonly policyName!: pulumi.Output<string | undefined>;
     /**
      * The policy type. Valid values:
      * - `STANDARD`: The general backup policy. This type of policy applies to backups other than Elastic Compute Service (ECS) instance backup.
      * - `UDM_ECS_ONLY`: The ECS instance backup policy. This type of policy applies only to ECS instance backup.
      */
-    declare public readonly policyType: pulumi.Output<string>;
+    public readonly policyType!: pulumi.Output<string>;
     /**
      * A list of policy rules See `rules` below.
      */
-    declare public readonly rules: pulumi.Output<outputs.hbr.PolicyRule[] | undefined>;
+    public readonly rules!: pulumi.Output<outputs.hbr.PolicyRule[] | undefined>;
 
     /**
      * Create a Policy resource with the given unique name, arguments, and options.
@@ -118,17 +118,17 @@ export class Policy extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as PolicyState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["policyDescription"] = state?.policyDescription;
-            resourceInputs["policyName"] = state?.policyName;
-            resourceInputs["policyType"] = state?.policyType;
-            resourceInputs["rules"] = state?.rules;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["policyDescription"] = state ? state.policyDescription : undefined;
+            resourceInputs["policyName"] = state ? state.policyName : undefined;
+            resourceInputs["policyType"] = state ? state.policyType : undefined;
+            resourceInputs["rules"] = state ? state.rules : undefined;
         } else {
             const args = argsOrState as PolicyArgs | undefined;
-            resourceInputs["policyDescription"] = args?.policyDescription;
-            resourceInputs["policyName"] = args?.policyName;
-            resourceInputs["policyType"] = args?.policyType;
-            resourceInputs["rules"] = args?.rules;
+            resourceInputs["policyDescription"] = args ? args.policyDescription : undefined;
+            resourceInputs["policyName"] = args ? args.policyName : undefined;
+            resourceInputs["policyType"] = args ? args.policyType : undefined;
+            resourceInputs["rules"] = args ? args.rules : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

@@ -95,31 +95,31 @@ export class StreamingDataService extends pulumi.CustomResource {
     /**
      * Create time
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The ID of the associated instance.
      */
-    declare public readonly dbInstanceId: pulumi.Output<string>;
+    public readonly dbInstanceId!: pulumi.Output<string>;
     /**
      * The creation time of the resource
      */
-    declare public readonly serviceDescription: pulumi.Output<string | undefined>;
+    public readonly serviceDescription!: pulumi.Output<string | undefined>;
     /**
      * Service ID
      */
-    declare public /*out*/ readonly serviceId: pulumi.Output<string>;
+    public /*out*/ readonly serviceId!: pulumi.Output<string>;
     /**
      * Service Name
      */
-    declare public readonly serviceName: pulumi.Output<string>;
+    public readonly serviceName!: pulumi.Output<string>;
     /**
      * Resource Specifications
      */
-    declare public readonly serviceSpec: pulumi.Output<string>;
+    public readonly serviceSpec!: pulumi.Output<string>;
     /**
      * The status of the resource
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a StreamingDataService resource with the given unique name, arguments, and options.
@@ -134,28 +134,28 @@ export class StreamingDataService extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as StreamingDataServiceState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["dbInstanceId"] = state?.dbInstanceId;
-            resourceInputs["serviceDescription"] = state?.serviceDescription;
-            resourceInputs["serviceId"] = state?.serviceId;
-            resourceInputs["serviceName"] = state?.serviceName;
-            resourceInputs["serviceSpec"] = state?.serviceSpec;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["dbInstanceId"] = state ? state.dbInstanceId : undefined;
+            resourceInputs["serviceDescription"] = state ? state.serviceDescription : undefined;
+            resourceInputs["serviceId"] = state ? state.serviceId : undefined;
+            resourceInputs["serviceName"] = state ? state.serviceName : undefined;
+            resourceInputs["serviceSpec"] = state ? state.serviceSpec : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as StreamingDataServiceArgs | undefined;
-            if (args?.dbInstanceId === undefined && !opts.urn) {
+            if ((!args || args.dbInstanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'dbInstanceId'");
             }
-            if (args?.serviceName === undefined && !opts.urn) {
+            if ((!args || args.serviceName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'serviceName'");
             }
-            if (args?.serviceSpec === undefined && !opts.urn) {
+            if ((!args || args.serviceSpec === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'serviceSpec'");
             }
-            resourceInputs["dbInstanceId"] = args?.dbInstanceId;
-            resourceInputs["serviceDescription"] = args?.serviceDescription;
-            resourceInputs["serviceName"] = args?.serviceName;
-            resourceInputs["serviceSpec"] = args?.serviceSpec;
+            resourceInputs["dbInstanceId"] = args ? args.dbInstanceId : undefined;
+            resourceInputs["serviceDescription"] = args ? args.serviceDescription : undefined;
+            resourceInputs["serviceName"] = args ? args.serviceName : undefined;
+            resourceInputs["serviceSpec"] = args ? args.serviceSpec : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["serviceId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

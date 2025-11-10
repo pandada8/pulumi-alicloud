@@ -106,27 +106,27 @@ export class Policy extends pulumi.CustomResource {
     /**
      * Network Rules in JSON struct.
      */
-    declare public readonly accessControlRules: pulumi.Output<string>;
+    public readonly accessControlRules!: pulumi.Output<string>;
     /**
      * Description.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * KMS instance .
      */
-    declare public readonly kmsInstanceId: pulumi.Output<string>;
+    public readonly kmsInstanceId!: pulumi.Output<string>;
     /**
      * Allowed permissions (RBAC)Optional values:"RbacPermission/Template/CryptoServiceKeyUser" and "RbacPermission/Template/CryptoServiceSecretUser".
      */
-    declare public readonly permissions: pulumi.Output<string[]>;
+    public readonly permissions!: pulumi.Output<string[]>;
     /**
      * Policy Name.
      */
-    declare public readonly policyName: pulumi.Output<string>;
+    public readonly policyName!: pulumi.Output<string>;
     /**
      * The resources that the permission policy allows to access.Use "key/${KeyId}" or "key/*"  to specify a key or all keys.Use "secret/${SecretName}" or "secret/*" to specify a secret or all secrets.
      */
-    declare public readonly resources: pulumi.Output<string[]>;
+    public readonly resources!: pulumi.Output<string[]>;
 
     /**
      * Create a Policy resource with the given unique name, arguments, and options.
@@ -141,35 +141,35 @@ export class Policy extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as PolicyState | undefined;
-            resourceInputs["accessControlRules"] = state?.accessControlRules;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["kmsInstanceId"] = state?.kmsInstanceId;
-            resourceInputs["permissions"] = state?.permissions;
-            resourceInputs["policyName"] = state?.policyName;
-            resourceInputs["resources"] = state?.resources;
+            resourceInputs["accessControlRules"] = state ? state.accessControlRules : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["kmsInstanceId"] = state ? state.kmsInstanceId : undefined;
+            resourceInputs["permissions"] = state ? state.permissions : undefined;
+            resourceInputs["policyName"] = state ? state.policyName : undefined;
+            resourceInputs["resources"] = state ? state.resources : undefined;
         } else {
             const args = argsOrState as PolicyArgs | undefined;
-            if (args?.accessControlRules === undefined && !opts.urn) {
+            if ((!args || args.accessControlRules === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'accessControlRules'");
             }
-            if (args?.kmsInstanceId === undefined && !opts.urn) {
+            if ((!args || args.kmsInstanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'kmsInstanceId'");
             }
-            if (args?.permissions === undefined && !opts.urn) {
+            if ((!args || args.permissions === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'permissions'");
             }
-            if (args?.policyName === undefined && !opts.urn) {
+            if ((!args || args.policyName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'policyName'");
             }
-            if (args?.resources === undefined && !opts.urn) {
+            if ((!args || args.resources === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'resources'");
             }
-            resourceInputs["accessControlRules"] = args?.accessControlRules;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["kmsInstanceId"] = args?.kmsInstanceId;
-            resourceInputs["permissions"] = args?.permissions;
-            resourceInputs["policyName"] = args?.policyName;
-            resourceInputs["resources"] = args?.resources;
+            resourceInputs["accessControlRules"] = args ? args.accessControlRules : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["kmsInstanceId"] = args ? args.kmsInstanceId : undefined;
+            resourceInputs["permissions"] = args ? args.permissions : undefined;
+            resourceInputs["policyName"] = args ? args.policyName : undefined;
+            resourceInputs["resources"] = args ? args.resources : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Policy.__pulumiType, name, resourceInputs, opts);

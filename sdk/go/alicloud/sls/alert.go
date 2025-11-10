@@ -52,16 +52,20 @@ import (
 //			if param := cfg.Get("projectName"); param != "" {
 //				projectName = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultINsMgl, err := log.NewProject(ctx, "defaultINsMgl", &log.ProjectArgs{
-//				Description: pulumi.Sprintf("%v-%v", projectName, _default.Result),
-//				ProjectName: pulumi.Sprintf("%v-%v", projectName, _default.Result),
+//				Description: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", projectName, result), nil
+//				}).(pulumi.StringOutput),
+//				ProjectName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", projectName, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err

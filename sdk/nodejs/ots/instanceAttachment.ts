@@ -18,12 +18,12 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultInstance = new alicloud.ots.Instance("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     description: name,
  *     accessedBy: "Vpc",
  *     tags: {
@@ -82,19 +82,19 @@ export class InstanceAttachment extends pulumi.CustomResource {
     /**
      * The name of the OTS instance.
      */
-    declare public readonly instanceName: pulumi.Output<string>;
+    public readonly instanceName!: pulumi.Output<string>;
     /**
      * The ID of attaching VPC to instance.
      */
-    declare public /*out*/ readonly vpcId: pulumi.Output<string>;
+    public /*out*/ readonly vpcId!: pulumi.Output<string>;
     /**
      * The name of attaching VPC to instance. It can only contain letters and numbers, must start with a letter, and is limited to 3-16 characters in length.
      */
-    declare public readonly vpcName: pulumi.Output<string>;
+    public readonly vpcName!: pulumi.Output<string>;
     /**
      * The ID of attaching VSwitch to instance.
      */
-    declare public readonly vswitchId: pulumi.Output<string>;
+    public readonly vswitchId!: pulumi.Output<string>;
 
     /**
      * Create a InstanceAttachment resource with the given unique name, arguments, and options.
@@ -109,24 +109,24 @@ export class InstanceAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as InstanceAttachmentState | undefined;
-            resourceInputs["instanceName"] = state?.instanceName;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["vpcName"] = state?.vpcName;
-            resourceInputs["vswitchId"] = state?.vswitchId;
+            resourceInputs["instanceName"] = state ? state.instanceName : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["vpcName"] = state ? state.vpcName : undefined;
+            resourceInputs["vswitchId"] = state ? state.vswitchId : undefined;
         } else {
             const args = argsOrState as InstanceAttachmentArgs | undefined;
-            if (args?.instanceName === undefined && !opts.urn) {
+            if ((!args || args.instanceName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceName'");
             }
-            if (args?.vpcName === undefined && !opts.urn) {
+            if ((!args || args.vpcName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vpcName'");
             }
-            if (args?.vswitchId === undefined && !opts.urn) {
+            if ((!args || args.vswitchId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vswitchId'");
             }
-            resourceInputs["instanceName"] = args?.instanceName;
-            resourceInputs["vpcName"] = args?.vpcName;
-            resourceInputs["vswitchId"] = args?.vswitchId;
+            resourceInputs["instanceName"] = args ? args.instanceName : undefined;
+            resourceInputs["vpcName"] = args ? args.vpcName : undefined;
+            resourceInputs["vswitchId"] = args ? args.vswitchId : undefined;
             resourceInputs["vpcId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

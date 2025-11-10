@@ -33,7 +33,7 @@ namespace Pulumi.AliCloud.CS
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -46,13 +46,13 @@ namespace Pulumi.AliCloud.CS
     ///         RenewPeriod = 0,
     ///         RenewalStatus = "ManualRenewal",
     ///         InstanceType = "Advanced",
-    ///         InstanceName = $"{name}-{@default.Result}",
+    ///         InstanceName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     ///     var defaultRegistryEnterpriseNamespace = new AliCloud.CS.RegistryEnterpriseNamespace("default", new()
     ///     {
     ///         InstanceId = defaultRegistryEnterpriseInstance.Id,
-    ///         Name = $"{name}-{@default.Result}",
+    ///         Name = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         AutoCreate = false,
     ///         DefaultVisibility = "PUBLIC",
     ///     });
@@ -120,6 +120,7 @@ namespace Pulumi.AliCloud.CS
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

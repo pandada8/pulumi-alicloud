@@ -218,11 +218,11 @@ class Alias(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_service = alicloud.fc.Service("default",
-            name=f"example-value-{default['result']}",
+            name=default.result.apply(lambda result: f"example-value-{result}"),
             description="example-value",
             publish=True)
         example = alicloud.fc.Alias("example",
@@ -269,11 +269,11 @@ class Alias(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_service = alicloud.fc.Service("default",
-            name=f"example-value-{default['result']}",
+            name=default.result.apply(lambda result: f"example-value-{result}"),
             description="example-value",
             publish=True)
         example = alicloud.fc.Alias("example",

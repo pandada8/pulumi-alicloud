@@ -586,13 +586,13 @@ class FlowLog(pulumi.CustomResource):
         example = alicloud.vpc.Network("example",
             vpc_name=name,
             cidr_block="10.4.0.0/16")
-        example_uuid = random.index.Uuid("example")
+        example_random_uuid = random.RandomUuid("example")
         example_project = alicloud.log.Project("example",
-            project_name=std.substr(input=f"tf-example-{std.replace(text=example_uuid['result'],
-                    search='-',
-                    replace='').result}",
+            project_name=std.replace_output(text=example_random_uuid.result,
+                search="-",
+                replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
                 offset=0,
-                length=16).result,
+                length=16)).apply(lambda invoke: invoke.result),
             description=name)
         example_store = alicloud.log.Store("example",
             project_name=example_project.project_name,
@@ -679,13 +679,13 @@ class FlowLog(pulumi.CustomResource):
         example = alicloud.vpc.Network("example",
             vpc_name=name,
             cidr_block="10.4.0.0/16")
-        example_uuid = random.index.Uuid("example")
+        example_random_uuid = random.RandomUuid("example")
         example_project = alicloud.log.Project("example",
-            project_name=std.substr(input=f"tf-example-{std.replace(text=example_uuid['result'],
-                    search='-',
-                    replace='').result}",
+            project_name=std.replace_output(text=example_random_uuid.result,
+                search="-",
+                replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
                 offset=0,
-                length=16).result,
+                length=16)).apply(lambda invoke: invoke.result),
             description=name)
         example_store = alicloud.log.Store("example",
             project_name=example_project.project_name,

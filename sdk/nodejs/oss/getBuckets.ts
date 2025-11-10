@@ -18,11 +18,11 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
- * const bucket = new alicloud.oss.Bucket("bucket", {bucket: `oss-tf-example-${_default.result}`});
+ * const bucket = new alicloud.oss.Bucket("bucket", {bucket: pulumi.interpolate`oss-tf-example-${_default.result}`});
  * const ossBucketsDs = alicloud.oss.getBucketsOutput({
  *     nameRegex: bucket.bucket,
  * });
@@ -83,11 +83,11 @@ export interface GetBucketsResult {
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
- * const bucket = new alicloud.oss.Bucket("bucket", {bucket: `oss-tf-example-${_default.result}`});
+ * const bucket = new alicloud.oss.Bucket("bucket", {bucket: pulumi.interpolate`oss-tf-example-${_default.result}`});
  * const ossBucketsDs = alicloud.oss.getBucketsOutput({
  *     nameRegex: bucket.bucket,
  * });

@@ -24,12 +24,12 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultInstance = new alicloud.amqp.Instance("default", {
- *     instanceName: `${name}-${_default.result}`,
+ *     instanceName: pulumi.interpolate`${name}-${_default.result}`,
  *     instanceType: "enterprise",
  *     maxTps: "3000",
  *     maxConnections: 2000,
@@ -42,7 +42,7 @@ import * as utilities from "../utilities";
  * });
  * const defaultVirtualHost = new alicloud.amqp.VirtualHost("default", {
  *     instanceId: defaultInstance.id,
- *     virtualHostName: `${name}-${_default.result}`,
+ *     virtualHostName: pulumi.interpolate`${name}-${_default.result}`,
  * });
  * ```
  *
@@ -82,14 +82,15 @@ export class VirtualHost extends pulumi.CustomResource {
         return obj['__pulumiType'] === VirtualHost.__pulumiType;
     }
 
+    public readonly forceDelete!: pulumi.Output<boolean | undefined>;
     /**
      * InstanceId.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * VirtualHostName.
      */
-    declare public readonly virtualHostName: pulumi.Output<string>;
+    public readonly virtualHostName!: pulumi.Output<string>;
 
     /**
      * Create a VirtualHost resource with the given unique name, arguments, and options.
@@ -104,18 +105,20 @@ export class VirtualHost extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as VirtualHostState | undefined;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["virtualHostName"] = state?.virtualHostName;
+            resourceInputs["forceDelete"] = state ? state.forceDelete : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["virtualHostName"] = state ? state.virtualHostName : undefined;
         } else {
             const args = argsOrState as VirtualHostArgs | undefined;
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if (args?.virtualHostName === undefined && !opts.urn) {
+            if ((!args || args.virtualHostName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'virtualHostName'");
             }
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["virtualHostName"] = args?.virtualHostName;
+            resourceInputs["forceDelete"] = args ? args.forceDelete : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["virtualHostName"] = args ? args.virtualHostName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(VirtualHost.__pulumiType, name, resourceInputs, opts);
@@ -126,6 +129,7 @@ export class VirtualHost extends pulumi.CustomResource {
  * Input properties used for looking up and filtering VirtualHost resources.
  */
 export interface VirtualHostState {
+    forceDelete?: pulumi.Input<boolean>;
     /**
      * InstanceId.
      */
@@ -140,6 +144,7 @@ export interface VirtualHostState {
  * The set of arguments for constructing a VirtualHost resource.
  */
 export interface VirtualHostArgs {
+    forceDelete?: pulumi.Input<boolean>;
     /**
      * InstanceId.
      */

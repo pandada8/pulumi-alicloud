@@ -28,7 +28,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -37,11 +37,11 @@ import * as utilities from "../utilities";
  * });
  * const exampleGetAccount = alicloud.getAccount({});
  * const exampleProject = new alicloud.log.Project("example", {
- *     projectName: `${name}-${_default.result}`,
+ *     projectName: pulumi.interpolate`${name}-${_default.result}`,
  *     description: "tf actiontrail example",
  * });
  * const exampleTrail = new alicloud.actiontrail.Trail("example", {
- *     trailName: `${name}-${_default.result}`,
+ *     trailName: pulumi.interpolate`${name}-${_default.result}`,
  *     slsProjectArn: pulumi.all([example, exampleGetAccount, exampleProject.name]).apply(([example, exampleGetAccount, name]) => `acs:log:${example.regions?.[0]?.id}:${exampleGetAccount.id}:project/${name}`),
  * });
  * const exampleHistoryDeliveryJob = new alicloud.actiontrail.HistoryDeliveryJob("example", {trailName: exampleTrail.id});
@@ -86,11 +86,11 @@ export class HistoryDeliveryJob extends pulumi.CustomResource {
     /**
      * The status of the task. Valid values: `0`, `1`, `2`, `3`. `0`: The task is initializing. `1`: The task is delivering historical events. `2`: The delivery of historical events is complete. `3`: The task fails.
      */
-    declare public /*out*/ readonly status: pulumi.Output<number>;
+    public /*out*/ readonly status!: pulumi.Output<number>;
     /**
      * The name of the trail for which you want to create a historical event delivery task.
      */
-    declare public readonly trailName: pulumi.Output<string>;
+    public readonly trailName!: pulumi.Output<string>;
 
     /**
      * Create a HistoryDeliveryJob resource with the given unique name, arguments, and options.
@@ -105,14 +105,14 @@ export class HistoryDeliveryJob extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as HistoryDeliveryJobState | undefined;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["trailName"] = state?.trailName;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["trailName"] = state ? state.trailName : undefined;
         } else {
             const args = argsOrState as HistoryDeliveryJobArgs | undefined;
-            if (args?.trailName === undefined && !opts.urn) {
+            if ((!args || args.trailName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'trailName'");
             }
-            resourceInputs["trailName"] = args?.trailName;
+            resourceInputs["trailName"] = args ? args.trailName : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

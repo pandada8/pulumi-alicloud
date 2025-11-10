@@ -22,12 +22,12 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000000,
  *     max: 99999999,
  * });
  * const example = new alicloud.cr.Namespace("example", {
- *     name: `${name}-${_default.result}`,
+ *     name: pulumi.interpolate`${name}-${_default.result}`,
  *     autoCreate: false,
  *     defaultVisibility: "PUBLIC",
  * });
@@ -72,15 +72,15 @@ export class Namespace extends pulumi.CustomResource {
     /**
      * Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
      */
-    declare public readonly autoCreate: pulumi.Output<boolean>;
+    public readonly autoCreate!: pulumi.Output<boolean>;
     /**
      * `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
      */
-    declare public readonly defaultVisibility: pulumi.Output<string>;
+    public readonly defaultVisibility!: pulumi.Output<string>;
     /**
      * Name of Container Registry namespace.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
 
     /**
      * Create a Namespace resource with the given unique name, arguments, and options.
@@ -95,20 +95,20 @@ export class Namespace extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as NamespaceState | undefined;
-            resourceInputs["autoCreate"] = state?.autoCreate;
-            resourceInputs["defaultVisibility"] = state?.defaultVisibility;
-            resourceInputs["name"] = state?.name;
+            resourceInputs["autoCreate"] = state ? state.autoCreate : undefined;
+            resourceInputs["defaultVisibility"] = state ? state.defaultVisibility : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
         } else {
             const args = argsOrState as NamespaceArgs | undefined;
-            if (args?.autoCreate === undefined && !opts.urn) {
+            if ((!args || args.autoCreate === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'autoCreate'");
             }
-            if (args?.defaultVisibility === undefined && !opts.urn) {
+            if ((!args || args.defaultVisibility === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'defaultVisibility'");
             }
-            resourceInputs["autoCreate"] = args?.autoCreate;
-            resourceInputs["defaultVisibility"] = args?.defaultVisibility;
-            resourceInputs["name"] = args?.name;
+            resourceInputs["autoCreate"] = args ? args.autoCreate : undefined;
+            resourceInputs["defaultVisibility"] = args ? args.defaultVisibility : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Namespace.__pulumiType, name, resourceInputs, opts);

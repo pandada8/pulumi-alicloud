@@ -10714,6 +10714,10 @@ export namespace esa {
          */
         operation: pulumi.Input<string>;
         /**
+         * The value type. Value range:
+         */
+        type?: pulumi.Input<string>;
+        /**
          * The response header value.
          */
         value?: pulumi.Input<string>;
@@ -16584,6 +16588,7 @@ export namespace ots {
          * Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
          */
         analyzer?: pulumi.Input<string>;
+        dateFormats?: pulumi.Input<pulumi.Input<string>[]>;
         /**
          * Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which enableSortAndAgg is set to true.
          */
@@ -16849,6 +16854,7 @@ export namespace pvtz {
          * The Id of the vpc.
          */
         vpcId: pulumi.Input<string>;
+        vpcType?: pulumi.Input<string>;
     }
 
     export interface ZoneUserInfo {

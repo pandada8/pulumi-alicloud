@@ -45,13 +45,13 @@ namespace Pulumi.AliCloud.Vpc
     ///         CidrBlock = "10.4.0.0/16",
     ///     });
     /// 
-    ///     var exampleUuid = new Random.Index.Uuid("example");
+    ///     var exampleRandomUuid = new Random.RandomUuid("example");
     /// 
     ///     var exampleProject = new AliCloud.Log.Project("example", new()
     ///     {
     ///         ProjectName = Std.Replace.Invoke(new()
     ///         {
-    ///             Text = exampleUuid.Result,
+    ///             Text = exampleRandomUuid.Result,
     ///             Search = "-",
     ///             Replace = "",
     ///         }).Apply(invoke =&gt; Std.Substr.Invoke(new()
@@ -237,6 +237,7 @@ namespace Pulumi.AliCloud.Vpc
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

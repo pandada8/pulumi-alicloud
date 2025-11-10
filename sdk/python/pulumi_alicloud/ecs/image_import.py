@@ -332,10 +332,10 @@ class ImageImport(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-image-import-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"{name}-{default['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default.result.apply(lambda result: f"{name}-{result}"))
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.id,
             key="fc/hello.zip",
@@ -408,10 +408,10 @@ class ImageImport(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-image-import-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"{name}-{default['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default.result.apply(lambda result: f"{name}-{result}"))
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.id,
             key="fc/hello.zip",

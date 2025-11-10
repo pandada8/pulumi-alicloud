@@ -25,11 +25,11 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const sourceRegion = config.get("sourceRegion") || "cn-hangzhou";
  * const _default = alicloud.hbr.getReplicationVaultRegions({});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const defaultVault = new alicloud.hbr.Vault("default", {vaultName: `terraform-example-${defaultInteger.result}`});
+ * const defaultVault = new alicloud.hbr.Vault("default", {vaultName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`});
  * const defaultReplicationVault = new alicloud.hbr.ReplicationVault("default", {
  *     replicationSourceRegionId: sourceRegion,
  *     replicationSourceVaultId: defaultVault.id,
@@ -78,39 +78,39 @@ export class ReplicationVault extends pulumi.CustomResource {
     /**
      * The description of the backup vault.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The encryption type of the backup vault.
      */
-    declare public readonly encryptType: pulumi.Output<string>;
+    public readonly encryptType!: pulumi.Output<string>;
     /**
      * Alibaba Cloud KMS custom Key or Alias. This parameter is required only when EncryptType = KMS.
      */
-    declare public readonly kmsKeyId: pulumi.Output<string | undefined>;
+    public readonly kmsKeyId!: pulumi.Output<string | undefined>;
     /**
      * RegionId
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * The region ID of the source backup vault.
      */
-    declare public readonly replicationSourceRegionId: pulumi.Output<string>;
+    public readonly replicationSourceRegionId!: pulumi.Output<string>;
     /**
      * The vault ID of the source backup vault.
      */
-    declare public readonly replicationSourceVaultId: pulumi.Output<string>;
+    public readonly replicationSourceVaultId!: pulumi.Output<string>;
     /**
      * The status of the mirror backup vault.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The name of the backup vault.
      */
-    declare public readonly vaultName: pulumi.Output<string>;
+    public readonly vaultName!: pulumi.Output<string>;
     /**
      * Backup Vault Storage Class
      */
-    declare public readonly vaultStorageClass: pulumi.Output<string>;
+    public readonly vaultStorageClass!: pulumi.Output<string>;
 
     /**
      * Create a ReplicationVault resource with the given unique name, arguments, and options.
@@ -125,33 +125,33 @@ export class ReplicationVault extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ReplicationVaultState | undefined;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["encryptType"] = state?.encryptType;
-            resourceInputs["kmsKeyId"] = state?.kmsKeyId;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["replicationSourceRegionId"] = state?.replicationSourceRegionId;
-            resourceInputs["replicationSourceVaultId"] = state?.replicationSourceVaultId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["vaultName"] = state?.vaultName;
-            resourceInputs["vaultStorageClass"] = state?.vaultStorageClass;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["encryptType"] = state ? state.encryptType : undefined;
+            resourceInputs["kmsKeyId"] = state ? state.kmsKeyId : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["replicationSourceRegionId"] = state ? state.replicationSourceRegionId : undefined;
+            resourceInputs["replicationSourceVaultId"] = state ? state.replicationSourceVaultId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["vaultName"] = state ? state.vaultName : undefined;
+            resourceInputs["vaultStorageClass"] = state ? state.vaultStorageClass : undefined;
         } else {
             const args = argsOrState as ReplicationVaultArgs | undefined;
-            if (args?.replicationSourceRegionId === undefined && !opts.urn) {
+            if ((!args || args.replicationSourceRegionId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'replicationSourceRegionId'");
             }
-            if (args?.replicationSourceVaultId === undefined && !opts.urn) {
+            if ((!args || args.replicationSourceVaultId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'replicationSourceVaultId'");
             }
-            if (args?.vaultName === undefined && !opts.urn) {
+            if ((!args || args.vaultName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vaultName'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["encryptType"] = args?.encryptType;
-            resourceInputs["kmsKeyId"] = args?.kmsKeyId;
-            resourceInputs["replicationSourceRegionId"] = args?.replicationSourceRegionId;
-            resourceInputs["replicationSourceVaultId"] = args?.replicationSourceVaultId;
-            resourceInputs["vaultName"] = args?.vaultName;
-            resourceInputs["vaultStorageClass"] = args?.vaultStorageClass;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["encryptType"] = args ? args.encryptType : undefined;
+            resourceInputs["kmsKeyId"] = args ? args.kmsKeyId : undefined;
+            resourceInputs["replicationSourceRegionId"] = args ? args.replicationSourceRegionId : undefined;
+            resourceInputs["replicationSourceVaultId"] = args ? args.replicationSourceVaultId : undefined;
+            resourceInputs["vaultName"] = args ? args.vaultName : undefined;
+            resourceInputs["vaultStorageClass"] = args ? args.vaultStorageClass : undefined;
             resourceInputs["regionId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

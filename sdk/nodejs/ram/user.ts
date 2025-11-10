@@ -22,13 +22,13 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * // Create a new RAM user.
  * const user = new alicloud.ram.User("user", {
- *     name: `terraform-example-${_default.result}`,
+ *     name: pulumi.interpolate`terraform-example-${_default.result}`,
  *     displayName: "user_display_name",
  *     mobile: "86-18688888888",
  *     email: "hello.uuu@aaa.com",
@@ -75,27 +75,27 @@ export class User extends pulumi.CustomResource {
     /**
      * Comment of the RAM user. This parameter can have a string of 1 to 128 characters.
      */
-    declare public readonly comments: pulumi.Output<string | undefined>;
+    public readonly comments!: pulumi.Output<string | undefined>;
     /**
      * Name of the RAM user which for display. This name can have a string of 1 to 128 characters or Chinese characters, must contain only alphanumeric characters or Chinese characters or hyphens, such as "-",".", and must not end with a hyphen.
      */
-    declare public readonly displayName: pulumi.Output<string | undefined>;
+    public readonly displayName!: pulumi.Output<string | undefined>;
     /**
      * Email of the RAM user.
      */
-    declare public readonly email: pulumi.Output<string | undefined>;
+    public readonly email!: pulumi.Output<string | undefined>;
     /**
      * This parameter is used for resource destroy. Default value: `false`.
      */
-    declare public readonly force: pulumi.Output<boolean | undefined>;
+    public readonly force!: pulumi.Output<boolean | undefined>;
     /**
      * Phone number of the RAM user. This number must contain an international area code prefix, just look like this: 86-18600008888.
      */
-    declare public readonly mobile: pulumi.Output<string | undefined>;
+    public readonly mobile!: pulumi.Output<string | undefined>;
     /**
      * Name of the RAM user. This name can have a string of 1 to 64 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
 
     /**
      * Create a User resource with the given unique name, arguments, and options.
@@ -110,20 +110,20 @@ export class User extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as UserState | undefined;
-            resourceInputs["comments"] = state?.comments;
-            resourceInputs["displayName"] = state?.displayName;
-            resourceInputs["email"] = state?.email;
-            resourceInputs["force"] = state?.force;
-            resourceInputs["mobile"] = state?.mobile;
-            resourceInputs["name"] = state?.name;
+            resourceInputs["comments"] = state ? state.comments : undefined;
+            resourceInputs["displayName"] = state ? state.displayName : undefined;
+            resourceInputs["email"] = state ? state.email : undefined;
+            resourceInputs["force"] = state ? state.force : undefined;
+            resourceInputs["mobile"] = state ? state.mobile : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
         } else {
             const args = argsOrState as UserArgs | undefined;
-            resourceInputs["comments"] = args?.comments;
-            resourceInputs["displayName"] = args?.displayName;
-            resourceInputs["email"] = args?.email;
-            resourceInputs["force"] = args?.force;
-            resourceInputs["mobile"] = args?.mobile;
-            resourceInputs["name"] = args?.name;
+            resourceInputs["comments"] = args ? args.comments : undefined;
+            resourceInputs["displayName"] = args ? args.displayName : undefined;
+            resourceInputs["email"] = args ? args.email : undefined;
+            resourceInputs["force"] = args ? args.force : undefined;
+            resourceInputs["mobile"] = args ? args.mobile : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(User.__pulumiType, name, resourceInputs, opts);

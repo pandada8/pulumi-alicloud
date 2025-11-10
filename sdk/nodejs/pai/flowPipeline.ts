@@ -23,7 +23,7 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform_example";
  * const _default = alicloud.getAccount({});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -35,13 +35,13 @@ import * as utilities from "../utilities";
  * });
  * const defaultFlowPipeline = new alicloud.pai.FlowPipeline("default", {
  *     workspaceId: defaultWjQD1e.id,
- *     manifest: _default.then(_default => `apiVersion: \"core/v1\"
+ *     manifest: pulumi.all([_default, defaultRandomInteger.result]).apply(([_default, result]) => `apiVersion: \"core/v1\"
  * metadata:
  *   provider: \"${_default.id}\"
  *   version: \"v1\"
  *   identifier: \"my_pipeline\"
  *   name: \"source-transform\"
- *   uuid: \"terraformuuid${defaultInteger.result}\"
+ *   uuid: \"terraformuuid${result}\"
  *   annotations: {}
  *   labels: {}
  * spec:
@@ -169,15 +169,15 @@ export class FlowPipeline extends pulumi.CustomResource {
     /**
      * The creation time of the resource.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The pipeline definition. For more information, see the sample pipeline definition).
      */
-    declare public readonly manifest: pulumi.Output<string>;
+    public readonly manifest!: pulumi.Output<string>;
     /**
      * The ID of the workspace.
      */
-    declare public readonly workspaceId: pulumi.Output<string>;
+    public readonly workspaceId!: pulumi.Output<string>;
 
     /**
      * Create a FlowPipeline resource with the given unique name, arguments, and options.
@@ -192,19 +192,19 @@ export class FlowPipeline extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as FlowPipelineState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["manifest"] = state?.manifest;
-            resourceInputs["workspaceId"] = state?.workspaceId;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["manifest"] = state ? state.manifest : undefined;
+            resourceInputs["workspaceId"] = state ? state.workspaceId : undefined;
         } else {
             const args = argsOrState as FlowPipelineArgs | undefined;
-            if (args?.manifest === undefined && !opts.urn) {
+            if ((!args || args.manifest === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'manifest'");
             }
-            if (args?.workspaceId === undefined && !opts.urn) {
+            if ((!args || args.workspaceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'workspaceId'");
             }
-            resourceInputs["manifest"] = args?.manifest;
-            resourceInputs["workspaceId"] = args?.workspaceId;
+            resourceInputs["manifest"] = args ? args.manifest : undefined;
+            resourceInputs["workspaceId"] = args ? args.workspaceId : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

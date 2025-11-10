@@ -93,27 +93,27 @@ export class DomainResource extends pulumi.CustomResource {
      *
      * > **NOTE:**   If you specify a value for the CertName, Cert, and Key parameters, you do not need to specify a value for the CertId parameter.
      */
-    declare public readonly cert: pulumi.Output<string | undefined>;
+    public readonly cert!: pulumi.Output<string | undefined>;
     /**
      * The name of the certificate.
      *
      * > **NOTE:**   You can specify the name of the certificate that you want to associate. From version 1.249.0, `certIdentifier` is in the "CertificateID-RegionId" format. For example, if the ID of the certificateId is `123`, and the region ID is `cn-hangzhou`, the value of the `certIdentifier` is `123-cn-hangzhou`.
      */
-    declare public readonly certIdentifier: pulumi.Output<string | undefined>;
+    public readonly certIdentifier!: pulumi.Output<string | undefined>;
     /**
      * The public key of the certificate that you want to associate. This parameter must be used together with the CertName and Key parameters.
      *
      * > **NOTE:**   If you specify a value for the CertName, Cert, and Key parameters, you do not need to specify a value for the CertId parameter.
      */
-    declare public readonly certName: pulumi.Output<string>;
+    public readonly certName!: pulumi.Output<string>;
     /**
      * The region of the certificate. `cn-hangzhou` and `ap-southeast-1` are supported. The default value is `cn-hangzhou`.
      */
-    declare public readonly certRegion: pulumi.Output<string | undefined>;
+    public readonly certRegion!: pulumi.Output<string | undefined>;
     /**
      * The CNAME address to query.
      */
-    declare public /*out*/ readonly cname: pulumi.Output<string>;
+    public /*out*/ readonly cname!: pulumi.Output<string>;
     /**
      * The key-value pair of the custom header. The key specifies the header name, and the value specifies the header value. You can specify up to five key-value pairs. The key-value pairs can be up to 200 characters in length.
      * Take note of the following items:
@@ -123,13 +123,13 @@ export class DomainResource extends pulumi.CustomResource {
      * - X-Forwarded-For: This header is used to obtain the IP addresses of clients that access Anti-DDoS Proxy (a Layer 7 proxy).
      * - Do not use standard HTTP headers or specific widely used custom HTTP headers. The standard HTTP headers include Host, User-Agent, Connection, and Upgrade, and the widely used custom HTTP headers include X-Real-IP, X-True-IP, X-Client-IP, Web-Server-Type, WL-Proxy-Client-IP, eEagleEye-RpcID, EagleEye-TraceID, X-Forwarded-Cluster, and X-Forwarded-Proto. If the preceding headers are used, the original content of the headers is overwritten.
      */
-    declare public readonly customHeaders: pulumi.Output<string>;
+    public readonly customHeaders!: pulumi.Output<string>;
     /**
      * The domain name for which you want to configure the Static Page Caching policy.
      *
      * > **NOTE:**  You can call the [DescribeDomains](https://www.alibabacloud.com/help/en/doc-detail/91724.html) operation to query all the domain names that are added to Anti-DDoS Pro or Anti-DDoS Premium.
      */
-    declare public readonly domain: pulumi.Output<string>;
+    public readonly domain!: pulumi.Output<string>;
     /**
      * The advanced HTTPS settings. This parameter takes effect only when the value of the `ProxyType` parameter includes `https`. The value is a string that consists of a JSON struct. The JSON struct contains the following fields:
      *
@@ -145,33 +145,33 @@ export class DomainResource extends pulumi.CustomResource {
      *
      * After you turn on the switch, HTTP/2 is used.
      */
-    declare public readonly httpsExt: pulumi.Output<string>;
+    public readonly httpsExt!: pulumi.Output<string>;
     /**
      * InstanceIds
      */
-    declare public readonly instanceIds: pulumi.Output<string[]>;
+    public readonly instanceIds!: pulumi.Output<string[]>;
     /**
      * The globally unique ID of the certificate. The value is in the "Certificate ID-cn-hangzhou" format. For example, if the ID of the certificate is 123, the value of the CertIdentifier parameter is 123-cn-hangzhou.
      *
      * > **NOTE:**   You can specify only one of this parameter and the CertId parameter.
      */
-    declare public readonly key: pulumi.Output<string | undefined>;
+    public readonly key!: pulumi.Output<string | undefined>;
     /**
      * Specifies whether to enable the OCSP feature. Valid values:
      */
-    declare public readonly ocspEnabled: pulumi.Output<boolean | undefined>;
+    public readonly ocspEnabled!: pulumi.Output<boolean | undefined>;
     /**
      * Protocol type and port number information. See `proxyTypes` below.
      */
-    declare public readonly proxyTypes: pulumi.Output<outputs.ddos.DomainResourceProxyType[]>;
+    public readonly proxyTypes!: pulumi.Output<outputs.ddos.DomainResourceProxyType[]>;
     /**
      * Server address information of the source station.
      */
-    declare public readonly realServers: pulumi.Output<string[]>;
+    public readonly realServers!: pulumi.Output<string[]>;
     /**
      * The address type of the origin server. Valid values:
      */
-    declare public readonly rsType: pulumi.Output<number>;
+    public readonly rsType!: pulumi.Output<number>;
 
     /**
      * Create a DomainResource resource with the given unique name, arguments, and options.
@@ -186,50 +186,50 @@ export class DomainResource extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DomainResourceState | undefined;
-            resourceInputs["cert"] = state?.cert;
-            resourceInputs["certIdentifier"] = state?.certIdentifier;
-            resourceInputs["certName"] = state?.certName;
-            resourceInputs["certRegion"] = state?.certRegion;
-            resourceInputs["cname"] = state?.cname;
-            resourceInputs["customHeaders"] = state?.customHeaders;
-            resourceInputs["domain"] = state?.domain;
-            resourceInputs["httpsExt"] = state?.httpsExt;
-            resourceInputs["instanceIds"] = state?.instanceIds;
-            resourceInputs["key"] = state?.key;
-            resourceInputs["ocspEnabled"] = state?.ocspEnabled;
-            resourceInputs["proxyTypes"] = state?.proxyTypes;
-            resourceInputs["realServers"] = state?.realServers;
-            resourceInputs["rsType"] = state?.rsType;
+            resourceInputs["cert"] = state ? state.cert : undefined;
+            resourceInputs["certIdentifier"] = state ? state.certIdentifier : undefined;
+            resourceInputs["certName"] = state ? state.certName : undefined;
+            resourceInputs["certRegion"] = state ? state.certRegion : undefined;
+            resourceInputs["cname"] = state ? state.cname : undefined;
+            resourceInputs["customHeaders"] = state ? state.customHeaders : undefined;
+            resourceInputs["domain"] = state ? state.domain : undefined;
+            resourceInputs["httpsExt"] = state ? state.httpsExt : undefined;
+            resourceInputs["instanceIds"] = state ? state.instanceIds : undefined;
+            resourceInputs["key"] = state ? state.key : undefined;
+            resourceInputs["ocspEnabled"] = state ? state.ocspEnabled : undefined;
+            resourceInputs["proxyTypes"] = state ? state.proxyTypes : undefined;
+            resourceInputs["realServers"] = state ? state.realServers : undefined;
+            resourceInputs["rsType"] = state ? state.rsType : undefined;
         } else {
             const args = argsOrState as DomainResourceArgs | undefined;
-            if (args?.domain === undefined && !opts.urn) {
+            if ((!args || args.domain === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'domain'");
             }
-            if (args?.instanceIds === undefined && !opts.urn) {
+            if ((!args || args.instanceIds === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceIds'");
             }
-            if (args?.proxyTypes === undefined && !opts.urn) {
+            if ((!args || args.proxyTypes === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'proxyTypes'");
             }
-            if (args?.realServers === undefined && !opts.urn) {
+            if ((!args || args.realServers === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'realServers'");
             }
-            if (args?.rsType === undefined && !opts.urn) {
+            if ((!args || args.rsType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'rsType'");
             }
             resourceInputs["cert"] = args?.cert ? pulumi.secret(args.cert) : undefined;
-            resourceInputs["certIdentifier"] = args?.certIdentifier;
-            resourceInputs["certName"] = args?.certName;
+            resourceInputs["certIdentifier"] = args ? args.certIdentifier : undefined;
+            resourceInputs["certName"] = args ? args.certName : undefined;
             resourceInputs["certRegion"] = args?.certRegion ? pulumi.secret(args.certRegion) : undefined;
-            resourceInputs["customHeaders"] = args?.customHeaders;
-            resourceInputs["domain"] = args?.domain;
-            resourceInputs["httpsExt"] = args?.httpsExt;
-            resourceInputs["instanceIds"] = args?.instanceIds;
+            resourceInputs["customHeaders"] = args ? args.customHeaders : undefined;
+            resourceInputs["domain"] = args ? args.domain : undefined;
+            resourceInputs["httpsExt"] = args ? args.httpsExt : undefined;
+            resourceInputs["instanceIds"] = args ? args.instanceIds : undefined;
             resourceInputs["key"] = args?.key ? pulumi.secret(args.key) : undefined;
-            resourceInputs["ocspEnabled"] = args?.ocspEnabled;
-            resourceInputs["proxyTypes"] = args?.proxyTypes;
-            resourceInputs["realServers"] = args?.realServers;
-            resourceInputs["rsType"] = args?.rsType;
+            resourceInputs["ocspEnabled"] = args ? args.ocspEnabled : undefined;
+            resourceInputs["proxyTypes"] = args ? args.proxyTypes : undefined;
+            resourceInputs["realServers"] = args ? args.realServers : undefined;
+            resourceInputs["rsType"] = args ? args.rsType : undefined;
             resourceInputs["cname"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

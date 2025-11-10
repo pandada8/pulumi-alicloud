@@ -55,16 +55,16 @@ import * as utilities from "../utilities";
  *     imageId: defaultGetImages.then(defaultGetImages => defaultGetImages.ids?.[0]),
  *     internetMaxBandwidthOut: 10,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const defaultImage = new alicloud.ecs.Image("default", {
  *     instanceId: defaultInstance.id,
- *     imageName: `terraform-example-${defaultInteger.result}`,
+ *     imageName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     description: "terraform-example",
  * });
- * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: `example-value-${defaultInteger.result}`});
+ * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: pulumi.interpolate`example-value-${defaultRandomInteger.result}`});
  * const defaultImageExport = new alicloud.ecs.ImageExport("default", {
  *     imageId: defaultImage.id,
  *     ossBucket: defaultBucket.id,
@@ -103,15 +103,15 @@ export class ImageExport extends pulumi.CustomResource {
     /**
      * The source image ID.
      */
-    declare public readonly imageId: pulumi.Output<string>;
+    public readonly imageId!: pulumi.Output<string>;
     /**
      * Save the exported OSS bucket.
      */
-    declare public readonly ossBucket: pulumi.Output<string>;
+    public readonly ossBucket!: pulumi.Output<string>;
     /**
      * The prefix of your OSS Object. It can be composed of numbers or letters, and the character length is 1 ~ 30.
      */
-    declare public readonly ossPrefix: pulumi.Output<string | undefined>;
+    public readonly ossPrefix!: pulumi.Output<string | undefined>;
 
     /**
      * Create a ImageExport resource with the given unique name, arguments, and options.
@@ -126,20 +126,20 @@ export class ImageExport extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ImageExportState | undefined;
-            resourceInputs["imageId"] = state?.imageId;
-            resourceInputs["ossBucket"] = state?.ossBucket;
-            resourceInputs["ossPrefix"] = state?.ossPrefix;
+            resourceInputs["imageId"] = state ? state.imageId : undefined;
+            resourceInputs["ossBucket"] = state ? state.ossBucket : undefined;
+            resourceInputs["ossPrefix"] = state ? state.ossPrefix : undefined;
         } else {
             const args = argsOrState as ImageExportArgs | undefined;
-            if (args?.imageId === undefined && !opts.urn) {
+            if ((!args || args.imageId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'imageId'");
             }
-            if (args?.ossBucket === undefined && !opts.urn) {
+            if ((!args || args.ossBucket === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ossBucket'");
             }
-            resourceInputs["imageId"] = args?.imageId;
-            resourceInputs["ossBucket"] = args?.ossBucket;
-            resourceInputs["ossPrefix"] = args?.ossPrefix;
+            resourceInputs["imageId"] = args ? args.imageId : undefined;
+            resourceInputs["ossBucket"] = args ? args.ossBucket : undefined;
+            resourceInputs["ossPrefix"] = args ? args.ossPrefix : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ImageExport.__pulumiType, name, resourceInputs, opts);

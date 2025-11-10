@@ -26,7 +26,7 @@ import * as utilities from "../utilities";
  * import * as random from "@pulumi/random";
  * import * as std from "@pulumi/std";
  *
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -59,7 +59,7 @@ import * as utilities from "../utilities";
  * }
  * // Create a new RAM cluster.
  * const defaultManagedKubernetes = new alicloud.cs.ManagedKubernetes("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     clusterSpec: "ack.pro.small",
  *     version: _default.then(_default => _default.metadatas?.[0]?.version),
  *     workerVswitchIds: std.joinOutput({
@@ -75,7 +75,7 @@ import * as utilities from "../utilities";
  *     slbInternetEnabled: false,
  * });
  * // Create a new RAM user.
- * const user = new alicloud.ram.User("user", {name: `${name}-${defaultInteger.result}`});
+ * const user = new alicloud.ram.User("user", {name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`});
  * // Create a cluster permission for user.
  * const defaultKubernetesPermission = new alicloud.cs.KubernetesPermission("default", {
  *     uid: user.id,
@@ -132,11 +132,11 @@ export class KubernetesPermission extends pulumi.CustomResource {
     /**
      * A list of user permission. See `permissions` below.
      */
-    declare public readonly permissions: pulumi.Output<outputs.cs.KubernetesPermissionPermission[] | undefined>;
+    public readonly permissions!: pulumi.Output<outputs.cs.KubernetesPermissionPermission[] | undefined>;
     /**
      * The ID of the Ram user, and it can also be the id of the Ram Role. If you use Ram Role id, you need to set `isRamRole` to `true` during authorization.
      */
-    declare public readonly uid: pulumi.Output<string>;
+    public readonly uid!: pulumi.Output<string>;
 
     /**
      * Create a KubernetesPermission resource with the given unique name, arguments, and options.
@@ -151,15 +151,15 @@ export class KubernetesPermission extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as KubernetesPermissionState | undefined;
-            resourceInputs["permissions"] = state?.permissions;
-            resourceInputs["uid"] = state?.uid;
+            resourceInputs["permissions"] = state ? state.permissions : undefined;
+            resourceInputs["uid"] = state ? state.uid : undefined;
         } else {
             const args = argsOrState as KubernetesPermissionArgs | undefined;
-            if (args?.uid === undefined && !opts.urn) {
+            if ((!args || args.uid === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'uid'");
             }
-            resourceInputs["permissions"] = args?.permissions;
-            resourceInputs["uid"] = args?.uid;
+            resourceInputs["permissions"] = args ? args.permissions : undefined;
+            resourceInputs["uid"] = args ? args.uid : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(KubernetesPermission.__pulumiType, name, resourceInputs, opts);

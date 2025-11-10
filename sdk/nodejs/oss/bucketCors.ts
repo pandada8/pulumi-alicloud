@@ -24,10 +24,10 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Uuid("default", {});
+ * const _default = new random.RandomUuid("default", {});
  * const createBucket = new alicloud.oss.Bucket("CreateBucket", {
  *     storageClass: "Standard",
- *     bucket: `${name}-${_default.result}`,
+ *     bucket: pulumi.interpolate`${name}-${_default.result}`,
  * });
  * const defaultBucketCors = new alicloud.oss.BucketCors("default", {
  *     bucket: createBucket.bucket,
@@ -84,15 +84,15 @@ export class BucketCors extends pulumi.CustomResource {
     /**
      * The name of the Bucket.
      */
-    declare public readonly bucket: pulumi.Output<string>;
+    public readonly bucket!: pulumi.Output<string>;
     /**
      * The Cross-Origin Resource Sharing (CORS) configuration of the Bucket. See `corsRule` below.
      */
-    declare public readonly corsRules: pulumi.Output<outputs.oss.BucketCorsCorsRule[]>;
+    public readonly corsRules!: pulumi.Output<outputs.oss.BucketCorsCorsRule[]>;
     /**
      * Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
      */
-    declare public readonly responseVary: pulumi.Output<boolean>;
+    public readonly responseVary!: pulumi.Output<boolean>;
 
     /**
      * Create a BucketCors resource with the given unique name, arguments, and options.
@@ -107,20 +107,20 @@ export class BucketCors extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BucketCorsState | undefined;
-            resourceInputs["bucket"] = state?.bucket;
-            resourceInputs["corsRules"] = state?.corsRules;
-            resourceInputs["responseVary"] = state?.responseVary;
+            resourceInputs["bucket"] = state ? state.bucket : undefined;
+            resourceInputs["corsRules"] = state ? state.corsRules : undefined;
+            resourceInputs["responseVary"] = state ? state.responseVary : undefined;
         } else {
             const args = argsOrState as BucketCorsArgs | undefined;
-            if (args?.bucket === undefined && !opts.urn) {
+            if ((!args || args.bucket === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucket'");
             }
-            if (args?.corsRules === undefined && !opts.urn) {
+            if ((!args || args.corsRules === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'corsRules'");
             }
-            resourceInputs["bucket"] = args?.bucket;
-            resourceInputs["corsRules"] = args?.corsRules;
-            resourceInputs["responseVary"] = args?.responseVary;
+            resourceInputs["bucket"] = args ? args.bucket : undefined;
+            resourceInputs["corsRules"] = args ? args.corsRules : undefined;
+            resourceInputs["responseVary"] = args ? args.responseVary : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(BucketCors.__pulumiType, name, resourceInputs, opts);

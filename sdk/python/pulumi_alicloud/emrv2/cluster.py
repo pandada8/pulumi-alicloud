@@ -594,10 +594,10 @@ class Cluster(pulumi.CustomResource):
             cidr_block="172.16.0.0/21",
             zone_id=default_get_zones.zones[0].id,
             vswitch_name=name)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_ecs_key_pair = alicloud.ecs.EcsKeyPair("default", key_pair_name=f"{name}-{default_integer['result']}")
+        default_ecs_key_pair = alicloud.ecs.EcsKeyPair("default", key_pair_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_security_group = alicloud.ecs.SecurityGroup("default",
             name=name,
             vpc_id=default_network.id)
@@ -760,10 +760,10 @@ class Cluster(pulumi.CustomResource):
             cidr_block="172.16.0.0/21",
             zone_id=default_get_zones.zones[0].id,
             vswitch_name=name)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_ecs_key_pair = alicloud.ecs.EcsKeyPair("default", key_pair_name=f"{name}-{default_integer['result']}")
+        default_ecs_key_pair = alicloud.ecs.EcsKeyPair("default", key_pair_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_security_group = alicloud.ecs.SecurityGroup("default",
             name=name,
             vpc_id=default_network.id)

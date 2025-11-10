@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -46,14 +46,14 @@ import * as utilities from "../utilities";
  * });
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {vpcId: defaultNetwork.id});
  * const defaultNamespace = new alicloud.sae.Namespace("default", {
- *     namespaceId: _default.then(_default => `${_default.regions?.[0]?.id}:example${defaultInteger.result}`),
+ *     namespaceId: pulumi.all([_default, defaultRandomInteger.result]).apply(([_default, result]) => `${_default.regions?.[0]?.id}:example${result}`),
  *     namespaceName: name,
  *     namespaceDescription: name,
  *     enableMicroRegistration: false,
  * });
  * const defaultApplication = new alicloud.sae.Application("default", {
  *     appDescription: name,
- *     appName: `${name}-${defaultInteger.result}`,
+ *     appName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     namespaceId: defaultNamespace.id,
  *     imageUrl: _default.then(_default => `registry-vpc.${_default.regions?.[0]?.id}.aliyuncs.com/sae-demo-image/consumer:1.0`),
  *     packageType: "Image",
@@ -136,23 +136,23 @@ export class GreyTagRoute extends pulumi.CustomResource {
     /**
      * The ID  of the SAE Application.
      */
-    declare public readonly appId: pulumi.Output<string>;
+    public readonly appId!: pulumi.Output<string>;
     /**
      * The description of GreyTagRoute.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The grayscale rule created for Dubbo Application. See `dubboRules` below.
      */
-    declare public readonly dubboRules: pulumi.Output<outputs.sae.GreyTagRouteDubboRule[] | undefined>;
+    public readonly dubboRules!: pulumi.Output<outputs.sae.GreyTagRouteDubboRule[] | undefined>;
     /**
      * The name of GreyTagRoute.
      */
-    declare public readonly greyTagRouteName: pulumi.Output<string>;
+    public readonly greyTagRouteName!: pulumi.Output<string>;
     /**
      * The grayscale rule created for SpringCloud Application. See `scRules` below.
      */
-    declare public readonly scRules: pulumi.Output<outputs.sae.GreyTagRouteScRule[] | undefined>;
+    public readonly scRules!: pulumi.Output<outputs.sae.GreyTagRouteScRule[] | undefined>;
 
     /**
      * Create a GreyTagRoute resource with the given unique name, arguments, and options.
@@ -167,24 +167,24 @@ export class GreyTagRoute extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as GreyTagRouteState | undefined;
-            resourceInputs["appId"] = state?.appId;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["dubboRules"] = state?.dubboRules;
-            resourceInputs["greyTagRouteName"] = state?.greyTagRouteName;
-            resourceInputs["scRules"] = state?.scRules;
+            resourceInputs["appId"] = state ? state.appId : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["dubboRules"] = state ? state.dubboRules : undefined;
+            resourceInputs["greyTagRouteName"] = state ? state.greyTagRouteName : undefined;
+            resourceInputs["scRules"] = state ? state.scRules : undefined;
         } else {
             const args = argsOrState as GreyTagRouteArgs | undefined;
-            if (args?.appId === undefined && !opts.urn) {
+            if ((!args || args.appId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'appId'");
             }
-            if (args?.greyTagRouteName === undefined && !opts.urn) {
+            if ((!args || args.greyTagRouteName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'greyTagRouteName'");
             }
-            resourceInputs["appId"] = args?.appId;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["dubboRules"] = args?.dubboRules;
-            resourceInputs["greyTagRouteName"] = args?.greyTagRouteName;
-            resourceInputs["scRules"] = args?.scRules;
+            resourceInputs["appId"] = args ? args.appId : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["dubboRules"] = args ? args.dubboRules : undefined;
+            resourceInputs["greyTagRouteName"] = args ? args.greyTagRouteName : undefined;
+            resourceInputs["scRules"] = args ? args.scRules : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(GreyTagRoute.__pulumiType, name, resourceInputs, opts);

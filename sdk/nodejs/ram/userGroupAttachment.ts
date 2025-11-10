@@ -22,15 +22,15 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultUser = new alicloud.ram.User("default", {
- *     name: `terraform-example-${_default.result}`,
- *     displayName: `terraform-example-${_default.result}`,
+ *     name: pulumi.interpolate`terraform-example-${_default.result}`,
+ *     displayName: pulumi.interpolate`terraform-example-${_default.result}`,
  * });
- * const defaultGroup = new alicloud.ram.Group("default", {name: `terraform-example-${_default.result}`});
+ * const defaultGroup = new alicloud.ram.Group("default", {name: pulumi.interpolate`terraform-example-${_default.result}`});
  * const defaultUserGroupAttachment = new alicloud.ram.UserGroupAttachment("default", {
  *     groupName: defaultGroup.id,
  *     userName: defaultUser.name,
@@ -76,11 +76,11 @@ export class UserGroupAttachment extends pulumi.CustomResource {
     /**
      * The name of group.
      */
-    declare public readonly groupName: pulumi.Output<string>;
+    public readonly groupName!: pulumi.Output<string>;
     /**
      * The name of user.
      */
-    declare public readonly userName: pulumi.Output<string>;
+    public readonly userName!: pulumi.Output<string>;
 
     /**
      * Create a UserGroupAttachment resource with the given unique name, arguments, and options.
@@ -95,18 +95,18 @@ export class UserGroupAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as UserGroupAttachmentState | undefined;
-            resourceInputs["groupName"] = state?.groupName;
-            resourceInputs["userName"] = state?.userName;
+            resourceInputs["groupName"] = state ? state.groupName : undefined;
+            resourceInputs["userName"] = state ? state.userName : undefined;
         } else {
             const args = argsOrState as UserGroupAttachmentArgs | undefined;
-            if (args?.groupName === undefined && !opts.urn) {
+            if ((!args || args.groupName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'groupName'");
             }
-            if (args?.userName === undefined && !opts.urn) {
+            if ((!args || args.userName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'userName'");
             }
-            resourceInputs["groupName"] = args?.groupName;
-            resourceInputs["userName"] = args?.userName;
+            resourceInputs["groupName"] = args ? args.groupName : undefined;
+            resourceInputs["userName"] = args ? args.userName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(UserGroupAttachment.__pulumiType, name, resourceInputs, opts);

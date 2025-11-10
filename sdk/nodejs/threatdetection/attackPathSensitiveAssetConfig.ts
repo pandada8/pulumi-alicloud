@@ -72,7 +72,7 @@ export class AttackPathSensitiveAssetConfig extends pulumi.CustomResource {
     /**
      * The attack path sensitive asset configuration list. See `attackPathAssetList` below.
      */
-    declare public readonly attackPathAssetLists: pulumi.Output<outputs.threatdetection.AttackPathSensitiveAssetConfigAttackPathAssetList[]>;
+    public readonly attackPathAssetLists!: pulumi.Output<outputs.threatdetection.AttackPathSensitiveAssetConfigAttackPathAssetList[]>;
 
     /**
      * Create a AttackPathSensitiveAssetConfig resource with the given unique name, arguments, and options.
@@ -87,13 +87,13 @@ export class AttackPathSensitiveAssetConfig extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AttackPathSensitiveAssetConfigState | undefined;
-            resourceInputs["attackPathAssetLists"] = state?.attackPathAssetLists;
+            resourceInputs["attackPathAssetLists"] = state ? state.attackPathAssetLists : undefined;
         } else {
             const args = argsOrState as AttackPathSensitiveAssetConfigArgs | undefined;
-            if (args?.attackPathAssetLists === undefined && !opts.urn) {
+            if ((!args || args.attackPathAssetLists === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'attackPathAssetLists'");
             }
-            resourceInputs["attackPathAssetLists"] = args?.attackPathAssetLists;
+            resourceInputs["attackPathAssetLists"] = args ? args.attackPathAssetLists : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(AttackPathSensitiveAssetConfig.__pulumiType, name, resourceInputs, opts);

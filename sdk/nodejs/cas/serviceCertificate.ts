@@ -20,12 +20,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultServiceCertificate = new alicloud.cas.ServiceCertificate("default", {
- *     certificateName: `terraform-example-${_default.result}`,
+ *     certificateName: pulumi.interpolate`terraform-example-${_default.result}`,
  *     cert: `-----BEGIN CERTIFICATE-----
  * MIID1jCCAr6gAwIBAgIQQ7/8/QOOTbywxdgSX9aMqDANBgkqhkiG9w0BAQsFADBe
  * MQswCQYDVQQGEwJDTjEOMAwGA1UEChMFTXlTU0wxKzApBgNVBAsTIk15U1NMIFRl
@@ -120,51 +120,51 @@ export class ServiceCertificate extends pulumi.CustomResource {
     /**
      * The content of a non-SM certificate in PEM format.
      */
-    declare public readonly cert: pulumi.Output<string | undefined>;
+    public readonly cert!: pulumi.Output<string | undefined>;
     /**
      * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
      */
-    declare public readonly certificateName: pulumi.Output<string>;
+    public readonly certificateName!: pulumi.Output<string>;
     /**
      * The content of an SM encryption certificate in PEM format.
      */
-    declare public readonly encryptCert: pulumi.Output<string | undefined>;
+    public readonly encryptCert!: pulumi.Output<string | undefined>;
     /**
      * The private key of an SM encryption certificate in PEM format.
      */
-    declare public readonly encryptPrivateKey: pulumi.Output<string | undefined>;
+    public readonly encryptPrivateKey!: pulumi.Output<string | undefined>;
     /**
      * The private key of a non-SM certificate in PEM format.
      */
-    declare public readonly key: pulumi.Output<string | undefined>;
+    public readonly key!: pulumi.Output<string | undefined>;
     /**
      * Field `lang` has been deprecated from provider version 1.260.1 and it will be removed in the future version.
      *
      * @deprecated Field 'lang' has been deprecated from provider version 1.260.1 and it will be removed in the future version.
      */
-    declare public readonly lang: pulumi.Output<string | undefined>;
+    public readonly lang!: pulumi.Output<string | undefined>;
     /**
      * Field `name` has been deprecated from provider version 1.129.0 and it will be removed in the future version. Please use the new attribute `certificateName` instead.
      *
      * @deprecated Field 'name' has been deprecated from provider version 1.129.0 and it will be removed in the future version. Please use the new attribute 'certificate_name' instead.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
     /**
      * The ID of the resource group.
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * The content of an SM signing certificate in PEM format.
      */
-    declare public readonly signCert: pulumi.Output<string | undefined>;
+    public readonly signCert!: pulumi.Output<string | undefined>;
     /**
      * The private key of an SM signing certificate in PEM format.
      */
-    declare public readonly signPrivateKey: pulumi.Output<string | undefined>;
+    public readonly signPrivateKey!: pulumi.Output<string | undefined>;
     /**
      * The tag of the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a ServiceCertificate resource with the given unique name, arguments, and options.
@@ -179,30 +179,30 @@ export class ServiceCertificate extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ServiceCertificateState | undefined;
-            resourceInputs["cert"] = state?.cert;
-            resourceInputs["certificateName"] = state?.certificateName;
-            resourceInputs["encryptCert"] = state?.encryptCert;
-            resourceInputs["encryptPrivateKey"] = state?.encryptPrivateKey;
-            resourceInputs["key"] = state?.key;
-            resourceInputs["lang"] = state?.lang;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["signCert"] = state?.signCert;
-            resourceInputs["signPrivateKey"] = state?.signPrivateKey;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["cert"] = state ? state.cert : undefined;
+            resourceInputs["certificateName"] = state ? state.certificateName : undefined;
+            resourceInputs["encryptCert"] = state ? state.encryptCert : undefined;
+            resourceInputs["encryptPrivateKey"] = state ? state.encryptPrivateKey : undefined;
+            resourceInputs["key"] = state ? state.key : undefined;
+            resourceInputs["lang"] = state ? state.lang : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["signCert"] = state ? state.signCert : undefined;
+            resourceInputs["signPrivateKey"] = state ? state.signPrivateKey : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as ServiceCertificateArgs | undefined;
-            resourceInputs["cert"] = args?.cert;
-            resourceInputs["certificateName"] = args?.certificateName;
-            resourceInputs["encryptCert"] = args?.encryptCert;
+            resourceInputs["cert"] = args ? args.cert : undefined;
+            resourceInputs["certificateName"] = args ? args.certificateName : undefined;
+            resourceInputs["encryptCert"] = args ? args.encryptCert : undefined;
             resourceInputs["encryptPrivateKey"] = args?.encryptPrivateKey ? pulumi.secret(args.encryptPrivateKey) : undefined;
             resourceInputs["key"] = args?.key ? pulumi.secret(args.key) : undefined;
-            resourceInputs["lang"] = args?.lang;
-            resourceInputs["name"] = args?.name;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["signCert"] = args?.signCert;
+            resourceInputs["lang"] = args ? args.lang : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["signCert"] = args ? args.signCert : undefined;
             resourceInputs["signPrivateKey"] = args?.signPrivateKey ? pulumi.secret(args.signPrivateKey) : undefined;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["tags"] = args ? args.tags : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["encryptPrivateKey", "key", "signPrivateKey"] };

@@ -104,63 +104,63 @@ export class ZonalEndpoint extends pulumi.CustomResource {
     /**
      * Whether the new node automatically joins the default cluster address. Valid values are `Enable`, `Disable`. When creating a new custom endpoint, default to `Enable`.
      */
-    declare public readonly autoAddNewNodes: pulumi.Output<string>;
+    public readonly autoAddNewNodes!: pulumi.Output<string>;
     /**
      * Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
      */
-    declare public /*out*/ readonly connectionPrefix: pulumi.Output<string>;
+    public /*out*/ readonly connectionPrefix!: pulumi.Output<string>;
     /**
      * The Id of cluster that can run database.
      */
-    declare public readonly dbClusterId: pulumi.Output<string>;
+    public readonly dbClusterId!: pulumi.Output<string>;
     /**
      * referenced from the dbClusterNodesIds attribute of alicloud_polardb_zonal_db_cluster..
      */
-    declare public readonly dbClusterNodesIds: pulumi.Output<{[key: string]: string}>;
+    public readonly dbClusterNodesIds!: pulumi.Output<{[key: string]: string}>;
     /**
      * The name of the endpoint.
      */
-    declare public readonly dbEndpointDescription: pulumi.Output<string | undefined>;
+    public readonly dbEndpointDescription!: pulumi.Output<string | undefined>;
     /**
      * The ID of the cluster endpoint.
      */
-    declare public /*out*/ readonly dbEndpointId: pulumi.Output<string>;
+    public /*out*/ readonly dbEndpointId!: pulumi.Output<string>;
     /**
      * The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
      */
-    declare public readonly endpointConfig: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly endpointConfig!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * Type of the endpoint. Valid values are `Custom`, `Cluster`, `Primary`, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`.
      */
-    declare public readonly endpointType: pulumi.Output<string>;
+    public readonly endpointType!: pulumi.Output<string>;
     /**
      * The network type of the endpoint address.
      */
-    declare public readonly netType: pulumi.Output<string>;
+    public readonly netType!: pulumi.Output<string>;
     /**
      * Node id list for endpoint configuration.
      */
-    declare public /*out*/ readonly nodes: pulumi.Output<string[]>;
+    public /*out*/ readonly nodes!: pulumi.Output<string[]>;
     /**
      * The list of backend nodes for the endpoint, with the attribute values derived from the map key of db_cluster_nodes_ids.
      */
-    declare public readonly nodesKeys: pulumi.Output<string[] | undefined>;
+    public readonly nodesKeys!: pulumi.Output<string[] | undefined>;
     /**
      * Port of the specified endpoint. Valid values: 3000 to 5999.
      */
-    declare public /*out*/ readonly port: pulumi.Output<string>;
+    public /*out*/ readonly port!: pulumi.Output<string>;
     /**
      * Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
      */
-    declare public readonly readWriteMode: pulumi.Output<string | undefined>;
+    public readonly readWriteMode!: pulumi.Output<string | undefined>;
     /**
      * The ID of ENS VPC where to use the DB.
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
     /**
      * The ID of ENS virtual switch where to use the DB.
      */
-    declare public readonly vswitchId: pulumi.Output<string>;
+    public readonly vswitchId!: pulumi.Output<string>;
 
     /**
      * Create a ZonalEndpoint resource with the given unique name, arguments, and options.
@@ -175,40 +175,40 @@ export class ZonalEndpoint extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ZonalEndpointState | undefined;
-            resourceInputs["autoAddNewNodes"] = state?.autoAddNewNodes;
-            resourceInputs["connectionPrefix"] = state?.connectionPrefix;
-            resourceInputs["dbClusterId"] = state?.dbClusterId;
-            resourceInputs["dbClusterNodesIds"] = state?.dbClusterNodesIds;
-            resourceInputs["dbEndpointDescription"] = state?.dbEndpointDescription;
-            resourceInputs["dbEndpointId"] = state?.dbEndpointId;
-            resourceInputs["endpointConfig"] = state?.endpointConfig;
-            resourceInputs["endpointType"] = state?.endpointType;
-            resourceInputs["netType"] = state?.netType;
-            resourceInputs["nodes"] = state?.nodes;
-            resourceInputs["nodesKeys"] = state?.nodesKeys;
-            resourceInputs["port"] = state?.port;
-            resourceInputs["readWriteMode"] = state?.readWriteMode;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["vswitchId"] = state?.vswitchId;
+            resourceInputs["autoAddNewNodes"] = state ? state.autoAddNewNodes : undefined;
+            resourceInputs["connectionPrefix"] = state ? state.connectionPrefix : undefined;
+            resourceInputs["dbClusterId"] = state ? state.dbClusterId : undefined;
+            resourceInputs["dbClusterNodesIds"] = state ? state.dbClusterNodesIds : undefined;
+            resourceInputs["dbEndpointDescription"] = state ? state.dbEndpointDescription : undefined;
+            resourceInputs["dbEndpointId"] = state ? state.dbEndpointId : undefined;
+            resourceInputs["endpointConfig"] = state ? state.endpointConfig : undefined;
+            resourceInputs["endpointType"] = state ? state.endpointType : undefined;
+            resourceInputs["netType"] = state ? state.netType : undefined;
+            resourceInputs["nodes"] = state ? state.nodes : undefined;
+            resourceInputs["nodesKeys"] = state ? state.nodesKeys : undefined;
+            resourceInputs["port"] = state ? state.port : undefined;
+            resourceInputs["readWriteMode"] = state ? state.readWriteMode : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["vswitchId"] = state ? state.vswitchId : undefined;
         } else {
             const args = argsOrState as ZonalEndpointArgs | undefined;
-            if (args?.dbClusterId === undefined && !opts.urn) {
+            if ((!args || args.dbClusterId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'dbClusterId'");
             }
-            if (args?.dbClusterNodesIds === undefined && !opts.urn) {
+            if ((!args || args.dbClusterNodesIds === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'dbClusterNodesIds'");
             }
-            resourceInputs["autoAddNewNodes"] = args?.autoAddNewNodes;
-            resourceInputs["dbClusterId"] = args?.dbClusterId;
-            resourceInputs["dbClusterNodesIds"] = args?.dbClusterNodesIds;
-            resourceInputs["dbEndpointDescription"] = args?.dbEndpointDescription;
-            resourceInputs["endpointConfig"] = args?.endpointConfig;
-            resourceInputs["endpointType"] = args?.endpointType;
-            resourceInputs["netType"] = args?.netType;
-            resourceInputs["nodesKeys"] = args?.nodesKeys;
-            resourceInputs["readWriteMode"] = args?.readWriteMode;
-            resourceInputs["vpcId"] = args?.vpcId;
-            resourceInputs["vswitchId"] = args?.vswitchId;
+            resourceInputs["autoAddNewNodes"] = args ? args.autoAddNewNodes : undefined;
+            resourceInputs["dbClusterId"] = args ? args.dbClusterId : undefined;
+            resourceInputs["dbClusterNodesIds"] = args ? args.dbClusterNodesIds : undefined;
+            resourceInputs["dbEndpointDescription"] = args ? args.dbEndpointDescription : undefined;
+            resourceInputs["endpointConfig"] = args ? args.endpointConfig : undefined;
+            resourceInputs["endpointType"] = args ? args.endpointType : undefined;
+            resourceInputs["netType"] = args ? args.netType : undefined;
+            resourceInputs["nodesKeys"] = args ? args.nodesKeys : undefined;
+            resourceInputs["readWriteMode"] = args ? args.readWriteMode : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
+            resourceInputs["vswitchId"] = args ? args.vswitchId : undefined;
             resourceInputs["connectionPrefix"] = undefined /*out*/;
             resourceInputs["dbEndpointId"] = undefined /*out*/;
             resourceInputs["nodes"] = undefined /*out*/;

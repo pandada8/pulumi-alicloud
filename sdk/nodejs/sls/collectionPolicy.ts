@@ -27,7 +27,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -111,7 +111,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example-on-single-bucket";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -218,39 +218,39 @@ export class CollectionPolicy extends pulumi.CustomResource {
     /**
      * Centralized transfer configuration. See `centralizeConfig` below.
      */
-    declare public readonly centralizeConfig: pulumi.Output<outputs.sls.CollectionPolicyCentralizeConfig>;
+    public readonly centralizeConfig!: pulumi.Output<outputs.sls.CollectionPolicyCentralizeConfig>;
     /**
      * Whether to enable centralized Conversion. The default value is false.
      */
-    declare public readonly centralizeEnabled: pulumi.Output<boolean | undefined>;
+    public readonly centralizeEnabled!: pulumi.Output<boolean | undefined>;
     /**
      * Log type encoding.
      */
-    declare public readonly dataCode: pulumi.Output<string>;
+    public readonly dataCode!: pulumi.Output<string>;
     /**
      * The configuration is supported only when the log type is global. For example, if the productCode is sls, global logs will be collected to the corresponding region during the first configuration. See `dataConfig` below.
      */
-    declare public readonly dataConfig: pulumi.Output<outputs.sls.CollectionPolicyDataConfig>;
+    public readonly dataConfig!: pulumi.Output<outputs.sls.CollectionPolicyDataConfig>;
     /**
      * Whether to open.
      */
-    declare public readonly enabled: pulumi.Output<boolean>;
+    public readonly enabled!: pulumi.Output<boolean>;
     /**
      * Collection rule configuration. See `policyConfig` below.
      */
-    declare public readonly policyConfig: pulumi.Output<outputs.sls.CollectionPolicyPolicyConfig>;
+    public readonly policyConfig!: pulumi.Output<outputs.sls.CollectionPolicyPolicyConfig>;
     /**
      * The name of the rule, with a minimum of 3 characters and a maximum of 63 characters, must start with a letter.
      */
-    declare public readonly policyName: pulumi.Output<string>;
+    public readonly policyName!: pulumi.Output<string>;
     /**
      * Product code.
      */
-    declare public readonly productCode: pulumi.Output<string>;
+    public readonly productCode!: pulumi.Output<string>;
     /**
      * For Resource Directory configuration, the account must have opened the resource directory and be an administrator or a delegated administrator. See `resourceDirectory` below.
      */
-    declare public readonly resourceDirectory: pulumi.Output<outputs.sls.CollectionPolicyResourceDirectory>;
+    public readonly resourceDirectory!: pulumi.Output<outputs.sls.CollectionPolicyResourceDirectory>;
 
     /**
      * Create a CollectionPolicy resource with the given unique name, arguments, and options.
@@ -265,41 +265,41 @@ export class CollectionPolicy extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as CollectionPolicyState | undefined;
-            resourceInputs["centralizeConfig"] = state?.centralizeConfig;
-            resourceInputs["centralizeEnabled"] = state?.centralizeEnabled;
-            resourceInputs["dataCode"] = state?.dataCode;
-            resourceInputs["dataConfig"] = state?.dataConfig;
-            resourceInputs["enabled"] = state?.enabled;
-            resourceInputs["policyConfig"] = state?.policyConfig;
-            resourceInputs["policyName"] = state?.policyName;
-            resourceInputs["productCode"] = state?.productCode;
-            resourceInputs["resourceDirectory"] = state?.resourceDirectory;
+            resourceInputs["centralizeConfig"] = state ? state.centralizeConfig : undefined;
+            resourceInputs["centralizeEnabled"] = state ? state.centralizeEnabled : undefined;
+            resourceInputs["dataCode"] = state ? state.dataCode : undefined;
+            resourceInputs["dataConfig"] = state ? state.dataConfig : undefined;
+            resourceInputs["enabled"] = state ? state.enabled : undefined;
+            resourceInputs["policyConfig"] = state ? state.policyConfig : undefined;
+            resourceInputs["policyName"] = state ? state.policyName : undefined;
+            resourceInputs["productCode"] = state ? state.productCode : undefined;
+            resourceInputs["resourceDirectory"] = state ? state.resourceDirectory : undefined;
         } else {
             const args = argsOrState as CollectionPolicyArgs | undefined;
-            if (args?.dataCode === undefined && !opts.urn) {
+            if ((!args || args.dataCode === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'dataCode'");
             }
-            if (args?.enabled === undefined && !opts.urn) {
+            if ((!args || args.enabled === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'enabled'");
             }
-            if (args?.policyConfig === undefined && !opts.urn) {
+            if ((!args || args.policyConfig === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'policyConfig'");
             }
-            if (args?.policyName === undefined && !opts.urn) {
+            if ((!args || args.policyName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'policyName'");
             }
-            if (args?.productCode === undefined && !opts.urn) {
+            if ((!args || args.productCode === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'productCode'");
             }
-            resourceInputs["centralizeConfig"] = args?.centralizeConfig;
-            resourceInputs["centralizeEnabled"] = args?.centralizeEnabled;
-            resourceInputs["dataCode"] = args?.dataCode;
-            resourceInputs["dataConfig"] = args?.dataConfig;
-            resourceInputs["enabled"] = args?.enabled;
-            resourceInputs["policyConfig"] = args?.policyConfig;
-            resourceInputs["policyName"] = args?.policyName;
-            resourceInputs["productCode"] = args?.productCode;
-            resourceInputs["resourceDirectory"] = args?.resourceDirectory;
+            resourceInputs["centralizeConfig"] = args ? args.centralizeConfig : undefined;
+            resourceInputs["centralizeEnabled"] = args ? args.centralizeEnabled : undefined;
+            resourceInputs["dataCode"] = args ? args.dataCode : undefined;
+            resourceInputs["dataConfig"] = args ? args.dataConfig : undefined;
+            resourceInputs["enabled"] = args ? args.enabled : undefined;
+            resourceInputs["policyConfig"] = args ? args.policyConfig : undefined;
+            resourceInputs["policyName"] = args ? args.policyName : undefined;
+            resourceInputs["productCode"] = args ? args.productCode : undefined;
+            resourceInputs["resourceDirectory"] = args ? args.resourceDirectory : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(CollectionPolicy.__pulumiType, name, resourceInputs, opts);

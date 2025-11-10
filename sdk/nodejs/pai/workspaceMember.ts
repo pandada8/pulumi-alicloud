@@ -22,17 +22,17 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform_example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const workspace = new alicloud.pai.WorkspaceWorkspace("Workspace", {
  *     description: "156",
  *     displayName: name,
- *     workspaceName: `${name}_${_default.result}`,
+ *     workspaceName: pulumi.interpolate`${name}_${_default.result}`,
  *     envTypes: ["prod"],
  * });
- * const defaultUser = new alicloud.ram.User("default", {name: `${name}-${_default.result}`});
+ * const defaultUser = new alicloud.ram.User("default", {name: pulumi.interpolate`${name}-${_default.result}`});
  * const defaultWorkspaceMember = new alicloud.pai.WorkspaceMember("default", {
  *     userId: defaultUser.id,
  *     workspaceId: workspace.id,
@@ -83,23 +83,23 @@ export class WorkspaceMember extends pulumi.CustomResource {
     /**
      * The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The member ID.
      */
-    declare public /*out*/ readonly memberId: pulumi.Output<string>;
+    public /*out*/ readonly memberId!: pulumi.Output<string>;
     /**
      * The list of roles. see [how to use it](https://www.alibabacloud.com/help/en/pai/developer-reference/api-aiworkspace-2021-02-04-createmember).
      */
-    declare public readonly roles: pulumi.Output<string[]>;
+    public readonly roles!: pulumi.Output<string[]>;
     /**
      * The ID of the User.
      */
-    declare public readonly userId: pulumi.Output<string>;
+    public readonly userId!: pulumi.Output<string>;
     /**
      * The ID of the Workspace.
      */
-    declare public readonly workspaceId: pulumi.Output<string>;
+    public readonly workspaceId!: pulumi.Output<string>;
 
     /**
      * Create a WorkspaceMember resource with the given unique name, arguments, and options.
@@ -114,25 +114,25 @@ export class WorkspaceMember extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as WorkspaceMemberState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["memberId"] = state?.memberId;
-            resourceInputs["roles"] = state?.roles;
-            resourceInputs["userId"] = state?.userId;
-            resourceInputs["workspaceId"] = state?.workspaceId;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["memberId"] = state ? state.memberId : undefined;
+            resourceInputs["roles"] = state ? state.roles : undefined;
+            resourceInputs["userId"] = state ? state.userId : undefined;
+            resourceInputs["workspaceId"] = state ? state.workspaceId : undefined;
         } else {
             const args = argsOrState as WorkspaceMemberArgs | undefined;
-            if (args?.roles === undefined && !opts.urn) {
+            if ((!args || args.roles === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'roles'");
             }
-            if (args?.userId === undefined && !opts.urn) {
+            if ((!args || args.userId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'userId'");
             }
-            if (args?.workspaceId === undefined && !opts.urn) {
+            if ((!args || args.workspaceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'workspaceId'");
             }
-            resourceInputs["roles"] = args?.roles;
-            resourceInputs["userId"] = args?.userId;
-            resourceInputs["workspaceId"] = args?.workspaceId;
+            resourceInputs["roles"] = args ? args.roles : undefined;
+            resourceInputs["userId"] = args ? args.userId : undefined;
+            resourceInputs["workspaceId"] = args ? args.workspaceId : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["memberId"] = undefined /*out*/;
         }

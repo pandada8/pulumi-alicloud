@@ -187,15 +187,15 @@ class WorkspaceMember(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform_example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         workspace = alicloud.pai.WorkspaceWorkspace("Workspace",
             description="156",
             display_name=name,
-            workspace_name=f"{name}_{default['result']}",
+            workspace_name=default.result.apply(lambda result: f"{name}_{result}"),
             env_types=["prod"])
-        default_user = alicloud.ram.User("default", name=f"{name}-{default['result']}")
+        default_user = alicloud.ram.User("default", name=default.result.apply(lambda result: f"{name}-{result}"))
         default_workspace_member = alicloud.pai.WorkspaceMember("default",
             user_id=default_user.id,
             workspace_id=workspace.id,
@@ -246,15 +246,15 @@ class WorkspaceMember(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform_example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         workspace = alicloud.pai.WorkspaceWorkspace("Workspace",
             description="156",
             display_name=name,
-            workspace_name=f"{name}_{default['result']}",
+            workspace_name=default.result.apply(lambda result: f"{name}_{result}"),
             env_types=["prod"])
-        default_user = alicloud.ram.User("default", name=f"{name}-{default['result']}")
+        default_user = alicloud.ram.User("default", name=default.result.apply(lambda result: f"{name}-{result}"))
         default_workspace_member = alicloud.pai.WorkspaceMember("default",
             user_id=default_user.id,
             workspace_id=workspace.id,

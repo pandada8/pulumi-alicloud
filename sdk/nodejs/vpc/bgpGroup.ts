@@ -25,7 +25,7 @@ import * as utilities from "../utilities";
  * const example = alicloud.expressconnect.getPhysicalConnections({
  *     nameRegex: "^preserved-NODELETING",
  * });
- * const vlanId = new random.index.Integer("vlan_id", {
+ * const vlanId = new random.RandomInteger("vlan_id", {
  *     max: 2999,
  *     min: 1,
  * });
@@ -89,55 +89,55 @@ export class BgpGroup extends pulumi.CustomResource {
     /**
      * The authentication key of the BGP group.
      */
-    declare public readonly authKey: pulumi.Output<string | undefined>;
+    public readonly authKey!: pulumi.Output<string | undefined>;
     /**
      * The name of the BGP group. The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\_), and hyphens (-). The name must start with a letter.
      */
-    declare public readonly bgpGroupName: pulumi.Output<string | undefined>;
+    public readonly bgpGroupName!: pulumi.Output<string | undefined>;
     /**
      * Specifies whether to clear the secret key. Valid values: `true`, `false`.
      */
-    declare public readonly clearAuthKey: pulumi.Output<boolean | undefined>;
+    public readonly clearAuthKey!: pulumi.Output<boolean | undefined>;
     /**
      * The description of the BGP group. The description must be 2 to 256 characters in length. It must start with a letter and cannot start with `http://` or `https://`.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The IP version. Valid values:
      * - `IPv4`: This is the default value.
      * - `IPv6`: IPv6 is supported only if the VBR for which you want to create the BGP group has IPv6 enabled.
      */
-    declare public readonly ipVersion: pulumi.Output<string>;
+    public readonly ipVersion!: pulumi.Output<string>;
     /**
      * Specifies whether to use a fake AS number. Valid values: `true`, `false`.
      *
      * > **NOTE:** Note A router that runs BGP typically belongs to only one AS. If you need to replace an AS with a new one, but you cannot immediately modify BGP configurations due to business requirements, you can specify a fake AS number to establish a connection with the local end. This ensures service continuity in scenarios such as AS migration or AS merging.
      */
-    declare public readonly isFakeAsn: pulumi.Output<boolean>;
+    public readonly isFakeAsn!: pulumi.Output<boolean>;
     /**
      * The custom ASN on the Alibaba Cloud side. Valid values:
      */
-    declare public readonly localAsn: pulumi.Output<number>;
+    public readonly localAsn!: pulumi.Output<number>;
     /**
      * The ASN of the gateway device in the data center.
      */
-    declare public readonly peerAsn: pulumi.Output<number>;
+    public readonly peerAsn!: pulumi.Output<number>;
     /**
      * The Region ID of the BGP group.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * The maximum number of routes supported by a BGP peer. Default value: 110.
      */
-    declare public readonly routeLimit: pulumi.Output<number>;
+    public readonly routeLimit!: pulumi.Output<number>;
     /**
      * The ID of the virtual border router (VBR) that is associated with the BGP group.
      */
-    declare public readonly routerId: pulumi.Output<string>;
+    public readonly routerId!: pulumi.Output<string>;
     /**
      * The status of the resource
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a BgpGroup resource with the given unique name, arguments, and options.
@@ -152,36 +152,36 @@ export class BgpGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BgpGroupState | undefined;
-            resourceInputs["authKey"] = state?.authKey;
-            resourceInputs["bgpGroupName"] = state?.bgpGroupName;
-            resourceInputs["clearAuthKey"] = state?.clearAuthKey;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["ipVersion"] = state?.ipVersion;
-            resourceInputs["isFakeAsn"] = state?.isFakeAsn;
-            resourceInputs["localAsn"] = state?.localAsn;
-            resourceInputs["peerAsn"] = state?.peerAsn;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["routeLimit"] = state?.routeLimit;
-            resourceInputs["routerId"] = state?.routerId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["authKey"] = state ? state.authKey : undefined;
+            resourceInputs["bgpGroupName"] = state ? state.bgpGroupName : undefined;
+            resourceInputs["clearAuthKey"] = state ? state.clearAuthKey : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["ipVersion"] = state ? state.ipVersion : undefined;
+            resourceInputs["isFakeAsn"] = state ? state.isFakeAsn : undefined;
+            resourceInputs["localAsn"] = state ? state.localAsn : undefined;
+            resourceInputs["peerAsn"] = state ? state.peerAsn : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["routeLimit"] = state ? state.routeLimit : undefined;
+            resourceInputs["routerId"] = state ? state.routerId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as BgpGroupArgs | undefined;
-            if (args?.peerAsn === undefined && !opts.urn) {
+            if ((!args || args.peerAsn === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'peerAsn'");
             }
-            if (args?.routerId === undefined && !opts.urn) {
+            if ((!args || args.routerId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'routerId'");
             }
-            resourceInputs["authKey"] = args?.authKey;
-            resourceInputs["bgpGroupName"] = args?.bgpGroupName;
-            resourceInputs["clearAuthKey"] = args?.clearAuthKey;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["ipVersion"] = args?.ipVersion;
-            resourceInputs["isFakeAsn"] = args?.isFakeAsn;
-            resourceInputs["localAsn"] = args?.localAsn;
-            resourceInputs["peerAsn"] = args?.peerAsn;
-            resourceInputs["routeLimit"] = args?.routeLimit;
-            resourceInputs["routerId"] = args?.routerId;
+            resourceInputs["authKey"] = args ? args.authKey : undefined;
+            resourceInputs["bgpGroupName"] = args ? args.bgpGroupName : undefined;
+            resourceInputs["clearAuthKey"] = args ? args.clearAuthKey : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["ipVersion"] = args ? args.ipVersion : undefined;
+            resourceInputs["isFakeAsn"] = args ? args.isFakeAsn : undefined;
+            resourceInputs["localAsn"] = args ? args.localAsn : undefined;
+            resourceInputs["peerAsn"] = args ? args.peerAsn : undefined;
+            resourceInputs["routeLimit"] = args ? args.routeLimit : undefined;
+            resourceInputs["routerId"] = args ? args.routerId : undefined;
             resourceInputs["regionId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

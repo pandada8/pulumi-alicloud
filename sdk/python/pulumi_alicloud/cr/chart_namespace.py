@@ -189,7 +189,7 @@ class ChartNamespace(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000000,
             max=99999999)
         example = alicloud.cr.RegistryEnterpriseInstance("example",
@@ -198,10 +198,10 @@ class ChartNamespace(pulumi.CustomResource):
             renew_period=0,
             renewal_status="ManualRenewal",
             instance_type="Advanced",
-            instance_name=f"{name}-{default['result']}")
+            instance_name=default.result.apply(lambda result: f"{name}-{result}"))
         example_chart_namespace = alicloud.cr.ChartNamespace("example",
             instance_id=example.id,
-            namespace_name=f"{name}-{default['result']}")
+            namespace_name=default.result.apply(lambda result: f"{name}-{result}"))
         ```
 
         ## Import
@@ -245,7 +245,7 @@ class ChartNamespace(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000000,
             max=99999999)
         example = alicloud.cr.RegistryEnterpriseInstance("example",
@@ -254,10 +254,10 @@ class ChartNamespace(pulumi.CustomResource):
             renew_period=0,
             renewal_status="ManualRenewal",
             instance_type="Advanced",
-            instance_name=f"{name}-{default['result']}")
+            instance_name=default.result.apply(lambda result: f"{name}-{result}"))
         example_chart_namespace = alicloud.cr.ChartNamespace("example",
             instance_id=example.id,
-            namespace_name=f"{name}-{default['result']}")
+            namespace_name=default.result.apply(lambda result: f"{name}-{result}"))
         ```
 
         ## Import

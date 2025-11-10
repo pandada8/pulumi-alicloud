@@ -39,9 +39,9 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
@@ -56,7 +56,9 @@ import (
 //				BindResourceId:     pulumi.String(_default.Ids[0]),
 //				EnvironmentSubType: pulumi.String("ECS"),
 //				EnvironmentType:    pulumi.String("ECS"),
-//				EnvironmentName:    pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+//				EnvironmentName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				Tags: pulumi.StringMap{
 //					"Created": pulumi.String("TF"),
 //					"For":     pulumi.String("Environment"),
@@ -66,9 +68,11 @@ import (
 //				return err
 //			}
 //			defaultEnvCustomJob, err := arms.NewEnvCustomJob(ctx, "default", &arms.EnvCustomJobArgs{
-//				Status:           pulumi.String("run"),
-//				EnvironmentId:    defaultEnvironment.ID(),
-//				EnvCustomJobName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+//				Status:        pulumi.String("run"),
+//				EnvironmentId: defaultEnvironment.ID(),
+//				EnvCustomJobName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				ConfigYaml: pulumi.String(`scrape_configs:
 //   - job_name: job-demo1
 //     honor_timestamps: false

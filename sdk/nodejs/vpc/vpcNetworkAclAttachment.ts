@@ -80,19 +80,19 @@ export class VpcNetworkAclAttachment extends pulumi.CustomResource {
     /**
      * The ID of the network ACL.
      */
-    declare public readonly networkAclId: pulumi.Output<string>;
+    public readonly networkAclId!: pulumi.Output<string>;
     /**
      * The ID of the associated resource.
      */
-    declare public readonly resourceId: pulumi.Output<string>;
+    public readonly resourceId!: pulumi.Output<string>;
     /**
      * The type of the associated resource. Valid values: `VSwitch`.
      */
-    declare public readonly resourceType: pulumi.Output<string>;
+    public readonly resourceType!: pulumi.Output<string>;
     /**
      * The status of the Network Acl Attachment.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a VpcNetworkAclAttachment resource with the given unique name, arguments, and options.
@@ -107,24 +107,24 @@ export class VpcNetworkAclAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as VpcNetworkAclAttachmentState | undefined;
-            resourceInputs["networkAclId"] = state?.networkAclId;
-            resourceInputs["resourceId"] = state?.resourceId;
-            resourceInputs["resourceType"] = state?.resourceType;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["networkAclId"] = state ? state.networkAclId : undefined;
+            resourceInputs["resourceId"] = state ? state.resourceId : undefined;
+            resourceInputs["resourceType"] = state ? state.resourceType : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as VpcNetworkAclAttachmentArgs | undefined;
-            if (args?.networkAclId === undefined && !opts.urn) {
+            if ((!args || args.networkAclId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'networkAclId'");
             }
-            if (args?.resourceId === undefined && !opts.urn) {
+            if ((!args || args.resourceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'resourceId'");
             }
-            if (args?.resourceType === undefined && !opts.urn) {
+            if ((!args || args.resourceType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'resourceType'");
             }
-            resourceInputs["networkAclId"] = args?.networkAclId;
-            resourceInputs["resourceId"] = args?.resourceId;
-            resourceInputs["resourceType"] = args?.resourceType;
+            resourceInputs["networkAclId"] = args ? args.networkAclId : undefined;
+            resourceInputs["resourceId"] = args ? args.resourceId : undefined;
+            resourceInputs["resourceType"] = args ? args.resourceType : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

@@ -127,39 +127,39 @@ export class ConsumerGroup extends pulumi.CustomResource {
     /**
      * Consumption retry strategy. See `consumeRetryPolicy` below.
      */
-    declare public readonly consumeRetryPolicy: pulumi.Output<outputs.rocketmq.ConsumerGroupConsumeRetryPolicy>;
+    public readonly consumeRetryPolicy!: pulumi.Output<outputs.rocketmq.ConsumerGroupConsumeRetryPolicy>;
     /**
      * The first ID of the resource.
      */
-    declare public readonly consumerGroupId: pulumi.Output<string>;
+    public readonly consumerGroupId!: pulumi.Output<string>;
     /**
      * The creation time of the resource.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Delivery order.
      */
-    declare public readonly deliveryOrderType: pulumi.Output<string | undefined>;
+    public readonly deliveryOrderType!: pulumi.Output<string | undefined>;
     /**
      * Instance ID.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * Maximum received message tps.
      */
-    declare public readonly maxReceiveTps: pulumi.Output<number | undefined>;
+    public readonly maxReceiveTps!: pulumi.Output<number | undefined>;
     /**
      * (Available since v1.247.0) The ID of the region in which the instance resides.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * Custom remarks.
      */
-    declare public readonly remark: pulumi.Output<string | undefined>;
+    public readonly remark!: pulumi.Output<string | undefined>;
     /**
      * The status of the resource.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a ConsumerGroup resource with the given unique name, arguments, and options.
@@ -174,32 +174,32 @@ export class ConsumerGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ConsumerGroupState | undefined;
-            resourceInputs["consumeRetryPolicy"] = state?.consumeRetryPolicy;
-            resourceInputs["consumerGroupId"] = state?.consumerGroupId;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["deliveryOrderType"] = state?.deliveryOrderType;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["maxReceiveTps"] = state?.maxReceiveTps;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["remark"] = state?.remark;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["consumeRetryPolicy"] = state ? state.consumeRetryPolicy : undefined;
+            resourceInputs["consumerGroupId"] = state ? state.consumerGroupId : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["deliveryOrderType"] = state ? state.deliveryOrderType : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["maxReceiveTps"] = state ? state.maxReceiveTps : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["remark"] = state ? state.remark : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as ConsumerGroupArgs | undefined;
-            if (args?.consumeRetryPolicy === undefined && !opts.urn) {
+            if ((!args || args.consumeRetryPolicy === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'consumeRetryPolicy'");
             }
-            if (args?.consumerGroupId === undefined && !opts.urn) {
+            if ((!args || args.consumerGroupId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'consumerGroupId'");
             }
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            resourceInputs["consumeRetryPolicy"] = args?.consumeRetryPolicy;
-            resourceInputs["consumerGroupId"] = args?.consumerGroupId;
-            resourceInputs["deliveryOrderType"] = args?.deliveryOrderType;
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["maxReceiveTps"] = args?.maxReceiveTps;
-            resourceInputs["remark"] = args?.remark;
+            resourceInputs["consumeRetryPolicy"] = args ? args.consumeRetryPolicy : undefined;
+            resourceInputs["consumerGroupId"] = args ? args.consumerGroupId : undefined;
+            resourceInputs["deliveryOrderType"] = args ? args.deliveryOrderType : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["maxReceiveTps"] = args ? args.maxReceiveTps : undefined;
+            resourceInputs["remark"] = args ? args.remark : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

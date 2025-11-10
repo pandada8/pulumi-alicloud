@@ -70,37 +70,37 @@ export class CacheReserveInstance extends pulumi.CustomResource {
     /**
      * Automatic payment.
      */
-    declare public readonly autoPay: pulumi.Output<boolean | undefined>;
+    public readonly autoPay!: pulumi.Output<boolean | undefined>;
     /**
      * Whether to auto-renew:
      */
-    declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
+    public readonly autoRenew!: pulumi.Output<boolean | undefined>;
     /**
      * Cache holding area
      * - `HK`: Hong Kong, China
      * - `CN`: Mainland China
      */
-    declare public readonly crRegion: pulumi.Output<string | undefined>;
+    public readonly crRegion!: pulumi.Output<string | undefined>;
     /**
      * Instance purchase time.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Specifies whether to enable auto payment.
      */
-    declare public readonly paymentType: pulumi.Output<string>;
+    public readonly paymentType!: pulumi.Output<string>;
     /**
      * Purchase period (unit: month).
      */
-    declare public readonly period: pulumi.Output<number | undefined>;
+    public readonly period!: pulumi.Output<number | undefined>;
     /**
      * Cache retention specification (unit: GB).
      */
-    declare public readonly quotaGb: pulumi.Output<number | undefined>;
+    public readonly quotaGb!: pulumi.Output<number | undefined>;
     /**
      * The status of the cache reserve instance. , it is unavailable.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a CacheReserveInstance resource with the given unique name, arguments, and options.
@@ -115,25 +115,25 @@ export class CacheReserveInstance extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as CacheReserveInstanceState | undefined;
-            resourceInputs["autoPay"] = state?.autoPay;
-            resourceInputs["autoRenew"] = state?.autoRenew;
-            resourceInputs["crRegion"] = state?.crRegion;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["paymentType"] = state?.paymentType;
-            resourceInputs["period"] = state?.period;
-            resourceInputs["quotaGb"] = state?.quotaGb;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["autoPay"] = state ? state.autoPay : undefined;
+            resourceInputs["autoRenew"] = state ? state.autoRenew : undefined;
+            resourceInputs["crRegion"] = state ? state.crRegion : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["paymentType"] = state ? state.paymentType : undefined;
+            resourceInputs["period"] = state ? state.period : undefined;
+            resourceInputs["quotaGb"] = state ? state.quotaGb : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as CacheReserveInstanceArgs | undefined;
-            if (args?.paymentType === undefined && !opts.urn) {
+            if ((!args || args.paymentType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'paymentType'");
             }
-            resourceInputs["autoPay"] = args?.autoPay;
-            resourceInputs["autoRenew"] = args?.autoRenew;
-            resourceInputs["crRegion"] = args?.crRegion;
-            resourceInputs["paymentType"] = args?.paymentType;
-            resourceInputs["period"] = args?.period;
-            resourceInputs["quotaGb"] = args?.quotaGb;
+            resourceInputs["autoPay"] = args ? args.autoPay : undefined;
+            resourceInputs["autoRenew"] = args ? args.autoRenew : undefined;
+            resourceInputs["crRegion"] = args ? args.crRegion : undefined;
+            resourceInputs["paymentType"] = args ? args.paymentType : undefined;
+            resourceInputs["period"] = args ? args.period : undefined;
+            resourceInputs["quotaGb"] = args ? args.quotaGb : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

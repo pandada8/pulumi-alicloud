@@ -162,35 +162,35 @@ export class DiAlarmRule extends pulumi.CustomResource {
         return obj['__pulumiType'] === DiAlarmRule.__pulumiType;
     }
 
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * Resource attribute field representing resource level ID
      */
-    declare public /*out*/ readonly diAlarmRuleId: pulumi.Output<number>;
+    public /*out*/ readonly diAlarmRuleId!: pulumi.Output<number>;
     /**
      * Data Integration alarm rule name
      */
-    declare public readonly diAlarmRuleName: pulumi.Output<string>;
+    public readonly diAlarmRuleName!: pulumi.Output<string>;
     /**
      * Task ID: the ID of the task associated with the alert rule.
      */
-    declare public readonly diJobId: pulumi.Output<number>;
-    declare public readonly enabled: pulumi.Output<boolean | undefined>;
+    public readonly diJobId!: pulumi.Output<number>;
+    public readonly enabled!: pulumi.Output<boolean | undefined>;
     /**
      * Alarm indicator type. Optional enumerated values:
      * - Heartbeat (task status alarm)
      * - FailoverCount(failover times alarm)
      * - Delay (task Delay alarm)
      */
-    declare public readonly metricType: pulumi.Output<string>;
+    public readonly metricType!: pulumi.Output<string>;
     /**
      * Alarm notification settings See `notificationSettings` below.
      */
-    declare public readonly notificationSettings: pulumi.Output<outputs.dataworks.DiAlarmRuleNotificationSettings>;
+    public readonly notificationSettings!: pulumi.Output<outputs.dataworks.DiAlarmRuleNotificationSettings>;
     /**
      * Alarm trigger condition list, supporting multiple conditions See `triggerConditions` below.
      */
-    declare public readonly triggerConditions: pulumi.Output<outputs.dataworks.DiAlarmRuleTriggerCondition[]>;
+    public readonly triggerConditions!: pulumi.Output<outputs.dataworks.DiAlarmRuleTriggerCondition[]>;
 
     /**
      * Create a DiAlarmRule resource with the given unique name, arguments, and options.
@@ -205,38 +205,38 @@ export class DiAlarmRule extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DiAlarmRuleState | undefined;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["diAlarmRuleId"] = state?.diAlarmRuleId;
-            resourceInputs["diAlarmRuleName"] = state?.diAlarmRuleName;
-            resourceInputs["diJobId"] = state?.diJobId;
-            resourceInputs["enabled"] = state?.enabled;
-            resourceInputs["metricType"] = state?.metricType;
-            resourceInputs["notificationSettings"] = state?.notificationSettings;
-            resourceInputs["triggerConditions"] = state?.triggerConditions;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["diAlarmRuleId"] = state ? state.diAlarmRuleId : undefined;
+            resourceInputs["diAlarmRuleName"] = state ? state.diAlarmRuleName : undefined;
+            resourceInputs["diJobId"] = state ? state.diJobId : undefined;
+            resourceInputs["enabled"] = state ? state.enabled : undefined;
+            resourceInputs["metricType"] = state ? state.metricType : undefined;
+            resourceInputs["notificationSettings"] = state ? state.notificationSettings : undefined;
+            resourceInputs["triggerConditions"] = state ? state.triggerConditions : undefined;
         } else {
             const args = argsOrState as DiAlarmRuleArgs | undefined;
-            if (args?.diAlarmRuleName === undefined && !opts.urn) {
+            if ((!args || args.diAlarmRuleName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'diAlarmRuleName'");
             }
-            if (args?.diJobId === undefined && !opts.urn) {
+            if ((!args || args.diJobId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'diJobId'");
             }
-            if (args?.metricType === undefined && !opts.urn) {
+            if ((!args || args.metricType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'metricType'");
             }
-            if (args?.notificationSettings === undefined && !opts.urn) {
+            if ((!args || args.notificationSettings === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'notificationSettings'");
             }
-            if (args?.triggerConditions === undefined && !opts.urn) {
+            if ((!args || args.triggerConditions === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'triggerConditions'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["diAlarmRuleName"] = args?.diAlarmRuleName;
-            resourceInputs["diJobId"] = args?.diJobId;
-            resourceInputs["enabled"] = args?.enabled;
-            resourceInputs["metricType"] = args?.metricType;
-            resourceInputs["notificationSettings"] = args?.notificationSettings;
-            resourceInputs["triggerConditions"] = args?.triggerConditions;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["diAlarmRuleName"] = args ? args.diAlarmRuleName : undefined;
+            resourceInputs["diJobId"] = args ? args.diJobId : undefined;
+            resourceInputs["enabled"] = args ? args.enabled : undefined;
+            resourceInputs["metricType"] = args ? args.metricType : undefined;
+            resourceInputs["notificationSettings"] = args ? args.notificationSettings : undefined;
+            resourceInputs["triggerConditions"] = args ? args.triggerConditions : undefined;
             resourceInputs["diAlarmRuleId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

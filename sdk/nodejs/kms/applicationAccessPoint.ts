@@ -71,15 +71,15 @@ export class ApplicationAccessPoint extends pulumi.CustomResource {
     /**
      * Application Access Point Name.
      */
-    declare public readonly applicationAccessPointName: pulumi.Output<string>;
+    public readonly applicationAccessPointName!: pulumi.Output<string>;
     /**
      * Description .
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The policies that have bound to the Application Access Point (AAP).
      */
-    declare public readonly policies: pulumi.Output<string[]>;
+    public readonly policies!: pulumi.Output<string[]>;
 
     /**
      * Create a ApplicationAccessPoint resource with the given unique name, arguments, and options.
@@ -94,20 +94,20 @@ export class ApplicationAccessPoint extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ApplicationAccessPointState | undefined;
-            resourceInputs["applicationAccessPointName"] = state?.applicationAccessPointName;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["policies"] = state?.policies;
+            resourceInputs["applicationAccessPointName"] = state ? state.applicationAccessPointName : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["policies"] = state ? state.policies : undefined;
         } else {
             const args = argsOrState as ApplicationAccessPointArgs | undefined;
-            if (args?.applicationAccessPointName === undefined && !opts.urn) {
+            if ((!args || args.applicationAccessPointName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'applicationAccessPointName'");
             }
-            if (args?.policies === undefined && !opts.urn) {
+            if ((!args || args.policies === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'policies'");
             }
-            resourceInputs["applicationAccessPointName"] = args?.applicationAccessPointName;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["policies"] = args?.policies;
+            resourceInputs["applicationAccessPointName"] = args ? args.applicationAccessPointName : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["policies"] = args ? args.policies : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ApplicationAccessPoint.__pulumiType, name, resourceInputs, opts);

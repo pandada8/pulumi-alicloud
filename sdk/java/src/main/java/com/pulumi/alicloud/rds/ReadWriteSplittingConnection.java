@@ -43,8 +43,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.rds.InstanceArgs;
  * import com.pulumi.alicloud.rds.ReadOnlyInstance;
  * import com.pulumi.alicloud.rds.ReadOnlyInstanceArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.rds.ReadWriteSplittingConnection;
  * import com.pulumi.alicloud.rds.ReadWriteSplittingConnectionArgs;
  * import java.util.List;
@@ -114,14 +114,14 @@ import javax.annotation.Nullable;
  *             .vswitchId(exampleSwitch.id())
  *             .build());
  * 
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var exampleReadWriteSplittingConnection = new ReadWriteSplittingConnection("exampleReadWriteSplittingConnection", ReadWriteSplittingConnectionArgs.builder()
  *             .instanceId(exampleReadOnlyInstance.masterDbInstanceId())
- *             .connectionPrefix(String.format("example-con-%s", default_.result()))
+ *             .connectionPrefix(default_.result().applyValue(_result -> String.format("example-con-%s", _result)))
  *             .distributionType("Standard")
  *             .build());
  * 
@@ -281,6 +281,7 @@ public class ReadWriteSplittingConnection extends com.pulumi.resources.CustomRes
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

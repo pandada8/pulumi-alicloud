@@ -47,55 +47,55 @@ export class DdosBgpInstance extends pulumi.CustomResource {
     /**
      * The bandwidth of the package configuration.
      */
-    declare public readonly bandwidth: pulumi.Output<number>;
+    public readonly bandwidth!: pulumi.Output<number>;
     /**
      * The basic protection bandwidth of the Anti-DDoS Origin Enterprise instance. Default value: `20`. Valid values: `20`.
      */
-    declare public readonly baseBandwidth: pulumi.Output<number | undefined>;
+    public readonly baseBandwidth!: pulumi.Output<number | undefined>;
     /**
      * The name of the instance.
      */
-    declare public readonly instanceName: pulumi.Output<string>;
+    public readonly instanceName!: pulumi.Output<string>;
     /**
      * The number of IP addresses that can be protected by the Anti-DDoS Origin Enterprise instance.
      */
-    declare public readonly ipCount: pulumi.Output<number>;
+    public readonly ipCount!: pulumi.Output<number>;
     /**
      * The protection IP address type of the protection package. Valid values:
      * - `IPv4`
      * - `IPv6`
      */
-    declare public readonly ipType: pulumi.Output<string>;
+    public readonly ipType!: pulumi.Output<string>;
     /**
      * Field `name` has been deprecated from provider version 1.259.0. New field `instanceName` instead.
      *
      * @deprecated Field `name` has been deprecated from provider version 1.259.0. New field `instanceName` instead.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
     /**
      * The normal clean bandwidth. Unit: Mbit/s.
      */
-    declare public readonly normalBandwidth: pulumi.Output<number>;
+    public readonly normalBandwidth!: pulumi.Output<number>;
     /**
      * The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
      */
-    declare public readonly period: pulumi.Output<number | undefined>;
+    public readonly period!: pulumi.Output<number | undefined>;
     /**
      * Resource Group ID
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * (Available since v1.259.0) The status of the Instance.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The key of the tag that is added to the Anti-DDoS Origin instance.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The protection package type of the DDoS native protection instance. Default value: `Enterprise`. Valid values: `Enterprise`, `Professional`.
      */
-    declare public readonly type: pulumi.Output<string>;
+    public readonly type!: pulumi.Output<string>;
 
     /**
      * Create a DdosBgpInstance resource with the given unique name, arguments, and options.
@@ -113,43 +113,43 @@ export class DdosBgpInstance extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DdosBgpInstanceState | undefined;
-            resourceInputs["bandwidth"] = state?.bandwidth;
-            resourceInputs["baseBandwidth"] = state?.baseBandwidth;
-            resourceInputs["instanceName"] = state?.instanceName;
-            resourceInputs["ipCount"] = state?.ipCount;
-            resourceInputs["ipType"] = state?.ipType;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["normalBandwidth"] = state?.normalBandwidth;
-            resourceInputs["period"] = state?.period;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["type"] = state?.type;
+            resourceInputs["bandwidth"] = state ? state.bandwidth : undefined;
+            resourceInputs["baseBandwidth"] = state ? state.baseBandwidth : undefined;
+            resourceInputs["instanceName"] = state ? state.instanceName : undefined;
+            resourceInputs["ipCount"] = state ? state.ipCount : undefined;
+            resourceInputs["ipType"] = state ? state.ipType : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["normalBandwidth"] = state ? state.normalBandwidth : undefined;
+            resourceInputs["period"] = state ? state.period : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["type"] = state ? state.type : undefined;
         } else {
             const args = argsOrState as DdosBgpInstanceArgs | undefined;
-            if (args?.bandwidth === undefined && !opts.urn) {
+            if ((!args || args.bandwidth === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bandwidth'");
             }
-            if (args?.ipCount === undefined && !opts.urn) {
+            if ((!args || args.ipCount === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ipCount'");
             }
-            if (args?.ipType === undefined && !opts.urn) {
+            if ((!args || args.ipType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ipType'");
             }
-            if (args?.normalBandwidth === undefined && !opts.urn) {
+            if ((!args || args.normalBandwidth === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'normalBandwidth'");
             }
-            resourceInputs["bandwidth"] = args?.bandwidth;
-            resourceInputs["baseBandwidth"] = args?.baseBandwidth;
-            resourceInputs["instanceName"] = args?.instanceName;
-            resourceInputs["ipCount"] = args?.ipCount;
-            resourceInputs["ipType"] = args?.ipType;
-            resourceInputs["name"] = args?.name;
-            resourceInputs["normalBandwidth"] = args?.normalBandwidth;
-            resourceInputs["period"] = args?.period;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["type"] = args?.type;
+            resourceInputs["bandwidth"] = args ? args.bandwidth : undefined;
+            resourceInputs["baseBandwidth"] = args ? args.baseBandwidth : undefined;
+            resourceInputs["instanceName"] = args ? args.instanceName : undefined;
+            resourceInputs["ipCount"] = args ? args.ipCount : undefined;
+            resourceInputs["ipType"] = args ? args.ipType : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["normalBandwidth"] = args ? args.normalBandwidth : undefined;
+            resourceInputs["period"] = args ? args.period : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["type"] = args ? args.type : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

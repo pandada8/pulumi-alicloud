@@ -22,15 +22,15 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const defaultQueue = new alicloud.mns.Queue("default", {name: `${name}-${_default.result}`});
- * const defaultEventBus = new alicloud.eventbridge.EventBus("default", {eventBusName: `${name}-${_default.result}`});
+ * const defaultQueue = new alicloud.mns.Queue("default", {name: pulumi.interpolate`${name}-${_default.result}`});
+ * const defaultEventBus = new alicloud.eventbridge.EventBus("default", {eventBusName: pulumi.interpolate`${name}-${_default.result}`});
  * const defaultEventSource = new alicloud.eventbridge.EventSource("default", {
  *     eventBusName: defaultEventBus.eventBusName,
- *     eventSourceName: `${name}-${_default.result}`,
+ *     eventSourceName: pulumi.interpolate`${name}-${_default.result}`,
  *     description: name,
  *     linkedExternalSource: true,
  *     externalSourceType: "MNS",
@@ -79,15 +79,15 @@ export class EventSource extends pulumi.CustomResource {
     /**
      * The description of the event source.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The name of the event bus to which the event source is attached.
      */
-    declare public readonly eventBusName: pulumi.Output<string>;
+    public readonly eventBusName!: pulumi.Output<string>;
     /**
      * The name of the event source.
      */
-    declare public readonly eventSourceName: pulumi.Output<string>;
+    public readonly eventSourceName!: pulumi.Output<string>;
     /**
      * The configuration of the external data source.
      * When `externalSourceType` is `RabbitMQ`, The following attributes are supported:
@@ -104,15 +104,15 @@ export class EventSource extends pulumi.CustomResource {
      * When `externalSourceType` is `MNS`, The following attributes are supported:
      * `QueueName` - The queue name of MNS.
      */
-    declare public readonly externalSourceConfig: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly externalSourceConfig!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The type of the external data source. Valid values: `RabbitMQ`, `RocketMQ` and `MNS`.
      */
-    declare public readonly externalSourceType: pulumi.Output<string | undefined>;
+    public readonly externalSourceType!: pulumi.Output<string | undefined>;
     /**
      * Specifies whether to connect to an external data source. Default value: `false`.
      */
-    declare public readonly linkedExternalSource: pulumi.Output<boolean | undefined>;
+    public readonly linkedExternalSource!: pulumi.Output<boolean | undefined>;
 
     /**
      * Create a EventSource resource with the given unique name, arguments, and options.
@@ -127,26 +127,26 @@ export class EventSource extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as EventSourceState | undefined;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["eventBusName"] = state?.eventBusName;
-            resourceInputs["eventSourceName"] = state?.eventSourceName;
-            resourceInputs["externalSourceConfig"] = state?.externalSourceConfig;
-            resourceInputs["externalSourceType"] = state?.externalSourceType;
-            resourceInputs["linkedExternalSource"] = state?.linkedExternalSource;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["eventBusName"] = state ? state.eventBusName : undefined;
+            resourceInputs["eventSourceName"] = state ? state.eventSourceName : undefined;
+            resourceInputs["externalSourceConfig"] = state ? state.externalSourceConfig : undefined;
+            resourceInputs["externalSourceType"] = state ? state.externalSourceType : undefined;
+            resourceInputs["linkedExternalSource"] = state ? state.linkedExternalSource : undefined;
         } else {
             const args = argsOrState as EventSourceArgs | undefined;
-            if (args?.eventBusName === undefined && !opts.urn) {
+            if ((!args || args.eventBusName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'eventBusName'");
             }
-            if (args?.eventSourceName === undefined && !opts.urn) {
+            if ((!args || args.eventSourceName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'eventSourceName'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["eventBusName"] = args?.eventBusName;
-            resourceInputs["eventSourceName"] = args?.eventSourceName;
-            resourceInputs["externalSourceConfig"] = args?.externalSourceConfig;
-            resourceInputs["externalSourceType"] = args?.externalSourceType;
-            resourceInputs["linkedExternalSource"] = args?.linkedExternalSource;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["eventBusName"] = args ? args.eventBusName : undefined;
+            resourceInputs["eventSourceName"] = args ? args.eventSourceName : undefined;
+            resourceInputs["externalSourceConfig"] = args ? args.externalSourceConfig : undefined;
+            resourceInputs["externalSourceType"] = args ? args.externalSourceType : undefined;
+            resourceInputs["linkedExternalSource"] = args ? args.linkedExternalSource : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(EventSource.__pulumiType, name, resourceInputs, opts);

@@ -39,12 +39,12 @@ import * as utilities from "../utilities";
  *     zoneId: _default.then(_default => _default.zones?.[0]?.id),
  * });
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {vpcId: defaultNetwork.id});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultInstance = new alicloud.alikafka.Instance("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     partitionNum: 50,
  *     diskType: 1,
  *     diskSize: 500,
@@ -105,27 +105,27 @@ export class SaslUser extends pulumi.CustomResource {
     /**
      * ID of the ALIKAFKA Instance that owns the groups.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * An KMS encrypts password used to a db account. You have to specify one of `password` and `kmsEncryptedPassword` fields.
      */
-    declare public readonly kmsEncryptedPassword: pulumi.Output<string | undefined>;
+    public readonly kmsEncryptedPassword!: pulumi.Output<string | undefined>;
     /**
      * An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating a user with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
      */
-    declare public readonly kmsEncryptionContext: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly kmsEncryptionContext!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The password of the SASL user. It may consist of letters, digits, or underlines, with a length of 1 to 64 characters. You have to specify one of `password` and `kmsEncryptedPassword` fields.
      */
-    declare public readonly password: pulumi.Output<string | undefined>;
+    public readonly password!: pulumi.Output<string | undefined>;
     /**
      * The authentication mechanism. Default value: `plain`. Valid values: `plain`, `scram`.
      */
-    declare public readonly type: pulumi.Output<string>;
+    public readonly type!: pulumi.Output<string>;
     /**
      * The name of the SASL user. The length should between `1` to `64` characters. The characters can only contain `a`-`z`, `A`-`Z`, `0`-`9`, `_` and `-`.
      */
-    declare public readonly username: pulumi.Output<string>;
+    public readonly username!: pulumi.Output<string>;
 
     /**
      * Create a SaslUser resource with the given unique name, arguments, and options.
@@ -140,26 +140,26 @@ export class SaslUser extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SaslUserState | undefined;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["kmsEncryptedPassword"] = state?.kmsEncryptedPassword;
-            resourceInputs["kmsEncryptionContext"] = state?.kmsEncryptionContext;
-            resourceInputs["password"] = state?.password;
-            resourceInputs["type"] = state?.type;
-            resourceInputs["username"] = state?.username;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["kmsEncryptedPassword"] = state ? state.kmsEncryptedPassword : undefined;
+            resourceInputs["kmsEncryptionContext"] = state ? state.kmsEncryptionContext : undefined;
+            resourceInputs["password"] = state ? state.password : undefined;
+            resourceInputs["type"] = state ? state.type : undefined;
+            resourceInputs["username"] = state ? state.username : undefined;
         } else {
             const args = argsOrState as SaslUserArgs | undefined;
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if (args?.username === undefined && !opts.urn) {
+            if ((!args || args.username === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'username'");
             }
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["kmsEncryptedPassword"] = args?.kmsEncryptedPassword;
-            resourceInputs["kmsEncryptionContext"] = args?.kmsEncryptionContext;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["kmsEncryptedPassword"] = args ? args.kmsEncryptedPassword : undefined;
+            resourceInputs["kmsEncryptionContext"] = args ? args.kmsEncryptionContext : undefined;
             resourceInputs["password"] = args?.password ? pulumi.secret(args.password) : undefined;
-            resourceInputs["type"] = args?.type;
-            resourceInputs["username"] = args?.username;
+            resourceInputs["type"] = args ? args.type : undefined;
+            resourceInputs["username"] = args ? args.username : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["password"] };

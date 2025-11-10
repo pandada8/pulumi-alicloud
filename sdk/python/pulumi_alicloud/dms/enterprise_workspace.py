@@ -171,17 +171,17 @@ class EnterpriseWorkspace(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform_example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         vpc_create = alicloud.vpc.Network("vpc_create",
             is_default=False,
             description="example vpc",
             cidr_block="192.168.0.0/16",
-            vpc_name=f"{name}-{default['result']}")
+            vpc_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_enterprise_workspace = alicloud.dms.EnterpriseWorkspace("default",
             description=name,
-            workspace_name=f"{name}-{default['result']}",
+            workspace_name=default.result.apply(lambda result: f"{name}-{result}"),
             vpc_id=vpc_create.id)
         ```
 
@@ -225,17 +225,17 @@ class EnterpriseWorkspace(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform_example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         vpc_create = alicloud.vpc.Network("vpc_create",
             is_default=False,
             description="example vpc",
             cidr_block="192.168.0.0/16",
-            vpc_name=f"{name}-{default['result']}")
+            vpc_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_enterprise_workspace = alicloud.dms.EnterpriseWorkspace("default",
             description=name,
-            workspace_name=f"{name}-{default['result']}",
+            workspace_name=default.result.apply(lambda result: f"{name}-{result}"),
             vpc_id=vpc_create.id)
         ```
 

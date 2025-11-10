@@ -126,7 +126,7 @@ class KubernetesPermission(pulumi.CustomResource):
         import pulumi_random as random
         import pulumi_std as std
 
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         config = pulumi.Config()
@@ -164,7 +164,7 @@ class KubernetesPermission(pulumi.CustomResource):
                 zone_id=enhanced.zones[range["value"]].zone_id))
         # Create a new RAM cluster.
         default_managed_kubernetes = alicloud.cs.ManagedKubernetes("default",
-            name=f"{name}-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             cluster_spec="ack.pro.small",
             version=default.metadatas[0].version,
             worker_vswitch_ids=std.join_output(separator=",",
@@ -175,7 +175,7 @@ class KubernetesPermission(pulumi.CustomResource):
             service_cidr=service_cidr,
             slb_internet_enabled=False)
         # Create a new RAM user.
-        user = alicloud.ram.User("user", name=f"{name}-{default_integer['result']}")
+        user = alicloud.ram.User("user", name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         # Create a cluster permission for user.
         default_kubernetes_permission = alicloud.cs.KubernetesPermission("default",
             uid=user.id,
@@ -230,7 +230,7 @@ class KubernetesPermission(pulumi.CustomResource):
         import pulumi_random as random
         import pulumi_std as std
 
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         config = pulumi.Config()
@@ -268,7 +268,7 @@ class KubernetesPermission(pulumi.CustomResource):
                 zone_id=enhanced.zones[range["value"]].zone_id))
         # Create a new RAM cluster.
         default_managed_kubernetes = alicloud.cs.ManagedKubernetes("default",
-            name=f"{name}-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             cluster_spec="ack.pro.small",
             version=default.metadatas[0].version,
             worker_vswitch_ids=std.join_output(separator=",",
@@ -279,7 +279,7 @@ class KubernetesPermission(pulumi.CustomResource):
             service_cidr=service_cidr,
             slb_internet_enabled=False)
         # Create a new RAM user.
-        user = alicloud.ram.User("user", name=f"{name}-{default_integer['result']}")
+        user = alicloud.ram.User("user", name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         # Create a cluster permission for user.
         default_kubernetes_permission = alicloud.cs.KubernetesPermission("default",
             uid=user.id,

@@ -156,11 +156,11 @@ class Namespace(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000000,
             max=99999999)
         example = alicloud.cr.Namespace("example",
-            name=f"{name}-{default['result']}",
+            name=default.result.apply(lambda result: f"{name}-{result}"),
             auto_create=False,
             default_visibility="PUBLIC")
         ```
@@ -205,11 +205,11 @@ class Namespace(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000000,
             max=99999999)
         example = alicloud.cr.Namespace("example",
-            name=f"{name}-{default['result']}",
+            name=default.result.apply(lambda result: f"{name}-{result}"),
             auto_create=False,
             default_visibility="PUBLIC")
         ```

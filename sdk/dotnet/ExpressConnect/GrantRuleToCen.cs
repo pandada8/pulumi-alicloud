@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.ExpressConnect
     ///         NameRegex = "^preserved-NODELETING",
     ///     });
     /// 
-    ///     var vlanId = new Random.Index.Integer("vlan_id", new()
+    ///     var vlanId = new Random.RandomInteger("vlan_id", new()
     ///     {
     ///         Max = 2999,
     ///         Min = 1,
@@ -124,6 +124,7 @@ namespace Pulumi.AliCloud.ExpressConnect
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

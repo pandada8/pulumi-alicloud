@@ -78,19 +78,19 @@ export class UrlObservation extends pulumi.CustomResource {
     /**
      * Config Id
      */
-    declare public /*out*/ readonly configId: pulumi.Output<number>;
+    public /*out*/ readonly configId!: pulumi.Output<number>;
     /**
      * SDK integration mode. Value:
      */
-    declare public readonly sdkType: pulumi.Output<string>;
+    public readonly sdkType!: pulumi.Output<string>;
     /**
      * The site ID.
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
     /**
      * The URL of the page to monitor.
      */
-    declare public readonly url: pulumi.Output<string>;
+    public readonly url!: pulumi.Output<string>;
 
     /**
      * Create a UrlObservation resource with the given unique name, arguments, and options.
@@ -105,24 +105,24 @@ export class UrlObservation extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as UrlObservationState | undefined;
-            resourceInputs["configId"] = state?.configId;
-            resourceInputs["sdkType"] = state?.sdkType;
-            resourceInputs["siteId"] = state?.siteId;
-            resourceInputs["url"] = state?.url;
+            resourceInputs["configId"] = state ? state.configId : undefined;
+            resourceInputs["sdkType"] = state ? state.sdkType : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
+            resourceInputs["url"] = state ? state.url : undefined;
         } else {
             const args = argsOrState as UrlObservationArgs | undefined;
-            if (args?.sdkType === undefined && !opts.urn) {
+            if ((!args || args.sdkType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'sdkType'");
             }
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            if (args?.url === undefined && !opts.urn) {
+            if ((!args || args.url === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'url'");
             }
-            resourceInputs["sdkType"] = args?.sdkType;
-            resourceInputs["siteId"] = args?.siteId;
-            resourceInputs["url"] = args?.url;
+            resourceInputs["sdkType"] = args ? args.sdkType : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
+            resourceInputs["url"] = args ? args.url : undefined;
             resourceInputs["configId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

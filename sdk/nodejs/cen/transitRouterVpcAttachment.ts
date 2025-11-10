@@ -109,99 +109,99 @@ export class TransitRouterVpcAttachment extends pulumi.CustomResource {
      * Specifies whether to enable the Enterprise Edition transit router to automatically advertise routes to VPCs. Valid values:
      * - **false:** (default)
      */
-    declare public readonly autoPublishRouteEnabled: pulumi.Output<boolean | undefined>;
+    public readonly autoPublishRouteEnabled!: pulumi.Output<boolean | undefined>;
     /**
      * The ID of the Cloud Enterprise Network (CEN) instance.
      */
-    declare public readonly cenId: pulumi.Output<string | undefined>;
+    public readonly cenId!: pulumi.Output<string | undefined>;
     /**
      * The creation time of the resource
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
      */
-    declare public readonly dryRun: pulumi.Output<boolean | undefined>;
+    public readonly dryRun!: pulumi.Output<boolean | undefined>;
     /**
      * Whether to forcibly delete the VPC connection. The value is:
      */
-    declare public readonly forceDelete: pulumi.Output<boolean | undefined>;
+    public readonly forceDelete!: pulumi.Output<boolean | undefined>;
     /**
      * The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
      */
-    declare public readonly paymentType: pulumi.Output<string>;
+    public readonly paymentType!: pulumi.Output<string>;
     /**
      * (Available since v1.260.0).The ID of the region where the VPC is deployed.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * The resource type of the transit router vpc attachment. Default value: `VPC`. Valid values: `VPC`.
      */
-    declare public readonly resourceType: pulumi.Output<string>;
+    public readonly resourceType!: pulumi.Output<string>;
     /**
      * Whether to enabled route table association. **NOTE:** "Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
      *
      * @deprecated Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.
      */
-    declare public readonly routeTableAssociationEnabled: pulumi.Output<boolean | undefined>;
+    public readonly routeTableAssociationEnabled!: pulumi.Output<boolean | undefined>;
     /**
      * Whether to enabled route table propagation. **NOTE:** "Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
      *
      * @deprecated Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.
      */
-    declare public readonly routeTablePropagationEnabled: pulumi.Output<boolean | undefined>;
+    public readonly routeTablePropagationEnabled!: pulumi.Output<boolean | undefined>;
     /**
      * Status
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The tag of the resource
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The description of the VPC connection.
      *
      * The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
      */
-    declare public readonly transitRouterAttachmentDescription: pulumi.Output<string | undefined>;
+    public readonly transitRouterAttachmentDescription!: pulumi.Output<string | undefined>;
     /**
      * The ID of the VPC connection.
      */
-    declare public /*out*/ readonly transitRouterAttachmentId: pulumi.Output<string>;
+    public /*out*/ readonly transitRouterAttachmentId!: pulumi.Output<string>;
     /**
      * Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
      *
      * @deprecated Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
      */
-    declare public readonly transitRouterAttachmentName: pulumi.Output<string>;
+    public readonly transitRouterAttachmentName!: pulumi.Output<string>;
     /**
      * The ID of the Enterprise Edition transit router.
      */
-    declare public readonly transitRouterId: pulumi.Output<string>;
+    public readonly transitRouterId!: pulumi.Output<string>;
     /**
      * The name of the VPC connection.
      *
      * The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\_), and hyphens (-). It must start with a letter.
      */
-    declare public readonly transitRouterVpcAttachmentName: pulumi.Output<string>;
+    public readonly transitRouterVpcAttachmentName!: pulumi.Output<string>;
     /**
      * TransitRouterVpcAttachmentOptions
      */
-    declare public readonly transitRouterVpcAttachmentOptions: pulumi.Output<{[key: string]: string}>;
+    public readonly transitRouterVpcAttachmentOptions!: pulumi.Output<{[key: string]: string}>;
     /**
      * The VPC ID.
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
     /**
      * VpcOwnerId
      */
-    declare public readonly vpcOwnerId: pulumi.Output<string>;
+    public readonly vpcOwnerId!: pulumi.Output<string>;
     /**
      * ZoneMappingss See `zoneMappings` below.
      *
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */
-    declare public readonly zoneMappings: pulumi.Output<outputs.cen.TransitRouterVpcAttachmentZoneMapping[]>;
+    public readonly zoneMappings!: pulumi.Output<outputs.cen.TransitRouterVpcAttachmentZoneMapping[]>;
 
     /**
      * Create a TransitRouterVpcAttachment resource with the given unique name, arguments, and options.
@@ -216,52 +216,52 @@ export class TransitRouterVpcAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as TransitRouterVpcAttachmentState | undefined;
-            resourceInputs["autoPublishRouteEnabled"] = state?.autoPublishRouteEnabled;
-            resourceInputs["cenId"] = state?.cenId;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["dryRun"] = state?.dryRun;
-            resourceInputs["forceDelete"] = state?.forceDelete;
-            resourceInputs["paymentType"] = state?.paymentType;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["resourceType"] = state?.resourceType;
-            resourceInputs["routeTableAssociationEnabled"] = state?.routeTableAssociationEnabled;
-            resourceInputs["routeTablePropagationEnabled"] = state?.routeTablePropagationEnabled;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["transitRouterAttachmentDescription"] = state?.transitRouterAttachmentDescription;
-            resourceInputs["transitRouterAttachmentId"] = state?.transitRouterAttachmentId;
-            resourceInputs["transitRouterAttachmentName"] = state?.transitRouterAttachmentName;
-            resourceInputs["transitRouterId"] = state?.transitRouterId;
-            resourceInputs["transitRouterVpcAttachmentName"] = state?.transitRouterVpcAttachmentName;
-            resourceInputs["transitRouterVpcAttachmentOptions"] = state?.transitRouterVpcAttachmentOptions;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["vpcOwnerId"] = state?.vpcOwnerId;
-            resourceInputs["zoneMappings"] = state?.zoneMappings;
+            resourceInputs["autoPublishRouteEnabled"] = state ? state.autoPublishRouteEnabled : undefined;
+            resourceInputs["cenId"] = state ? state.cenId : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["dryRun"] = state ? state.dryRun : undefined;
+            resourceInputs["forceDelete"] = state ? state.forceDelete : undefined;
+            resourceInputs["paymentType"] = state ? state.paymentType : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["resourceType"] = state ? state.resourceType : undefined;
+            resourceInputs["routeTableAssociationEnabled"] = state ? state.routeTableAssociationEnabled : undefined;
+            resourceInputs["routeTablePropagationEnabled"] = state ? state.routeTablePropagationEnabled : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["transitRouterAttachmentDescription"] = state ? state.transitRouterAttachmentDescription : undefined;
+            resourceInputs["transitRouterAttachmentId"] = state ? state.transitRouterAttachmentId : undefined;
+            resourceInputs["transitRouterAttachmentName"] = state ? state.transitRouterAttachmentName : undefined;
+            resourceInputs["transitRouterId"] = state ? state.transitRouterId : undefined;
+            resourceInputs["transitRouterVpcAttachmentName"] = state ? state.transitRouterVpcAttachmentName : undefined;
+            resourceInputs["transitRouterVpcAttachmentOptions"] = state ? state.transitRouterVpcAttachmentOptions : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["vpcOwnerId"] = state ? state.vpcOwnerId : undefined;
+            resourceInputs["zoneMappings"] = state ? state.zoneMappings : undefined;
         } else {
             const args = argsOrState as TransitRouterVpcAttachmentArgs | undefined;
-            if (args?.vpcId === undefined && !opts.urn) {
+            if ((!args || args.vpcId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vpcId'");
             }
-            if (args?.zoneMappings === undefined && !opts.urn) {
+            if ((!args || args.zoneMappings === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'zoneMappings'");
             }
-            resourceInputs["autoPublishRouteEnabled"] = args?.autoPublishRouteEnabled;
-            resourceInputs["cenId"] = args?.cenId;
-            resourceInputs["dryRun"] = args?.dryRun;
-            resourceInputs["forceDelete"] = args?.forceDelete;
-            resourceInputs["paymentType"] = args?.paymentType;
-            resourceInputs["resourceType"] = args?.resourceType;
-            resourceInputs["routeTableAssociationEnabled"] = args?.routeTableAssociationEnabled;
-            resourceInputs["routeTablePropagationEnabled"] = args?.routeTablePropagationEnabled;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["transitRouterAttachmentDescription"] = args?.transitRouterAttachmentDescription;
-            resourceInputs["transitRouterAttachmentName"] = args?.transitRouterAttachmentName;
-            resourceInputs["transitRouterId"] = args?.transitRouterId;
-            resourceInputs["transitRouterVpcAttachmentName"] = args?.transitRouterVpcAttachmentName;
-            resourceInputs["transitRouterVpcAttachmentOptions"] = args?.transitRouterVpcAttachmentOptions;
-            resourceInputs["vpcId"] = args?.vpcId;
-            resourceInputs["vpcOwnerId"] = args?.vpcOwnerId;
-            resourceInputs["zoneMappings"] = args?.zoneMappings;
+            resourceInputs["autoPublishRouteEnabled"] = args ? args.autoPublishRouteEnabled : undefined;
+            resourceInputs["cenId"] = args ? args.cenId : undefined;
+            resourceInputs["dryRun"] = args ? args.dryRun : undefined;
+            resourceInputs["forceDelete"] = args ? args.forceDelete : undefined;
+            resourceInputs["paymentType"] = args ? args.paymentType : undefined;
+            resourceInputs["resourceType"] = args ? args.resourceType : undefined;
+            resourceInputs["routeTableAssociationEnabled"] = args ? args.routeTableAssociationEnabled : undefined;
+            resourceInputs["routeTablePropagationEnabled"] = args ? args.routeTablePropagationEnabled : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["transitRouterAttachmentDescription"] = args ? args.transitRouterAttachmentDescription : undefined;
+            resourceInputs["transitRouterAttachmentName"] = args ? args.transitRouterAttachmentName : undefined;
+            resourceInputs["transitRouterId"] = args ? args.transitRouterId : undefined;
+            resourceInputs["transitRouterVpcAttachmentName"] = args ? args.transitRouterVpcAttachmentName : undefined;
+            resourceInputs["transitRouterVpcAttachmentOptions"] = args ? args.transitRouterVpcAttachmentOptions : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
+            resourceInputs["vpcOwnerId"] = args ? args.vpcOwnerId : undefined;
+            resourceInputs["zoneMappings"] = args ? args.zoneMappings : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

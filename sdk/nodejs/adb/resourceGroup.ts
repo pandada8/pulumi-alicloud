@@ -106,79 +106,79 @@ export class ResourceGroup extends pulumi.CustomResource {
     /**
      * The working mode of the resource group. Default value: `Disable`. Valid values: `Disable`, `AutoScale`.
      */
-    declare public readonly clusterMode: pulumi.Output<string>;
+    public readonly clusterMode!: pulumi.Output<string>;
     /**
      * The resource specifications of a single compute cluster. Unit: ACU.
      */
-    declare public readonly clusterSizeResource: pulumi.Output<string>;
+    public readonly clusterSizeResource!: pulumi.Output<string>;
     /**
      * (Available since v1.261.0) The endpoint of the resource group.
      */
-    declare public /*out*/ readonly connectionString: pulumi.Output<string>;
+    public /*out*/ readonly connectionString!: pulumi.Output<string>;
     /**
      * The time when the resource group was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The ID of the DBCluster.
      */
-    declare public readonly dbClusterId: pulumi.Output<string>;
+    public readonly dbClusterId!: pulumi.Output<string>;
     /**
      * The engine of the resource group. Default value: `AnalyticDB`. Valid values: `AnalyticDB`, `SparkWarehouse`.
      */
-    declare public readonly engine: pulumi.Output<string>;
+    public readonly engine!: pulumi.Output<string>;
     /**
      * The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group.
      */
-    declare public readonly engineParams: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly engineParams!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The name of the resource group. The `groupName` can be up to 255 characters in length and can contain digits, uppercase letters, hyphens (-), and underscores (_). It must start with a digit or uppercase letter.
      */
-    declare public readonly groupName: pulumi.Output<string>;
+    public readonly groupName!: pulumi.Output<string>;
     /**
      * The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
      */
-    declare public readonly groupType: pulumi.Output<string>;
+    public readonly groupType!: pulumi.Output<string>;
     /**
      * The maximum number of compute clusters that are allowed in the resource group.
      */
-    declare public readonly maxClusterCount: pulumi.Output<number | undefined>;
+    public readonly maxClusterCount!: pulumi.Output<number | undefined>;
     /**
      * The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster.
      */
-    declare public readonly maxComputeResource: pulumi.Output<string>;
+    public readonly maxComputeResource!: pulumi.Output<string>;
     /**
      * The minimum number of compute clusters that are required in the resource group.
      */
-    declare public readonly minClusterCount: pulumi.Output<number | undefined>;
+    public readonly minClusterCount!: pulumi.Output<number | undefined>;
     /**
      * The minimum amount of reserved computing resources. Unit: AnalyticDB compute unit (ACU).
      */
-    declare public readonly minComputeResource: pulumi.Output<string>;
+    public readonly minComputeResource!: pulumi.Output<string>;
     /**
      * The number of nodes.
      */
-    declare public readonly nodeNum: pulumi.Output<number>;
+    public readonly nodeNum!: pulumi.Output<number>;
     /**
      * (Available since v1.261.0) The port number of the resource group.
      */
-    declare public /*out*/ readonly port: pulumi.Output<string>;
+    public /*out*/ readonly port!: pulumi.Output<string>;
     /**
      * (Available since v1.261.0) The status of the resource group.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The time when the resource group was updated.
      */
-    declare public /*out*/ readonly updateTime: pulumi.Output<string>;
+    public /*out*/ readonly updateTime!: pulumi.Output<string>;
     /**
      * The database accounts that are associated with the resource group.
      */
-    declare public /*out*/ readonly user: pulumi.Output<string>;
+    public /*out*/ readonly user!: pulumi.Output<string>;
     /**
      * The database accounts with which to associate the resource group.
      */
-    declare public readonly users: pulumi.Output<string[] | undefined>;
+    public readonly users!: pulumi.Output<string[] | undefined>;
 
     /**
      * Create a ResourceGroup resource with the given unique name, arguments, and options.
@@ -193,46 +193,46 @@ export class ResourceGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ResourceGroupState | undefined;
-            resourceInputs["clusterMode"] = state?.clusterMode;
-            resourceInputs["clusterSizeResource"] = state?.clusterSizeResource;
-            resourceInputs["connectionString"] = state?.connectionString;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["dbClusterId"] = state?.dbClusterId;
-            resourceInputs["engine"] = state?.engine;
-            resourceInputs["engineParams"] = state?.engineParams;
-            resourceInputs["groupName"] = state?.groupName;
-            resourceInputs["groupType"] = state?.groupType;
-            resourceInputs["maxClusterCount"] = state?.maxClusterCount;
-            resourceInputs["maxComputeResource"] = state?.maxComputeResource;
-            resourceInputs["minClusterCount"] = state?.minClusterCount;
-            resourceInputs["minComputeResource"] = state?.minComputeResource;
-            resourceInputs["nodeNum"] = state?.nodeNum;
-            resourceInputs["port"] = state?.port;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["updateTime"] = state?.updateTime;
-            resourceInputs["user"] = state?.user;
-            resourceInputs["users"] = state?.users;
+            resourceInputs["clusterMode"] = state ? state.clusterMode : undefined;
+            resourceInputs["clusterSizeResource"] = state ? state.clusterSizeResource : undefined;
+            resourceInputs["connectionString"] = state ? state.connectionString : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["dbClusterId"] = state ? state.dbClusterId : undefined;
+            resourceInputs["engine"] = state ? state.engine : undefined;
+            resourceInputs["engineParams"] = state ? state.engineParams : undefined;
+            resourceInputs["groupName"] = state ? state.groupName : undefined;
+            resourceInputs["groupType"] = state ? state.groupType : undefined;
+            resourceInputs["maxClusterCount"] = state ? state.maxClusterCount : undefined;
+            resourceInputs["maxComputeResource"] = state ? state.maxComputeResource : undefined;
+            resourceInputs["minClusterCount"] = state ? state.minClusterCount : undefined;
+            resourceInputs["minComputeResource"] = state ? state.minComputeResource : undefined;
+            resourceInputs["nodeNum"] = state ? state.nodeNum : undefined;
+            resourceInputs["port"] = state ? state.port : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["updateTime"] = state ? state.updateTime : undefined;
+            resourceInputs["user"] = state ? state.user : undefined;
+            resourceInputs["users"] = state ? state.users : undefined;
         } else {
             const args = argsOrState as ResourceGroupArgs | undefined;
-            if (args?.dbClusterId === undefined && !opts.urn) {
+            if ((!args || args.dbClusterId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'dbClusterId'");
             }
-            if (args?.groupName === undefined && !opts.urn) {
+            if ((!args || args.groupName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'groupName'");
             }
-            resourceInputs["clusterMode"] = args?.clusterMode;
-            resourceInputs["clusterSizeResource"] = args?.clusterSizeResource;
-            resourceInputs["dbClusterId"] = args?.dbClusterId;
-            resourceInputs["engine"] = args?.engine;
-            resourceInputs["engineParams"] = args?.engineParams;
-            resourceInputs["groupName"] = args?.groupName;
-            resourceInputs["groupType"] = args?.groupType;
-            resourceInputs["maxClusterCount"] = args?.maxClusterCount;
-            resourceInputs["maxComputeResource"] = args?.maxComputeResource;
-            resourceInputs["minClusterCount"] = args?.minClusterCount;
-            resourceInputs["minComputeResource"] = args?.minComputeResource;
-            resourceInputs["nodeNum"] = args?.nodeNum;
-            resourceInputs["users"] = args?.users;
+            resourceInputs["clusterMode"] = args ? args.clusterMode : undefined;
+            resourceInputs["clusterSizeResource"] = args ? args.clusterSizeResource : undefined;
+            resourceInputs["dbClusterId"] = args ? args.dbClusterId : undefined;
+            resourceInputs["engine"] = args ? args.engine : undefined;
+            resourceInputs["engineParams"] = args ? args.engineParams : undefined;
+            resourceInputs["groupName"] = args ? args.groupName : undefined;
+            resourceInputs["groupType"] = args ? args.groupType : undefined;
+            resourceInputs["maxClusterCount"] = args ? args.maxClusterCount : undefined;
+            resourceInputs["maxComputeResource"] = args ? args.maxComputeResource : undefined;
+            resourceInputs["minClusterCount"] = args ? args.minClusterCount : undefined;
+            resourceInputs["minComputeResource"] = args ? args.minComputeResource : undefined;
+            resourceInputs["nodeNum"] = args ? args.nodeNum : undefined;
+            resourceInputs["users"] = args ? args.users : undefined;
             resourceInputs["connectionString"] = undefined /*out*/;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["port"] = undefined /*out*/;

@@ -29,7 +29,7 @@ namespace Pulumi.AliCloud.Arms
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-example";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.Arms
         ///         BindResourceId = @default.Apply(@default =&gt; @default.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0])),
         ///         EnvironmentSubType = "ECS",
         ///         EnvironmentType = "ECS",
-        ///         EnvironmentName = $"{name}-{defaultInteger.Result}",
+        ///         EnvironmentName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         Tags = 
         ///         {
         ///             { "Created", "TF" },
@@ -57,7 +57,7 @@ namespace Pulumi.AliCloud.Arms
         ///     {
         ///         Status = "run",
         ///         EnvironmentId = defaultEnvironment.Id,
-        ///         EnvCustomJobName = $"{name}-{defaultInteger.Result}",
+        ///         EnvCustomJobName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         ConfigYaml = @"scrape_configs:
         /// - job_name: job-demo1
         ///   honor_timestamps: false
@@ -109,7 +109,7 @@ namespace Pulumi.AliCloud.Arms
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-example";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -125,7 +125,7 @@ namespace Pulumi.AliCloud.Arms
         ///         BindResourceId = @default.Apply(@default =&gt; @default.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0])),
         ///         EnvironmentSubType = "ECS",
         ///         EnvironmentType = "ECS",
-        ///         EnvironmentName = $"{name}-{defaultInteger.Result}",
+        ///         EnvironmentName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         Tags = 
         ///         {
         ///             { "Created", "TF" },
@@ -137,7 +137,7 @@ namespace Pulumi.AliCloud.Arms
         ///     {
         ///         Status = "run",
         ///         EnvironmentId = defaultEnvironment.Id,
-        ///         EnvCustomJobName = $"{name}-{defaultInteger.Result}",
+        ///         EnvCustomJobName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         ConfigYaml = @"scrape_configs:
         /// - job_name: job-demo1
         ///   honor_timestamps: false
@@ -189,7 +189,7 @@ namespace Pulumi.AliCloud.Arms
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-example";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.Arms
         ///         BindResourceId = @default.Apply(@default =&gt; @default.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0])),
         ///         EnvironmentSubType = "ECS",
         ///         EnvironmentType = "ECS",
-        ///         EnvironmentName = $"{name}-{defaultInteger.Result}",
+        ///         EnvironmentName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         Tags = 
         ///         {
         ///             { "Created", "TF" },
@@ -217,7 +217,7 @@ namespace Pulumi.AliCloud.Arms
         ///     {
         ///         Status = "run",
         ///         EnvironmentId = defaultEnvironment.Id,
-        ///         EnvCustomJobName = $"{name}-{defaultInteger.Result}",
+        ///         EnvCustomJobName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         ConfigYaml = @"scrape_configs:
         /// - job_name: job-demo1
         ///   honor_timestamps: false

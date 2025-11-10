@@ -35,8 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.esa.RatePlanInstance;
  * import com.pulumi.alicloud.esa.RatePlanInstanceArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.esa.Site;
  * import com.pulumi.alicloud.esa.SiteArgs;
  * import com.pulumi.alicloud.esa.RedirectRule;
@@ -66,13 +66,13 @@ import javax.annotation.Nullable;
  *             .planName("high")
  *             .build());
  * 
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var resourceSiteRedirectRuleExample = new Site("resourceSiteRedirectRuleExample", SiteArgs.builder()
- *             .siteName(String.format("gositecdn-%s.cn", default_.result()))
+ *             .siteName(default_.result().applyValue(_result -> String.format("gositecdn-%s.cn", _result)))
  *             .instanceId(resourceRedirectRuleExample.id())
  *             .coverage("overseas")
  *             .accessType("NS")
@@ -187,6 +187,20 @@ public class RedirectRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ruleName);
     }
     /**
+     * Order of rule execution. The smaller the value, the higher the priority for execution.
+     * 
+     */
+    @Export(name="sequence", refs={Integer.class}, tree="[0]")
+    private Output<Integer> sequence;
+
+    /**
+     * @return Order of rule execution. The smaller the value, the higher the priority for execution.
+     * 
+     */
+    public Output<Integer> sequence() {
+        return this.sequence;
+    }
+    /**
      * The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
      * 
      */
@@ -255,18 +269,18 @@ public class RedirectRule extends com.pulumi.resources.CustomResource {
         return this.targetUrl;
     }
     /**
-     * The redirect type. Valid value:
-     * 
-     * - static
+     * The redirection type. Value range:
+     * - static: static mode.
+     * - dynamic: dynamic mode.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The redirect type. Valid value:
-     * 
-     * - static
+     * @return The redirection type. Value range:
+     * - static: static mode.
+     * - dynamic: dynamic mode.
      * 
      */
     public Output<String> type() {
@@ -312,6 +326,7 @@ public class RedirectRule extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

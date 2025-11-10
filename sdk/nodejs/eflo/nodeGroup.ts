@@ -206,71 +206,71 @@ export class NodeGroup extends pulumi.CustomResource {
     /**
      * Az
      */
-    declare public readonly az: pulumi.Output<string>;
+    public readonly az!: pulumi.Output<string>;
     /**
      * Cluster ID
      */
-    declare public readonly clusterId: pulumi.Output<string>;
+    public readonly clusterId!: pulumi.Output<string>;
     /**
      * Create time
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Whether to allow skipping failed nodes. Default value: False
      */
-    declare public readonly ignoreFailedNodeTasks: pulumi.Output<boolean | undefined>;
+    public readonly ignoreFailedNodeTasks!: pulumi.Output<boolean | undefined>;
     /**
      * Image ID. You can modify the image ID since v1.252.0.
      */
-    declare public readonly imageId: pulumi.Output<string>;
+    public readonly imageId!: pulumi.Output<string>;
     /**
      * IP address combination policy: only one policy type can be selected for each policy, and multiple policies can be combined. See `ipAllocationPolicy` below.
      */
-    declare public readonly ipAllocationPolicies: pulumi.Output<outputs.eflo.NodeGroupIpAllocationPolicy[] | undefined>;
+    public readonly ipAllocationPolicies!: pulumi.Output<outputs.eflo.NodeGroupIpAllocationPolicy[] | undefined>;
     /**
      * key pair name
      */
-    declare public readonly keyPairName: pulumi.Output<string | undefined>;
+    public readonly keyPairName!: pulumi.Output<string | undefined>;
     /**
      * Login Password
      */
-    declare public readonly loginPassword: pulumi.Output<string | undefined>;
+    public readonly loginPassword!: pulumi.Output<string | undefined>;
     /**
      * Machine type
      */
-    declare public readonly machineType: pulumi.Output<string>;
+    public readonly machineType!: pulumi.Output<string>;
     /**
      * NodeGroupDescription
      */
-    declare public readonly nodeGroupDescription: pulumi.Output<string | undefined>;
+    public readonly nodeGroupDescription!: pulumi.Output<string | undefined>;
     /**
      * The first ID of the resource
      */
-    declare public /*out*/ readonly nodeGroupId: pulumi.Output<string>;
+    public /*out*/ readonly nodeGroupId!: pulumi.Output<string>;
     /**
      * The name of the resource
      */
-    declare public readonly nodeGroupName: pulumi.Output<string>;
+    public readonly nodeGroupName!: pulumi.Output<string>;
     /**
      * Node List See `nodes` below.
      */
-    declare public readonly nodes: pulumi.Output<outputs.eflo.NodeGroupNode[] | undefined>;
+    public readonly nodes!: pulumi.Output<outputs.eflo.NodeGroupNode[] | undefined>;
     /**
      * Custom Data
      */
-    declare public readonly userData: pulumi.Output<string | undefined>;
+    public readonly userData!: pulumi.Output<string | undefined>;
     /**
      * Cluster subnet list
      */
-    declare public readonly vpdSubnets: pulumi.Output<string[] | undefined>;
+    public readonly vpdSubnets!: pulumi.Output<string[] | undefined>;
     /**
      * Zone ID of the switch
      */
-    declare public readonly vswitchZoneId: pulumi.Output<string | undefined>;
+    public readonly vswitchZoneId!: pulumi.Output<string | undefined>;
     /**
      * Zone ID
      */
-    declare public readonly zoneId: pulumi.Output<string | undefined>;
+    public readonly zoneId!: pulumi.Output<string | undefined>;
 
     /**
      * Create a NodeGroup resource with the given unique name, arguments, and options.
@@ -285,55 +285,55 @@ export class NodeGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as NodeGroupState | undefined;
-            resourceInputs["az"] = state?.az;
-            resourceInputs["clusterId"] = state?.clusterId;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["ignoreFailedNodeTasks"] = state?.ignoreFailedNodeTasks;
-            resourceInputs["imageId"] = state?.imageId;
-            resourceInputs["ipAllocationPolicies"] = state?.ipAllocationPolicies;
-            resourceInputs["keyPairName"] = state?.keyPairName;
-            resourceInputs["loginPassword"] = state?.loginPassword;
-            resourceInputs["machineType"] = state?.machineType;
-            resourceInputs["nodeGroupDescription"] = state?.nodeGroupDescription;
-            resourceInputs["nodeGroupId"] = state?.nodeGroupId;
-            resourceInputs["nodeGroupName"] = state?.nodeGroupName;
-            resourceInputs["nodes"] = state?.nodes;
-            resourceInputs["userData"] = state?.userData;
-            resourceInputs["vpdSubnets"] = state?.vpdSubnets;
-            resourceInputs["vswitchZoneId"] = state?.vswitchZoneId;
-            resourceInputs["zoneId"] = state?.zoneId;
+            resourceInputs["az"] = state ? state.az : undefined;
+            resourceInputs["clusterId"] = state ? state.clusterId : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["ignoreFailedNodeTasks"] = state ? state.ignoreFailedNodeTasks : undefined;
+            resourceInputs["imageId"] = state ? state.imageId : undefined;
+            resourceInputs["ipAllocationPolicies"] = state ? state.ipAllocationPolicies : undefined;
+            resourceInputs["keyPairName"] = state ? state.keyPairName : undefined;
+            resourceInputs["loginPassword"] = state ? state.loginPassword : undefined;
+            resourceInputs["machineType"] = state ? state.machineType : undefined;
+            resourceInputs["nodeGroupDescription"] = state ? state.nodeGroupDescription : undefined;
+            resourceInputs["nodeGroupId"] = state ? state.nodeGroupId : undefined;
+            resourceInputs["nodeGroupName"] = state ? state.nodeGroupName : undefined;
+            resourceInputs["nodes"] = state ? state.nodes : undefined;
+            resourceInputs["userData"] = state ? state.userData : undefined;
+            resourceInputs["vpdSubnets"] = state ? state.vpdSubnets : undefined;
+            resourceInputs["vswitchZoneId"] = state ? state.vswitchZoneId : undefined;
+            resourceInputs["zoneId"] = state ? state.zoneId : undefined;
         } else {
             const args = argsOrState as NodeGroupArgs | undefined;
-            if (args?.az === undefined && !opts.urn) {
+            if ((!args || args.az === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'az'");
             }
-            if (args?.clusterId === undefined && !opts.urn) {
+            if ((!args || args.clusterId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'clusterId'");
             }
-            if (args?.imageId === undefined && !opts.urn) {
+            if ((!args || args.imageId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'imageId'");
             }
-            if (args?.machineType === undefined && !opts.urn) {
+            if ((!args || args.machineType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'machineType'");
             }
-            if (args?.nodeGroupName === undefined && !opts.urn) {
+            if ((!args || args.nodeGroupName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'nodeGroupName'");
             }
-            resourceInputs["az"] = args?.az;
-            resourceInputs["clusterId"] = args?.clusterId;
-            resourceInputs["ignoreFailedNodeTasks"] = args?.ignoreFailedNodeTasks;
-            resourceInputs["imageId"] = args?.imageId;
-            resourceInputs["ipAllocationPolicies"] = args?.ipAllocationPolicies;
-            resourceInputs["keyPairName"] = args?.keyPairName;
+            resourceInputs["az"] = args ? args.az : undefined;
+            resourceInputs["clusterId"] = args ? args.clusterId : undefined;
+            resourceInputs["ignoreFailedNodeTasks"] = args ? args.ignoreFailedNodeTasks : undefined;
+            resourceInputs["imageId"] = args ? args.imageId : undefined;
+            resourceInputs["ipAllocationPolicies"] = args ? args.ipAllocationPolicies : undefined;
+            resourceInputs["keyPairName"] = args ? args.keyPairName : undefined;
             resourceInputs["loginPassword"] = args?.loginPassword ? pulumi.secret(args.loginPassword) : undefined;
-            resourceInputs["machineType"] = args?.machineType;
-            resourceInputs["nodeGroupDescription"] = args?.nodeGroupDescription;
-            resourceInputs["nodeGroupName"] = args?.nodeGroupName;
-            resourceInputs["nodes"] = args?.nodes;
-            resourceInputs["userData"] = args?.userData;
-            resourceInputs["vpdSubnets"] = args?.vpdSubnets;
-            resourceInputs["vswitchZoneId"] = args?.vswitchZoneId;
-            resourceInputs["zoneId"] = args?.zoneId;
+            resourceInputs["machineType"] = args ? args.machineType : undefined;
+            resourceInputs["nodeGroupDescription"] = args ? args.nodeGroupDescription : undefined;
+            resourceInputs["nodeGroupName"] = args ? args.nodeGroupName : undefined;
+            resourceInputs["nodes"] = args ? args.nodes : undefined;
+            resourceInputs["userData"] = args ? args.userData : undefined;
+            resourceInputs["vpdSubnets"] = args ? args.vpdSubnets : undefined;
+            resourceInputs["vswitchZoneId"] = args ? args.vswitchZoneId : undefined;
+            resourceInputs["zoneId"] = args ? args.zoneId : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["nodeGroupId"] = undefined /*out*/;
         }

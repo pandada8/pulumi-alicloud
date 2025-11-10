@@ -51,7 +51,7 @@ namespace Pulumi.AliCloud.Ecs
     ///         ImageId = defaultGetImages.Apply(getImagesResult =&gt; getImagesResult.Images[0]?.Id),
     ///     });
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     ///     var defaultRole = new AliCloud.Ram.Role("default", new()
     ///     {
-    ///         Name = $"{name}-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Document = @"\t\t{
     /// \t\t\t\""Statement\"": [
     /// \t\t\t\t{
@@ -80,13 +80,13 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
     ///     {
-    ///         VpcName = $"{name}-{defaultInteger.Result}",
+    ///         VpcName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         CidrBlock = "192.168.0.0/16",
     ///     });
     /// 
     ///     var defaultSwitch = new AliCloud.Vpc.Switch("default", new()
     ///     {
-    ///         VswitchName = $"{name}-{defaultInteger.Result}",
+    ///         VswitchName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         VpcId = defaultNetwork.Id,
     ///         CidrBlock = "192.168.192.0/24",
     ///         ZoneId = @default.Apply(@default =&gt; @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id)),
@@ -111,7 +111,7 @@ namespace Pulumi.AliCloud.Ecs
     ///         InstanceChargeType = "PostPaid",
     ///         SystemDiskCategory = "cloud_efficiency",
     ///         VswitchId = defaultSwitch.Id,
-    ///         InstanceName = $"{name}-{defaultInteger.Result}",
+    ///         InstanceName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     ///     var defaultRamRoleAttachment = new AliCloud.Ecs.RamRoleAttachment("default", new()
@@ -175,6 +175,7 @@ namespace Pulumi.AliCloud.Ecs
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

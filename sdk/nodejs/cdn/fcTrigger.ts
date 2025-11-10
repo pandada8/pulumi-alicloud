@@ -72,31 +72,31 @@ export class FcTrigger extends pulumi.CustomResource {
     /**
      * The name of the Event.
      */
-    declare public readonly eventMetaName: pulumi.Output<string>;
+    public readonly eventMetaName!: pulumi.Output<string>;
     /**
      * The version of the Event.
      */
-    declare public readonly eventMetaVersion: pulumi.Output<string>;
+    public readonly eventMetaVersion!: pulumi.Output<string>;
     /**
      * The function arn. The value formats as `acs:fc:{RegionID}:{AccountID}:{Filter}`.
      */
-    declare public readonly functionArn: pulumi.Output<string | undefined>;
+    public readonly functionArn!: pulumi.Output<string | undefined>;
     /**
      * The Note information.
      */
-    declare public readonly notes: pulumi.Output<string>;
+    public readonly notes!: pulumi.Output<string>;
     /**
      * The role authorized by RAM. The value formats as `acs:ram::{AccountID}:role/{RoleName}`.
      */
-    declare public readonly roleArn: pulumi.Output<string>;
+    public readonly roleArn!: pulumi.Output<string>;
     /**
      * Resources and filters for event listening. The value formats as `acs:cdn:{RegionID}:{AccountID}:{Filter}`.
      */
-    declare public readonly sourceArn: pulumi.Output<string>;
+    public readonly sourceArn!: pulumi.Output<string>;
     /**
      * The trigger corresponding to the function Compute Service. The value formats as `acs:fc:{RegionID}:{AccountID}:{Filter}`. See [Create a CDN Fc Trigger](https://www.alibabacloud.com/help/en/cdn/developer-reference/api-cdn-2018-05-10-addfctrigger) for more details.
      */
-    declare public readonly triggerArn: pulumi.Output<string>;
+    public readonly triggerArn!: pulumi.Output<string>;
 
     /**
      * Create a FcTrigger resource with the given unique name, arguments, and options.
@@ -111,40 +111,40 @@ export class FcTrigger extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as FcTriggerState | undefined;
-            resourceInputs["eventMetaName"] = state?.eventMetaName;
-            resourceInputs["eventMetaVersion"] = state?.eventMetaVersion;
-            resourceInputs["functionArn"] = state?.functionArn;
-            resourceInputs["notes"] = state?.notes;
-            resourceInputs["roleArn"] = state?.roleArn;
-            resourceInputs["sourceArn"] = state?.sourceArn;
-            resourceInputs["triggerArn"] = state?.triggerArn;
+            resourceInputs["eventMetaName"] = state ? state.eventMetaName : undefined;
+            resourceInputs["eventMetaVersion"] = state ? state.eventMetaVersion : undefined;
+            resourceInputs["functionArn"] = state ? state.functionArn : undefined;
+            resourceInputs["notes"] = state ? state.notes : undefined;
+            resourceInputs["roleArn"] = state ? state.roleArn : undefined;
+            resourceInputs["sourceArn"] = state ? state.sourceArn : undefined;
+            resourceInputs["triggerArn"] = state ? state.triggerArn : undefined;
         } else {
             const args = argsOrState as FcTriggerArgs | undefined;
-            if (args?.eventMetaName === undefined && !opts.urn) {
+            if ((!args || args.eventMetaName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'eventMetaName'");
             }
-            if (args?.eventMetaVersion === undefined && !opts.urn) {
+            if ((!args || args.eventMetaVersion === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'eventMetaVersion'");
             }
-            if (args?.notes === undefined && !opts.urn) {
+            if ((!args || args.notes === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'notes'");
             }
-            if (args?.roleArn === undefined && !opts.urn) {
+            if ((!args || args.roleArn === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'roleArn'");
             }
-            if (args?.sourceArn === undefined && !opts.urn) {
+            if ((!args || args.sourceArn === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'sourceArn'");
             }
-            if (args?.triggerArn === undefined && !opts.urn) {
+            if ((!args || args.triggerArn === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'triggerArn'");
             }
-            resourceInputs["eventMetaName"] = args?.eventMetaName;
-            resourceInputs["eventMetaVersion"] = args?.eventMetaVersion;
-            resourceInputs["functionArn"] = args?.functionArn;
-            resourceInputs["notes"] = args?.notes;
-            resourceInputs["roleArn"] = args?.roleArn;
-            resourceInputs["sourceArn"] = args?.sourceArn;
-            resourceInputs["triggerArn"] = args?.triggerArn;
+            resourceInputs["eventMetaName"] = args ? args.eventMetaName : undefined;
+            resourceInputs["eventMetaVersion"] = args ? args.eventMetaVersion : undefined;
+            resourceInputs["functionArn"] = args ? args.functionArn : undefined;
+            resourceInputs["notes"] = args ? args.notes : undefined;
+            resourceInputs["roleArn"] = args ? args.roleArn : undefined;
+            resourceInputs["sourceArn"] = args ? args.sourceArn : undefined;
+            resourceInputs["triggerArn"] = args ? args.triggerArn : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(FcTrigger.__pulumiType, name, resourceInputs, opts);

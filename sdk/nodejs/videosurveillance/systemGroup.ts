@@ -67,63 +67,63 @@ export class SystemGroup extends pulumi.CustomResource {
     /**
      * The space within the device status update of the callback, need to start with http:// or https:// at the beginning.
      */
-    declare public readonly callback: pulumi.Output<string | undefined>;
+    public readonly callback!: pulumi.Output<string | undefined>;
     /**
      * The capture image.
      */
-    declare public /*out*/ readonly captureImage: pulumi.Output<number>;
+    public /*out*/ readonly captureImage!: pulumi.Output<number>;
     /**
      * The capture interval.
      */
-    declare public /*out*/ readonly captureInterval: pulumi.Output<number>;
+    public /*out*/ readonly captureInterval!: pulumi.Output<number>;
     /**
      * The capture oss bucket.
      */
-    declare public /*out*/ readonly captureOssBucket: pulumi.Output<string>;
+    public /*out*/ readonly captureOssBucket!: pulumi.Output<string>;
     /**
      * The capture oss path.
      */
-    declare public /*out*/ readonly captureOssPath: pulumi.Output<string>;
+    public /*out*/ readonly captureOssPath!: pulumi.Output<string>;
     /**
      * The capture video.
      */
-    declare public /*out*/ readonly captureVideo: pulumi.Output<number>;
+    public /*out*/ readonly captureVideo!: pulumi.Output<number>;
     /**
      * The description of Group.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * Whether to open Group.
      */
-    declare public readonly enabled: pulumi.Output<boolean>;
+    public readonly enabled!: pulumi.Output<boolean>;
     /**
      * The Group Name.
      */
-    declare public readonly groupName: pulumi.Output<string>;
+    public readonly groupName!: pulumi.Output<string>;
     /**
      * The use of the access protocol support gb28181, Real Time Messaging Protocol (rtmp). Valid values: `gb28181`, `rtmp`.
      */
-    declare public readonly inProtocol: pulumi.Output<string>;
+    public readonly inProtocol!: pulumi.Output<string>;
     /**
      * Whether to enable on-demand streaming. Default value:`false`.
      */
-    declare public /*out*/ readonly lazyPull: pulumi.Output<boolean>;
+    public /*out*/ readonly lazyPull!: pulumi.Output<boolean>;
     /**
      * The playback protocol used by the space, multiple values are separated by commas (,). Valid values: `flv`,`hls`, `rtmp`.
      */
-    declare public readonly outProtocol: pulumi.Output<string>;
+    public readonly outProtocol!: pulumi.Output<string>;
     /**
      * The domain name of plan streaming used by the group.
      */
-    declare public readonly playDomain: pulumi.Output<string>;
+    public readonly playDomain!: pulumi.Output<string>;
     /**
      * The domain name of push streaming used by the group.
      */
-    declare public readonly pushDomain: pulumi.Output<string>;
+    public readonly pushDomain!: pulumi.Output<string>;
     /**
      * Whether to open Group. Valid values: `on`,`off`.
      */
-    declare public /*out*/ readonly status: pulumi.Output<boolean>;
+    public /*out*/ readonly status!: pulumi.Output<boolean>;
 
     /**
      * Create a SystemGroup resource with the given unique name, arguments, and options.
@@ -138,46 +138,46 @@ export class SystemGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SystemGroupState | undefined;
-            resourceInputs["callback"] = state?.callback;
-            resourceInputs["captureImage"] = state?.captureImage;
-            resourceInputs["captureInterval"] = state?.captureInterval;
-            resourceInputs["captureOssBucket"] = state?.captureOssBucket;
-            resourceInputs["captureOssPath"] = state?.captureOssPath;
-            resourceInputs["captureVideo"] = state?.captureVideo;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["enabled"] = state?.enabled;
-            resourceInputs["groupName"] = state?.groupName;
-            resourceInputs["inProtocol"] = state?.inProtocol;
-            resourceInputs["lazyPull"] = state?.lazyPull;
-            resourceInputs["outProtocol"] = state?.outProtocol;
-            resourceInputs["playDomain"] = state?.playDomain;
-            resourceInputs["pushDomain"] = state?.pushDomain;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["callback"] = state ? state.callback : undefined;
+            resourceInputs["captureImage"] = state ? state.captureImage : undefined;
+            resourceInputs["captureInterval"] = state ? state.captureInterval : undefined;
+            resourceInputs["captureOssBucket"] = state ? state.captureOssBucket : undefined;
+            resourceInputs["captureOssPath"] = state ? state.captureOssPath : undefined;
+            resourceInputs["captureVideo"] = state ? state.captureVideo : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["enabled"] = state ? state.enabled : undefined;
+            resourceInputs["groupName"] = state ? state.groupName : undefined;
+            resourceInputs["inProtocol"] = state ? state.inProtocol : undefined;
+            resourceInputs["lazyPull"] = state ? state.lazyPull : undefined;
+            resourceInputs["outProtocol"] = state ? state.outProtocol : undefined;
+            resourceInputs["playDomain"] = state ? state.playDomain : undefined;
+            resourceInputs["pushDomain"] = state ? state.pushDomain : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as SystemGroupArgs | undefined;
-            if (args?.groupName === undefined && !opts.urn) {
+            if ((!args || args.groupName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'groupName'");
             }
-            if (args?.inProtocol === undefined && !opts.urn) {
+            if ((!args || args.inProtocol === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'inProtocol'");
             }
-            if (args?.outProtocol === undefined && !opts.urn) {
+            if ((!args || args.outProtocol === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'outProtocol'");
             }
-            if (args?.playDomain === undefined && !opts.urn) {
+            if ((!args || args.playDomain === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'playDomain'");
             }
-            if (args?.pushDomain === undefined && !opts.urn) {
+            if ((!args || args.pushDomain === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'pushDomain'");
             }
-            resourceInputs["callback"] = args?.callback;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["enabled"] = args?.enabled;
-            resourceInputs["groupName"] = args?.groupName;
-            resourceInputs["inProtocol"] = args?.inProtocol;
-            resourceInputs["outProtocol"] = args?.outProtocol;
-            resourceInputs["playDomain"] = args?.playDomain;
-            resourceInputs["pushDomain"] = args?.pushDomain;
+            resourceInputs["callback"] = args ? args.callback : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["enabled"] = args ? args.enabled : undefined;
+            resourceInputs["groupName"] = args ? args.groupName : undefined;
+            resourceInputs["inProtocol"] = args ? args.inProtocol : undefined;
+            resourceInputs["outProtocol"] = args ? args.outProtocol : undefined;
+            resourceInputs["playDomain"] = args ? args.playDomain : undefined;
+            resourceInputs["pushDomain"] = args ? args.pushDomain : undefined;
             resourceInputs["captureImage"] = undefined /*out*/;
             resourceInputs["captureInterval"] = undefined /*out*/;
             resourceInputs["captureOssBucket"] = undefined /*out*/;

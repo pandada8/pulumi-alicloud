@@ -36,12 +36,12 @@ import * as utilities from "../utilities";
  *     availabilityZone: _default.zones?.[0]?.id,
  *     imageId: defaultGetImages.images?.[0]?.id,
  * }));
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultRole = new alicloud.ram.Role("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     document: `\\t\\t{
  * \\t\\t\\t\\"Statement\\": [
  * \\t\\t\\t\\t{
@@ -60,11 +60,11 @@ import * as utilities from "../utilities";
  *     force: true,
  * });
  * const defaultNetwork = new alicloud.vpc.Network("default", {
- *     vpcName: `${name}-${defaultInteger.result}`,
+ *     vpcName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     cidrBlock: "192.168.0.0/16",
  * });
  * const defaultSwitch = new alicloud.vpc.Switch("default", {
- *     vswitchName: `${name}-${defaultInteger.result}`,
+ *     vswitchName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     vpcId: defaultNetwork.id,
  *     cidrBlock: "192.168.192.0/24",
  *     zoneId: _default.then(_default => _default.zones?.[0]?.id),
@@ -80,7 +80,7 @@ import * as utilities from "../utilities";
  *     instanceChargeType: "PostPaid",
  *     systemDiskCategory: "cloud_efficiency",
  *     vswitchId: defaultSwitch.id,
- *     instanceName: `${name}-${defaultInteger.result}`,
+ *     instanceName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * const defaultRamRoleAttachment = new alicloud.ecs.RamRoleAttachment("default", {
  *     ramRoleName: defaultRole.id,
@@ -127,15 +127,15 @@ export class RamRoleAttachment extends pulumi.CustomResource {
     /**
      * The ID of the instance.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * The additional policy. When you attach an instance RAM role to instances, you can specify an additional policy to further limit the permissions of the role.
      */
-    declare public readonly policy: pulumi.Output<string | undefined>;
+    public readonly policy!: pulumi.Output<string | undefined>;
     /**
      * The name of the instance RAM role.
      */
-    declare public readonly ramRoleName: pulumi.Output<string>;
+    public readonly ramRoleName!: pulumi.Output<string>;
 
     /**
      * Create a RamRoleAttachment resource with the given unique name, arguments, and options.
@@ -150,20 +150,20 @@ export class RamRoleAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as RamRoleAttachmentState | undefined;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["policy"] = state?.policy;
-            resourceInputs["ramRoleName"] = state?.ramRoleName;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["policy"] = state ? state.policy : undefined;
+            resourceInputs["ramRoleName"] = state ? state.ramRoleName : undefined;
         } else {
             const args = argsOrState as RamRoleAttachmentArgs | undefined;
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if (args?.ramRoleName === undefined && !opts.urn) {
+            if ((!args || args.ramRoleName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ramRoleName'");
             }
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["policy"] = args?.policy;
-            resourceInputs["ramRoleName"] = args?.ramRoleName;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["policy"] = args ? args.policy : undefined;
+            resourceInputs["ramRoleName"] = args ? args.ramRoleName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(RamRoleAttachment.__pulumiType, name, resourceInputs, opts);

@@ -342,15 +342,15 @@ class V3ProvisionConfig(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_project = alicloud.log.Project("default",
-            project_name=f"{name}-{default['result']}",
+            project_name=default.result.apply(lambda result: f"{name}-{result}"),
             description=name)
         default_store = alicloud.log.Store("default",
             project_name=default_project.name,
-            logstore_name=f"{name}-{default['result']}",
+            logstore_name=default.result.apply(lambda result: f"{name}-{result}"),
             shard_count=3,
             auto_split=True,
             max_split_shard_count=60,
@@ -361,7 +361,7 @@ class V3ProvisionConfig(pulumi.CustomResource):
             memory_size=512,
             cpu=0.5,
             handler="index.handler",
-            function_name=f"{name}-{default['result']}",
+            function_name=default.result.apply(lambda result: f"{name}-{result}"),
             runtime="python3.10",
             disk_size=512,
             code={
@@ -484,15 +484,15 @@ class V3ProvisionConfig(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_project = alicloud.log.Project("default",
-            project_name=f"{name}-{default['result']}",
+            project_name=default.result.apply(lambda result: f"{name}-{result}"),
             description=name)
         default_store = alicloud.log.Store("default",
             project_name=default_project.name,
-            logstore_name=f"{name}-{default['result']}",
+            logstore_name=default.result.apply(lambda result: f"{name}-{result}"),
             shard_count=3,
             auto_split=True,
             max_split_shard_count=60,
@@ -503,7 +503,7 @@ class V3ProvisionConfig(pulumi.CustomResource):
             memory_size=512,
             cpu=0.5,
             handler="index.handler",
-            function_name=f"{name}-{default['result']}",
+            function_name=default.result.apply(lambda result: f"{name}-{result}"),
             runtime="python3.10",
             disk_size=512,
             code={

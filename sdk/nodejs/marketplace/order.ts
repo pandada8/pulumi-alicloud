@@ -63,35 +63,35 @@ export class Order extends pulumi.CustomResource {
     /**
      * Service providers customize additional components.
      */
-    declare public readonly components: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly components!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The coupon id of the market product.
      */
-    declare public readonly couponId: pulumi.Output<string | undefined>;
+    public readonly couponId!: pulumi.Output<string | undefined>;
     /**
      * The number of purchase cycles.
      */
-    declare public readonly duration: pulumi.Output<number | undefined>;
+    public readonly duration!: pulumi.Output<number | undefined>;
     /**
      * The package version of the market product.
      */
-    declare public readonly packageVersion: pulumi.Output<string>;
+    public readonly packageVersion!: pulumi.Output<string>;
     /**
      * Valid values are `PrePaid`, `PostPaid`,System default to `PostPaid`.
      */
-    declare public readonly payType: pulumi.Output<string | undefined>;
+    public readonly payType!: pulumi.Output<string | undefined>;
     /**
      * The purchase cycle of the product, valid values are `Day`, `Month` and `Year`.
      */
-    declare public readonly pricingCycle: pulumi.Output<string>;
+    public readonly pricingCycle!: pulumi.Output<string>;
     /**
      * The productCode of market place product.
      */
-    declare public readonly productCode: pulumi.Output<string>;
+    public readonly productCode!: pulumi.Output<string>;
     /**
      * The quantity of the market product will be purchased.
      */
-    declare public readonly quantity: pulumi.Output<number | undefined>;
+    public readonly quantity!: pulumi.Output<number | undefined>;
 
     /**
      * Create a Order resource with the given unique name, arguments, and options.
@@ -106,33 +106,33 @@ export class Order extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as OrderState | undefined;
-            resourceInputs["components"] = state?.components;
-            resourceInputs["couponId"] = state?.couponId;
-            resourceInputs["duration"] = state?.duration;
-            resourceInputs["packageVersion"] = state?.packageVersion;
-            resourceInputs["payType"] = state?.payType;
-            resourceInputs["pricingCycle"] = state?.pricingCycle;
-            resourceInputs["productCode"] = state?.productCode;
-            resourceInputs["quantity"] = state?.quantity;
+            resourceInputs["components"] = state ? state.components : undefined;
+            resourceInputs["couponId"] = state ? state.couponId : undefined;
+            resourceInputs["duration"] = state ? state.duration : undefined;
+            resourceInputs["packageVersion"] = state ? state.packageVersion : undefined;
+            resourceInputs["payType"] = state ? state.payType : undefined;
+            resourceInputs["pricingCycle"] = state ? state.pricingCycle : undefined;
+            resourceInputs["productCode"] = state ? state.productCode : undefined;
+            resourceInputs["quantity"] = state ? state.quantity : undefined;
         } else {
             const args = argsOrState as OrderArgs | undefined;
-            if (args?.packageVersion === undefined && !opts.urn) {
+            if ((!args || args.packageVersion === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'packageVersion'");
             }
-            if (args?.pricingCycle === undefined && !opts.urn) {
+            if ((!args || args.pricingCycle === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'pricingCycle'");
             }
-            if (args?.productCode === undefined && !opts.urn) {
+            if ((!args || args.productCode === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'productCode'");
             }
-            resourceInputs["components"] = args?.components;
-            resourceInputs["couponId"] = args?.couponId;
-            resourceInputs["duration"] = args?.duration;
-            resourceInputs["packageVersion"] = args?.packageVersion;
-            resourceInputs["payType"] = args?.payType;
-            resourceInputs["pricingCycle"] = args?.pricingCycle;
-            resourceInputs["productCode"] = args?.productCode;
-            resourceInputs["quantity"] = args?.quantity;
+            resourceInputs["components"] = args ? args.components : undefined;
+            resourceInputs["couponId"] = args ? args.couponId : undefined;
+            resourceInputs["duration"] = args ? args.duration : undefined;
+            resourceInputs["packageVersion"] = args ? args.packageVersion : undefined;
+            resourceInputs["payType"] = args ? args.payType : undefined;
+            resourceInputs["pricingCycle"] = args ? args.pricingCycle : undefined;
+            resourceInputs["productCode"] = args ? args.productCode : undefined;
+            resourceInputs["quantity"] = args ? args.quantity : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Order.__pulumiType, name, resourceInputs, opts);

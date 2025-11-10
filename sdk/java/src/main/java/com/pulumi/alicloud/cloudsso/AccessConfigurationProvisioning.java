@@ -39,8 +39,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.cloudsso.DirectoryArgs;
  * import com.pulumi.std.StdFunctions;
  * import com.pulumi.std.inputs.ConcatArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.cloudsso.User;
  * import com.pulumi.alicloud.cloudsso.UserArgs;
  * import com.pulumi.alicloud.cloudsso.AccessConfiguration;
@@ -82,18 +82,18 @@ import javax.annotation.Nullable;
  *                 "")
  *             .build()).result()[0]);
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var defaultUser = new User("defaultUser", UserArgs.builder()
  *             .directoryId(directoryId)
- *             .userName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .userName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .build());
  * 
  *         var defaultAccessConfiguration = new AccessConfiguration("defaultAccessConfiguration", AccessConfigurationArgs.builder()
- *             .accessConfigurationName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .accessConfigurationName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .directoryId(directoryId)
  *             .build());
  * 
@@ -230,6 +230,7 @@ public class AccessConfigurationProvisioning extends com.pulumi.resources.Custom
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

@@ -72,27 +72,27 @@ export class Certificate extends pulumi.CustomResource {
     /**
      * Certificate file content.
      */
-    declare public readonly certificate: pulumi.Output<string | undefined>;
+    public readonly certificate!: pulumi.Output<string | undefined>;
     /**
      * The certificate id is automatically generated when you upload your certificate content.**NOTE:** you can also use Certificate ID saved in SSL.
      */
-    declare public readonly certificateId: pulumi.Output<string>;
+    public readonly certificateId!: pulumi.Output<string>;
     /**
      * Certificate file name.
      */
-    declare public readonly certificateName: pulumi.Output<string>;
+    public readonly certificateName!: pulumi.Output<string>;
     /**
      * The domain that you want to add to WAF.
      */
-    declare public readonly domain: pulumi.Output<string>;
+    public readonly domain!: pulumi.Output<string>;
     /**
      * The ID of the WAF instance.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * The private key.
      */
-    declare public readonly privateKey: pulumi.Output<string | undefined>;
+    public readonly privateKey!: pulumi.Output<string | undefined>;
 
     /**
      * Create a Certificate resource with the given unique name, arguments, and options.
@@ -107,26 +107,26 @@ export class Certificate extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as CertificateState | undefined;
-            resourceInputs["certificate"] = state?.certificate;
-            resourceInputs["certificateId"] = state?.certificateId;
-            resourceInputs["certificateName"] = state?.certificateName;
-            resourceInputs["domain"] = state?.domain;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["privateKey"] = state?.privateKey;
+            resourceInputs["certificate"] = state ? state.certificate : undefined;
+            resourceInputs["certificateId"] = state ? state.certificateId : undefined;
+            resourceInputs["certificateName"] = state ? state.certificateName : undefined;
+            resourceInputs["domain"] = state ? state.domain : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["privateKey"] = state ? state.privateKey : undefined;
         } else {
             const args = argsOrState as CertificateArgs | undefined;
-            if (args?.domain === undefined && !opts.urn) {
+            if ((!args || args.domain === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'domain'");
             }
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            resourceInputs["certificate"] = args?.certificate;
-            resourceInputs["certificateId"] = args?.certificateId;
-            resourceInputs["certificateName"] = args?.certificateName;
-            resourceInputs["domain"] = args?.domain;
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["privateKey"] = args?.privateKey;
+            resourceInputs["certificate"] = args ? args.certificate : undefined;
+            resourceInputs["certificateId"] = args ? args.certificateId : undefined;
+            resourceInputs["certificateName"] = args ? args.certificateName : undefined;
+            resourceInputs["domain"] = args ? args.domain : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["privateKey"] = args ? args.privateKey : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Certificate.__pulumiType, name, resourceInputs, opts);

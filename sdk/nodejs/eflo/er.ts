@@ -68,35 +68,35 @@ export class Er extends pulumi.CustomResource {
     /**
      * The creation time of the resource
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Description.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * Lingjun HUB name
      */
-    declare public readonly erName: pulumi.Output<string>;
+    public readonly erName!: pulumi.Output<string>;
     /**
      * Primary zone
      */
-    declare public readonly masterZoneId: pulumi.Output<string>;
+    public readonly masterZoneId!: pulumi.Output<string>;
     /**
      * region information
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * The ID of the resource group instance.
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * Status
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * Label List
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a Er resource with the given unique name, arguments, and options.
@@ -111,27 +111,27 @@ export class Er extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ErState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["erName"] = state?.erName;
-            resourceInputs["masterZoneId"] = state?.masterZoneId;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["erName"] = state ? state.erName : undefined;
+            resourceInputs["masterZoneId"] = state ? state.masterZoneId : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as ErArgs | undefined;
-            if (args?.erName === undefined && !opts.urn) {
+            if ((!args || args.erName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'erName'");
             }
-            if (args?.masterZoneId === undefined && !opts.urn) {
+            if ((!args || args.masterZoneId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'masterZoneId'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["erName"] = args?.erName;
-            resourceInputs["masterZoneId"] = args?.masterZoneId;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["erName"] = args ? args.erName : undefined;
+            resourceInputs["masterZoneId"] = args ? args.masterZoneId : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

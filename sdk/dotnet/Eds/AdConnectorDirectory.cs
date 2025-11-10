@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.Eds
     ///         VswitchName = name,
     ///     });
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.Eds
     /// 
     ///     var defaultAdConnectorDirectory = new AliCloud.Eds.AdConnectorDirectory("default", new()
     ///     {
-    ///         DirectoryName = $"{name}-{defaultInteger.Result}",
+    ///         DirectoryName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         DesktopAccessType = "INTERNET",
     ///         DnsAddresses = new[]
     ///         {
@@ -193,6 +193,7 @@ namespace Pulumi.AliCloud.Eds
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "domainPassword",

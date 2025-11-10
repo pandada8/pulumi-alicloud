@@ -20,7 +20,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -28,7 +28,7 @@ import * as utilities from "../utilities";
  *     cidrBlock: "172.16.0.0/12",
  *     enableAdminAccess: true,
  *     desktopAccessType: "Internet",
- *     officeSiteName: `terraform-example-${_default.result}`,
+ *     officeSiteName: pulumi.interpolate`terraform-example-${_default.result}`,
  * });
  * const defaultNetworkPackage = new alicloud.eds.NetworkPackage("default", {
  *     bandwidth: 10,
@@ -75,19 +75,19 @@ export class NetworkPackage extends pulumi.CustomResource {
     /**
      * The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
      */
-    declare public readonly bandwidth: pulumi.Output<number>;
+    public readonly bandwidth!: pulumi.Output<number>;
     /**
      * The internet charge type  of  package.
      */
-    declare public /*out*/ readonly internetChargeType: pulumi.Output<string>;
+    public /*out*/ readonly internetChargeType!: pulumi.Output<string>;
     /**
      * The ID of office site.
      */
-    declare public readonly officeSiteId: pulumi.Output<string>;
+    public readonly officeSiteId!: pulumi.Output<string>;
     /**
      * The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a NetworkPackage resource with the given unique name, arguments, and options.
@@ -102,20 +102,20 @@ export class NetworkPackage extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as NetworkPackageState | undefined;
-            resourceInputs["bandwidth"] = state?.bandwidth;
-            resourceInputs["internetChargeType"] = state?.internetChargeType;
-            resourceInputs["officeSiteId"] = state?.officeSiteId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["bandwidth"] = state ? state.bandwidth : undefined;
+            resourceInputs["internetChargeType"] = state ? state.internetChargeType : undefined;
+            resourceInputs["officeSiteId"] = state ? state.officeSiteId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as NetworkPackageArgs | undefined;
-            if (args?.bandwidth === undefined && !opts.urn) {
+            if ((!args || args.bandwidth === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bandwidth'");
             }
-            if (args?.officeSiteId === undefined && !opts.urn) {
+            if ((!args || args.officeSiteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'officeSiteId'");
             }
-            resourceInputs["bandwidth"] = args?.bandwidth;
-            resourceInputs["officeSiteId"] = args?.officeSiteId;
+            resourceInputs["bandwidth"] = args ? args.bandwidth : undefined;
+            resourceInputs["officeSiteId"] = args ? args.officeSiteId : undefined;
             resourceInputs["internetChargeType"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

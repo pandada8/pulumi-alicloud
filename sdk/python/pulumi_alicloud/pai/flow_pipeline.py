@@ -140,7 +140,7 @@ class FlowPipeline(pulumi.CustomResource):
         if name is None:
             name = "terraform_example"
         default = alicloud.get_account()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_wj_qd1e = alicloud.pai.WorkspaceWorkspace("defaultWjQD1e",
@@ -150,13 +150,13 @@ class FlowPipeline(pulumi.CustomResource):
             env_types=["dev"])
         default_flow_pipeline = alicloud.pai.FlowPipeline("default",
             workspace_id=default_wj_qd1e.id,
-            manifest=f\"\"\"apiVersion: \\"core/v1\\"
+            manifest=default_random_integer.result.apply(lambda result: f\"\"\"apiVersion: \\"core/v1\\"
         metadata:
           provider: \\"{default.id}\\"
           version: \\"v1\\"
           identifier: \\"my_pipeline\\"
           name: \\"source-transform\\"
-          uuid: \\"terraformuuid{default_integer["result"]}\\"
+          uuid: \\"terraformuuid{result}\\"
           annotations: {{}}
           labels: {{}}
         spec:
@@ -241,7 +241,7 @@ class FlowPipeline(pulumi.CustomResource):
               pipelines: []
               volumes: []
           volumes: []
-        \"\"\")
+        \"\"\"))
         ```
 
         ## Import
@@ -284,7 +284,7 @@ class FlowPipeline(pulumi.CustomResource):
         if name is None:
             name = "terraform_example"
         default = alicloud.get_account()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_wj_qd1e = alicloud.pai.WorkspaceWorkspace("defaultWjQD1e",
@@ -294,13 +294,13 @@ class FlowPipeline(pulumi.CustomResource):
             env_types=["dev"])
         default_flow_pipeline = alicloud.pai.FlowPipeline("default",
             workspace_id=default_wj_qd1e.id,
-            manifest=f\"\"\"apiVersion: \\"core/v1\\"
+            manifest=default_random_integer.result.apply(lambda result: f\"\"\"apiVersion: \\"core/v1\\"
         metadata:
           provider: \\"{default.id}\\"
           version: \\"v1\\"
           identifier: \\"my_pipeline\\"
           name: \\"source-transform\\"
-          uuid: \\"terraformuuid{default_integer["result"]}\\"
+          uuid: \\"terraformuuid{result}\\"
           annotations: {{}}
           labels: {{}}
         spec:
@@ -385,7 +385,7 @@ class FlowPipeline(pulumi.CustomResource):
               pipelines: []
               volumes: []
           volumes: []
-        \"\"\")
+        \"\"\"))
         ```
 
         ## Import

@@ -27,7 +27,7 @@ import * as utilities from "../utilities";
  * const _default = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -46,14 +46,14 @@ import * as utilities from "../utilities";
  * });
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {vpcId: defaultNetwork.id});
  * const defaultNamespace = new alicloud.sae.Namespace("default", {
- *     namespaceId: _default.then(_default => `${_default.regions?.[0]?.id}:example${defaultInteger.result}`),
+ *     namespaceId: pulumi.all([_default, defaultRandomInteger.result]).apply(([_default, result]) => `${_default.regions?.[0]?.id}:example${result}`),
  *     namespaceName: name,
  *     namespaceDescription: name,
  *     enableMicroRegistration: false,
  * });
  * const defaultApplication = new alicloud.sae.Application("default", {
  *     appDescription: name,
- *     appName: `${name}-${defaultInteger.result}`,
+ *     appName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     namespaceId: defaultNamespace.id,
  *     imageUrl: _default.then(_default => `registry-vpc.${_default.regions?.[0]?.id}.aliyuncs.com/sae-demo-image/consumer:1.0`),
  *     packageType: "Image",
@@ -157,35 +157,35 @@ export class ApplicationScalingRule extends pulumi.CustomResource {
     /**
      * Application ID.
      */
-    declare public readonly appId: pulumi.Output<string>;
+    public readonly appId!: pulumi.Output<string>;
     /**
      * The min ready instance ratio.
      */
-    declare public readonly minReadyInstanceRatio: pulumi.Output<number | undefined>;
+    public readonly minReadyInstanceRatio!: pulumi.Output<number | undefined>;
     /**
      * The min ready instances.
      */
-    declare public readonly minReadyInstances: pulumi.Output<number | undefined>;
+    public readonly minReadyInstances!: pulumi.Output<number | undefined>;
     /**
      * True whether the auto scaling policy is enabled. The value description is as follows: true: enabled state. false: disabled status. Valid values: `false`, `true`.
      */
-    declare public readonly scalingRuleEnable: pulumi.Output<boolean>;
+    public readonly scalingRuleEnable!: pulumi.Output<boolean>;
     /**
      * Monitor the configuration of the indicator elasticity strategy. See `scalingRuleMetric` below.
      */
-    declare public readonly scalingRuleMetric: pulumi.Output<outputs.sae.ApplicationScalingRuleScalingRuleMetric | undefined>;
+    public readonly scalingRuleMetric!: pulumi.Output<outputs.sae.ApplicationScalingRuleScalingRuleMetric | undefined>;
     /**
      * The name of a custom elastic scaling policy. In the application, the policy name cannot be repeated. It must start with a lowercase letter, and can only contain lowercase letters, numbers, and dashes (-), and no more than 32 characters. After the scaling policy is successfully created, the policy name cannot be modified.
      */
-    declare public readonly scalingRuleName: pulumi.Output<string>;
+    public readonly scalingRuleName!: pulumi.Output<string>;
     /**
      * Configuration of Timing Resilient Policies. See `scalingRuleTimer` below.
      */
-    declare public readonly scalingRuleTimer: pulumi.Output<outputs.sae.ApplicationScalingRuleScalingRuleTimer | undefined>;
+    public readonly scalingRuleTimer!: pulumi.Output<outputs.sae.ApplicationScalingRuleScalingRuleTimer | undefined>;
     /**
      * Flexible strategy type. Valid values: `mix`, `timing` and `metric`.
      */
-    declare public readonly scalingRuleType: pulumi.Output<string>;
+    public readonly scalingRuleType!: pulumi.Output<string>;
 
     /**
      * Create a ApplicationScalingRule resource with the given unique name, arguments, and options.
@@ -200,33 +200,33 @@ export class ApplicationScalingRule extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ApplicationScalingRuleState | undefined;
-            resourceInputs["appId"] = state?.appId;
-            resourceInputs["minReadyInstanceRatio"] = state?.minReadyInstanceRatio;
-            resourceInputs["minReadyInstances"] = state?.minReadyInstances;
-            resourceInputs["scalingRuleEnable"] = state?.scalingRuleEnable;
-            resourceInputs["scalingRuleMetric"] = state?.scalingRuleMetric;
-            resourceInputs["scalingRuleName"] = state?.scalingRuleName;
-            resourceInputs["scalingRuleTimer"] = state?.scalingRuleTimer;
-            resourceInputs["scalingRuleType"] = state?.scalingRuleType;
+            resourceInputs["appId"] = state ? state.appId : undefined;
+            resourceInputs["minReadyInstanceRatio"] = state ? state.minReadyInstanceRatio : undefined;
+            resourceInputs["minReadyInstances"] = state ? state.minReadyInstances : undefined;
+            resourceInputs["scalingRuleEnable"] = state ? state.scalingRuleEnable : undefined;
+            resourceInputs["scalingRuleMetric"] = state ? state.scalingRuleMetric : undefined;
+            resourceInputs["scalingRuleName"] = state ? state.scalingRuleName : undefined;
+            resourceInputs["scalingRuleTimer"] = state ? state.scalingRuleTimer : undefined;
+            resourceInputs["scalingRuleType"] = state ? state.scalingRuleType : undefined;
         } else {
             const args = argsOrState as ApplicationScalingRuleArgs | undefined;
-            if (args?.appId === undefined && !opts.urn) {
+            if ((!args || args.appId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'appId'");
             }
-            if (args?.scalingRuleName === undefined && !opts.urn) {
+            if ((!args || args.scalingRuleName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'scalingRuleName'");
             }
-            if (args?.scalingRuleType === undefined && !opts.urn) {
+            if ((!args || args.scalingRuleType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'scalingRuleType'");
             }
-            resourceInputs["appId"] = args?.appId;
-            resourceInputs["minReadyInstanceRatio"] = args?.minReadyInstanceRatio;
-            resourceInputs["minReadyInstances"] = args?.minReadyInstances;
-            resourceInputs["scalingRuleEnable"] = args?.scalingRuleEnable;
-            resourceInputs["scalingRuleMetric"] = args?.scalingRuleMetric;
-            resourceInputs["scalingRuleName"] = args?.scalingRuleName;
-            resourceInputs["scalingRuleTimer"] = args?.scalingRuleTimer;
-            resourceInputs["scalingRuleType"] = args?.scalingRuleType;
+            resourceInputs["appId"] = args ? args.appId : undefined;
+            resourceInputs["minReadyInstanceRatio"] = args ? args.minReadyInstanceRatio : undefined;
+            resourceInputs["minReadyInstances"] = args ? args.minReadyInstances : undefined;
+            resourceInputs["scalingRuleEnable"] = args ? args.scalingRuleEnable : undefined;
+            resourceInputs["scalingRuleMetric"] = args ? args.scalingRuleMetric : undefined;
+            resourceInputs["scalingRuleName"] = args ? args.scalingRuleName : undefined;
+            resourceInputs["scalingRuleTimer"] = args ? args.scalingRuleTimer : undefined;
+            resourceInputs["scalingRuleType"] = args ? args.scalingRuleType : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ApplicationScalingRule.__pulumiType, name, resourceInputs, opts);

@@ -27,12 +27,12 @@ import * as utilities from "../utilities";
  * const _default = alicloud.esa.getSites({
  *     planSubscribeType: "enterpriseplan",
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const resourceSiteOriginPool = new alicloud.esa.Site("resource_Site_OriginPool", {
- *     siteName: `${name}${defaultInteger.result}.com`,
+ *     siteName: pulumi.interpolate`${name}${defaultRandomInteger.result}.com`,
  *     instanceId: _default.then(_default => _default.sites?.[0]?.instanceId),
  *     coverage: "overseas",
  *     accessType: "NS",
@@ -107,71 +107,71 @@ export class LoadBalancer extends pulumi.CustomResource {
     /**
      * Cross-pool origin configuration. See `adaptiveRouting` below.
      */
-    declare public readonly adaptiveRouting: pulumi.Output<outputs.esa.LoadBalancerAdaptiveRouting>;
+    public readonly adaptiveRouting!: pulumi.Output<outputs.esa.LoadBalancerAdaptiveRouting>;
     /**
      * List of default pool IDs.
      */
-    declare public readonly defaultPools: pulumi.Output<number[]>;
+    public readonly defaultPools!: pulumi.Output<number[]>;
     /**
      * The detailed description of the load balancer for easy management and identification.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * Whether the load balancer is enabled.
      */
-    declare public readonly enabled: pulumi.Output<boolean | undefined>;
+    public readonly enabled!: pulumi.Output<boolean | undefined>;
     /**
      * The fallback pool ID, to which traffic will be redirected if all other pools are unavailable.
      */
-    declare public readonly fallbackPool: pulumi.Output<number>;
+    public readonly fallbackPool!: pulumi.Output<number>;
     /**
      * The unique identifier ID of the load balancer.
      */
-    declare public /*out*/ readonly loadBalancerId: pulumi.Output<number>;
+    public /*out*/ readonly loadBalancerId!: pulumi.Output<number>;
     /**
      * The name of the load balancer must meet the domain name format verification and be a subdomain name under the site.
      */
-    declare public readonly loadBalancerName: pulumi.Output<string>;
+    public readonly loadBalancerName!: pulumi.Output<string>;
     /**
      * Monitor configuration for health check. See `monitor` below.
      */
-    declare public readonly monitor: pulumi.Output<outputs.esa.LoadBalancerMonitor>;
+    public readonly monitor!: pulumi.Output<outputs.esa.LoadBalancerMonitor>;
     /**
      * Weighted round-robin configuration, used to control the traffic distribution weights among different pools. See `randomSteering` below.
      */
-    declare public readonly randomSteering: pulumi.Output<outputs.esa.LoadBalancerRandomSteering | undefined>;
+    public readonly randomSteering!: pulumi.Output<outputs.esa.LoadBalancerRandomSteering | undefined>;
     /**
      * Address pools corresponding to primary regions.
      */
-    declare public readonly regionPools: pulumi.Output<string | undefined>;
+    public readonly regionPools!: pulumi.Output<string | undefined>;
     /**
      * Rule configuration list, used to define behavior under specific conditions. See `rules` below.
      */
-    declare public readonly rules: pulumi.Output<outputs.esa.LoadBalancerRule[] | undefined>;
+    public readonly rules!: pulumi.Output<outputs.esa.LoadBalancerRule[] | undefined>;
     /**
      * Session persistence. Valid values:
      */
-    declare public readonly sessionAffinity: pulumi.Output<string | undefined>;
+    public readonly sessionAffinity!: pulumi.Output<string | undefined>;
     /**
      * The site ID.
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
     /**
      * The status of the load balancer.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * Load balancing policy.
      */
-    declare public readonly steeringPolicy: pulumi.Output<string>;
+    public readonly steeringPolicy!: pulumi.Output<string>;
     /**
      * Address pools corresponding to secondary regions. When multiple secondary regions share a set of address pools, the keys can be concatenated with commas.
      */
-    declare public readonly subRegionPools: pulumi.Output<string | undefined>;
+    public readonly subRegionPools!: pulumi.Output<string | undefined>;
     /**
      * TTL value, the time-to-live for DNS records. The default value is 30. The value range is 10-600.
      */
-    declare public readonly ttl: pulumi.Output<number>;
+    public readonly ttl!: pulumi.Output<number>;
 
     /**
      * Create a LoadBalancer resource with the given unique name, arguments, and options.
@@ -186,58 +186,58 @@ export class LoadBalancer extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as LoadBalancerState | undefined;
-            resourceInputs["adaptiveRouting"] = state?.adaptiveRouting;
-            resourceInputs["defaultPools"] = state?.defaultPools;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["enabled"] = state?.enabled;
-            resourceInputs["fallbackPool"] = state?.fallbackPool;
-            resourceInputs["loadBalancerId"] = state?.loadBalancerId;
-            resourceInputs["loadBalancerName"] = state?.loadBalancerName;
-            resourceInputs["monitor"] = state?.monitor;
-            resourceInputs["randomSteering"] = state?.randomSteering;
-            resourceInputs["regionPools"] = state?.regionPools;
-            resourceInputs["rules"] = state?.rules;
-            resourceInputs["sessionAffinity"] = state?.sessionAffinity;
-            resourceInputs["siteId"] = state?.siteId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["steeringPolicy"] = state?.steeringPolicy;
-            resourceInputs["subRegionPools"] = state?.subRegionPools;
-            resourceInputs["ttl"] = state?.ttl;
+            resourceInputs["adaptiveRouting"] = state ? state.adaptiveRouting : undefined;
+            resourceInputs["defaultPools"] = state ? state.defaultPools : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["enabled"] = state ? state.enabled : undefined;
+            resourceInputs["fallbackPool"] = state ? state.fallbackPool : undefined;
+            resourceInputs["loadBalancerId"] = state ? state.loadBalancerId : undefined;
+            resourceInputs["loadBalancerName"] = state ? state.loadBalancerName : undefined;
+            resourceInputs["monitor"] = state ? state.monitor : undefined;
+            resourceInputs["randomSteering"] = state ? state.randomSteering : undefined;
+            resourceInputs["regionPools"] = state ? state.regionPools : undefined;
+            resourceInputs["rules"] = state ? state.rules : undefined;
+            resourceInputs["sessionAffinity"] = state ? state.sessionAffinity : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["steeringPolicy"] = state ? state.steeringPolicy : undefined;
+            resourceInputs["subRegionPools"] = state ? state.subRegionPools : undefined;
+            resourceInputs["ttl"] = state ? state.ttl : undefined;
         } else {
             const args = argsOrState as LoadBalancerArgs | undefined;
-            if (args?.defaultPools === undefined && !opts.urn) {
+            if ((!args || args.defaultPools === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'defaultPools'");
             }
-            if (args?.fallbackPool === undefined && !opts.urn) {
+            if ((!args || args.fallbackPool === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'fallbackPool'");
             }
-            if (args?.loadBalancerName === undefined && !opts.urn) {
+            if ((!args || args.loadBalancerName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'loadBalancerName'");
             }
-            if (args?.monitor === undefined && !opts.urn) {
+            if ((!args || args.monitor === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'monitor'");
             }
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            if (args?.steeringPolicy === undefined && !opts.urn) {
+            if ((!args || args.steeringPolicy === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'steeringPolicy'");
             }
-            resourceInputs["adaptiveRouting"] = args?.adaptiveRouting;
-            resourceInputs["defaultPools"] = args?.defaultPools;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["enabled"] = args?.enabled;
-            resourceInputs["fallbackPool"] = args?.fallbackPool;
-            resourceInputs["loadBalancerName"] = args?.loadBalancerName;
-            resourceInputs["monitor"] = args?.monitor;
-            resourceInputs["randomSteering"] = args?.randomSteering;
-            resourceInputs["regionPools"] = args?.regionPools;
-            resourceInputs["rules"] = args?.rules;
-            resourceInputs["sessionAffinity"] = args?.sessionAffinity;
-            resourceInputs["siteId"] = args?.siteId;
-            resourceInputs["steeringPolicy"] = args?.steeringPolicy;
-            resourceInputs["subRegionPools"] = args?.subRegionPools;
-            resourceInputs["ttl"] = args?.ttl;
+            resourceInputs["adaptiveRouting"] = args ? args.adaptiveRouting : undefined;
+            resourceInputs["defaultPools"] = args ? args.defaultPools : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["enabled"] = args ? args.enabled : undefined;
+            resourceInputs["fallbackPool"] = args ? args.fallbackPool : undefined;
+            resourceInputs["loadBalancerName"] = args ? args.loadBalancerName : undefined;
+            resourceInputs["monitor"] = args ? args.monitor : undefined;
+            resourceInputs["randomSteering"] = args ? args.randomSteering : undefined;
+            resourceInputs["regionPools"] = args ? args.regionPools : undefined;
+            resourceInputs["rules"] = args ? args.rules : undefined;
+            resourceInputs["sessionAffinity"] = args ? args.sessionAffinity : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
+            resourceInputs["steeringPolicy"] = args ? args.steeringPolicy : undefined;
+            resourceInputs["subRegionPools"] = args ? args.subRegionPools : undefined;
+            resourceInputs["ttl"] = args ? args.ttl : undefined;
             resourceInputs["loadBalancerId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

@@ -178,19 +178,19 @@ export class AdditionalCertificate extends pulumi.CustomResource {
     /**
      * The ID of the GA instance.
      */
-    declare public readonly acceleratorId: pulumi.Output<string>;
+    public readonly acceleratorId!: pulumi.Output<string>;
     /**
      * The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
      */
-    declare public readonly certificateId: pulumi.Output<string>;
+    public readonly certificateId!: pulumi.Output<string>;
     /**
      * The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
      */
-    declare public readonly domain: pulumi.Output<string>;
+    public readonly domain!: pulumi.Output<string>;
     /**
      * The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
      */
-    declare public readonly listenerId: pulumi.Output<string>;
+    public readonly listenerId!: pulumi.Output<string>;
 
     /**
      * Create a AdditionalCertificate resource with the given unique name, arguments, and options.
@@ -205,28 +205,28 @@ export class AdditionalCertificate extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AdditionalCertificateState | undefined;
-            resourceInputs["acceleratorId"] = state?.acceleratorId;
-            resourceInputs["certificateId"] = state?.certificateId;
-            resourceInputs["domain"] = state?.domain;
-            resourceInputs["listenerId"] = state?.listenerId;
+            resourceInputs["acceleratorId"] = state ? state.acceleratorId : undefined;
+            resourceInputs["certificateId"] = state ? state.certificateId : undefined;
+            resourceInputs["domain"] = state ? state.domain : undefined;
+            resourceInputs["listenerId"] = state ? state.listenerId : undefined;
         } else {
             const args = argsOrState as AdditionalCertificateArgs | undefined;
-            if (args?.acceleratorId === undefined && !opts.urn) {
+            if ((!args || args.acceleratorId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'acceleratorId'");
             }
-            if (args?.certificateId === undefined && !opts.urn) {
+            if ((!args || args.certificateId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'certificateId'");
             }
-            if (args?.domain === undefined && !opts.urn) {
+            if ((!args || args.domain === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'domain'");
             }
-            if (args?.listenerId === undefined && !opts.urn) {
+            if ((!args || args.listenerId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'listenerId'");
             }
-            resourceInputs["acceleratorId"] = args?.acceleratorId;
-            resourceInputs["certificateId"] = args?.certificateId;
-            resourceInputs["domain"] = args?.domain;
-            resourceInputs["listenerId"] = args?.listenerId;
+            resourceInputs["acceleratorId"] = args ? args.acceleratorId : undefined;
+            resourceInputs["certificateId"] = args ? args.certificateId : undefined;
+            resourceInputs["domain"] = args ? args.domain : undefined;
+            resourceInputs["listenerId"] = args ? args.listenerId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(AdditionalCertificate.__pulumiType, name, resourceInputs, opts);

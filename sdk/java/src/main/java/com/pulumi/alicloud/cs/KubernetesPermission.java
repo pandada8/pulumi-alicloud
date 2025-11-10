@@ -37,8 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.vpc.VpcFunctions;
  * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
  * import com.pulumi.alicloud.cs.CsFunctions;
@@ -72,16 +72,16 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         final var name = config.get("name").orElse("terraform-example");
  *         final var vpcCidr = config.get("vpcCidr").orElse("10.0.0.0/8");
- *         final var vswitchCidrs = config.get("vswitchCidrs").orElse(List.of(        
+ *         final var vswitchCidrs = config.get("vswitchCidrs").orElse(        
  *             "10.1.0.0/16",
- *             "10.2.0.0/16"));
+ *             "10.2.0.0/16");
  *         final var podCidr = config.get("podCidr").orElse("172.16.0.0/16");
  *         final var serviceCidr = config.get("serviceCidr").orElse("192.168.0.0/16");
  *         final var enhanced = VpcFunctions.getEnhancedNatAvailableZones(GetEnhancedNatAvailableZonesArgs.builder()
@@ -107,7 +107,7 @@ import javax.annotation.Nullable;
  * }
  *         // Create a new RAM cluster.
  *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
- *             .name(String.format("%s-%s", name,defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .clusterSpec("ack.pro.small")
  *             .version(default_.metadatas()[0].version())
  *             .workerVswitchIds(StdFunctions.join(JoinArgs.builder()
@@ -125,7 +125,7 @@ import javax.annotation.Nullable;
  * 
  *         // Create a new RAM user.
  *         var user = new User("user", UserArgs.builder()
- *             .name(String.format("%s-%s", name,defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .build());
  * 
  *         // Create a cluster permission for user.
@@ -229,6 +229,7 @@ public class KubernetesPermission extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

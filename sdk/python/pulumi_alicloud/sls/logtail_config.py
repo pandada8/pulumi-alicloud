@@ -354,7 +354,7 @@ class LogtailConfig(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         config = pulumi.Config()
@@ -456,7 +456,7 @@ class LogtailConfig(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         config = pulumi.Config()

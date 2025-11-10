@@ -22,13 +22,13 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const createBucket = new alicloud.oss.Bucket("CreateBucket", {
  *     storageClass: "Standard",
- *     bucket: `${name}-${_default.result}`,
+ *     bucket: pulumi.interpolate`${name}-${_default.result}`,
  * });
  * const defaultBucketUserDefinedLogFields = new alicloud.oss.BucketUserDefinedLogFields("default", {
  *     bucket: createBucket.bucket,
@@ -83,15 +83,15 @@ export class BucketUserDefinedLogFields extends pulumi.CustomResource {
     /**
      * The name of the bucket.
      */
-    declare public readonly bucket: pulumi.Output<string>;
+    public readonly bucket!: pulumi.Output<string>;
     /**
      * Container for custom request header configuration information.
      */
-    declare public readonly headerSets: pulumi.Output<string[] | undefined>;
+    public readonly headerSets!: pulumi.Output<string[] | undefined>;
     /**
      * Container for custom request parameters configuration information.
      */
-    declare public readonly paramSets: pulumi.Output<string[] | undefined>;
+    public readonly paramSets!: pulumi.Output<string[] | undefined>;
 
     /**
      * Create a BucketUserDefinedLogFields resource with the given unique name, arguments, and options.
@@ -106,17 +106,17 @@ export class BucketUserDefinedLogFields extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BucketUserDefinedLogFieldsState | undefined;
-            resourceInputs["bucket"] = state?.bucket;
-            resourceInputs["headerSets"] = state?.headerSets;
-            resourceInputs["paramSets"] = state?.paramSets;
+            resourceInputs["bucket"] = state ? state.bucket : undefined;
+            resourceInputs["headerSets"] = state ? state.headerSets : undefined;
+            resourceInputs["paramSets"] = state ? state.paramSets : undefined;
         } else {
             const args = argsOrState as BucketUserDefinedLogFieldsArgs | undefined;
-            if (args?.bucket === undefined && !opts.urn) {
+            if ((!args || args.bucket === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucket'");
             }
-            resourceInputs["bucket"] = args?.bucket;
-            resourceInputs["headerSets"] = args?.headerSets;
-            resourceInputs["paramSets"] = args?.paramSets;
+            resourceInputs["bucket"] = args ? args.bucket : undefined;
+            resourceInputs["headerSets"] = args ? args.headerSets : undefined;
+            resourceInputs["paramSets"] = args ? args.paramSets : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(BucketUserDefinedLogFields.__pulumiType, name, resourceInputs, opts);

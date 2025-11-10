@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -36,7 +36,7 @@ import * as utilities from "../utilities";
  *     }],
  *     thresholdPercent: 80,
  *     productCode: "gws",
- *     quotaAlarmName: `${name}-${_default.result}`,
+ *     quotaAlarmName: pulumi.interpolate`${name}-${_default.result}`,
  *     thresholdType: "used",
  * });
  * ```
@@ -80,41 +80,41 @@ export class QuotaAlarm extends pulumi.CustomResource {
     /**
      * The creation time of the resource.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The Product Code.
      */
-    declare public readonly productCode: pulumi.Output<string>;
+    public readonly productCode!: pulumi.Output<string>;
     /**
      * The Quota Action Code.
      */
-    declare public readonly quotaActionCode: pulumi.Output<string>;
+    public readonly quotaActionCode!: pulumi.Output<string>;
     /**
      * The name of Quota Alarm.
      */
-    declare public readonly quotaAlarmName: pulumi.Output<string>;
+    public readonly quotaAlarmName!: pulumi.Output<string>;
     /**
      * The Quota Dimensions. See `quotaDimensions` below.
      */
-    declare public readonly quotaDimensions: pulumi.Output<outputs.quotas.QuotaAlarmQuotaDimension[] | undefined>;
+    public readonly quotaDimensions!: pulumi.Output<outputs.quotas.QuotaAlarmQuotaDimension[] | undefined>;
     /**
      * The threshold of Quota Alarm.
      */
-    declare public readonly threshold: pulumi.Output<number | undefined>;
+    public readonly threshold!: pulumi.Output<number | undefined>;
     /**
      * The threshold percent of Quota Alarm.
      */
-    declare public readonly thresholdPercent: pulumi.Output<number | undefined>;
+    public readonly thresholdPercent!: pulumi.Output<number | undefined>;
     /**
      * Quota alarm type. Value:
      * - used: Quota used alarm.
      * - usable: alarm for the remaining available quota.
      */
-    declare public readonly thresholdType: pulumi.Output<string>;
+    public readonly thresholdType!: pulumi.Output<string>;
     /**
      * The WebHook of Quota Alarm.
      */
-    declare public readonly webHook: pulumi.Output<string | undefined>;
+    public readonly webHook!: pulumi.Output<string | undefined>;
 
     /**
      * Create a QuotaAlarm resource with the given unique name, arguments, and options.
@@ -129,34 +129,34 @@ export class QuotaAlarm extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as QuotaAlarmState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["productCode"] = state?.productCode;
-            resourceInputs["quotaActionCode"] = state?.quotaActionCode;
-            resourceInputs["quotaAlarmName"] = state?.quotaAlarmName;
-            resourceInputs["quotaDimensions"] = state?.quotaDimensions;
-            resourceInputs["threshold"] = state?.threshold;
-            resourceInputs["thresholdPercent"] = state?.thresholdPercent;
-            resourceInputs["thresholdType"] = state?.thresholdType;
-            resourceInputs["webHook"] = state?.webHook;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["productCode"] = state ? state.productCode : undefined;
+            resourceInputs["quotaActionCode"] = state ? state.quotaActionCode : undefined;
+            resourceInputs["quotaAlarmName"] = state ? state.quotaAlarmName : undefined;
+            resourceInputs["quotaDimensions"] = state ? state.quotaDimensions : undefined;
+            resourceInputs["threshold"] = state ? state.threshold : undefined;
+            resourceInputs["thresholdPercent"] = state ? state.thresholdPercent : undefined;
+            resourceInputs["thresholdType"] = state ? state.thresholdType : undefined;
+            resourceInputs["webHook"] = state ? state.webHook : undefined;
         } else {
             const args = argsOrState as QuotaAlarmArgs | undefined;
-            if (args?.productCode === undefined && !opts.urn) {
+            if ((!args || args.productCode === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'productCode'");
             }
-            if (args?.quotaActionCode === undefined && !opts.urn) {
+            if ((!args || args.quotaActionCode === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'quotaActionCode'");
             }
-            if (args?.quotaAlarmName === undefined && !opts.urn) {
+            if ((!args || args.quotaAlarmName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'quotaAlarmName'");
             }
-            resourceInputs["productCode"] = args?.productCode;
-            resourceInputs["quotaActionCode"] = args?.quotaActionCode;
-            resourceInputs["quotaAlarmName"] = args?.quotaAlarmName;
-            resourceInputs["quotaDimensions"] = args?.quotaDimensions;
-            resourceInputs["threshold"] = args?.threshold;
-            resourceInputs["thresholdPercent"] = args?.thresholdPercent;
-            resourceInputs["thresholdType"] = args?.thresholdType;
-            resourceInputs["webHook"] = args?.webHook;
+            resourceInputs["productCode"] = args ? args.productCode : undefined;
+            resourceInputs["quotaActionCode"] = args ? args.quotaActionCode : undefined;
+            resourceInputs["quotaAlarmName"] = args ? args.quotaAlarmName : undefined;
+            resourceInputs["quotaDimensions"] = args ? args.quotaDimensions : undefined;
+            resourceInputs["threshold"] = args ? args.threshold : undefined;
+            resourceInputs["thresholdPercent"] = args ? args.thresholdPercent : undefined;
+            resourceInputs["thresholdType"] = args ? args.thresholdType : undefined;
+            resourceInputs["webHook"] = args ? args.webHook : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

@@ -323,11 +323,11 @@ class Topic(pulumi.CustomResource):
         topic = config.get("topic")
         if topic is None:
             topic = "onsTopicName"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_instance = alicloud.rocketmq.Instance("default",
-            instance_name=f"{name}-{default['result']}",
+            instance_name=default.result.apply(lambda result: f"{name}-{result}"),
             remark="default_ons_instance_remark")
         default_topic = alicloud.rocketmq.Topic("default",
             topic_name=topic,
@@ -387,11 +387,11 @@ class Topic(pulumi.CustomResource):
         topic = config.get("topic")
         if topic is None:
             topic = "onsTopicName"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_instance = alicloud.rocketmq.Instance("default",
-            instance_name=f"{name}-{default['result']}",
+            instance_name=default.result.apply(lambda result: f"{name}-{result}"),
             remark="default_ons_instance_remark")
         default_topic = alicloud.rocketmq.Topic("default",
             topic_name=topic,

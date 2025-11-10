@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Cen
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "tf-example";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -49,14 +49,14 @@ namespace Pulumi.AliCloud.Cen
         /// 
         ///     var defaultProject = new AliCloud.Log.Project("default", new()
         ///     {
-        ///         ProjectName = $"{name}-{defaultInteger.Result}",
+        ///         ProjectName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         Description = "terraform-example",
         ///     });
         /// 
         ///     var defaultStore = new AliCloud.Log.Store("default", new()
         ///     {
         ///         ProjectName = defaultProject.ProjectName,
-        ///         LogstoreName = $"{name}-{defaultInteger.Result}",
+        ///         LogstoreName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         ShardCount = 3,
         ///         AutoSplit = true,
         ///         MaxSplitShardCount = 60,
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Cen
         ///     var defaultFlowLog = new AliCloud.Cen.FlowLog("default", new()
         ///     {
         ///         ProjectName = defaultStore.ProjectName,
-        ///         FlowLogName = $"{name}-{defaultInteger.Result}",
+        ///         FlowLogName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         LogFormatString = "${srcaddr}${dstaddr}${bytes}",
         ///         CenId = defaultc5kxyC.Id,
         ///         LogStoreName = defaultStore.LogstoreName,
@@ -114,7 +114,7 @@ namespace Pulumi.AliCloud.Cen
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "tf-example";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -132,14 +132,14 @@ namespace Pulumi.AliCloud.Cen
         /// 
         ///     var defaultProject = new AliCloud.Log.Project("default", new()
         ///     {
-        ///         ProjectName = $"{name}-{defaultInteger.Result}",
+        ///         ProjectName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         Description = "terraform-example",
         ///     });
         /// 
         ///     var defaultStore = new AliCloud.Log.Store("default", new()
         ///     {
         ///         ProjectName = defaultProject.ProjectName,
-        ///         LogstoreName = $"{name}-{defaultInteger.Result}",
+        ///         LogstoreName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         ShardCount = 3,
         ///         AutoSplit = true,
         ///         MaxSplitShardCount = 60,
@@ -149,7 +149,7 @@ namespace Pulumi.AliCloud.Cen
         ///     var defaultFlowLog = new AliCloud.Cen.FlowLog("default", new()
         ///     {
         ///         ProjectName = defaultStore.ProjectName,
-        ///         FlowLogName = $"{name}-{defaultInteger.Result}",
+        ///         FlowLogName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         LogFormatString = "${srcaddr}${dstaddr}${bytes}",
         ///         CenId = defaultc5kxyC.Id,
         ///         LogStoreName = defaultStore.LogstoreName,
@@ -197,7 +197,7 @@ namespace Pulumi.AliCloud.Cen
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "tf-example";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -215,14 +215,14 @@ namespace Pulumi.AliCloud.Cen
         /// 
         ///     var defaultProject = new AliCloud.Log.Project("default", new()
         ///     {
-        ///         ProjectName = $"{name}-{defaultInteger.Result}",
+        ///         ProjectName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         Description = "terraform-example",
         ///     });
         /// 
         ///     var defaultStore = new AliCloud.Log.Store("default", new()
         ///     {
         ///         ProjectName = defaultProject.ProjectName,
-        ///         LogstoreName = $"{name}-{defaultInteger.Result}",
+        ///         LogstoreName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         ShardCount = 3,
         ///         AutoSplit = true,
         ///         MaxSplitShardCount = 60,
@@ -232,7 +232,7 @@ namespace Pulumi.AliCloud.Cen
         ///     var defaultFlowLog = new AliCloud.Cen.FlowLog("default", new()
         ///     {
         ///         ProjectName = defaultStore.ProjectName,
-        ///         FlowLogName = $"{name}-{defaultInteger.Result}",
+        ///         FlowLogName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         LogFormatString = "${srcaddr}${dstaddr}${bytes}",
         ///         CenId = defaultc5kxyC.Id,
         ///         LogStoreName = defaultStore.LogstoreName,

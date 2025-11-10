@@ -71,22 +71,22 @@ export class MessageContact extends pulumi.CustomResource {
     /**
      * The time when the contact was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The email address of the contact.
      * After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
      */
-    declare public readonly emailAddress: pulumi.Output<string>;
+    public readonly emailAddress!: pulumi.Output<string>;
     /**
      * The name of the contact.
      * The name must be unique in your resource directory.
      * The name must be 2 to 12 characters in length and can contain only letters.
      */
-    declare public readonly messageContactName: pulumi.Output<string>;
+    public readonly messageContactName!: pulumi.Output<string>;
     /**
      * The types of messages received by the contact.
      */
-    declare public readonly messageTypes: pulumi.Output<string[]>;
+    public readonly messageTypes!: pulumi.Output<string[]>;
     /**
      * The mobile phone number of the contact.
      *
@@ -96,11 +96,11 @@ export class MessageContact extends pulumi.CustomResource {
      *
      * After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
      */
-    declare public readonly phoneNumber: pulumi.Output<string | undefined>;
+    public readonly phoneNumber!: pulumi.Output<string | undefined>;
     /**
      * The status of the contact.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The job title of the contact.Valid values:
      * - FinanceDirector
@@ -110,7 +110,7 @@ export class MessageContact extends pulumi.CustomResource {
      * - ProjectDirector
      * - Other
      */
-    declare public readonly title: pulumi.Output<string>;
+    public readonly title!: pulumi.Output<string>;
 
     /**
      * Create a MessageContact resource with the given unique name, arguments, and options.
@@ -125,32 +125,32 @@ export class MessageContact extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as MessageContactState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["emailAddress"] = state?.emailAddress;
-            resourceInputs["messageContactName"] = state?.messageContactName;
-            resourceInputs["messageTypes"] = state?.messageTypes;
-            resourceInputs["phoneNumber"] = state?.phoneNumber;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["title"] = state?.title;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["emailAddress"] = state ? state.emailAddress : undefined;
+            resourceInputs["messageContactName"] = state ? state.messageContactName : undefined;
+            resourceInputs["messageTypes"] = state ? state.messageTypes : undefined;
+            resourceInputs["phoneNumber"] = state ? state.phoneNumber : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["title"] = state ? state.title : undefined;
         } else {
             const args = argsOrState as MessageContactArgs | undefined;
-            if (args?.emailAddress === undefined && !opts.urn) {
+            if ((!args || args.emailAddress === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'emailAddress'");
             }
-            if (args?.messageContactName === undefined && !opts.urn) {
+            if ((!args || args.messageContactName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'messageContactName'");
             }
-            if (args?.messageTypes === undefined && !opts.urn) {
+            if ((!args || args.messageTypes === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'messageTypes'");
             }
-            if (args?.title === undefined && !opts.urn) {
+            if ((!args || args.title === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'title'");
             }
-            resourceInputs["emailAddress"] = args?.emailAddress;
-            resourceInputs["messageContactName"] = args?.messageContactName;
-            resourceInputs["messageTypes"] = args?.messageTypes;
-            resourceInputs["phoneNumber"] = args?.phoneNumber;
-            resourceInputs["title"] = args?.title;
+            resourceInputs["emailAddress"] = args ? args.emailAddress : undefined;
+            resourceInputs["messageContactName"] = args ? args.messageContactName : undefined;
+            resourceInputs["messageTypes"] = args ? args.messageTypes : undefined;
+            resourceInputs["phoneNumber"] = args ? args.phoneNumber : undefined;
+            resourceInputs["title"] = args ? args.title : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

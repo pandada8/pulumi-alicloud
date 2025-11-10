@@ -29,16 +29,16 @@ import * as utilities from "../utilities";
  * const defaultGetRegions = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultUuid = new random.index.Uuid("default", {});
- * const defaultProject = new alicloud.log.Project("default", {projectName: std.replace({
- *     text: defaultUuid.result,
+ * const defaultRandomUuid = new random.RandomUuid("default", {});
+ * const defaultProject = new alicloud.log.Project("default", {projectName: std.replaceOutput({
+ *     text: defaultRandomUuid.result,
  *     search: "-",
  *     replace: "",
- * }).then(invoke => std.substr({
+ * }).apply(invoke => std.substrOutput({
  *     input: `tf-example-${invoke.result}`,
  *     offset: 0,
  *     length: 16,
- * })).then(invoke => invoke.result)});
+ * })).apply(invoke => invoke.result)});
  * const defaultStore = new alicloud.log.Store("default", {
  *     projectName: defaultProject.projectName,
  *     logstoreName: name,
@@ -58,15 +58,15 @@ import * as utilities from "../utilities";
  *     slsGroupName: name,
  * });
  * const defaultNamespace = new alicloud.cms.Namespace("default", {
- *     namespace: std.replace({
- *         text: defaultUuid.result,
+ *     namespace: std.replaceOutput({
+ *         text: defaultRandomUuid.result,
  *         search: "-",
  *         replace: "",
- *     }).then(invoke => std.substr({
+ *     }).apply(invoke => std.substrOutput({
  *         input: `tf-example-${invoke.result}`,
  *         offset: 0,
  *         length: 16,
- *     })).then(invoke => invoke.result),
+ *     })).apply(invoke => invoke.result),
  *     specification: "cms.s1.large",
  * });
  * const defaultHybridMonitorSlsTask = new alicloud.cms.HybridMonitorSlsTask("default", {
@@ -146,31 +146,31 @@ export class HybridMonitorSlsTask extends pulumi.CustomResource {
     /**
      * The label of the monitoring task. See `attachLabels` below.
      */
-    declare public readonly attachLabels: pulumi.Output<outputs.cms.HybridMonitorSlsTaskAttachLabel[] | undefined>;
+    public readonly attachLabels!: pulumi.Output<outputs.cms.HybridMonitorSlsTaskAttachLabel[] | undefined>;
     /**
      * The interval at which metrics are collected. Valid values: `15`, `60`(default value). Unit: seconds.
      */
-    declare public readonly collectInterval: pulumi.Output<number>;
+    public readonly collectInterval!: pulumi.Output<number>;
     /**
      * The type of the collection target, enter the name of the Logstore group.
      */
-    declare public readonly collectTargetType: pulumi.Output<string>;
+    public readonly collectTargetType!: pulumi.Output<string>;
     /**
      * The description of the metric import task.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The name of the namespace.
      */
-    declare public readonly namespace: pulumi.Output<string>;
+    public readonly namespace!: pulumi.Output<string>;
     /**
      * The configurations of the logs that are imported from Log Service. See `slsProcessConfig` below.
      */
-    declare public readonly slsProcessConfig: pulumi.Output<outputs.cms.HybridMonitorSlsTaskSlsProcessConfig>;
+    public readonly slsProcessConfig!: pulumi.Output<outputs.cms.HybridMonitorSlsTaskSlsProcessConfig>;
     /**
      * The name of the metric import task, enter the name of the metric for logs imported from Log Service.
      */
-    declare public readonly taskName: pulumi.Output<string>;
+    public readonly taskName!: pulumi.Output<string>;
 
     /**
      * Create a HybridMonitorSlsTask resource with the given unique name, arguments, and options.
@@ -185,34 +185,34 @@ export class HybridMonitorSlsTask extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as HybridMonitorSlsTaskState | undefined;
-            resourceInputs["attachLabels"] = state?.attachLabels;
-            resourceInputs["collectInterval"] = state?.collectInterval;
-            resourceInputs["collectTargetType"] = state?.collectTargetType;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["namespace"] = state?.namespace;
-            resourceInputs["slsProcessConfig"] = state?.slsProcessConfig;
-            resourceInputs["taskName"] = state?.taskName;
+            resourceInputs["attachLabels"] = state ? state.attachLabels : undefined;
+            resourceInputs["collectInterval"] = state ? state.collectInterval : undefined;
+            resourceInputs["collectTargetType"] = state ? state.collectTargetType : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["namespace"] = state ? state.namespace : undefined;
+            resourceInputs["slsProcessConfig"] = state ? state.slsProcessConfig : undefined;
+            resourceInputs["taskName"] = state ? state.taskName : undefined;
         } else {
             const args = argsOrState as HybridMonitorSlsTaskArgs | undefined;
-            if (args?.collectTargetType === undefined && !opts.urn) {
+            if ((!args || args.collectTargetType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'collectTargetType'");
             }
-            if (args?.namespace === undefined && !opts.urn) {
+            if ((!args || args.namespace === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'namespace'");
             }
-            if (args?.slsProcessConfig === undefined && !opts.urn) {
+            if ((!args || args.slsProcessConfig === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'slsProcessConfig'");
             }
-            if (args?.taskName === undefined && !opts.urn) {
+            if ((!args || args.taskName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'taskName'");
             }
-            resourceInputs["attachLabels"] = args?.attachLabels;
-            resourceInputs["collectInterval"] = args?.collectInterval;
-            resourceInputs["collectTargetType"] = args?.collectTargetType;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["namespace"] = args?.namespace;
-            resourceInputs["slsProcessConfig"] = args?.slsProcessConfig;
-            resourceInputs["taskName"] = args?.taskName;
+            resourceInputs["attachLabels"] = args ? args.attachLabels : undefined;
+            resourceInputs["collectInterval"] = args ? args.collectInterval : undefined;
+            resourceInputs["collectTargetType"] = args ? args.collectTargetType : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["namespace"] = args ? args.namespace : undefined;
+            resourceInputs["slsProcessConfig"] = args ? args.slsProcessConfig : undefined;
+            resourceInputs["taskName"] = args ? args.taskName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(HybridMonitorSlsTask.__pulumiType, name, resourceInputs, opts);

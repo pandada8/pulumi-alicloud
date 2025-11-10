@@ -22,13 +22,13 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const createBucket = new alicloud.oss.Bucket("CreateBucket", {
  *     storageClass: "Standard",
- *     bucket: `${name}-${_default.result}`,
+ *     bucket: pulumi.interpolate`${name}-${_default.result}`,
  * });
  * const defaultBucketReferer = new alicloud.oss.BucketReferer("default", {
  *     allowEmptyReferer: true,
@@ -82,27 +82,27 @@ export class BucketReferer extends pulumi.CustomResource {
     /**
      * Whether to allow empty Referer request headers.
      */
-    declare public readonly allowEmptyReferer: pulumi.Output<boolean>;
+    public readonly allowEmptyReferer!: pulumi.Output<boolean>;
     /**
      * Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: true, false.
      */
-    declare public readonly allowTruncateQueryString: pulumi.Output<boolean>;
+    public readonly allowTruncateQueryString!: pulumi.Output<boolean>;
     /**
      * Name of the Bucket.
      */
-    declare public readonly bucket: pulumi.Output<string>;
+    public readonly bucket!: pulumi.Output<string>;
     /**
      * The container that holds the Referer blacklist.
      */
-    declare public readonly refererBlacklists: pulumi.Output<string[] | undefined>;
+    public readonly refererBlacklists!: pulumi.Output<string[] | undefined>;
     /**
      * The container that holds the Referer whitelist.
      */
-    declare public readonly refererLists: pulumi.Output<string[] | undefined>;
+    public readonly refererLists!: pulumi.Output<string[] | undefined>;
     /**
      * Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: true, false. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
      */
-    declare public readonly truncatePath: pulumi.Output<boolean | undefined>;
+    public readonly truncatePath!: pulumi.Output<boolean | undefined>;
 
     /**
      * Create a BucketReferer resource with the given unique name, arguments, and options.
@@ -117,26 +117,26 @@ export class BucketReferer extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BucketRefererState | undefined;
-            resourceInputs["allowEmptyReferer"] = state?.allowEmptyReferer;
-            resourceInputs["allowTruncateQueryString"] = state?.allowTruncateQueryString;
-            resourceInputs["bucket"] = state?.bucket;
-            resourceInputs["refererBlacklists"] = state?.refererBlacklists;
-            resourceInputs["refererLists"] = state?.refererLists;
-            resourceInputs["truncatePath"] = state?.truncatePath;
+            resourceInputs["allowEmptyReferer"] = state ? state.allowEmptyReferer : undefined;
+            resourceInputs["allowTruncateQueryString"] = state ? state.allowTruncateQueryString : undefined;
+            resourceInputs["bucket"] = state ? state.bucket : undefined;
+            resourceInputs["refererBlacklists"] = state ? state.refererBlacklists : undefined;
+            resourceInputs["refererLists"] = state ? state.refererLists : undefined;
+            resourceInputs["truncatePath"] = state ? state.truncatePath : undefined;
         } else {
             const args = argsOrState as BucketRefererArgs | undefined;
-            if (args?.allowEmptyReferer === undefined && !opts.urn) {
+            if ((!args || args.allowEmptyReferer === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'allowEmptyReferer'");
             }
-            if (args?.bucket === undefined && !opts.urn) {
+            if ((!args || args.bucket === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucket'");
             }
-            resourceInputs["allowEmptyReferer"] = args?.allowEmptyReferer;
-            resourceInputs["allowTruncateQueryString"] = args?.allowTruncateQueryString;
-            resourceInputs["bucket"] = args?.bucket;
-            resourceInputs["refererBlacklists"] = args?.refererBlacklists;
-            resourceInputs["refererLists"] = args?.refererLists;
-            resourceInputs["truncatePath"] = args?.truncatePath;
+            resourceInputs["allowEmptyReferer"] = args ? args.allowEmptyReferer : undefined;
+            resourceInputs["allowTruncateQueryString"] = args ? args.allowTruncateQueryString : undefined;
+            resourceInputs["bucket"] = args ? args.bucket : undefined;
+            resourceInputs["refererBlacklists"] = args ? args.refererBlacklists : undefined;
+            resourceInputs["refererLists"] = args ? args.refererLists : undefined;
+            resourceInputs["truncatePath"] = args ? args.truncatePath : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(BucketReferer.__pulumiType, name, resourceInputs, opts);

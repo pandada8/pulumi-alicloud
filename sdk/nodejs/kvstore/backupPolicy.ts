@@ -100,15 +100,15 @@ export class BackupPolicy extends pulumi.CustomResource {
     /**
      * Backup Cycle. Allowed values: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
      */
-    declare public readonly backupPeriods: pulumi.Output<string[]>;
+    public readonly backupPeriods!: pulumi.Output<string[]>;
     /**
      * Backup time, in the format of HH:mmZ- HH:mm Z.
      */
-    declare public readonly backupTime: pulumi.Output<string | undefined>;
+    public readonly backupTime!: pulumi.Output<string | undefined>;
     /**
      * The id of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
 
     /**
      * Create a BackupPolicy resource with the given unique name, arguments, and options.
@@ -123,17 +123,17 @@ export class BackupPolicy extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BackupPolicyState | undefined;
-            resourceInputs["backupPeriods"] = state?.backupPeriods;
-            resourceInputs["backupTime"] = state?.backupTime;
-            resourceInputs["instanceId"] = state?.instanceId;
+            resourceInputs["backupPeriods"] = state ? state.backupPeriods : undefined;
+            resourceInputs["backupTime"] = state ? state.backupTime : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
         } else {
             const args = argsOrState as BackupPolicyArgs | undefined;
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            resourceInputs["backupPeriods"] = args?.backupPeriods;
-            resourceInputs["backupTime"] = args?.backupTime;
-            resourceInputs["instanceId"] = args?.instanceId;
+            resourceInputs["backupPeriods"] = args ? args.backupPeriods : undefined;
+            resourceInputs["backupTime"] = args ? args.backupTime : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(BackupPolicy.__pulumiType, name, resourceInputs, opts);

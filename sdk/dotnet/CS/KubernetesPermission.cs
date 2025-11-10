@@ -33,7 +33,7 @@ namespace Pulumi.AliCloud.CS
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.CS
     ///     // Create a new RAM cluster.
     ///     var defaultManagedKubernetes = new AliCloud.CS.ManagedKubernetes("default", new()
     ///     {
-    ///         Name = $"{name}-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         ClusterSpec = "ack.pro.small",
     ///         Version = @default.Apply(@default =&gt; @default.Apply(getKubernetesVersionResult =&gt; getKubernetesVersionResult.Metadatas[0]?.Version)),
     ///         WorkerVswitchIds = Std.Join.Invoke(new()
@@ -101,7 +101,7 @@ namespace Pulumi.AliCloud.CS
     ///     // Create a new RAM user.
     ///     var user = new AliCloud.Ram.User("user", new()
     ///     {
-    ///         Name = $"{name}-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     ///     // Create a cluster permission for user.
@@ -180,6 +180,7 @@ namespace Pulumi.AliCloud.CS
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

@@ -21,7 +21,7 @@ import * as utilities from "../utilities";
  * import * as random from "@pulumi/random";
  * import * as std from "@pulumi/std";
  *
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -66,7 +66,7 @@ import * as utilities from "../utilities";
  *     instanceTypeFamily: "ecs.n1",
  * }));
  * const defaultManagedKubernetes = new alicloud.cs.ManagedKubernetes("default", {
- *     name: `terraform-example-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     clusterSpec: "ack.pro.small",
  *     version: "1.24.6-aliyun.1",
  *     newNatGateway: true,
@@ -76,7 +76,7 @@ import * as utilities from "../utilities";
  *     podCidr: "10.95.0.0/16",
  *     workerVswitchIds: [vswitch.id],
  * });
- * const defaultKeyPair = new alicloud.ecs.KeyPair("default", {keyPairName: `terraform-example-${defaultInteger.result}`});
+ * const defaultKeyPair = new alicloud.ecs.KeyPair("default", {keyPairName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`});
  * const defaultNodePool = new alicloud.cs.NodePool("default", {
  *     name: "desired_size",
  *     clusterId: defaultManagedKubernetes.id,
@@ -89,7 +89,7 @@ import * as utilities from "../utilities";
  * });
  * const environment_cs = new alicloud.arms.Environment("environment-cs", {
  *     environmentType: "CS",
- *     environmentName: `terraform-example-${defaultInteger.result}`,
+ *     environmentName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     bindResourceId: defaultNodePool.clusterId,
  *     environmentSubType: "ACK",
  * });
@@ -163,27 +163,27 @@ export class EnvPodMonitor extends pulumi.CustomResource {
     /**
      * Language environment, default is Chinese zh | en.
      */
-    declare public readonly aliyunLang: pulumi.Output<string | undefined>;
+    public readonly aliyunLang!: pulumi.Output<string | undefined>;
     /**
      * Yaml configuration string.
      */
-    declare public readonly configYaml: pulumi.Output<string>;
+    public readonly configYaml!: pulumi.Output<string>;
     /**
      * The name of the resource.
      */
-    declare public /*out*/ readonly envPodMonitorName: pulumi.Output<string>;
+    public /*out*/ readonly envPodMonitorName!: pulumi.Output<string>;
     /**
      * Environment id.
      */
-    declare public readonly environmentId: pulumi.Output<string>;
+    public readonly environmentId!: pulumi.Output<string>;
     /**
      * Resource namespace.
      */
-    declare public /*out*/ readonly namespace: pulumi.Output<string>;
+    public /*out*/ readonly namespace!: pulumi.Output<string>;
     /**
      * PodMonitor status.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a EnvPodMonitor resource with the given unique name, arguments, and options.
@@ -198,23 +198,23 @@ export class EnvPodMonitor extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as EnvPodMonitorState | undefined;
-            resourceInputs["aliyunLang"] = state?.aliyunLang;
-            resourceInputs["configYaml"] = state?.configYaml;
-            resourceInputs["envPodMonitorName"] = state?.envPodMonitorName;
-            resourceInputs["environmentId"] = state?.environmentId;
-            resourceInputs["namespace"] = state?.namespace;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["aliyunLang"] = state ? state.aliyunLang : undefined;
+            resourceInputs["configYaml"] = state ? state.configYaml : undefined;
+            resourceInputs["envPodMonitorName"] = state ? state.envPodMonitorName : undefined;
+            resourceInputs["environmentId"] = state ? state.environmentId : undefined;
+            resourceInputs["namespace"] = state ? state.namespace : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as EnvPodMonitorArgs | undefined;
-            if (args?.configYaml === undefined && !opts.urn) {
+            if ((!args || args.configYaml === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'configYaml'");
             }
-            if (args?.environmentId === undefined && !opts.urn) {
+            if ((!args || args.environmentId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'environmentId'");
             }
-            resourceInputs["aliyunLang"] = args?.aliyunLang;
-            resourceInputs["configYaml"] = args?.configYaml;
-            resourceInputs["environmentId"] = args?.environmentId;
+            resourceInputs["aliyunLang"] = args ? args.aliyunLang : undefined;
+            resourceInputs["configYaml"] = args ? args.configYaml : undefined;
+            resourceInputs["environmentId"] = args ? args.environmentId : undefined;
             resourceInputs["envPodMonitorName"] = undefined /*out*/;
             resourceInputs["namespace"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

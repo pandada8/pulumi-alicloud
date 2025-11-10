@@ -44,7 +44,7 @@ export class FileUploadLimit extends pulumi.CustomResource {
     /**
      * File Upload Threshold.
      */
-    declare public readonly limit: pulumi.Output<number>;
+    public readonly limit!: pulumi.Output<number>;
 
     /**
      * Create a FileUploadLimit resource with the given unique name, arguments, and options.
@@ -59,13 +59,13 @@ export class FileUploadLimit extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as FileUploadLimitState | undefined;
-            resourceInputs["limit"] = state?.limit;
+            resourceInputs["limit"] = state ? state.limit : undefined;
         } else {
             const args = argsOrState as FileUploadLimitArgs | undefined;
-            if (args?.limit === undefined && !opts.urn) {
+            if ((!args || args.limit === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'limit'");
             }
-            resourceInputs["limit"] = args?.limit;
+            resourceInputs["limit"] = args ? args.limit : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(FileUploadLimit.__pulumiType, name, resourceInputs, opts);

@@ -76,23 +76,23 @@ export class TransitRouterGrantAttachment extends pulumi.CustomResource {
     /**
      * The ID of the Cloud Enterprise Network (CEN) instance to which the transit router belongs.
      */
-    declare public readonly cenId: pulumi.Output<string>;
+    public readonly cenId!: pulumi.Output<string>;
     /**
      * The ID of the Alibaba Cloud account to which the CEN instance belongs.
      */
-    declare public readonly cenOwnerId: pulumi.Output<string>;
+    public readonly cenOwnerId!: pulumi.Output<string>;
     /**
      * The ID of the network instance.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * The type of the network instance. Valid values: `VPC`, `ExpressConnect`, `VPN`.
      */
-    declare public readonly instanceType: pulumi.Output<string>;
+    public readonly instanceType!: pulumi.Output<string>;
     /**
      * The entity that pays the fees of the network instance. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
      */
-    declare public readonly orderType: pulumi.Output<string>;
+    public readonly orderType!: pulumi.Output<string>;
 
     /**
      * Create a TransitRouterGrantAttachment resource with the given unique name, arguments, and options.
@@ -107,30 +107,30 @@ export class TransitRouterGrantAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as TransitRouterGrantAttachmentState | undefined;
-            resourceInputs["cenId"] = state?.cenId;
-            resourceInputs["cenOwnerId"] = state?.cenOwnerId;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["instanceType"] = state?.instanceType;
-            resourceInputs["orderType"] = state?.orderType;
+            resourceInputs["cenId"] = state ? state.cenId : undefined;
+            resourceInputs["cenOwnerId"] = state ? state.cenOwnerId : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["instanceType"] = state ? state.instanceType : undefined;
+            resourceInputs["orderType"] = state ? state.orderType : undefined;
         } else {
             const args = argsOrState as TransitRouterGrantAttachmentArgs | undefined;
-            if (args?.cenId === undefined && !opts.urn) {
+            if ((!args || args.cenId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'cenId'");
             }
-            if (args?.cenOwnerId === undefined && !opts.urn) {
+            if ((!args || args.cenOwnerId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'cenOwnerId'");
             }
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if (args?.instanceType === undefined && !opts.urn) {
+            if ((!args || args.instanceType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceType'");
             }
-            resourceInputs["cenId"] = args?.cenId;
-            resourceInputs["cenOwnerId"] = args?.cenOwnerId;
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["instanceType"] = args?.instanceType;
-            resourceInputs["orderType"] = args?.orderType;
+            resourceInputs["cenId"] = args ? args.cenId : undefined;
+            resourceInputs["cenOwnerId"] = args ? args.cenOwnerId : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["instanceType"] = args ? args.instanceType : undefined;
+            resourceInputs["orderType"] = args ? args.orderType : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(TransitRouterGrantAttachment.__pulumiType, name, resourceInputs, opts);

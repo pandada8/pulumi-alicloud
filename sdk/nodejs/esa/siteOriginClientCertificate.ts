@@ -107,31 +107,31 @@ export class SiteOriginClientCertificate extends pulumi.CustomResource {
     /**
      * The certificate content.
      */
-    declare public readonly certificate: pulumi.Output<string>;
+    public readonly certificate!: pulumi.Output<string>;
     /**
      * The time when the certificate was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The private key of the certificate.
      */
-    declare public readonly privateKey: pulumi.Output<string>;
+    public readonly privateKey!: pulumi.Output<string>;
     /**
      * Site ID.
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
     /**
      * The certificate ID on ESA.
      */
-    declare public /*out*/ readonly siteOriginClientCertificateId: pulumi.Output<string>;
+    public /*out*/ readonly siteOriginClientCertificateId!: pulumi.Output<string>;
     /**
      * The certificate name.
      */
-    declare public readonly siteOriginClientCertificateName: pulumi.Output<string | undefined>;
+    public readonly siteOriginClientCertificateName!: pulumi.Output<string | undefined>;
     /**
      * The status of the certificate.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a SiteOriginClientCertificate resource with the given unique name, arguments, and options.
@@ -146,28 +146,28 @@ export class SiteOriginClientCertificate extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SiteOriginClientCertificateState | undefined;
-            resourceInputs["certificate"] = state?.certificate;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["privateKey"] = state?.privateKey;
-            resourceInputs["siteId"] = state?.siteId;
-            resourceInputs["siteOriginClientCertificateId"] = state?.siteOriginClientCertificateId;
-            resourceInputs["siteOriginClientCertificateName"] = state?.siteOriginClientCertificateName;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["certificate"] = state ? state.certificate : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["privateKey"] = state ? state.privateKey : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
+            resourceInputs["siteOriginClientCertificateId"] = state ? state.siteOriginClientCertificateId : undefined;
+            resourceInputs["siteOriginClientCertificateName"] = state ? state.siteOriginClientCertificateName : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as SiteOriginClientCertificateArgs | undefined;
-            if (args?.certificate === undefined && !opts.urn) {
+            if ((!args || args.certificate === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'certificate'");
             }
-            if (args?.privateKey === undefined && !opts.urn) {
+            if ((!args || args.privateKey === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'privateKey'");
             }
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            resourceInputs["certificate"] = args?.certificate;
+            resourceInputs["certificate"] = args ? args.certificate : undefined;
             resourceInputs["privateKey"] = args?.privateKey ? pulumi.secret(args.privateKey) : undefined;
-            resourceInputs["siteId"] = args?.siteId;
-            resourceInputs["siteOriginClientCertificateName"] = args?.siteOriginClientCertificateName;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
+            resourceInputs["siteOriginClientCertificateName"] = args ? args.siteOriginClientCertificateName : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["siteOriginClientCertificateId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

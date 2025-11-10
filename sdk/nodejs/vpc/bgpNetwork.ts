@@ -25,7 +25,7 @@ import * as utilities from "../utilities";
  * const _default = alicloud.expressconnect.getPhysicalConnections({
  *     nameRegex: "^preserved-NODELETING",
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 1,
  *     max: 2999,
  * });
@@ -35,7 +35,7 @@ import * as utilities from "../utilities";
  *     peeringSubnetMask: "255.255.255.252",
  *     physicalConnectionId: _default.then(_default => _default.connections?.[0]?.id),
  *     virtualBorderRouterName: name,
- *     vlanId: defaultInteger.id,
+ *     vlanId: defaultRandomInteger.id,
  *     minRxInterval: 1000,
  *     minTxInterval: 1000,
  *     detectMultiplier: 10,
@@ -85,19 +85,19 @@ export class BgpNetwork extends pulumi.CustomResource {
     /**
      * The CIDR block of the virtual private cloud (VPC) or vSwitch that you want to connect to a data center.
      */
-    declare public readonly dstCidrBlock: pulumi.Output<string>;
+    public readonly dstCidrBlock!: pulumi.Output<string>;
     /**
      * The region ID of the virtual border router (VBR) group.
      */
-    declare public readonly routerId: pulumi.Output<string>;
+    public readonly routerId!: pulumi.Output<string>;
     /**
      * The state of the advertised BGP network.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The ID of the VPC.
      */
-    declare public readonly vpcId: pulumi.Output<string | undefined>;
+    public readonly vpcId!: pulumi.Output<string | undefined>;
 
     /**
      * Create a BgpNetwork resource with the given unique name, arguments, and options.
@@ -112,21 +112,21 @@ export class BgpNetwork extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BgpNetworkState | undefined;
-            resourceInputs["dstCidrBlock"] = state?.dstCidrBlock;
-            resourceInputs["routerId"] = state?.routerId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["vpcId"] = state?.vpcId;
+            resourceInputs["dstCidrBlock"] = state ? state.dstCidrBlock : undefined;
+            resourceInputs["routerId"] = state ? state.routerId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
         } else {
             const args = argsOrState as BgpNetworkArgs | undefined;
-            if (args?.dstCidrBlock === undefined && !opts.urn) {
+            if ((!args || args.dstCidrBlock === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'dstCidrBlock'");
             }
-            if (args?.routerId === undefined && !opts.urn) {
+            if ((!args || args.routerId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'routerId'");
             }
-            resourceInputs["dstCidrBlock"] = args?.dstCidrBlock;
-            resourceInputs["routerId"] = args?.routerId;
-            resourceInputs["vpcId"] = args?.vpcId;
+            resourceInputs["dstCidrBlock"] = args ? args.dstCidrBlock : undefined;
+            resourceInputs["routerId"] = args ? args.routerId : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

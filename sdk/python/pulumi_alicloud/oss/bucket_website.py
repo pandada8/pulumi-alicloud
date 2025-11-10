@@ -194,9 +194,9 @@ class BucketWebsite(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Uuid("default")
+        default = random.RandomUuid("default")
         defaultn_vj9x3 = alicloud.oss.Bucket("defaultnVj9x3",
-            bucket=f"{name}-{default['result']}",
+            bucket=default.result.apply(lambda result: f"{name}-{result}"),
             storage_class="Standard")
         default_bucket_website = alicloud.oss.BucketWebsite("default",
             index_document={
@@ -271,9 +271,9 @@ class BucketWebsite(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Uuid("default")
+        default = random.RandomUuid("default")
         defaultn_vj9x3 = alicloud.oss.Bucket("defaultnVj9x3",
-            bucket=f"{name}-{default['result']}",
+            bucket=default.result.apply(lambda result: f"{name}-{result}"),
             storage_class="Standard")
         default_bucket_website = alicloud.oss.BucketWebsite("default",
             index_document={

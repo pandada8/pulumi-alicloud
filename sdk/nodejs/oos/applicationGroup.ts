@@ -22,14 +22,14 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const _default = alicloud.resourcemanager.getResourceGroups({});
  * const defaultApplication = new alicloud.oos.Application("default", {
  *     resourceGroupId: _default.then(_default => _default.groups?.[0]?.id),
- *     applicationName: `${name}-${defaultInteger.result}`,
+ *     applicationName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     description: name,
  *     tags: {
  *         Created: "TF",
@@ -87,28 +87,28 @@ export class ApplicationGroup extends pulumi.CustomResource {
     /**
      * The name of the Application group.
      */
-    declare public readonly applicationGroupName: pulumi.Output<string>;
+    public readonly applicationGroupName!: pulumi.Output<string>;
     /**
      * The name of the Application.
      */
-    declare public readonly applicationName: pulumi.Output<string>;
+    public readonly applicationName!: pulumi.Output<string>;
     /**
      * The region ID of the deployment.
      */
-    declare public readonly deployRegionId: pulumi.Output<string>;
+    public readonly deployRegionId!: pulumi.Output<string>;
     /**
      * Application group description information.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The tag key must be passed in at the same time as the tag value (import_tag_value) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is app-{ApplicationName} (application name).
      */
-    declare public readonly importTagKey: pulumi.Output<string>;
+    public readonly importTagKey!: pulumi.Output<string>;
     /**
      * The tag value must be passed in at the same time as the tag key (import_tag_key) or none, not just one. If both `importTagKey` and `importTagValue` are left empty, the default is application group name.
      * .
      */
-    declare public readonly importTagValue: pulumi.Output<string>;
+    public readonly importTagValue!: pulumi.Output<string>;
 
     /**
      * Create a ApplicationGroup resource with the given unique name, arguments, and options.
@@ -123,29 +123,29 @@ export class ApplicationGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ApplicationGroupState | undefined;
-            resourceInputs["applicationGroupName"] = state?.applicationGroupName;
-            resourceInputs["applicationName"] = state?.applicationName;
-            resourceInputs["deployRegionId"] = state?.deployRegionId;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["importTagKey"] = state?.importTagKey;
-            resourceInputs["importTagValue"] = state?.importTagValue;
+            resourceInputs["applicationGroupName"] = state ? state.applicationGroupName : undefined;
+            resourceInputs["applicationName"] = state ? state.applicationName : undefined;
+            resourceInputs["deployRegionId"] = state ? state.deployRegionId : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["importTagKey"] = state ? state.importTagKey : undefined;
+            resourceInputs["importTagValue"] = state ? state.importTagValue : undefined;
         } else {
             const args = argsOrState as ApplicationGroupArgs | undefined;
-            if (args?.applicationGroupName === undefined && !opts.urn) {
+            if ((!args || args.applicationGroupName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'applicationGroupName'");
             }
-            if (args?.applicationName === undefined && !opts.urn) {
+            if ((!args || args.applicationName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'applicationName'");
             }
-            if (args?.deployRegionId === undefined && !opts.urn) {
+            if ((!args || args.deployRegionId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'deployRegionId'");
             }
-            resourceInputs["applicationGroupName"] = args?.applicationGroupName;
-            resourceInputs["applicationName"] = args?.applicationName;
-            resourceInputs["deployRegionId"] = args?.deployRegionId;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["importTagKey"] = args?.importTagKey;
-            resourceInputs["importTagValue"] = args?.importTagValue;
+            resourceInputs["applicationGroupName"] = args ? args.applicationGroupName : undefined;
+            resourceInputs["applicationName"] = args ? args.applicationName : undefined;
+            resourceInputs["deployRegionId"] = args ? args.deployRegionId : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["importTagKey"] = args ? args.importTagKey : undefined;
+            resourceInputs["importTagValue"] = args ? args.importTagValue : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ApplicationGroup.__pulumiType, name, resourceInputs, opts);

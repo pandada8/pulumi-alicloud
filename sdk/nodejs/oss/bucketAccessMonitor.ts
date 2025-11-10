@@ -44,11 +44,11 @@ export class BucketAccessMonitor extends pulumi.CustomResource {
     /**
      * The name of the bucket.
      */
-    declare public readonly bucket: pulumi.Output<string>;
+    public readonly bucket!: pulumi.Output<string>;
     /**
      * Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
 
     /**
      * Create a BucketAccessMonitor resource with the given unique name, arguments, and options.
@@ -63,18 +63,18 @@ export class BucketAccessMonitor extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BucketAccessMonitorState | undefined;
-            resourceInputs["bucket"] = state?.bucket;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["bucket"] = state ? state.bucket : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as BucketAccessMonitorArgs | undefined;
-            if (args?.bucket === undefined && !opts.urn) {
+            if ((!args || args.bucket === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucket'");
             }
-            if (args?.status === undefined && !opts.urn) {
+            if ((!args || args.status === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'status'");
             }
-            resourceInputs["bucket"] = args?.bucket;
-            resourceInputs["status"] = args?.status;
+            resourceInputs["bucket"] = args ? args.bucket : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(BucketAccessMonitor.__pulumiType, name, resourceInputs, opts);

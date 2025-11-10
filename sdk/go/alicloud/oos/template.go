@@ -33,9 +33,9 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
@@ -66,8 +66,10 @@ import (
 //
 // `),
 //
-//				TemplateName: pulumi.Sprintf("tf-example-name-%v", _default.Result),
-//				VersionName:  pulumi.String("example"),
+//				TemplateName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("tf-example-name-%v", result), nil
+//				}).(pulumi.StringOutput),
+//				VersionName: pulumi.String("example"),
 //				Tags: pulumi.StringMap{
 //					"Created": pulumi.String("TF"),
 //					"For":     pulumi.String("acceptance Test"),

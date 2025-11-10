@@ -29,7 +29,7 @@ namespace Pulumi.AliCloud.Ros
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Ros
     ///     var example = new AliCloud.Ros.ChangeSet("example", new()
     ///     {
     ///         ChangeSetName = "example_value",
-    ///         StackName = $"tf-example-{@default.Result}",
+    ///         StackName = @default.Result.Apply(result =&gt; $"tf-example-{result}"),
     ///         ChangeSetType = "CREATE",
     ///         Description = "Test From Terraform",
     ///         TemplateBody = "{\"ROSTemplateFormatVersion\":\"2015-09-01\"}",
@@ -195,6 +195,7 @@ namespace Pulumi.AliCloud.Ros
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

@@ -71,70 +71,70 @@ export class StackGroup extends pulumi.CustomResource {
     /**
      * The name of the RAM role that you specify for the administrator account in ROS when you create the self-managed stack group. If you do not specify this parameter, the default value AliyunROSStackGroupAdministrationRole is used. You can use the administrator role in ROS to assume the execution role AliyunROSStackGroupExecutionRole to perform operations on the stacks that correspond to stack instances in the stack group.
      */
-    declare public readonly administrationRoleName: pulumi.Output<string>;
+    public readonly administrationRoleName!: pulumi.Output<string>;
     /**
      * Automatic deployment setting information. Description
      * This parameter is required only if the PermissionModel is SERVICE_MANAGED. See `autoDeployment` below.
      */
-    declare public readonly autoDeployment: pulumi.Output<outputs.ros.StackGroupAutoDeployment | undefined>;
+    public readonly autoDeployment!: pulumi.Output<outputs.ros.StackGroupAutoDeployment | undefined>;
     /**
      * The list of resource stack group options. The maximum length is 1.
      */
-    declare public readonly capabilities: pulumi.Output<string[] | undefined>;
+    public readonly capabilities!: pulumi.Output<string[] | undefined>;
     /**
      * The description of the stack group.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The name of the RAM role that you specify for the execution account when you create the self-managed stack group. You can use the administrator role AliyunROSStackGroupAdministrationRole to assume the execution role. If you do not specify this parameter, the default value AliyunROSStackGroupExecutionRole is used. You can use this role in ROS to perform operations on the stacks that correspond to stack instances in the stack group.
      */
-    declare public readonly executionRoleName: pulumi.Output<string>;
+    public readonly executionRoleName!: pulumi.Output<string>;
     /**
      * Parameters See `parameters` below.
      */
-    declare public readonly parameters: pulumi.Output<outputs.ros.StackGroupParameter[] | undefined>;
+    public readonly parameters!: pulumi.Output<outputs.ros.StackGroupParameter[] | undefined>;
     /**
      * The permission model.
      */
-    declare public readonly permissionModel: pulumi.Output<string>;
+    public readonly permissionModel!: pulumi.Output<string>;
     /**
      * The ID of the resource group.
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * The ID of stack group.
      */
-    declare public /*out*/ readonly stackGroupId: pulumi.Output<string>;
+    public /*out*/ readonly stackGroupId!: pulumi.Output<string>;
     /**
      * StackGroupName
      */
-    declare public readonly stackGroupName: pulumi.Output<string>;
+    public readonly stackGroupName!: pulumi.Output<string>;
     /**
      * The status of the stack group.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The label of the resource stack group.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The template body.
      */
-    declare public readonly templateBody: pulumi.Output<string>;
+    public readonly templateBody!: pulumi.Output<string>;
     /**
      * The ID of the template.
      */
-    declare public readonly templateId: pulumi.Output<string | undefined>;
+    public readonly templateId!: pulumi.Output<string | undefined>;
     /**
      * The location of the file that contains the template body. The URL must point to the template (1 to 524,288 bytes) located in the HTTP Web server (HTTP or HTTPS) or Alibaba Cloud OSS bucket. The URL of the OSS bucket, such as oss:// ros/template/demo or oss:// ros/template/demo? RegionId = cn-hangzhou. If the OSS region is not specified, the RegionId of the interface is the same by default.
      *
      * > **NOTE:** You must and can specify only one of the parameters of TemplateBody, TemplateURL, or TemplateId.
      */
-    declare public readonly templateUrl: pulumi.Output<string | undefined>;
+    public readonly templateUrl!: pulumi.Output<string | undefined>;
     /**
      * The version of the template.
      */
-    declare public readonly templateVersion: pulumi.Output<string | undefined>;
+    public readonly templateVersion!: pulumi.Output<string | undefined>;
 
     /**
      * Create a StackGroup resource with the given unique name, arguments, and options.
@@ -149,41 +149,41 @@ export class StackGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as StackGroupState | undefined;
-            resourceInputs["administrationRoleName"] = state?.administrationRoleName;
-            resourceInputs["autoDeployment"] = state?.autoDeployment;
-            resourceInputs["capabilities"] = state?.capabilities;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["executionRoleName"] = state?.executionRoleName;
-            resourceInputs["parameters"] = state?.parameters;
-            resourceInputs["permissionModel"] = state?.permissionModel;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["stackGroupId"] = state?.stackGroupId;
-            resourceInputs["stackGroupName"] = state?.stackGroupName;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["templateBody"] = state?.templateBody;
-            resourceInputs["templateId"] = state?.templateId;
-            resourceInputs["templateUrl"] = state?.templateUrl;
-            resourceInputs["templateVersion"] = state?.templateVersion;
+            resourceInputs["administrationRoleName"] = state ? state.administrationRoleName : undefined;
+            resourceInputs["autoDeployment"] = state ? state.autoDeployment : undefined;
+            resourceInputs["capabilities"] = state ? state.capabilities : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["executionRoleName"] = state ? state.executionRoleName : undefined;
+            resourceInputs["parameters"] = state ? state.parameters : undefined;
+            resourceInputs["permissionModel"] = state ? state.permissionModel : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["stackGroupId"] = state ? state.stackGroupId : undefined;
+            resourceInputs["stackGroupName"] = state ? state.stackGroupName : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["templateBody"] = state ? state.templateBody : undefined;
+            resourceInputs["templateId"] = state ? state.templateId : undefined;
+            resourceInputs["templateUrl"] = state ? state.templateUrl : undefined;
+            resourceInputs["templateVersion"] = state ? state.templateVersion : undefined;
         } else {
             const args = argsOrState as StackGroupArgs | undefined;
-            if (args?.stackGroupName === undefined && !opts.urn) {
+            if ((!args || args.stackGroupName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'stackGroupName'");
             }
-            resourceInputs["administrationRoleName"] = args?.administrationRoleName;
-            resourceInputs["autoDeployment"] = args?.autoDeployment;
-            resourceInputs["capabilities"] = args?.capabilities;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["executionRoleName"] = args?.executionRoleName;
-            resourceInputs["parameters"] = args?.parameters;
-            resourceInputs["permissionModel"] = args?.permissionModel;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["stackGroupName"] = args?.stackGroupName;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["templateBody"] = args?.templateBody;
-            resourceInputs["templateId"] = args?.templateId;
-            resourceInputs["templateUrl"] = args?.templateUrl;
-            resourceInputs["templateVersion"] = args?.templateVersion;
+            resourceInputs["administrationRoleName"] = args ? args.administrationRoleName : undefined;
+            resourceInputs["autoDeployment"] = args ? args.autoDeployment : undefined;
+            resourceInputs["capabilities"] = args ? args.capabilities : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["executionRoleName"] = args ? args.executionRoleName : undefined;
+            resourceInputs["parameters"] = args ? args.parameters : undefined;
+            resourceInputs["permissionModel"] = args ? args.permissionModel : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["stackGroupName"] = args ? args.stackGroupName : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["templateBody"] = args ? args.templateBody : undefined;
+            resourceInputs["templateId"] = args ? args.templateId : undefined;
+            resourceInputs["templateUrl"] = args ? args.templateUrl : undefined;
+            resourceInputs["templateVersion"] = args ? args.templateVersion : undefined;
             resourceInputs["stackGroupId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

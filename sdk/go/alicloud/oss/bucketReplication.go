@@ -39,27 +39,33 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			bucketSrc, err := oss.NewBucket(ctx, "bucket_src", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-src-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-src-%v", result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			bucketDest, err := oss.NewBucket(ctx, "bucket_dest", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-dest-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-dest-%v", result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			role, err := ram.NewRole(ctx, "role", &ram.RoleArgs{
-//				RoleName: pulumi.Sprintf("example-role-%v", _default.Result),
+//				RoleName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-role-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				AssumeRolePolicyDocument: pulumi.String(`\t\t{
 //
 // \t\t  \"Statement\": [
@@ -84,7 +90,9 @@ import (
 //		return err
 //	}
 //	policy, err := ram.NewPolicy(ctx, "policy", &ram.PolicyArgs{
-//		PolicyName: pulumi.Sprintf("example-policy-%v", _default.Result),
+//		PolicyName: _default.Result.ApplyT(func(result int) (string, error) {
+//			return fmt.Sprintf("example-policy-%v", result), nil
+//		}).(pulumi.StringOutput),
 //		PolicyDocument: pulumi.String(`\t\t{
 //
 // \t\t  \"Statement\": [

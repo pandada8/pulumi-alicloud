@@ -70,35 +70,35 @@ export class IpamIpamResourceDiscovery extends pulumi.CustomResource {
     /**
      * The time when the resource discovery was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The description of resource discovery.
      */
-    declare public readonly ipamResourceDiscoveryDescription: pulumi.Output<string | undefined>;
+    public readonly ipamResourceDiscoveryDescription!: pulumi.Output<string | undefined>;
     /**
      * The name of the resource
      */
-    declare public readonly ipamResourceDiscoveryName: pulumi.Output<string | undefined>;
+    public readonly ipamResourceDiscoveryName!: pulumi.Output<string | undefined>;
     /**
      * The list of operating regions for resource discovery.
      */
-    declare public readonly operatingRegionLists: pulumi.Output<string[]>;
+    public readonly operatingRegionLists!: pulumi.Output<string[]>;
     /**
      * The region ID of the resource
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * The ID of the resource group
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * The status of the resource discovery instance. Value:
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * Label list information.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a IpamIpamResourceDiscovery resource with the given unique name, arguments, and options.
@@ -113,24 +113,24 @@ export class IpamIpamResourceDiscovery extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as IpamIpamResourceDiscoveryState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["ipamResourceDiscoveryDescription"] = state?.ipamResourceDiscoveryDescription;
-            resourceInputs["ipamResourceDiscoveryName"] = state?.ipamResourceDiscoveryName;
-            resourceInputs["operatingRegionLists"] = state?.operatingRegionLists;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["ipamResourceDiscoveryDescription"] = state ? state.ipamResourceDiscoveryDescription : undefined;
+            resourceInputs["ipamResourceDiscoveryName"] = state ? state.ipamResourceDiscoveryName : undefined;
+            resourceInputs["operatingRegionLists"] = state ? state.operatingRegionLists : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as IpamIpamResourceDiscoveryArgs | undefined;
-            if (args?.operatingRegionLists === undefined && !opts.urn) {
+            if ((!args || args.operatingRegionLists === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'operatingRegionLists'");
             }
-            resourceInputs["ipamResourceDiscoveryDescription"] = args?.ipamResourceDiscoveryDescription;
-            resourceInputs["ipamResourceDiscoveryName"] = args?.ipamResourceDiscoveryName;
-            resourceInputs["operatingRegionLists"] = args?.operatingRegionLists;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["ipamResourceDiscoveryDescription"] = args ? args.ipamResourceDiscoveryDescription : undefined;
+            resourceInputs["ipamResourceDiscoveryName"] = args ? args.ipamResourceDiscoveryName : undefined;
+            resourceInputs["operatingRegionLists"] = args ? args.operatingRegionLists : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

@@ -27,7 +27,7 @@ import * as utilities from "../utilities";
  * const _default = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -46,14 +46,14 @@ import * as utilities from "../utilities";
  * });
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {vpcId: defaultNetwork.id});
  * const defaultNamespace = new alicloud.sae.Namespace("default", {
- *     namespaceId: _default.then(_default => `${_default.regions?.[0]?.id}:example${defaultInteger.result}`),
+ *     namespaceId: pulumi.all([_default, defaultRandomInteger.result]).apply(([_default, result]) => `${_default.regions?.[0]?.id}:example${result}`),
  *     namespaceName: name,
  *     namespaceDescription: name,
  *     enableMicroRegistration: false,
  * });
  * const defaultApplication = new alicloud.sae.Application("default", {
  *     appDescription: name,
- *     appName: `${name}-${defaultInteger.result}`,
+ *     appName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     namespaceId: defaultNamespace.id,
  *     imageUrl: "registry-vpc.cn-hangzhou.aliyuncs.com/lxepoo/apache-php5",
  *     packageType: "Image",
@@ -123,19 +123,19 @@ export class LoadBalancerInternet extends pulumi.CustomResource {
     /**
      * The target application ID that needs to be bound to the SLB.
      */
-    declare public readonly appId: pulumi.Output<string>;
+    public readonly appId!: pulumi.Output<string>;
     /**
      * Use designated public network SLBs that have been purchased to support non-shared instances.
      */
-    declare public /*out*/ readonly internetIp: pulumi.Output<string>;
+    public /*out*/ readonly internetIp!: pulumi.Output<string>;
     /**
      * The internet SLB ID.
      */
-    declare public readonly internetSlbId: pulumi.Output<string | undefined>;
+    public readonly internetSlbId!: pulumi.Output<string | undefined>;
     /**
      * The bound private network SLB. See `internet` below.
      */
-    declare public readonly internets: pulumi.Output<outputs.sae.LoadBalancerInternetInternet[]>;
+    public readonly internets!: pulumi.Output<outputs.sae.LoadBalancerInternetInternet[]>;
 
     /**
      * Create a LoadBalancerInternet resource with the given unique name, arguments, and options.
@@ -150,21 +150,21 @@ export class LoadBalancerInternet extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as LoadBalancerInternetState | undefined;
-            resourceInputs["appId"] = state?.appId;
-            resourceInputs["internetIp"] = state?.internetIp;
-            resourceInputs["internetSlbId"] = state?.internetSlbId;
-            resourceInputs["internets"] = state?.internets;
+            resourceInputs["appId"] = state ? state.appId : undefined;
+            resourceInputs["internetIp"] = state ? state.internetIp : undefined;
+            resourceInputs["internetSlbId"] = state ? state.internetSlbId : undefined;
+            resourceInputs["internets"] = state ? state.internets : undefined;
         } else {
             const args = argsOrState as LoadBalancerInternetArgs | undefined;
-            if (args?.appId === undefined && !opts.urn) {
+            if ((!args || args.appId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'appId'");
             }
-            if (args?.internets === undefined && !opts.urn) {
+            if ((!args || args.internets === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'internets'");
             }
-            resourceInputs["appId"] = args?.appId;
-            resourceInputs["internetSlbId"] = args?.internetSlbId;
-            resourceInputs["internets"] = args?.internets;
+            resourceInputs["appId"] = args ? args.appId : undefined;
+            resourceInputs["internetSlbId"] = args ? args.internetSlbId : undefined;
+            resourceInputs["internets"] = args ? args.internets : undefined;
             resourceInputs["internetIp"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

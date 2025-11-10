@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.ResourceManager
     ///         AvailableResourceCreation = "VSwitch",
     ///     });
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.ResourceManager
     /// 
     ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
     ///     {
-    ///         VpcName = $"{name}-{defaultInteger.Result}",
+    ///         VpcName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         CidrBlock = "192.168.0.0/16",
     ///     });
     /// 
@@ -53,12 +53,12 @@ namespace Pulumi.AliCloud.ResourceManager
     ///         ZoneId = @default.Apply(@default =&gt; @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id)),
     ///         CidrBlock = "192.168.0.0/16",
     ///         VpcId = defaultNetwork.Id,
-    ///         VswitchName = $"{name}-{defaultInteger.Result}",
+    ///         VswitchName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     ///     var defaultResourceShare = new AliCloud.ResourceManager.ResourceShare("default", new()
     ///     {
-    ///         ResourceShareName = $"{name}-{defaultInteger.Result}",
+    ///         ResourceShareName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     ///     var defaultSharedResource = new AliCloud.ResourceManager.SharedResource("default", new()
@@ -142,6 +142,7 @@ namespace Pulumi.AliCloud.ResourceManager
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

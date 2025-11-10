@@ -68,50 +68,52 @@ export class RatePlanInstance extends pulumi.CustomResource {
         return obj['__pulumiType'] === RatePlanInstance.__pulumiType;
     }
 
-    /**
-     * Specifies whether to enable auto payment.
-     */
-    declare public readonly autoPay: pulumi.Output<boolean | undefined>;
+    public readonly autoPay!: pulumi.Output<boolean | undefined>;
     /**
      * Auto-renewal:
      */
-    declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
+    public readonly autoRenew!: pulumi.Output<boolean | undefined>;
     /**
      * The service locations for the websites that can be associated with the plan. Multiple values are separated by commas (,). Valid values:
      */
-    declare public readonly coverage: pulumi.Output<string | undefined>;
+    public readonly coverage!: pulumi.Output<string | undefined>;
     /**
      * The time when the plan was purchased.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
-     * The plan instance status.
-     * - `Renewing`: renewing
+     * The instance status.
      */
-    declare public /*out*/ readonly instanceStatus: pulumi.Output<string>;
+    public /*out*/ readonly instanceStatus!: pulumi.Output<string>;
     /**
-     * The payment type of the resource. Valid values:
+     * The billing method. Valid values:
      * - `Subscription`: subscription.
      */
-    declare public readonly paymentType: pulumi.Output<string>;
+    public readonly paymentType!: pulumi.Output<string>;
     /**
      * Subscription period (in months).
+     *
+     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
-    declare public readonly period: pulumi.Output<number | undefined>;
+    public readonly period!: pulumi.Output<number | undefined>;
     /**
-     * Package name.Value range:
+     * Package name.  
+     *
+     * Chinese website account:
      */
-    declare public readonly planName: pulumi.Output<string | undefined>;
+    public readonly planName!: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource.
+     * The plan status. , the plan is unavailable.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The DNS setup option for the website. Valid values:
      * - `NS`
      * - `CNAME`
+     *
+     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
-    declare public readonly type: pulumi.Output<string | undefined>;
+    public readonly type!: pulumi.Output<string | undefined>;
 
     /**
      * Create a RatePlanInstance resource with the given unique name, arguments, and options.
@@ -126,25 +128,25 @@ export class RatePlanInstance extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as RatePlanInstanceState | undefined;
-            resourceInputs["autoPay"] = state?.autoPay;
-            resourceInputs["autoRenew"] = state?.autoRenew;
-            resourceInputs["coverage"] = state?.coverage;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["instanceStatus"] = state?.instanceStatus;
-            resourceInputs["paymentType"] = state?.paymentType;
-            resourceInputs["period"] = state?.period;
-            resourceInputs["planName"] = state?.planName;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["type"] = state?.type;
+            resourceInputs["autoPay"] = state ? state.autoPay : undefined;
+            resourceInputs["autoRenew"] = state ? state.autoRenew : undefined;
+            resourceInputs["coverage"] = state ? state.coverage : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["instanceStatus"] = state ? state.instanceStatus : undefined;
+            resourceInputs["paymentType"] = state ? state.paymentType : undefined;
+            resourceInputs["period"] = state ? state.period : undefined;
+            resourceInputs["planName"] = state ? state.planName : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["type"] = state ? state.type : undefined;
         } else {
             const args = argsOrState as RatePlanInstanceArgs | undefined;
-            resourceInputs["autoPay"] = args?.autoPay;
-            resourceInputs["autoRenew"] = args?.autoRenew;
-            resourceInputs["coverage"] = args?.coverage;
-            resourceInputs["paymentType"] = args?.paymentType;
-            resourceInputs["period"] = args?.period;
-            resourceInputs["planName"] = args?.planName;
-            resourceInputs["type"] = args?.type;
+            resourceInputs["autoPay"] = args ? args.autoPay : undefined;
+            resourceInputs["autoRenew"] = args ? args.autoRenew : undefined;
+            resourceInputs["coverage"] = args ? args.coverage : undefined;
+            resourceInputs["paymentType"] = args ? args.paymentType : undefined;
+            resourceInputs["period"] = args ? args.period : undefined;
+            resourceInputs["planName"] = args ? args.planName : undefined;
+            resourceInputs["type"] = args ? args.type : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["instanceStatus"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
@@ -158,9 +160,6 @@ export class RatePlanInstance extends pulumi.CustomResource {
  * Input properties used for looking up and filtering RatePlanInstance resources.
  */
 export interface RatePlanInstanceState {
-    /**
-     * Specifies whether to enable auto payment.
-     */
     autoPay?: pulumi.Input<boolean>;
     /**
      * Auto-renewal:
@@ -175,31 +174,36 @@ export interface RatePlanInstanceState {
      */
     createTime?: pulumi.Input<string>;
     /**
-     * The plan instance status.
-     * - `Renewing`: renewing
+     * The instance status.
      */
     instanceStatus?: pulumi.Input<string>;
     /**
-     * The payment type of the resource. Valid values:
+     * The billing method. Valid values:
      * - `Subscription`: subscription.
      */
     paymentType?: pulumi.Input<string>;
     /**
      * Subscription period (in months).
+     *
+     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
     period?: pulumi.Input<number>;
     /**
-     * Package name.Value range:
+     * Package name.  
+     *
+     * Chinese website account:
      */
     planName?: pulumi.Input<string>;
     /**
-     * The status of the resource.
+     * The plan status. , the plan is unavailable.
      */
     status?: pulumi.Input<string>;
     /**
      * The DNS setup option for the website. Valid values:
      * - `NS`
      * - `CNAME`
+     *
+     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
     type?: pulumi.Input<string>;
 }
@@ -208,9 +212,6 @@ export interface RatePlanInstanceState {
  * The set of arguments for constructing a RatePlanInstance resource.
  */
 export interface RatePlanInstanceArgs {
-    /**
-     * Specifies whether to enable auto payment.
-     */
     autoPay?: pulumi.Input<boolean>;
     /**
      * Auto-renewal:
@@ -221,22 +222,28 @@ export interface RatePlanInstanceArgs {
      */
     coverage?: pulumi.Input<string>;
     /**
-     * The payment type of the resource. Valid values:
+     * The billing method. Valid values:
      * - `Subscription`: subscription.
      */
     paymentType?: pulumi.Input<string>;
     /**
      * Subscription period (in months).
+     *
+     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
     period?: pulumi.Input<number>;
     /**
-     * Package name.Value range:
+     * Package name.  
+     *
+     * Chinese website account:
      */
     planName?: pulumi.Input<string>;
     /**
      * The DNS setup option for the website. Valid values:
      * - `NS`
      * - `CNAME`
+     *
+     * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
     type?: pulumi.Input<string>;
 }

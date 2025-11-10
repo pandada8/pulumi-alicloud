@@ -21,12 +21,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const foo = new alicloud.nas.AccessGroup("foo", {
- *     accessGroupName: `terraform-example-${_default.result}`,
+ *     accessGroupName: pulumi.interpolate`terraform-example-${_default.result}`,
  *     accessGroupType: "Vpc",
  *     description: "terraform-example",
  *     fileSystemType: "extreme",
@@ -72,42 +72,42 @@ export class AccessGroup extends pulumi.CustomResource {
     /**
      * The name of the permission group.
      */
-    declare public readonly accessGroupName: pulumi.Output<string>;
+    public readonly accessGroupName!: pulumi.Output<string>;
     /**
      * Permission group types, including Vpc.
      */
-    declare public readonly accessGroupType: pulumi.Output<string>;
+    public readonly accessGroupType!: pulumi.Output<string>;
     /**
      * (Available since v1.218.0) Creation time.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Permission group description information.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * File system type. Value:
      * - standard (default): Universal NAS
      * - extreme: extreme NAS
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */
-    declare public readonly fileSystemType: pulumi.Output<string | undefined>;
+    public readonly fileSystemType!: pulumi.Output<string | undefined>;
     /**
      * Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
     /**
      * (Available since v1.256.0) The region ID.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
      *
      * @deprecated Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.
      */
-    declare public readonly type: pulumi.Output<string>;
+    public readonly type!: pulumi.Output<string>;
 
     /**
      * Create a AccessGroup resource with the given unique name, arguments, and options.
@@ -122,22 +122,22 @@ export class AccessGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AccessGroupState | undefined;
-            resourceInputs["accessGroupName"] = state?.accessGroupName;
-            resourceInputs["accessGroupType"] = state?.accessGroupType;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["fileSystemType"] = state?.fileSystemType;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["type"] = state?.type;
+            resourceInputs["accessGroupName"] = state ? state.accessGroupName : undefined;
+            resourceInputs["accessGroupType"] = state ? state.accessGroupType : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["fileSystemType"] = state ? state.fileSystemType : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["type"] = state ? state.type : undefined;
         } else {
             const args = argsOrState as AccessGroupArgs | undefined;
-            resourceInputs["accessGroupName"] = args?.accessGroupName;
-            resourceInputs["accessGroupType"] = args?.accessGroupType;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["fileSystemType"] = args?.fileSystemType;
-            resourceInputs["name"] = args?.name;
-            resourceInputs["type"] = args?.type;
+            resourceInputs["accessGroupName"] = args ? args.accessGroupName : undefined;
+            resourceInputs["accessGroupType"] = args ? args.accessGroupType : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["fileSystemType"] = args ? args.fileSystemType : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["type"] = args ? args.type : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
         }

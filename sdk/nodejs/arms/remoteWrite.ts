@@ -109,15 +109,15 @@ export class RemoteWrite extends pulumi.CustomResource {
     /**
      * The ID of the Prometheus instance.
      */
-    declare public readonly clusterId: pulumi.Output<string>;
+    public readonly clusterId!: pulumi.Output<string>;
     /**
      * The name of the Remote Write configuration item.
      */
-    declare public /*out*/ readonly remoteWriteName: pulumi.Output<string>;
+    public /*out*/ readonly remoteWriteName!: pulumi.Output<string>;
     /**
      * The details of the Remote Write configuration item. Specify the value in the YAML format.
      */
-    declare public readonly remoteWriteYaml: pulumi.Output<string>;
+    public readonly remoteWriteYaml!: pulumi.Output<string>;
 
     /**
      * Create a RemoteWrite resource with the given unique name, arguments, and options.
@@ -132,19 +132,19 @@ export class RemoteWrite extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as RemoteWriteState | undefined;
-            resourceInputs["clusterId"] = state?.clusterId;
-            resourceInputs["remoteWriteName"] = state?.remoteWriteName;
-            resourceInputs["remoteWriteYaml"] = state?.remoteWriteYaml;
+            resourceInputs["clusterId"] = state ? state.clusterId : undefined;
+            resourceInputs["remoteWriteName"] = state ? state.remoteWriteName : undefined;
+            resourceInputs["remoteWriteYaml"] = state ? state.remoteWriteYaml : undefined;
         } else {
             const args = argsOrState as RemoteWriteArgs | undefined;
-            if (args?.clusterId === undefined && !opts.urn) {
+            if ((!args || args.clusterId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'clusterId'");
             }
-            if (args?.remoteWriteYaml === undefined && !opts.urn) {
+            if ((!args || args.remoteWriteYaml === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'remoteWriteYaml'");
             }
-            resourceInputs["clusterId"] = args?.clusterId;
-            resourceInputs["remoteWriteYaml"] = args?.remoteWriteYaml;
+            resourceInputs["clusterId"] = args ? args.clusterId : undefined;
+            resourceInputs["remoteWriteYaml"] = args ? args.remoteWriteYaml : undefined;
             resourceInputs["remoteWriteName"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

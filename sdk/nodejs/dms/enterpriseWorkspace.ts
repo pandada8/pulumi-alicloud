@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform_example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -30,11 +30,11 @@ import * as utilities from "../utilities";
  *     isDefault: false,
  *     description: "example vpc",
  *     cidrBlock: "192.168.0.0/16",
- *     vpcName: `${name}-${_default.result}`,
+ *     vpcName: pulumi.interpolate`${name}-${_default.result}`,
  * });
  * const defaultEnterpriseWorkspace = new alicloud.dms.EnterpriseWorkspace("default", {
  *     description: name,
- *     workspaceName: `${name}-${_default.result}`,
+ *     workspaceName: pulumi.interpolate`${name}-${_default.result}`,
  *     vpcId: vpcCreate.id,
  * });
  * ```
@@ -78,19 +78,19 @@ export class EnterpriseWorkspace extends pulumi.CustomResource {
     /**
      * The description of the Workspace.
      */
-    declare public readonly description: pulumi.Output<string>;
+    public readonly description!: pulumi.Output<string>;
     /**
      * The region ID of the resource.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * The ID of the VPC.
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
     /**
      * The name of the Workspace.
      */
-    declare public readonly workspaceName: pulumi.Output<string>;
+    public readonly workspaceName!: pulumi.Output<string>;
 
     /**
      * Create a EnterpriseWorkspace resource with the given unique name, arguments, and options.
@@ -105,24 +105,24 @@ export class EnterpriseWorkspace extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as EnterpriseWorkspaceState | undefined;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["workspaceName"] = state?.workspaceName;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["workspaceName"] = state ? state.workspaceName : undefined;
         } else {
             const args = argsOrState as EnterpriseWorkspaceArgs | undefined;
-            if (args?.description === undefined && !opts.urn) {
+            if ((!args || args.description === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'description'");
             }
-            if (args?.vpcId === undefined && !opts.urn) {
+            if ((!args || args.vpcId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vpcId'");
             }
-            if (args?.workspaceName === undefined && !opts.urn) {
+            if ((!args || args.workspaceName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'workspaceName'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["vpcId"] = args?.vpcId;
-            resourceInputs["workspaceName"] = args?.workspaceName;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
+            resourceInputs["workspaceName"] = args ? args.workspaceName : undefined;
             resourceInputs["regionId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

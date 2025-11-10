@@ -82,11 +82,11 @@ export class ProductPortfolioAssociation extends pulumi.CustomResource {
     /**
      * Product Portfolio ID
      */
-    declare public readonly portfolioId: pulumi.Output<string>;
+    public readonly portfolioId!: pulumi.Output<string>;
     /**
      * Product ID
      */
-    declare public readonly productId: pulumi.Output<string>;
+    public readonly productId!: pulumi.Output<string>;
 
     /**
      * Create a ProductPortfolioAssociation resource with the given unique name, arguments, and options.
@@ -101,18 +101,18 @@ export class ProductPortfolioAssociation extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ProductPortfolioAssociationState | undefined;
-            resourceInputs["portfolioId"] = state?.portfolioId;
-            resourceInputs["productId"] = state?.productId;
+            resourceInputs["portfolioId"] = state ? state.portfolioId : undefined;
+            resourceInputs["productId"] = state ? state.productId : undefined;
         } else {
             const args = argsOrState as ProductPortfolioAssociationArgs | undefined;
-            if (args?.portfolioId === undefined && !opts.urn) {
+            if ((!args || args.portfolioId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'portfolioId'");
             }
-            if (args?.productId === undefined && !opts.urn) {
+            if ((!args || args.productId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'productId'");
             }
-            resourceInputs["portfolioId"] = args?.portfolioId;
-            resourceInputs["productId"] = args?.productId;
+            resourceInputs["portfolioId"] = args ? args.portfolioId : undefined;
+            resourceInputs["productId"] = args ? args.productId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ProductPortfolioAssociation.__pulumiType, name, resourceInputs, opts);

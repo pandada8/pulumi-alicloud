@@ -32,10 +32,10 @@ export class RoutineRelatedRecord extends pulumi.CustomResource {
         return obj['__pulumiType'] === RoutineRelatedRecord.__pulumiType;
     }
 
-    declare public readonly name: pulumi.Output<string>;
-    declare public /*out*/ readonly recordId: pulumi.Output<number>;
-    declare public readonly recordName: pulumi.Output<string>;
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly name!: pulumi.Output<string>;
+    public /*out*/ readonly recordId!: pulumi.Output<number>;
+    public readonly recordName!: pulumi.Output<string>;
+    public readonly siteId!: pulumi.Output<number>;
 
     /**
      * Create a RoutineRelatedRecord resource with the given unique name, arguments, and options.
@@ -50,21 +50,21 @@ export class RoutineRelatedRecord extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as RoutineRelatedRecordState | undefined;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["recordId"] = state?.recordId;
-            resourceInputs["recordName"] = state?.recordName;
-            resourceInputs["siteId"] = state?.siteId;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["recordId"] = state ? state.recordId : undefined;
+            resourceInputs["recordName"] = state ? state.recordName : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
         } else {
             const args = argsOrState as RoutineRelatedRecordArgs | undefined;
-            if (args?.recordName === undefined && !opts.urn) {
+            if ((!args || args.recordName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'recordName'");
             }
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            resourceInputs["name"] = args?.name;
-            resourceInputs["recordName"] = args?.recordName;
-            resourceInputs["siteId"] = args?.siteId;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["recordName"] = args ? args.recordName : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
             resourceInputs["recordId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

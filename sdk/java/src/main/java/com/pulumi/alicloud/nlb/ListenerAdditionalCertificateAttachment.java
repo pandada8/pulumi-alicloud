@@ -45,8 +45,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.nlb.ServerGroup;
  * import com.pulumi.alicloud.nlb.ServerGroupArgs;
  * import com.pulumi.alicloud.nlb.inputs.ServerGroupHealthCheckArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.cas.ServiceCertificate;
  * import com.pulumi.alicloud.cas.ServiceCertificateArgs;
  * import com.pulumi.std.StdFunctions;
@@ -117,7 +117,7 @@ import javax.annotation.Nullable;
  *             .serverGroupName(name)
  *             .build());
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
@@ -150,9 +150,9 @@ import javax.annotation.Nullable;
  *                 .separator("-")
  *                 .input(                
  *                     name,
- *                     defaultInteger.result(),
- *                     0)
- *                 .build()).result())
+ *                     defaultRandomInteger.result(),
+ *                     "0")
+ *                 .build()).applyValue(_invoke -> _invoke.result()))
  *             .key("""
  * -----BEGIN RSA PRIVATE KEY-----
  * MIIEogIBAAKCAQEArhS59fJ20ll5bqVf1VqFUiSJ9uVgJWQVwWh16sXYW0PkB4xk
@@ -220,9 +220,9 @@ import javax.annotation.Nullable;
  *                 .separator("-")
  *                 .input(                
  *                     name,
- *                     defaultInteger.result(),
- *                     1)
- *                 .build()).result())
+ *                     defaultRandomInteger.result(),
+ *                     "1")
+ *                 .build()).applyValue(_invoke -> _invoke.result()))
  *             .key("""
  * -----BEGIN RSA PRIVATE KEY-----
  * MIICXAIBAAKBgQDO0kt3vfjY9BygLEbiAzUrEt1Cum/utmEG9rroSq6dRzKzsetV
@@ -359,6 +359,7 @@ public class ListenerAdditionalCertificateAttachment extends com.pulumi.resource
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

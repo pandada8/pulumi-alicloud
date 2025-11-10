@@ -84,15 +84,15 @@ export class RouteTableAttachment extends pulumi.CustomResource {
     /**
      * The ID of the route table to be bound to the switch.
      */
-    declare public readonly routeTableId: pulumi.Output<string>;
+    public readonly routeTableId!: pulumi.Output<string>;
     /**
      * The status of the resource.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The ID of the switch to bind the route table.
      */
-    declare public readonly vswitchId: pulumi.Output<string>;
+    public readonly vswitchId!: pulumi.Output<string>;
 
     /**
      * Create a RouteTableAttachment resource with the given unique name, arguments, and options.
@@ -107,19 +107,19 @@ export class RouteTableAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as RouteTableAttachmentState | undefined;
-            resourceInputs["routeTableId"] = state?.routeTableId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["vswitchId"] = state?.vswitchId;
+            resourceInputs["routeTableId"] = state ? state.routeTableId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["vswitchId"] = state ? state.vswitchId : undefined;
         } else {
             const args = argsOrState as RouteTableAttachmentArgs | undefined;
-            if (args?.routeTableId === undefined && !opts.urn) {
+            if ((!args || args.routeTableId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'routeTableId'");
             }
-            if (args?.vswitchId === undefined && !opts.urn) {
+            if ((!args || args.vswitchId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vswitchId'");
             }
-            resourceInputs["routeTableId"] = args?.routeTableId;
-            resourceInputs["vswitchId"] = args?.vswitchId;
+            resourceInputs["routeTableId"] = args ? args.routeTableId : undefined;
+            resourceInputs["vswitchId"] = args ? args.vswitchId : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

@@ -35,7 +35,7 @@ namespace Pulumi.AliCloud.Dcdn
     /// {
     ///     var config = new Config();
     ///     var domainName = config.Get("domainName") ?? "tf-example.com";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -43,7 +43,7 @@ namespace Pulumi.AliCloud.Dcdn
     /// 
     ///     var example = new AliCloud.Dcdn.Domain("example", new()
     ///     {
-    ///         DomainName = $"{domainName}-{@default.Result}",
+    ///         DomainName = @default.Result.Apply(result =&gt; $"{domainName}-{result}"),
     ///         Scope = "overseas",
     ///         Sources = new[]
     ///         {
@@ -215,6 +215,7 @@ namespace Pulumi.AliCloud.Dcdn
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "sslPri",

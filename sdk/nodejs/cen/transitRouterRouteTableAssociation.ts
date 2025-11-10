@@ -113,19 +113,19 @@ export class TransitRouterRouteTableAssociation extends pulumi.CustomResource {
     /**
      * Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
      */
-    declare public readonly dryRun: pulumi.Output<boolean | undefined>;
+    public readonly dryRun!: pulumi.Output<boolean | undefined>;
     /**
      * The status of the resource
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * TransitRouterAttachmentId
      */
-    declare public readonly transitRouterAttachmentId: pulumi.Output<string>;
+    public readonly transitRouterAttachmentId!: pulumi.Output<string>;
     /**
      * TransitRouterRouteTableId
      */
-    declare public readonly transitRouterRouteTableId: pulumi.Output<string>;
+    public readonly transitRouterRouteTableId!: pulumi.Output<string>;
 
     /**
      * Create a TransitRouterRouteTableAssociation resource with the given unique name, arguments, and options.
@@ -140,21 +140,21 @@ export class TransitRouterRouteTableAssociation extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as TransitRouterRouteTableAssociationState | undefined;
-            resourceInputs["dryRun"] = state?.dryRun;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["transitRouterAttachmentId"] = state?.transitRouterAttachmentId;
-            resourceInputs["transitRouterRouteTableId"] = state?.transitRouterRouteTableId;
+            resourceInputs["dryRun"] = state ? state.dryRun : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["transitRouterAttachmentId"] = state ? state.transitRouterAttachmentId : undefined;
+            resourceInputs["transitRouterRouteTableId"] = state ? state.transitRouterRouteTableId : undefined;
         } else {
             const args = argsOrState as TransitRouterRouteTableAssociationArgs | undefined;
-            if (args?.transitRouterAttachmentId === undefined && !opts.urn) {
+            if ((!args || args.transitRouterAttachmentId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'transitRouterAttachmentId'");
             }
-            if (args?.transitRouterRouteTableId === undefined && !opts.urn) {
+            if ((!args || args.transitRouterRouteTableId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'transitRouterRouteTableId'");
             }
-            resourceInputs["dryRun"] = args?.dryRun;
-            resourceInputs["transitRouterAttachmentId"] = args?.transitRouterAttachmentId;
-            resourceInputs["transitRouterRouteTableId"] = args?.transitRouterRouteTableId;
+            resourceInputs["dryRun"] = args ? args.dryRun : undefined;
+            resourceInputs["transitRouterAttachmentId"] = args ? args.transitRouterAttachmentId : undefined;
+            resourceInputs["transitRouterRouteTableId"] = args ? args.transitRouterRouteTableId : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

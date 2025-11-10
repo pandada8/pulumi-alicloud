@@ -42,9 +42,9 @@ import (
 // if param := cfg.Get("name"); param != ""{
 // name = param
 // }
-// defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-// Min: 10000000,
-// Max: 99999999,
+// defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+// Min: pulumi.Int(10000000),
+// Max: pulumi.Int(99999999),
 // })
 // if err != nil {
 // return err
@@ -54,7 +54,9 @@ import (
 // Period: pulumi.Int(1),
 // RenewalStatus: pulumi.String("ManualRenewal"),
 // InstanceType: pulumi.String("Advanced"),
-// InstanceName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// InstanceName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // })
 // if err != nil {
 // return err

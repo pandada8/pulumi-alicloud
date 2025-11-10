@@ -474,11 +474,11 @@ class AdConnectorDirectory(pulumi.CustomResource):
             cidr_block="172.16.0.0/24",
             zone_id=default.ids[0],
             vswitch_name=name)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_ad_connector_directory = alicloud.eds.AdConnectorDirectory("default",
-            directory_name=f"{name}-{default_integer['result']}",
+            directory_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             desktop_access_type="INTERNET",
             dns_addresses=["127.0.0.2"],
             domain_name="corp.example.com",
@@ -550,11 +550,11 @@ class AdConnectorDirectory(pulumi.CustomResource):
             cidr_block="172.16.0.0/24",
             zone_id=default.ids[0],
             vswitch_name=name)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_ad_connector_directory = alicloud.eds.AdConnectorDirectory("default",
-            directory_name=f"{name}-{default_integer['result']}",
+            directory_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             desktop_access_type="INTERNET",
             dns_addresses=["127.0.0.2"],
             domain_name="corp.example.com",

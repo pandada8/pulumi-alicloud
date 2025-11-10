@@ -22,11 +22,11 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const myName = `${name}-${defaultInteger.result}`;
+ * const myName = pulumi.interpolate`${name}-${defaultRandomInteger.result}`;
  * const _default = alicloud.getZones({
  *     availableDiskCategory: "cloud_efficiency",
  *     availableResourceCreation: "VSwitch",
@@ -34,13 +34,14 @@ import * as utilities from "../utilities";
  * const defaultGetInstanceTypes = _default.then(_default => alicloud.ecs.getInstanceTypes({
  *     availabilityZone: _default.zones?.[0]?.id,
  *     cpuCoreCount: 2,
- *     memorySize: 4,
+ *     memorySize: 8,
+ *     instanceTypeFamily: "ecs.g9i",
  * }));
- * const defaultGetImages = alicloud.ecs.getImages({
- *     nameRegex: "^ubuntu_18.*64",
+ * const defaultGetImages = defaultGetInstanceTypes.then(defaultGetInstanceTypes => alicloud.ecs.getImages({
+ *     instanceType: defaultGetInstanceTypes.instanceTypes?.[0]?.id,
  *     mostRecent: true,
  *     owners: "system",
- * });
+ * }));
  * const defaultGetNetworks = alicloud.vpc.getNetworks({
  *     nameRegex: "^default-NODELETING$",
  *     cidrBlock: "10.4.0.0/16",
@@ -76,6 +77,7 @@ import * as utilities from "../utilities";
  *     imageId: defaultGetImages.then(defaultGetImages => defaultGetImages.images?.[0]?.id),
  *     instanceType: defaultGetInstanceTypes.then(defaultGetInstanceTypes => defaultGetInstanceTypes.instanceTypes?.[0]?.id),
  *     securityGroupId: defaultSecurityGroup.id,
+ *     systemDiskCategory: "cloud_essd",
  *     forceDelete: true,
  *     active: true,
  *     enable: true,
@@ -89,7 +91,7 @@ import * as utilities from "../utilities";
  *         internetChargeType: "PayByTraffic",
  *         internetMaxBandwidthOut: 10,
  *         instanceChargeType: "PostPaid",
- *         systemDiskCategory: "cloud_efficiency",
+ *         systemDiskCategory: "cloud_essd",
  *         vswitchId: defaultGetSwitches.then(defaultGetSwitches => defaultGetSwitches.ids?.[0]),
  *         instanceName: name,
  *     }));
@@ -143,19 +145,19 @@ export class Attachment extends pulumi.CustomResource {
     /**
      * Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
      */
-    declare public readonly entrusted: pulumi.Output<boolean | undefined>;
+    public readonly entrusted!: pulumi.Output<boolean | undefined>;
     /**
      * Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
      */
-    declare public readonly force: pulumi.Output<boolean | undefined>;
+    public readonly force!: pulumi.Output<boolean | undefined>;
     /**
      * ID of the ECS instance to be attached to the scaling group. You can input up to 20 IDs.
      */
-    declare public readonly instanceIds: pulumi.Output<string[]>;
+    public readonly instanceIds!: pulumi.Output<string[]>;
     /**
      * Specifies whether to trigger a lifecycle hook for the scaling group to which instances are being added.
      */
-    declare public readonly lifecycleHook: pulumi.Output<boolean | undefined>;
+    public readonly lifecycleHook!: pulumi.Output<boolean | undefined>;
     /**
      * The weight of ECS instance N or elastic container instance N as a backend server of the associated Server Load Balancer (SLB) instance. Valid values of N: 1 to 20. Valid values of this parameter: 1 to 100.
      *
@@ -169,11 +171,11 @@ export class Attachment extends pulumi.CustomResource {
      * - The attached ECS instances has not been attached to other scaling groups.
      * - The attached ECS instances supports Subscription and Pay-As-You-Go payment methods.
      */
-    declare public readonly loadBalancerWeights: pulumi.Output<number[]>;
+    public readonly loadBalancerWeights!: pulumi.Output<number[]>;
     /**
      * ID of the scaling group of a scaling configuration.
      */
-    declare public readonly scalingGroupId: pulumi.Output<string>;
+    public readonly scalingGroupId!: pulumi.Output<string>;
 
     /**
      * Create a Attachment resource with the given unique name, arguments, and options.
@@ -188,26 +190,26 @@ export class Attachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AttachmentState | undefined;
-            resourceInputs["entrusted"] = state?.entrusted;
-            resourceInputs["force"] = state?.force;
-            resourceInputs["instanceIds"] = state?.instanceIds;
-            resourceInputs["lifecycleHook"] = state?.lifecycleHook;
-            resourceInputs["loadBalancerWeights"] = state?.loadBalancerWeights;
-            resourceInputs["scalingGroupId"] = state?.scalingGroupId;
+            resourceInputs["entrusted"] = state ? state.entrusted : undefined;
+            resourceInputs["force"] = state ? state.force : undefined;
+            resourceInputs["instanceIds"] = state ? state.instanceIds : undefined;
+            resourceInputs["lifecycleHook"] = state ? state.lifecycleHook : undefined;
+            resourceInputs["loadBalancerWeights"] = state ? state.loadBalancerWeights : undefined;
+            resourceInputs["scalingGroupId"] = state ? state.scalingGroupId : undefined;
         } else {
             const args = argsOrState as AttachmentArgs | undefined;
-            if (args?.instanceIds === undefined && !opts.urn) {
+            if ((!args || args.instanceIds === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceIds'");
             }
-            if (args?.scalingGroupId === undefined && !opts.urn) {
+            if ((!args || args.scalingGroupId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'scalingGroupId'");
             }
-            resourceInputs["entrusted"] = args?.entrusted;
-            resourceInputs["force"] = args?.force;
-            resourceInputs["instanceIds"] = args?.instanceIds;
-            resourceInputs["lifecycleHook"] = args?.lifecycleHook;
-            resourceInputs["loadBalancerWeights"] = args?.loadBalancerWeights;
-            resourceInputs["scalingGroupId"] = args?.scalingGroupId;
+            resourceInputs["entrusted"] = args ? args.entrusted : undefined;
+            resourceInputs["force"] = args ? args.force : undefined;
+            resourceInputs["instanceIds"] = args ? args.instanceIds : undefined;
+            resourceInputs["lifecycleHook"] = args ? args.lifecycleHook : undefined;
+            resourceInputs["loadBalancerWeights"] = args ? args.loadBalancerWeights : undefined;
+            resourceInputs["scalingGroupId"] = args ? args.scalingGroupId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Attachment.__pulumiType, name, resourceInputs, opts);

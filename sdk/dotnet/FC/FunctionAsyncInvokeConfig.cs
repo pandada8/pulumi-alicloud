@@ -37,7 +37,7 @@ namespace Pulumi.AliCloud.FC
     ///         Current = true,
     ///     });
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.FC
     /// 
     ///     var defaultRole = new AliCloud.Ram.Role("default", new()
     ///     {
-    ///         Name = $"examplerole{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"examplerole{result}"),
     ///         Document = @"\t{
     /// \t\t\""Statement\"": [
     /// \t\t  {
@@ -67,7 +67,7 @@ namespace Pulumi.AliCloud.FC
     /// 
     ///     var defaultPolicy = new AliCloud.Ram.Policy("default", new()
     ///     {
-    ///         PolicyName = $"examplepolicy{defaultInteger.Result}",
+    ///         PolicyName = defaultRandomInteger.Result.Apply(result =&gt; $"examplepolicy{result}"),
     ///         PolicyDocument = @"\t{
     /// \t\t\""Version\"": \""1\"",
     /// \t\t\""Statement\"": [
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.FC
     /// 
     ///     var defaultService = new AliCloud.FC.Service("default", new()
     ///     {
-    ///         Name = $"example-value-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"example-value-{result}"),
     ///         Description = "example-value",
     ///         Role = defaultRole.Arn,
     ///         InternetAccess = false,
@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.FC
     /// 
     ///     var defaultBucket = new AliCloud.Oss.Bucket("default", new()
     ///     {
-    ///         BucketName = $"terraform-example-{defaultInteger.Result}",
+    ///         BucketName = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///     });
     /// 
     ///     // If you upload the function by OSS Bucket, you need to specify path can't upload by content.
@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.FC
     ///     var defaultFunction = new AliCloud.FC.Function("default", new()
     ///     {
     ///         Service = defaultService.Name,
-    ///         Name = $"terraform-example-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         Description = "example",
     ///         OssBucket = defaultBucket.Id,
     ///         OssKey = defaultBucketObject.Key,
@@ -127,12 +127,12 @@ namespace Pulumi.AliCloud.FC
     /// 
     ///     var defaultQueue = new AliCloud.Mns.Queue("default", new()
     ///     {
-    ///         Name = $"terraform-example-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///     });
     /// 
     ///     var defaultTopic = new AliCloud.Mns.Topic("default", new()
     ///     {
-    ///         Name = $"terraform-example-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///     });
     /// 
     ///     var defaultFunctionAsyncInvokeConfig = new AliCloud.FC.FunctionAsyncInvokeConfig("default", new()
@@ -259,6 +259,7 @@ namespace Pulumi.AliCloud.FC
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

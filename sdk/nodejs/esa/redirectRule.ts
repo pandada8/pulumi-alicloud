@@ -31,12 +31,12 @@ import * as utilities from "../utilities";
  *     autoPay: true,
  *     planName: "high",
  * });
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const resourceSiteRedirectRuleExample = new alicloud.esa.Site("resource_Site_RedirectRule_example", {
- *     siteName: `gositecdn-${_default.result}.cn`,
+ *     siteName: pulumi.interpolate`gositecdn-${_default.result}.cn`,
  *     instanceId: resourceRedirectRuleExample.id,
  *     coverage: "overseas",
  *     accessType: "NS",
@@ -93,36 +93,40 @@ export class RedirectRule extends pulumi.CustomResource {
     /**
      * Config Id
      */
-    declare public /*out*/ readonly configId: pulumi.Output<number>;
+    public /*out*/ readonly configId!: pulumi.Output<number>;
     /**
      * Indicates whether the feature of retaining the query string is enabled. Valid values:
      *
      * - on
      * - off
      */
-    declare public readonly reserveQueryString: pulumi.Output<string>;
+    public readonly reserveQueryString!: pulumi.Output<string>;
     /**
      * Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
      * ● Match all incoming requests: value set to true
      * ● Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
      */
-    declare public readonly rule: pulumi.Output<string | undefined>;
+    public readonly rule!: pulumi.Output<string | undefined>;
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
      */
-    declare public readonly ruleEnable: pulumi.Output<string | undefined>;
+    public readonly ruleEnable!: pulumi.Output<string | undefined>;
     /**
      * Rule name. When adding global configuration, this parameter does not need to be set.
      */
-    declare public readonly ruleName: pulumi.Output<string | undefined>;
+    public readonly ruleName!: pulumi.Output<string | undefined>;
+    /**
+     * Order of rule execution. The smaller the value, the higher the priority for execution.
+     */
+    public readonly sequence!: pulumi.Output<number>;
     /**
      * The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
     /**
      * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
      */
-    declare public readonly siteVersion: pulumi.Output<number | undefined>;
+    public readonly siteVersion!: pulumi.Output<number | undefined>;
     /**
      * The response code that you want to use to indicate URL redirection. Valid values:
      *
@@ -132,17 +136,17 @@ export class RedirectRule extends pulumi.CustomResource {
      * - 307
      * - 308
      */
-    declare public readonly statusCode: pulumi.Output<string>;
+    public readonly statusCode!: pulumi.Output<string>;
     /**
      * The destination URL to which requests are redirected.
      */
-    declare public readonly targetUrl: pulumi.Output<string>;
+    public readonly targetUrl!: pulumi.Output<string>;
     /**
-     * The redirect type. Valid value:
-     *
-     * - static
+     * The redirection type. Value range:
+     * - static: static mode.
+     * - dynamic: dynamic mode.
      */
-    declare public readonly type: pulumi.Output<string>;
+    public readonly type!: pulumi.Output<string>;
 
     /**
      * Create a RedirectRule resource with the given unique name, arguments, and options.
@@ -157,42 +161,44 @@ export class RedirectRule extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as RedirectRuleState | undefined;
-            resourceInputs["configId"] = state?.configId;
-            resourceInputs["reserveQueryString"] = state?.reserveQueryString;
-            resourceInputs["rule"] = state?.rule;
-            resourceInputs["ruleEnable"] = state?.ruleEnable;
-            resourceInputs["ruleName"] = state?.ruleName;
-            resourceInputs["siteId"] = state?.siteId;
-            resourceInputs["siteVersion"] = state?.siteVersion;
-            resourceInputs["statusCode"] = state?.statusCode;
-            resourceInputs["targetUrl"] = state?.targetUrl;
-            resourceInputs["type"] = state?.type;
+            resourceInputs["configId"] = state ? state.configId : undefined;
+            resourceInputs["reserveQueryString"] = state ? state.reserveQueryString : undefined;
+            resourceInputs["rule"] = state ? state.rule : undefined;
+            resourceInputs["ruleEnable"] = state ? state.ruleEnable : undefined;
+            resourceInputs["ruleName"] = state ? state.ruleName : undefined;
+            resourceInputs["sequence"] = state ? state.sequence : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
+            resourceInputs["siteVersion"] = state ? state.siteVersion : undefined;
+            resourceInputs["statusCode"] = state ? state.statusCode : undefined;
+            resourceInputs["targetUrl"] = state ? state.targetUrl : undefined;
+            resourceInputs["type"] = state ? state.type : undefined;
         } else {
             const args = argsOrState as RedirectRuleArgs | undefined;
-            if (args?.reserveQueryString === undefined && !opts.urn) {
+            if ((!args || args.reserveQueryString === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'reserveQueryString'");
             }
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            if (args?.statusCode === undefined && !opts.urn) {
+            if ((!args || args.statusCode === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'statusCode'");
             }
-            if (args?.targetUrl === undefined && !opts.urn) {
+            if ((!args || args.targetUrl === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetUrl'");
             }
-            if (args?.type === undefined && !opts.urn) {
+            if ((!args || args.type === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'type'");
             }
-            resourceInputs["reserveQueryString"] = args?.reserveQueryString;
-            resourceInputs["rule"] = args?.rule;
-            resourceInputs["ruleEnable"] = args?.ruleEnable;
-            resourceInputs["ruleName"] = args?.ruleName;
-            resourceInputs["siteId"] = args?.siteId;
-            resourceInputs["siteVersion"] = args?.siteVersion;
-            resourceInputs["statusCode"] = args?.statusCode;
-            resourceInputs["targetUrl"] = args?.targetUrl;
-            resourceInputs["type"] = args?.type;
+            resourceInputs["reserveQueryString"] = args ? args.reserveQueryString : undefined;
+            resourceInputs["rule"] = args ? args.rule : undefined;
+            resourceInputs["ruleEnable"] = args ? args.ruleEnable : undefined;
+            resourceInputs["ruleName"] = args ? args.ruleName : undefined;
+            resourceInputs["sequence"] = args ? args.sequence : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
+            resourceInputs["siteVersion"] = args ? args.siteVersion : undefined;
+            resourceInputs["statusCode"] = args ? args.statusCode : undefined;
+            resourceInputs["targetUrl"] = args ? args.targetUrl : undefined;
+            resourceInputs["type"] = args ? args.type : undefined;
             resourceInputs["configId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -230,6 +236,10 @@ export interface RedirectRuleState {
      */
     ruleName?: pulumi.Input<string>;
     /**
+     * Order of rule execution. The smaller the value, the higher the priority for execution.
+     */
+    sequence?: pulumi.Input<number>;
+    /**
      * The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
      */
     siteId?: pulumi.Input<number>;
@@ -252,9 +262,9 @@ export interface RedirectRuleState {
      */
     targetUrl?: pulumi.Input<string>;
     /**
-     * The redirect type. Valid value:
-     *
-     * - static
+     * The redirection type. Value range:
+     * - static: static mode.
+     * - dynamic: dynamic mode.
      */
     type?: pulumi.Input<string>;
 }
@@ -285,6 +295,10 @@ export interface RedirectRuleArgs {
      */
     ruleName?: pulumi.Input<string>;
     /**
+     * Order of rule execution. The smaller the value, the higher the priority for execution.
+     */
+    sequence?: pulumi.Input<number>;
+    /**
      * The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
      */
     siteId: pulumi.Input<number>;
@@ -307,9 +321,9 @@ export interface RedirectRuleArgs {
      */
     targetUrl: pulumi.Input<string>;
     /**
-     * The redirect type. Valid value:
-     *
-     * - static
+     * The redirection type. Value range:
+     * - static: static mode.
+     * - dynamic: dynamic mode.
      */
     type: pulumi.Input<string>;
 }

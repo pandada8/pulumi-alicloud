@@ -77,27 +77,27 @@ export class Subscription extends pulumi.CustomResource {
     /**
      * Comment of the datahub subscription. It cannot be longer than 255 characters.
      */
-    declare public readonly comment: pulumi.Output<string | undefined>;
+    public readonly comment!: pulumi.Output<string | undefined>;
     /**
      * Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
      */
-    declare public /*out*/ readonly lastModifyTime: pulumi.Output<string>;
+    public /*out*/ readonly lastModifyTime!: pulumi.Output<string>;
     /**
      * The name of the datahub project that the subscription belongs to. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
      */
-    declare public readonly projectName: pulumi.Output<string>;
+    public readonly projectName!: pulumi.Output<string>;
     /**
      * The identidy of the subscription, generate from server side.
      */
-    declare public /*out*/ readonly subId: pulumi.Output<string>;
+    public /*out*/ readonly subId!: pulumi.Output<string>;
     /**
      * The name of the datahub topic that the subscription belongs to. Its length is limited to 1-128 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
      */
-    declare public readonly topicName: pulumi.Output<string>;
+    public readonly topicName!: pulumi.Output<string>;
 
     /**
      * Create a Subscription resource with the given unique name, arguments, and options.
@@ -112,23 +112,23 @@ export class Subscription extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SubscriptionState | undefined;
-            resourceInputs["comment"] = state?.comment;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["lastModifyTime"] = state?.lastModifyTime;
-            resourceInputs["projectName"] = state?.projectName;
-            resourceInputs["subId"] = state?.subId;
-            resourceInputs["topicName"] = state?.topicName;
+            resourceInputs["comment"] = state ? state.comment : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["lastModifyTime"] = state ? state.lastModifyTime : undefined;
+            resourceInputs["projectName"] = state ? state.projectName : undefined;
+            resourceInputs["subId"] = state ? state.subId : undefined;
+            resourceInputs["topicName"] = state ? state.topicName : undefined;
         } else {
             const args = argsOrState as SubscriptionArgs | undefined;
-            if (args?.projectName === undefined && !opts.urn) {
+            if ((!args || args.projectName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'projectName'");
             }
-            if (args?.topicName === undefined && !opts.urn) {
+            if ((!args || args.topicName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'topicName'");
             }
-            resourceInputs["comment"] = args?.comment;
-            resourceInputs["projectName"] = args?.projectName;
-            resourceInputs["topicName"] = args?.topicName;
+            resourceInputs["comment"] = args ? args.comment : undefined;
+            resourceInputs["projectName"] = args ? args.projectName : undefined;
+            resourceInputs["topicName"] = args ? args.topicName : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["lastModifyTime"] = undefined /*out*/;
             resourceInputs["subId"] = undefined /*out*/;

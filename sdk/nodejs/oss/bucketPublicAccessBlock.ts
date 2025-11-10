@@ -22,13 +22,13 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const createBucket = new alicloud.oss.Bucket("CreateBucket", {
  *     storageClass: "Standard",
- *     bucket: `${name}-${_default.result}`,
+ *     bucket: pulumi.interpolate`${name}-${_default.result}`,
  * });
  * const defaultBucketPublicAccessBlock = new alicloud.oss.BucketPublicAccessBlock("default", {
  *     bucket: createBucket.bucket,
@@ -75,11 +75,11 @@ export class BucketPublicAccessBlock extends pulumi.CustomResource {
     /**
      * Whether AlibabaCloud OSS should block public bucket policies and ACL for this bucket.
      */
-    declare public readonly blockPublicAccess: pulumi.Output<boolean>;
+    public readonly blockPublicAccess!: pulumi.Output<boolean>;
     /**
      * The name of the bucket.
      */
-    declare public readonly bucket: pulumi.Output<string>;
+    public readonly bucket!: pulumi.Output<string>;
 
     /**
      * Create a BucketPublicAccessBlock resource with the given unique name, arguments, and options.
@@ -94,18 +94,18 @@ export class BucketPublicAccessBlock extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BucketPublicAccessBlockState | undefined;
-            resourceInputs["blockPublicAccess"] = state?.blockPublicAccess;
-            resourceInputs["bucket"] = state?.bucket;
+            resourceInputs["blockPublicAccess"] = state ? state.blockPublicAccess : undefined;
+            resourceInputs["bucket"] = state ? state.bucket : undefined;
         } else {
             const args = argsOrState as BucketPublicAccessBlockArgs | undefined;
-            if (args?.blockPublicAccess === undefined && !opts.urn) {
+            if ((!args || args.blockPublicAccess === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'blockPublicAccess'");
             }
-            if (args?.bucket === undefined && !opts.urn) {
+            if ((!args || args.bucket === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucket'");
             }
-            resourceInputs["blockPublicAccess"] = args?.blockPublicAccess;
-            resourceInputs["bucket"] = args?.bucket;
+            resourceInputs["blockPublicAccess"] = args ? args.blockPublicAccess : undefined;
+            resourceInputs["bucket"] = args ? args.bucket : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(BucketPublicAccessBlock.__pulumiType, name, resourceInputs, opts);

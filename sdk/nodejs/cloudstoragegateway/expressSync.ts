@@ -23,32 +23,32 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const _default = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultUuid = new random.index.Uuid("default", {});
- * const defaultStorageBundle = new alicloud.cloudstoragegateway.StorageBundle("default", {storageBundleName: std.replace({
- *     text: defaultUuid.result,
+ * const defaultRandomUuid = new random.RandomUuid("default", {});
+ * const defaultStorageBundle = new alicloud.cloudstoragegateway.StorageBundle("default", {storageBundleName: std.replaceOutput({
+ *     text: defaultRandomUuid.result,
  *     search: "-",
  *     replace: "",
- * }).then(invoke => std.substr({
+ * }).apply(invoke => std.substrOutput({
  *     input: `tf-example-${invoke.result}`,
  *     offset: 0,
  *     length: 16,
- * })).then(invoke => invoke.result)});
- * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: std.replace({
- *     text: defaultUuid.result,
+ * })).apply(invoke => invoke.result)});
+ * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: std.replaceOutput({
+ *     text: defaultRandomUuid.result,
  *     search: "-",
  *     replace: "",
- * }).then(invoke => std.substr({
+ * }).apply(invoke => std.substrOutput({
  *     input: `tf-example-${invoke.result}`,
  *     offset: 0,
  *     length: 16,
- * })).then(invoke => invoke.result)});
+ * })).apply(invoke => invoke.result)});
  * const defaultBucketAcl = new alicloud.oss.BucketAcl("default", {
  *     bucket: defaultBucket.bucket,
  *     acl: "public-read-write",
@@ -102,7 +102,7 @@ import * as utilities from "../utilities";
  *     bucketName: defaultGatewayFileShare.ossBucketName,
  *     bucketRegion: _default.then(_default => _default.regions?.[0]?.id),
  *     description: name,
- *     expressSyncName: `${name}-${defaultInteger.result}`,
+ *     expressSyncName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * ```
  *
@@ -145,23 +145,23 @@ export class ExpressSync extends pulumi.CustomResource {
     /**
      * The name of the OSS Bucket.
      */
-    declare public readonly bucketName: pulumi.Output<string>;
+    public readonly bucketName!: pulumi.Output<string>;
     /**
      * The prefix of the OSS Bucket.
      */
-    declare public readonly bucketPrefix: pulumi.Output<string | undefined>;
+    public readonly bucketPrefix!: pulumi.Output<string | undefined>;
     /**
      * The region of the OSS Bucket.
      */
-    declare public readonly bucketRegion: pulumi.Output<string>;
+    public readonly bucketRegion!: pulumi.Output<string>;
     /**
      * The description of the Express Sync. The length of the name is limited to `1` to `255` characters.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The name of the ExpressSync. The length of the name is limited to `1` to `128` characters. It can contain uppercase and lowercase letters, Chinese characters, numbers, English periods (.), underscores (_), or hyphens (-), and must start with  letters.
      */
-    declare public readonly expressSyncName: pulumi.Output<string>;
+    public readonly expressSyncName!: pulumi.Output<string>;
 
     /**
      * Create a ExpressSync resource with the given unique name, arguments, and options.
@@ -176,27 +176,27 @@ export class ExpressSync extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ExpressSyncState | undefined;
-            resourceInputs["bucketName"] = state?.bucketName;
-            resourceInputs["bucketPrefix"] = state?.bucketPrefix;
-            resourceInputs["bucketRegion"] = state?.bucketRegion;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["expressSyncName"] = state?.expressSyncName;
+            resourceInputs["bucketName"] = state ? state.bucketName : undefined;
+            resourceInputs["bucketPrefix"] = state ? state.bucketPrefix : undefined;
+            resourceInputs["bucketRegion"] = state ? state.bucketRegion : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["expressSyncName"] = state ? state.expressSyncName : undefined;
         } else {
             const args = argsOrState as ExpressSyncArgs | undefined;
-            if (args?.bucketName === undefined && !opts.urn) {
+            if ((!args || args.bucketName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucketName'");
             }
-            if (args?.bucketRegion === undefined && !opts.urn) {
+            if ((!args || args.bucketRegion === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucketRegion'");
             }
-            if (args?.expressSyncName === undefined && !opts.urn) {
+            if ((!args || args.expressSyncName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'expressSyncName'");
             }
-            resourceInputs["bucketName"] = args?.bucketName;
-            resourceInputs["bucketPrefix"] = args?.bucketPrefix;
-            resourceInputs["bucketRegion"] = args?.bucketRegion;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["expressSyncName"] = args?.expressSyncName;
+            resourceInputs["bucketName"] = args ? args.bucketName : undefined;
+            resourceInputs["bucketPrefix"] = args ? args.bucketPrefix : undefined;
+            resourceInputs["bucketRegion"] = args ? args.bucketRegion : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["expressSyncName"] = args ? args.expressSyncName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ExpressSync.__pulumiType, name, resourceInputs, opts);

@@ -52,15 +52,17 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultRole, err := ram.NewRole(ctx, "default", &ram.RoleArgs{
-//				Name: pulumi.Sprintf("examplerole%v", defaultInteger.Result),
+//				Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("examplerole%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Document: pulumi.String(`\t{
 //
 // \t\t\"Statement\": [
@@ -85,7 +87,9 @@ import (
 //		return err
 //	}
 //	defaultPolicy, err := ram.NewPolicy(ctx, "default", &ram.PolicyArgs{
-//		PolicyName: pulumi.Sprintf("examplepolicy%v", defaultInteger.Result),
+//		PolicyName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//			return fmt.Sprintf("examplepolicy%v", result), nil
+//		}).(pulumi.StringOutput),
 //		PolicyDocument: pulumi.String(`\t{
 //
 // \t\t\"Version\": \"1\",
@@ -112,7 +116,9 @@ import (
 //				return err
 //			}
 //			defaultService, err := fc.NewService(ctx, "default", &fc.ServiceArgs{
-//				Name:           pulumi.Sprintf("example-value-%v", defaultInteger.Result),
+//				Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-value-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Description:    pulumi.String("example-value"),
 //				Role:           defaultRole.Arn,
 //				InternetAccess: pulumi.Bool(false),
@@ -121,7 +127,9 @@ import (
 //				return err
 //			}
 //			defaultBucket, err := oss.NewBucket(ctx, "default", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+//				Bucket: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
@@ -136,8 +144,10 @@ import (
 //				return err
 //			}
 //			defaultFunction, err := fc.NewFunction(ctx, "default", &fc.FunctionArgs{
-//				Service:     defaultService.Name,
-//				Name:        pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+//				Service: defaultService.Name,
+//				Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Description: pulumi.String("example"),
 //				OssBucket:   defaultBucket.ID(),
 //				OssKey:      defaultBucketObject.Key,
@@ -149,13 +159,17 @@ import (
 //				return err
 //			}
 //			defaultQueue, err := mns.NewQueue(ctx, "default", &mns.QueueArgs{
-//				Name: pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+//				Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultTopic, err := mns.NewTopic(ctx, "default", &mns.TopicArgs{
-//				Name: pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+//				Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err

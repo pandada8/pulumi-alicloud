@@ -68,17 +68,17 @@ export class GlobalSecurityIpGroup extends pulumi.CustomResource {
     /**
      * The name of the IP whitelist template.
      */
-    declare public readonly globalIgName: pulumi.Output<string>;
+    public readonly globalIgName!: pulumi.Output<string>;
     /**
      * The IP address in the whitelist template.
      *
      * > **NOTE:** Separate multiple IP addresses with commas (,). You can create up to 1000 IP addresses or CIDR blocks for all IP address whitelists.
      */
-    declare public readonly globalSecurityIpList: pulumi.Output<string>;
+    public readonly globalSecurityIpList!: pulumi.Output<string>;
     /**
      * The region ID of the resource
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
 
     /**
      * Create a GlobalSecurityIpGroup resource with the given unique name, arguments, and options.
@@ -93,19 +93,19 @@ export class GlobalSecurityIpGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as GlobalSecurityIpGroupState | undefined;
-            resourceInputs["globalIgName"] = state?.globalIgName;
-            resourceInputs["globalSecurityIpList"] = state?.globalSecurityIpList;
-            resourceInputs["regionId"] = state?.regionId;
+            resourceInputs["globalIgName"] = state ? state.globalIgName : undefined;
+            resourceInputs["globalSecurityIpList"] = state ? state.globalSecurityIpList : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
         } else {
             const args = argsOrState as GlobalSecurityIpGroupArgs | undefined;
-            if (args?.globalIgName === undefined && !opts.urn) {
+            if ((!args || args.globalIgName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'globalIgName'");
             }
-            if (args?.globalSecurityIpList === undefined && !opts.urn) {
+            if ((!args || args.globalSecurityIpList === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'globalSecurityIpList'");
             }
-            resourceInputs["globalIgName"] = args?.globalIgName;
-            resourceInputs["globalSecurityIpList"] = args?.globalSecurityIpList;
+            resourceInputs["globalIgName"] = args ? args.globalIgName : undefined;
+            resourceInputs["globalSecurityIpList"] = args ? args.globalSecurityIpList : undefined;
             resourceInputs["regionId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

@@ -398,6 +398,7 @@ namespace Pulumi.AliCloud.DBS
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "sourceEndpointPassword",

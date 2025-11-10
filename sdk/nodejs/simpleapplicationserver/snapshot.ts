@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf_example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -45,7 +45,7 @@ import * as utilities from "../utilities";
  * });
  * const defaultSnapshot = new alicloud.simpleapplicationserver.Snapshot("default", {
  *     diskId: defaultGetServerDisks.apply(defaultGetServerDisks => defaultGetServerDisks.ids?.[0]),
- *     snapshotName: `${name}-${defaultInteger.result}`,
+ *     snapshotName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * ```
  *
@@ -88,15 +88,15 @@ export class Snapshot extends pulumi.CustomResource {
     /**
      * The ID of the disk.
      */
-    declare public readonly diskId: pulumi.Output<string>;
+    public readonly diskId!: pulumi.Output<string>;
     /**
      * The name of the snapshot. The name must be `2` to `50` characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.),and hyphens (-).
      */
-    declare public readonly snapshotName: pulumi.Output<string>;
+    public readonly snapshotName!: pulumi.Output<string>;
     /**
      * The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a Snapshot resource with the given unique name, arguments, and options.
@@ -111,19 +111,19 @@ export class Snapshot extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SnapshotState | undefined;
-            resourceInputs["diskId"] = state?.diskId;
-            resourceInputs["snapshotName"] = state?.snapshotName;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["diskId"] = state ? state.diskId : undefined;
+            resourceInputs["snapshotName"] = state ? state.snapshotName : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as SnapshotArgs | undefined;
-            if (args?.diskId === undefined && !opts.urn) {
+            if ((!args || args.diskId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'diskId'");
             }
-            if (args?.snapshotName === undefined && !opts.urn) {
+            if ((!args || args.snapshotName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'snapshotName'");
             }
-            resourceInputs["diskId"] = args?.diskId;
-            resourceInputs["snapshotName"] = args?.snapshotName;
+            resourceInputs["diskId"] = args ? args.diskId : undefined;
+            resourceInputs["snapshotName"] = args ? args.snapshotName : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

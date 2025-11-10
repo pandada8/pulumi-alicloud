@@ -485,13 +485,13 @@ class HanaInstance(pulumi.CustomResource):
         import pulumi_random as random
 
         example = alicloud.resourcemanager.get_resource_groups(status="OK")
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        example_vault = alicloud.hbr.Vault("example", vault_name=f"terraform-example-{default['result']}")
+        example_vault = alicloud.hbr.Vault("example", vault_name=default.result.apply(lambda result: f"terraform-example-{result}"))
         example_hana_instance = alicloud.hbr.HanaInstance("example",
             alert_setting="INHERITED",
-            hana_name=f"terraform-example-{default['result']}",
+            hana_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             host="1.1.1.1",
             instance_number=1,
             password="YouPassword123",
@@ -551,13 +551,13 @@ class HanaInstance(pulumi.CustomResource):
         import pulumi_random as random
 
         example = alicloud.resourcemanager.get_resource_groups(status="OK")
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        example_vault = alicloud.hbr.Vault("example", vault_name=f"terraform-example-{default['result']}")
+        example_vault = alicloud.hbr.Vault("example", vault_name=default.result.apply(lambda result: f"terraform-example-{result}"))
         example_hana_instance = alicloud.hbr.HanaInstance("example",
             alert_setting="INHERITED",
-            hana_name=f"terraform-example-{default['result']}",
+            hana_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             host="1.1.1.1",
             instance_number=1,
             password="YouPassword123",

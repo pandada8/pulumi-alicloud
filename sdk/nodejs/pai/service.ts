@@ -85,31 +85,31 @@ export class Service extends pulumi.CustomResource {
     /**
      * Creation time of the service
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Whether to enter the development mode.
      */
-    declare public readonly develop: pulumi.Output<string | undefined>;
+    public readonly develop!: pulumi.Output<string | undefined>;
     /**
      * The region ID of the resource
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
      */
-    declare public readonly serviceConfig: pulumi.Output<string>;
+    public readonly serviceConfig!: pulumi.Output<string>;
     /**
      * Service Current Status.
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
     /**
      * The tag of the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * Workspace id
      */
-    declare public readonly workspaceId: pulumi.Output<string | undefined>;
+    public readonly workspaceId!: pulumi.Output<string | undefined>;
 
     /**
      * Create a Service resource with the given unique name, arguments, and options.
@@ -124,23 +124,23 @@ export class Service extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ServiceState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["develop"] = state?.develop;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["serviceConfig"] = state?.serviceConfig;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["workspaceId"] = state?.workspaceId;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["develop"] = state ? state.develop : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["serviceConfig"] = state ? state.serviceConfig : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["workspaceId"] = state ? state.workspaceId : undefined;
         } else {
             const args = argsOrState as ServiceArgs | undefined;
-            if (args?.serviceConfig === undefined && !opts.urn) {
+            if ((!args || args.serviceConfig === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'serviceConfig'");
             }
-            resourceInputs["develop"] = args?.develop;
-            resourceInputs["serviceConfig"] = args?.serviceConfig;
-            resourceInputs["status"] = args?.status;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["workspaceId"] = args?.workspaceId;
+            resourceInputs["develop"] = args ? args.develop : undefined;
+            resourceInputs["serviceConfig"] = args ? args.serviceConfig : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["workspaceId"] = args ? args.workspaceId : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
         }

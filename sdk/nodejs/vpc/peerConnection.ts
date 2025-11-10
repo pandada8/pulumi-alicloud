@@ -86,39 +86,39 @@ export class PeerConnection extends pulumi.CustomResource {
      *
      * > **NOTE:**   If the accepter is a RAM user, set `AcceptingAliUid` to the ID of the Alibaba Cloud account that created the RAM user.
      */
-    declare public readonly acceptingAliUid: pulumi.Output<number | undefined>;
+    public readonly acceptingAliUid!: pulumi.Output<number | undefined>;
     /**
      * The region ID of the accepter VPC of the VPC peering connection that you want to create.
      *
      * - To create an intra-region VPC peering connection, enter a region ID that is the same as that of the requester VPC.
      * - To create an inter-region VPC peering connection, enter a region ID that is different from that of the requester VPC.
      */
-    declare public readonly acceptingRegionId: pulumi.Output<string>;
+    public readonly acceptingRegionId!: pulumi.Output<string>;
     /**
      * The ID of the accepter VPC.
      */
-    declare public readonly acceptingVpcId: pulumi.Output<string>;
+    public readonly acceptingVpcId!: pulumi.Output<string>;
     /**
      * The bandwidth of the VPC peering connection. Unit: Mbit/s. The value must be an integer greater than 0. Before you specify this parameter, make sure that you create an inter-region VPC peering connection.
      */
-    declare public readonly bandwidth: pulumi.Output<number>;
+    public readonly bandwidth!: pulumi.Output<number>;
     /**
      * The creation time of the VPC peer connection. Use UTC time in the format' YYYY-MM-DDThh:mm:ssZ '.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The description of the VPC peering connection.
      * The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
      */
-    declare public readonly description: pulumi.Output<string>;
+    public readonly description!: pulumi.Output<string>;
     /**
      * Specifies whether to perform only a dry run, without performing the actual request. Valid values:
      */
-    declare public readonly dryRun: pulumi.Output<boolean | undefined>;
+    public readonly dryRun!: pulumi.Output<boolean | undefined>;
     /**
      * Specifies whether to forcefully delete the VPC peering connection. Valid values:
      */
-    declare public readonly forceDelete: pulumi.Output<boolean | undefined>;
+    public readonly forceDelete!: pulumi.Output<boolean | undefined>;
     /**
      * The link type of the VPC peering connection that you want to create. Valid values:
      * - Platinum.
@@ -128,34 +128,34 @@ export class PeerConnection extends pulumi.CustomResource {
      *
      * > **NOTE:**  - If you need to specify this parameter, ensure that the VPC peering connection is an inter-region connection.
      */
-    declare public readonly linkType: pulumi.Output<string>;
+    public readonly linkType!: pulumi.Output<string>;
     /**
      * The name of the VPC peering connection.
      * The name must be 2 to 128 characters in length, and can contain digits, underscores (\_), and hyphens (-). It must start with a letter.
      */
-    declare public readonly peerConnectionName: pulumi.Output<string>;
+    public readonly peerConnectionName!: pulumi.Output<string>;
     /**
      * The region ID of the resource to which you want to create and add tags.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * The ID of the new resource group.
      *
      * > **NOTE:**   You can use resource groups to manage resources within your Alibaba Cloud account by group. This helps you resolve issues such as resource grouping and permission management for your Alibaba Cloud account. For more information, see [What is resource management?](https://www.alibabacloud.com/help/en/doc-detail/94475.html)
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * The status of the resource
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
     /**
      * The tags of VpcPeer.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The ID of the requester VPC or accepter VPC of the VPC peering connection that you want to query.
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
 
     /**
      * Create a PeerConnection resource with the given unique name, arguments, and options.
@@ -170,45 +170,45 @@ export class PeerConnection extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as PeerConnectionState | undefined;
-            resourceInputs["acceptingAliUid"] = state?.acceptingAliUid;
-            resourceInputs["acceptingRegionId"] = state?.acceptingRegionId;
-            resourceInputs["acceptingVpcId"] = state?.acceptingVpcId;
-            resourceInputs["bandwidth"] = state?.bandwidth;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["dryRun"] = state?.dryRun;
-            resourceInputs["forceDelete"] = state?.forceDelete;
-            resourceInputs["linkType"] = state?.linkType;
-            resourceInputs["peerConnectionName"] = state?.peerConnectionName;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["vpcId"] = state?.vpcId;
+            resourceInputs["acceptingAliUid"] = state ? state.acceptingAliUid : undefined;
+            resourceInputs["acceptingRegionId"] = state ? state.acceptingRegionId : undefined;
+            resourceInputs["acceptingVpcId"] = state ? state.acceptingVpcId : undefined;
+            resourceInputs["bandwidth"] = state ? state.bandwidth : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["dryRun"] = state ? state.dryRun : undefined;
+            resourceInputs["forceDelete"] = state ? state.forceDelete : undefined;
+            resourceInputs["linkType"] = state ? state.linkType : undefined;
+            resourceInputs["peerConnectionName"] = state ? state.peerConnectionName : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
         } else {
             const args = argsOrState as PeerConnectionArgs | undefined;
-            if (args?.acceptingRegionId === undefined && !opts.urn) {
+            if ((!args || args.acceptingRegionId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'acceptingRegionId'");
             }
-            if (args?.acceptingVpcId === undefined && !opts.urn) {
+            if ((!args || args.acceptingVpcId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'acceptingVpcId'");
             }
-            if (args?.vpcId === undefined && !opts.urn) {
+            if ((!args || args.vpcId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vpcId'");
             }
-            resourceInputs["acceptingAliUid"] = args?.acceptingAliUid;
-            resourceInputs["acceptingRegionId"] = args?.acceptingRegionId;
-            resourceInputs["acceptingVpcId"] = args?.acceptingVpcId;
-            resourceInputs["bandwidth"] = args?.bandwidth;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["dryRun"] = args?.dryRun;
-            resourceInputs["forceDelete"] = args?.forceDelete;
-            resourceInputs["linkType"] = args?.linkType;
-            resourceInputs["peerConnectionName"] = args?.peerConnectionName;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["status"] = args?.status;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["vpcId"] = args?.vpcId;
+            resourceInputs["acceptingAliUid"] = args ? args.acceptingAliUid : undefined;
+            resourceInputs["acceptingRegionId"] = args ? args.acceptingRegionId : undefined;
+            resourceInputs["acceptingVpcId"] = args ? args.acceptingVpcId : undefined;
+            resourceInputs["bandwidth"] = args ? args.bandwidth : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["dryRun"] = args ? args.dryRun : undefined;
+            resourceInputs["forceDelete"] = args ? args.forceDelete : undefined;
+            resourceInputs["linkType"] = args ? args.linkType : undefined;
+            resourceInputs["peerConnectionName"] = args ? args.peerConnectionName : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
         }

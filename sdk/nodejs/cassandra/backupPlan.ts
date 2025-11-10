@@ -52,27 +52,27 @@ export class BackupPlan extends pulumi.CustomResource {
     /**
      * Specifies whether to activate the backup plan. Valid values: `True`, `False`. Default value: `True`.
      */
-    declare public readonly active: pulumi.Output<boolean>;
+    public readonly active!: pulumi.Output<boolean>;
     /**
      * The backup cycle. Valid values: `Friday`, `Monday`, `Saturday`, `Sunday`, `Thursday`, `Tuesday`, `Wednesday`.
      */
-    declare public readonly backupPeriod: pulumi.Output<string>;
+    public readonly backupPeriod!: pulumi.Output<string>;
     /**
      * The start time of the backup task each day. The time is displayed in UTC and denoted by Z.
      */
-    declare public readonly backupTime: pulumi.Output<string>;
+    public readonly backupTime!: pulumi.Output<string>;
     /**
      * The ID of the cluster for the backup.
      */
-    declare public readonly clusterId: pulumi.Output<string>;
+    public readonly clusterId!: pulumi.Output<string>;
     /**
      * The ID of the data center for the backup in the cluster.
      */
-    declare public readonly dataCenterId: pulumi.Output<string>;
+    public readonly dataCenterId!: pulumi.Output<string>;
     /**
      * The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
      */
-    declare public readonly retentionPeriod: pulumi.Output<number>;
+    public readonly retentionPeriod!: pulumi.Output<number>;
 
     /**
      * Create a BackupPlan resource with the given unique name, arguments, and options.
@@ -87,29 +87,29 @@ export class BackupPlan extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BackupPlanState | undefined;
-            resourceInputs["active"] = state?.active;
-            resourceInputs["backupPeriod"] = state?.backupPeriod;
-            resourceInputs["backupTime"] = state?.backupTime;
-            resourceInputs["clusterId"] = state?.clusterId;
-            resourceInputs["dataCenterId"] = state?.dataCenterId;
-            resourceInputs["retentionPeriod"] = state?.retentionPeriod;
+            resourceInputs["active"] = state ? state.active : undefined;
+            resourceInputs["backupPeriod"] = state ? state.backupPeriod : undefined;
+            resourceInputs["backupTime"] = state ? state.backupTime : undefined;
+            resourceInputs["clusterId"] = state ? state.clusterId : undefined;
+            resourceInputs["dataCenterId"] = state ? state.dataCenterId : undefined;
+            resourceInputs["retentionPeriod"] = state ? state.retentionPeriod : undefined;
         } else {
             const args = argsOrState as BackupPlanArgs | undefined;
-            if (args?.backupTime === undefined && !opts.urn) {
+            if ((!args || args.backupTime === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'backupTime'");
             }
-            if (args?.clusterId === undefined && !opts.urn) {
+            if ((!args || args.clusterId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'clusterId'");
             }
-            if (args?.dataCenterId === undefined && !opts.urn) {
+            if ((!args || args.dataCenterId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'dataCenterId'");
             }
-            resourceInputs["active"] = args?.active;
-            resourceInputs["backupPeriod"] = args?.backupPeriod;
-            resourceInputs["backupTime"] = args?.backupTime;
-            resourceInputs["clusterId"] = args?.clusterId;
-            resourceInputs["dataCenterId"] = args?.dataCenterId;
-            resourceInputs["retentionPeriod"] = args?.retentionPeriod;
+            resourceInputs["active"] = args ? args.active : undefined;
+            resourceInputs["backupPeriod"] = args ? args.backupPeriod : undefined;
+            resourceInputs["backupTime"] = args ? args.backupTime : undefined;
+            resourceInputs["clusterId"] = args ? args.clusterId : undefined;
+            resourceInputs["dataCenterId"] = args ? args.dataCenterId : undefined;
+            resourceInputs["retentionPeriod"] = args ? args.retentionPeriod : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(BackupPlan.__pulumiType, name, resourceInputs, opts);

@@ -26,11 +26,11 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const myName = `${name}-${defaultInteger.result}`;
+ * const myName = pulumi.interpolate`${name}-${defaultRandomInteger.result}`;
  * const _default = alicloud.getZones({
  *     availableDiskCategory: "cloud_efficiency",
  *     availableResourceCreation: "VSwitch",
@@ -56,7 +56,7 @@ import * as utilities from "../utilities";
  *     vswitchName: myName,
  * });
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {
- *     name: myName,
+ *     securityGroupName: myName,
  *     vpcId: defaultNetwork.id,
  * });
  * const defaultScalingGroup = new alicloud.ess.ScalingGroup("default", {
@@ -136,24 +136,24 @@ export class AlbServerGroupAttachment extends pulumi.CustomResource {
     /**
      * ID of Alb Server Group.
      */
-    declare public readonly albServerGroupId: pulumi.Output<string>;
+    public readonly albServerGroupId!: pulumi.Output<string>;
     /**
      * If instances of scaling group are attached/removed from slb backend server when attach/detach alb
      * server group from scaling group. Default to false.
      */
-    declare public readonly forceAttach: pulumi.Output<boolean | undefined>;
+    public readonly forceAttach!: pulumi.Output<boolean | undefined>;
     /**
      * The port will be used for Alb Server Group backend server.
      */
-    declare public readonly port: pulumi.Output<number>;
+    public readonly port!: pulumi.Output<number>;
     /**
      * ID of the scaling group.
      */
-    declare public readonly scalingGroupId: pulumi.Output<string>;
+    public readonly scalingGroupId!: pulumi.Output<string>;
     /**
      * The weight of an ECS instance attached to the Alb Server Group.
      */
-    declare public readonly weight: pulumi.Output<number>;
+    public readonly weight!: pulumi.Output<number>;
 
     /**
      * Create a AlbServerGroupAttachment resource with the given unique name, arguments, and options.
@@ -168,30 +168,30 @@ export class AlbServerGroupAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AlbServerGroupAttachmentState | undefined;
-            resourceInputs["albServerGroupId"] = state?.albServerGroupId;
-            resourceInputs["forceAttach"] = state?.forceAttach;
-            resourceInputs["port"] = state?.port;
-            resourceInputs["scalingGroupId"] = state?.scalingGroupId;
-            resourceInputs["weight"] = state?.weight;
+            resourceInputs["albServerGroupId"] = state ? state.albServerGroupId : undefined;
+            resourceInputs["forceAttach"] = state ? state.forceAttach : undefined;
+            resourceInputs["port"] = state ? state.port : undefined;
+            resourceInputs["scalingGroupId"] = state ? state.scalingGroupId : undefined;
+            resourceInputs["weight"] = state ? state.weight : undefined;
         } else {
             const args = argsOrState as AlbServerGroupAttachmentArgs | undefined;
-            if (args?.albServerGroupId === undefined && !opts.urn) {
+            if ((!args || args.albServerGroupId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'albServerGroupId'");
             }
-            if (args?.port === undefined && !opts.urn) {
+            if ((!args || args.port === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'port'");
             }
-            if (args?.scalingGroupId === undefined && !opts.urn) {
+            if ((!args || args.scalingGroupId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'scalingGroupId'");
             }
-            if (args?.weight === undefined && !opts.urn) {
+            if ((!args || args.weight === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'weight'");
             }
-            resourceInputs["albServerGroupId"] = args?.albServerGroupId;
-            resourceInputs["forceAttach"] = args?.forceAttach;
-            resourceInputs["port"] = args?.port;
-            resourceInputs["scalingGroupId"] = args?.scalingGroupId;
-            resourceInputs["weight"] = args?.weight;
+            resourceInputs["albServerGroupId"] = args ? args.albServerGroupId : undefined;
+            resourceInputs["forceAttach"] = args ? args.forceAttach : undefined;
+            resourceInputs["port"] = args ? args.port : undefined;
+            resourceInputs["scalingGroupId"] = args ? args.scalingGroupId : undefined;
+            resourceInputs["weight"] = args ? args.weight : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(AlbServerGroupAttachment.__pulumiType, name, resourceInputs, opts);

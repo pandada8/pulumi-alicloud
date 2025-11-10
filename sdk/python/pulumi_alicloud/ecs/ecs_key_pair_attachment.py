@@ -219,10 +219,10 @@ class EcsKeyPairAttachment(pulumi.CustomResource):
             instance_name="terraform-example",
             internet_charge_type="PayByBandwidth",
             vswitch_id=example_switch.id)
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        example_ecs_key_pair = alicloud.ecs.EcsKeyPair("example", key_pair_name=f"tf-example-{default['result']}")
+        example_ecs_key_pair = alicloud.ecs.EcsKeyPair("example", key_pair_name=default.result.apply(lambda result: f"tf-example-{result}"))
         example_ecs_key_pair_attachment = alicloud.ecs.EcsKeyPairAttachment("example",
             key_pair_name=example_ecs_key_pair.key_pair_name,
             instance_ids=[example_instance.id])
@@ -290,10 +290,10 @@ class EcsKeyPairAttachment(pulumi.CustomResource):
             instance_name="terraform-example",
             internet_charge_type="PayByBandwidth",
             vswitch_id=example_switch.id)
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        example_ecs_key_pair = alicloud.ecs.EcsKeyPair("example", key_pair_name=f"tf-example-{default['result']}")
+        example_ecs_key_pair = alicloud.ecs.EcsKeyPair("example", key_pair_name=default.result.apply(lambda result: f"tf-example-{result}"))
         example_ecs_key_pair_attachment = alicloud.ecs.EcsKeyPairAttachment("example",
             key_pair_name=example_ecs_key_pair.key_pair_name,
             instance_ids=[example_instance.id])

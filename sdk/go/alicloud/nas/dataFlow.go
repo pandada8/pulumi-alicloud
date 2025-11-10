@@ -82,16 +82,18 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleInteger, err := random.NewInteger(ctx, "example", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			exampleRandomInteger, err := random.NewRandomInteger(ctx, "example", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleBucket, err := oss.NewBucket(ctx, "example", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-value-%v", exampleInteger.Result),
-//				Acl:    pulumi.String("private"),
+//				Bucket: exampleRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-value-%v", result), nil
+//				}).(pulumi.StringOutput),
+//				Acl: pulumi.String("private"),
 //				Tags: pulumi.StringMap{
 //					"cpfs-dataflow": pulumi.String("true"),
 //				},

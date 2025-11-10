@@ -23,26 +23,26 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const defaultUuid = new random.index.Uuid("default", {});
- * const defaultStorageBundle = new alicloud.cloudstoragegateway.StorageBundle("default", {storageBundleName: std.replace({
- *     text: defaultUuid.result,
+ * const defaultRandomUuid = new random.RandomUuid("default", {});
+ * const defaultStorageBundle = new alicloud.cloudstoragegateway.StorageBundle("default", {storageBundleName: std.replaceOutput({
+ *     text: defaultRandomUuid.result,
  *     search: "-",
  *     replace: "",
- * }).then(invoke => std.substr({
+ * }).apply(invoke => std.substrOutput({
  *     input: `tf-example-${invoke.result}`,
  *     offset: 0,
  *     length: 16,
- * })).then(invoke => invoke.result)});
+ * })).apply(invoke => invoke.result)});
  * const defaultProject = new alicloud.log.Project("default", {
- *     projectName: std.replace({
- *         text: defaultUuid.result,
+ *     projectName: std.replaceOutput({
+ *         text: defaultRandomUuid.result,
  *         search: "-",
  *         replace: "",
- *     }).then(invoke => std.substr({
+ *     }).apply(invoke => std.substrOutput({
  *         input: `tf-example-${invoke.result}`,
  *         offset: 0,
  *         length: 16,
- *     })).then(invoke => invoke.result),
+ *     })).apply(invoke => invoke.result),
  *     description: "terraform-example",
  * });
  * const defaultStore = new alicloud.log.Store("default", {
@@ -124,19 +124,19 @@ export class GatewayLogging extends pulumi.CustomResource {
     /**
      * The ID of the Gateway.
      */
-    declare public readonly gatewayId: pulumi.Output<string>;
+    public readonly gatewayId!: pulumi.Output<string>;
     /**
      * The name of the Log Store.
      */
-    declare public readonly slsLogstore: pulumi.Output<string>;
+    public readonly slsLogstore!: pulumi.Output<string>;
     /**
      * The name of the Project.
      */
-    declare public readonly slsProject: pulumi.Output<string>;
+    public readonly slsProject!: pulumi.Output<string>;
     /**
      * The status of the resource. Valid values: `Enabled`, `Disable`.
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
 
     /**
      * Create a GatewayLogging resource with the given unique name, arguments, and options.
@@ -151,25 +151,25 @@ export class GatewayLogging extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as GatewayLoggingState | undefined;
-            resourceInputs["gatewayId"] = state?.gatewayId;
-            resourceInputs["slsLogstore"] = state?.slsLogstore;
-            resourceInputs["slsProject"] = state?.slsProject;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["gatewayId"] = state ? state.gatewayId : undefined;
+            resourceInputs["slsLogstore"] = state ? state.slsLogstore : undefined;
+            resourceInputs["slsProject"] = state ? state.slsProject : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as GatewayLoggingArgs | undefined;
-            if (args?.gatewayId === undefined && !opts.urn) {
+            if ((!args || args.gatewayId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'gatewayId'");
             }
-            if (args?.slsLogstore === undefined && !opts.urn) {
+            if ((!args || args.slsLogstore === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'slsLogstore'");
             }
-            if (args?.slsProject === undefined && !opts.urn) {
+            if ((!args || args.slsProject === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'slsProject'");
             }
-            resourceInputs["gatewayId"] = args?.gatewayId;
-            resourceInputs["slsLogstore"] = args?.slsLogstore;
-            resourceInputs["slsProject"] = args?.slsProject;
-            resourceInputs["status"] = args?.status;
+            resourceInputs["gatewayId"] = args ? args.gatewayId : undefined;
+            resourceInputs["slsLogstore"] = args ? args.slsLogstore : undefined;
+            resourceInputs["slsProject"] = args ? args.slsProject : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(GatewayLogging.__pulumiType, name, resourceInputs, opts);

@@ -387,7 +387,7 @@ class UserProvisioning(pulumi.CustomResource):
             name = "terraform-example"
         default = alicloud.get_account()
         default_get_directories = alicloud.cloudsso.get_directories()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_directory = []
@@ -402,7 +402,7 @@ class UserProvisioning(pulumi.CustomResource):
         ]).result[0])
         default_user = alicloud.cloudsso.User("default",
             directory_id=directory_id,
-            user_name=f"{name}-{default_integer['result']}")
+            user_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_group = alicloud.cloudsso.Group("default",
             directory_id=directory_id,
             group_name=name,
@@ -468,7 +468,7 @@ class UserProvisioning(pulumi.CustomResource):
             name = "terraform-example"
         default = alicloud.get_account()
         default_get_directories = alicloud.cloudsso.get_directories()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_directory = []
@@ -483,7 +483,7 @@ class UserProvisioning(pulumi.CustomResource):
         ]).result[0])
         default_user = alicloud.cloudsso.User("default",
             directory_id=directory_id,
-            user_name=f"{name}-{default_integer['result']}")
+            user_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_group = alicloud.cloudsso.Group("default",
             directory_id=directory_id,
             group_name=name,

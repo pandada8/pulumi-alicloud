@@ -32,8 +32,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.vpc.VpcFunctions;
  * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
  * import com.pulumi.alicloud.vpc.Network;
@@ -70,7 +70,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
@@ -119,7 +119,7 @@ import javax.annotation.Nullable;
  *             .build()));
  * 
  *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
- *             .name(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .clusterSpec("ack.pro.small")
  *             .version("1.24.6-aliyun.1")
  *             .newNatGateway(true)
@@ -131,7 +131,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
- *             .keyPairName(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .build());
  * 
  *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -149,7 +149,7 @@ import javax.annotation.Nullable;
  *             .bindResourceId(defaultNodePool.clusterId())
  *             .environmentSubType("ManagedKubernetes")
  *             .environmentType("CS")
- *             .environmentName(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .build());
  * 
  *         var defaultEnvServiceMonitor = new EnvServiceMonitor("defaultEnvServiceMonitor", EnvServiceMonitorArgs.builder()
@@ -322,6 +322,7 @@ public class EnvServiceMonitor extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

@@ -33,7 +33,7 @@ namespace Pulumi.AliCloud.Ram
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Ram
     ///     // Create a new RAM access key for user.
     ///     var user = new AliCloud.Ram.User("user", new()
     ///     {
-    ///         Name = $"terraform-example-{@default.Result}",
+    ///         Name = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         DisplayName = "user_display_name",
     ///         Mobile = "86-18688888888",
     ///         Email = "hello.uuu@aaa.com",
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Ram
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -79,7 +79,7 @@ namespace Pulumi.AliCloud.Ram
     ///     // Create a new RAM access key for user.
     ///     var user = new AliCloud.Ram.User("user", new()
     ///     {
-    ///         Name = $"terraform-example-{@default.Result}",
+    ///         Name = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         DisplayName = "user_display_name",
     ///         Mobile = "86-18688888888",
     ///         Email = "hello.uuu@aaa.com",
@@ -202,6 +202,7 @@ namespace Pulumi.AliCloud.Ram
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "secret",

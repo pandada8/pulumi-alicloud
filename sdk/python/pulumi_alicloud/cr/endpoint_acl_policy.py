@@ -221,7 +221,7 @@ class EndpointAclPolicy(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000000,
             max=99999999)
         default_registry_enterprise_instance = alicloud.cr.RegistryEnterpriseInstance("default",
@@ -229,7 +229,7 @@ class EndpointAclPolicy(pulumi.CustomResource):
             period=1,
             renewal_status="ManualRenewal",
             instance_type="Advanced",
-            instance_name=f"{name}-{default_integer['result']}")
+            instance_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default = alicloud.cr.get_endpoint_acl_service_output(endpoint_type="internet",
             enable=True,
             instance_id=default_registry_enterprise_instance.id,
@@ -284,7 +284,7 @@ class EndpointAclPolicy(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000000,
             max=99999999)
         default_registry_enterprise_instance = alicloud.cr.RegistryEnterpriseInstance("default",
@@ -292,7 +292,7 @@ class EndpointAclPolicy(pulumi.CustomResource):
             period=1,
             renewal_status="ManualRenewal",
             instance_type="Advanced",
-            instance_name=f"{name}-{default_integer['result']}")
+            instance_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default = alicloud.cr.get_endpoint_acl_service_output(endpoint_type="internet",
             enable=True,
             instance_id=default_registry_enterprise_instance.id,

@@ -65,76 +65,76 @@ export class Accelerator extends pulumi.CustomResource {
     /**
      * The Name of the GA instance.
      */
-    declare public readonly acceleratorName: pulumi.Output<string | undefined>;
+    public readonly acceleratorName!: pulumi.Output<string | undefined>;
     /**
      * Auto renewal period of an instance, in the unit of month. The value range is 1-12.
      */
-    declare public readonly autoRenewDuration: pulumi.Output<number>;
+    public readonly autoRenewDuration!: pulumi.Output<number>;
     /**
      * Use coupons to pay bills automatically. Default value: `false`. Valid values:
      */
-    declare public readonly autoUseCoupon: pulumi.Output<boolean | undefined>;
+    public readonly autoUseCoupon!: pulumi.Output<boolean | undefined>;
     /**
      * The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
      * - `BandwidthPackage`: billed based on bandwidth plans.
      * - `CDT`: billed based on data transfer.
      */
-    declare public readonly bandwidthBillingType: pulumi.Output<string>;
+    public readonly bandwidthBillingType!: pulumi.Output<string>;
     /**
      * The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
      */
-    declare public readonly crossBorderMode: pulumi.Output<string>;
+    public readonly crossBorderMode!: pulumi.Output<string>;
     /**
      * Indicates whether cross-border acceleration is enabled. Default value: `false`. Valid values:
      */
-    declare public readonly crossBorderStatus: pulumi.Output<boolean | undefined>;
+    public readonly crossBorderStatus!: pulumi.Output<boolean | undefined>;
     /**
      * Descriptive information of the global acceleration instance.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The subscription duration.
      * * If the `pricingCycle` parameter is set to `Month`, the valid values for the `duration` parameter are 1 to 9.
      * * If the `pricingCycle` parameter is set to `Year`, the valid values for the `duration` parameter are 1 to 3.
      */
-    declare public readonly duration: pulumi.Output<number | undefined>;
+    public readonly duration!: pulumi.Output<number | undefined>;
     /**
      * The payment type. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
      */
-    declare public readonly paymentType: pulumi.Output<string>;
+    public readonly paymentType!: pulumi.Output<string>;
     /**
      * The billing cycle of the GA instance. Default value: `Month`. Valid values:
      * - `Month`: billed on a monthly basis.
      * - `Year`: billed on an annual basis.
      */
-    declare public readonly pricingCycle: pulumi.Output<string | undefined>;
+    public readonly pricingCycle!: pulumi.Output<string | undefined>;
     /**
      * The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      */
-    declare public readonly promotionOptionNo: pulumi.Output<string | undefined>;
+    public readonly promotionOptionNo!: pulumi.Output<string | undefined>;
     /**
      * Whether to renew an accelerator automatically or not. Default value: `Normal`. Valid values:
      * - `AutoRenewal`: Enable auto renewal.
      * - `Normal`: Disable auto renewal.
      * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
      */
-    declare public readonly renewalStatus: pulumi.Output<string>;
+    public readonly renewalStatus!: pulumi.Output<string>;
     /**
      * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * The instance type of the GA instance. Specification of global acceleration instance. Valid values:
      */
-    declare public readonly spec: pulumi.Output<string | undefined>;
+    public readonly spec!: pulumi.Output<string | undefined>;
     /**
      * The status of the GA instance.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * A mapping of tags to assign to the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a Accelerator resource with the given unique name, arguments, and options.
@@ -149,39 +149,39 @@ export class Accelerator extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AcceleratorState | undefined;
-            resourceInputs["acceleratorName"] = state?.acceleratorName;
-            resourceInputs["autoRenewDuration"] = state?.autoRenewDuration;
-            resourceInputs["autoUseCoupon"] = state?.autoUseCoupon;
-            resourceInputs["bandwidthBillingType"] = state?.bandwidthBillingType;
-            resourceInputs["crossBorderMode"] = state?.crossBorderMode;
-            resourceInputs["crossBorderStatus"] = state?.crossBorderStatus;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["duration"] = state?.duration;
-            resourceInputs["paymentType"] = state?.paymentType;
-            resourceInputs["pricingCycle"] = state?.pricingCycle;
-            resourceInputs["promotionOptionNo"] = state?.promotionOptionNo;
-            resourceInputs["renewalStatus"] = state?.renewalStatus;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["spec"] = state?.spec;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["acceleratorName"] = state ? state.acceleratorName : undefined;
+            resourceInputs["autoRenewDuration"] = state ? state.autoRenewDuration : undefined;
+            resourceInputs["autoUseCoupon"] = state ? state.autoUseCoupon : undefined;
+            resourceInputs["bandwidthBillingType"] = state ? state.bandwidthBillingType : undefined;
+            resourceInputs["crossBorderMode"] = state ? state.crossBorderMode : undefined;
+            resourceInputs["crossBorderStatus"] = state ? state.crossBorderStatus : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["duration"] = state ? state.duration : undefined;
+            resourceInputs["paymentType"] = state ? state.paymentType : undefined;
+            resourceInputs["pricingCycle"] = state ? state.pricingCycle : undefined;
+            resourceInputs["promotionOptionNo"] = state ? state.promotionOptionNo : undefined;
+            resourceInputs["renewalStatus"] = state ? state.renewalStatus : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["spec"] = state ? state.spec : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as AcceleratorArgs | undefined;
-            resourceInputs["acceleratorName"] = args?.acceleratorName;
-            resourceInputs["autoRenewDuration"] = args?.autoRenewDuration;
-            resourceInputs["autoUseCoupon"] = args?.autoUseCoupon;
-            resourceInputs["bandwidthBillingType"] = args?.bandwidthBillingType;
-            resourceInputs["crossBorderMode"] = args?.crossBorderMode;
-            resourceInputs["crossBorderStatus"] = args?.crossBorderStatus;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["duration"] = args?.duration;
-            resourceInputs["paymentType"] = args?.paymentType;
-            resourceInputs["pricingCycle"] = args?.pricingCycle;
-            resourceInputs["promotionOptionNo"] = args?.promotionOptionNo;
-            resourceInputs["renewalStatus"] = args?.renewalStatus;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["spec"] = args?.spec;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["acceleratorName"] = args ? args.acceleratorName : undefined;
+            resourceInputs["autoRenewDuration"] = args ? args.autoRenewDuration : undefined;
+            resourceInputs["autoUseCoupon"] = args ? args.autoUseCoupon : undefined;
+            resourceInputs["bandwidthBillingType"] = args ? args.bandwidthBillingType : undefined;
+            resourceInputs["crossBorderMode"] = args ? args.crossBorderMode : undefined;
+            resourceInputs["crossBorderStatus"] = args ? args.crossBorderStatus : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["duration"] = args ? args.duration : undefined;
+            resourceInputs["paymentType"] = args ? args.paymentType : undefined;
+            resourceInputs["pricingCycle"] = args ? args.pricingCycle : undefined;
+            resourceInputs["promotionOptionNo"] = args ? args.promotionOptionNo : undefined;
+            resourceInputs["renewalStatus"] = args ? args.renewalStatus : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["spec"] = args ? args.spec : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

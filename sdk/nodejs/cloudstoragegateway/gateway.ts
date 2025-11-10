@@ -23,17 +23,17 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
  * const _default = alicloud.getZones({});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const defaultStorageBundle = new alicloud.cloudstoragegateway.StorageBundle("default", {storageBundleName: `${name}-${defaultInteger.result}`});
+ * const defaultStorageBundle = new alicloud.cloudstoragegateway.StorageBundle("default", {storageBundleName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`});
  * const defaultNetwork = new alicloud.vpc.Network("default", {
- *     vpcName: `${name}-${defaultInteger.result}`,
+ *     vpcName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     cidrBlock: "192.168.0.0/16",
  * });
  * const defaultSwitch = new alicloud.vpc.Switch("default", {
- *     vswitchName: `${name}-${defaultInteger.result}`,
+ *     vswitchName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     vpcId: defaultNetwork.id,
  *     cidrBlock: "192.168.192.0/24",
  *     zoneId: _default.then(_default => _default.zones?.[0]?.id),
@@ -90,52 +90,52 @@ export class Gateway extends pulumi.CustomResource {
     /**
      * The description of the gateway.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The specification of the gateway. Valid values: `Basic`, `Standard`, `Enhanced`, `Advanced`. **NOTE:** If `location` is set to `Cloud`, `gatewayClass` is required. Otherwise, `gatewayClass` will be ignored. If `paymentType` is set to `Subscription`, `gatewayClass` cannot be modified.
      */
-    declare public readonly gatewayClass: pulumi.Output<string | undefined>;
+    public readonly gatewayClass!: pulumi.Output<string | undefined>;
     /**
      * The name of the gateway. The name must be `1` to `60` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
      */
-    declare public readonly gatewayName: pulumi.Output<string>;
+    public readonly gatewayName!: pulumi.Output<string>;
     /**
      * The location of the gateway. Valid values: `Cloud`, `On_Premise`.
      */
-    declare public readonly location: pulumi.Output<string>;
-    declare public readonly paymentType: pulumi.Output<string | undefined>;
+    public readonly location!: pulumi.Output<string>;
+    public readonly paymentType!: pulumi.Output<string | undefined>;
     /**
      * The public bandwidth of the gateway. Default value: `5`. Valid values: `5` to `200`. **NOTE:** `publicNetworkBandwidth` is only valid when `location` is `Cloud`. If `paymentType` is set to `Subscription`, `publicNetworkBandwidth` cannot be modified.
      */
-    declare public readonly publicNetworkBandwidth: pulumi.Output<number>;
+    public readonly publicNetworkBandwidth!: pulumi.Output<number>;
     /**
      * The detailed reason why you want to delete the gateway.
      */
-    declare public readonly reasonDetail: pulumi.Output<string | undefined>;
+    public readonly reasonDetail!: pulumi.Output<string | undefined>;
     /**
      * The type of the reason why you want to delete the gateway.
      */
-    declare public readonly reasonType: pulumi.Output<string | undefined>;
+    public readonly reasonType!: pulumi.Output<string | undefined>;
     /**
      * Specifies whether to release the gateway after the subscription expires. Valid values:
      */
-    declare public readonly releaseAfterExpiration: pulumi.Output<boolean | undefined>;
+    public readonly releaseAfterExpiration!: pulumi.Output<boolean | undefined>;
     /**
      * The status of the Gateway.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The ID of the gateway cluster.
      */
-    declare public readonly storageBundleId: pulumi.Output<string>;
+    public readonly storageBundleId!: pulumi.Output<string>;
     /**
      * The type of the gateway. Valid values: `File`, `Iscsi`.
      */
-    declare public readonly type: pulumi.Output<string>;
+    public readonly type!: pulumi.Output<string>;
     /**
      * The ID of the VSwitch. **NOTE:** If `location` is set to `Cloud`, `vswitchId` is required. Otherwise, `vswitchId` will be ignored.
      */
-    declare public readonly vswitchId: pulumi.Output<string | undefined>;
+    public readonly vswitchId!: pulumi.Output<string | undefined>;
 
     /**
      * Create a Gateway resource with the given unique name, arguments, and options.
@@ -150,45 +150,45 @@ export class Gateway extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as GatewayState | undefined;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["gatewayClass"] = state?.gatewayClass;
-            resourceInputs["gatewayName"] = state?.gatewayName;
-            resourceInputs["location"] = state?.location;
-            resourceInputs["paymentType"] = state?.paymentType;
-            resourceInputs["publicNetworkBandwidth"] = state?.publicNetworkBandwidth;
-            resourceInputs["reasonDetail"] = state?.reasonDetail;
-            resourceInputs["reasonType"] = state?.reasonType;
-            resourceInputs["releaseAfterExpiration"] = state?.releaseAfterExpiration;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["storageBundleId"] = state?.storageBundleId;
-            resourceInputs["type"] = state?.type;
-            resourceInputs["vswitchId"] = state?.vswitchId;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["gatewayClass"] = state ? state.gatewayClass : undefined;
+            resourceInputs["gatewayName"] = state ? state.gatewayName : undefined;
+            resourceInputs["location"] = state ? state.location : undefined;
+            resourceInputs["paymentType"] = state ? state.paymentType : undefined;
+            resourceInputs["publicNetworkBandwidth"] = state ? state.publicNetworkBandwidth : undefined;
+            resourceInputs["reasonDetail"] = state ? state.reasonDetail : undefined;
+            resourceInputs["reasonType"] = state ? state.reasonType : undefined;
+            resourceInputs["releaseAfterExpiration"] = state ? state.releaseAfterExpiration : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["storageBundleId"] = state ? state.storageBundleId : undefined;
+            resourceInputs["type"] = state ? state.type : undefined;
+            resourceInputs["vswitchId"] = state ? state.vswitchId : undefined;
         } else {
             const args = argsOrState as GatewayArgs | undefined;
-            if (args?.gatewayName === undefined && !opts.urn) {
+            if ((!args || args.gatewayName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'gatewayName'");
             }
-            if (args?.location === undefined && !opts.urn) {
+            if ((!args || args.location === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'location'");
             }
-            if (args?.storageBundleId === undefined && !opts.urn) {
+            if ((!args || args.storageBundleId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'storageBundleId'");
             }
-            if (args?.type === undefined && !opts.urn) {
+            if ((!args || args.type === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'type'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["gatewayClass"] = args?.gatewayClass;
-            resourceInputs["gatewayName"] = args?.gatewayName;
-            resourceInputs["location"] = args?.location;
-            resourceInputs["paymentType"] = args?.paymentType;
-            resourceInputs["publicNetworkBandwidth"] = args?.publicNetworkBandwidth;
-            resourceInputs["reasonDetail"] = args?.reasonDetail;
-            resourceInputs["reasonType"] = args?.reasonType;
-            resourceInputs["releaseAfterExpiration"] = args?.releaseAfterExpiration;
-            resourceInputs["storageBundleId"] = args?.storageBundleId;
-            resourceInputs["type"] = args?.type;
-            resourceInputs["vswitchId"] = args?.vswitchId;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["gatewayClass"] = args ? args.gatewayClass : undefined;
+            resourceInputs["gatewayName"] = args ? args.gatewayName : undefined;
+            resourceInputs["location"] = args ? args.location : undefined;
+            resourceInputs["paymentType"] = args ? args.paymentType : undefined;
+            resourceInputs["publicNetworkBandwidth"] = args ? args.publicNetworkBandwidth : undefined;
+            resourceInputs["reasonDetail"] = args ? args.reasonDetail : undefined;
+            resourceInputs["reasonType"] = args ? args.reasonType : undefined;
+            resourceInputs["releaseAfterExpiration"] = args ? args.releaseAfterExpiration : undefined;
+            resourceInputs["storageBundleId"] = args ? args.storageBundleId : undefined;
+            resourceInputs["type"] = args ? args.type : undefined;
+            resourceInputs["vswitchId"] = args ? args.vswitchId : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

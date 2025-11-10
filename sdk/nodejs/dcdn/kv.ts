@@ -22,17 +22,17 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultKvNamespace = new alicloud.dcdn.KvNamespace("default", {
  *     description: name,
- *     namespace: `${name}-${_default.result}`,
+ *     namespace: pulumi.interpolate`${name}-${_default.result}`,
  * });
  * const defaultKv = new alicloud.dcdn.Kv("default", {
  *     value: "example-value",
- *     key: `${name}-${_default.result}`,
+ *     key: pulumi.interpolate`${name}-${_default.result}`,
  *     namespace: defaultKvNamespace.namespace,
  * });
  * ```
@@ -76,15 +76,15 @@ export class Kv extends pulumi.CustomResource {
     /**
      * The name of the key to Put, the longest 512, cannot contain spaces.
      */
-    declare public readonly key: pulumi.Output<string>;
+    public readonly key!: pulumi.Output<string>;
     /**
      * The name specified when the customer calls PutDcdnKvNamespace.
      */
-    declare public readonly namespace: pulumi.Output<string>;
+    public readonly namespace!: pulumi.Output<string>;
     /**
      * The content of key, up to 2M(2*1000*1000).
      */
-    declare public readonly value: pulumi.Output<string>;
+    public readonly value!: pulumi.Output<string>;
 
     /**
      * Create a Kv resource with the given unique name, arguments, and options.
@@ -99,23 +99,23 @@ export class Kv extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as KvState | undefined;
-            resourceInputs["key"] = state?.key;
-            resourceInputs["namespace"] = state?.namespace;
-            resourceInputs["value"] = state?.value;
+            resourceInputs["key"] = state ? state.key : undefined;
+            resourceInputs["namespace"] = state ? state.namespace : undefined;
+            resourceInputs["value"] = state ? state.value : undefined;
         } else {
             const args = argsOrState as KvArgs | undefined;
-            if (args?.key === undefined && !opts.urn) {
+            if ((!args || args.key === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'key'");
             }
-            if (args?.namespace === undefined && !opts.urn) {
+            if ((!args || args.namespace === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'namespace'");
             }
-            if (args?.value === undefined && !opts.urn) {
+            if ((!args || args.value === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'value'");
             }
-            resourceInputs["key"] = args?.key;
-            resourceInputs["namespace"] = args?.namespace;
-            resourceInputs["value"] = args?.value;
+            resourceInputs["key"] = args ? args.key : undefined;
+            resourceInputs["namespace"] = args ? args.namespace : undefined;
+            resourceInputs["value"] = args ? args.value : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Kv.__pulumiType, name, resourceInputs, opts);

@@ -330,7 +330,7 @@ class VbrHealthCheck(pulumi.CustomResource):
             name = "terraform-example"
         default = alicloud.get_regions(current=True)
         default_get_physical_connections = alicloud.expressconnect.get_physical_connections(name_regex="^preserved-NODELETING")
-        vlan_id = random.index.Integer("vlan_id",
+        vlan_id = random.RandomInteger("vlan_id",
             max=2999,
             min=1)
         example = alicloud.expressconnect.VirtualBorderRouter("example",
@@ -339,7 +339,7 @@ class VbrHealthCheck(pulumi.CustomResource):
             peering_subnet_mask="255.255.255.252",
             physical_connection_id=default_get_physical_connections.connections[0].id,
             virtual_border_router_name=name,
-            vlan_id=vlan_id["id"],
+            vlan_id=vlan_id.id,
             min_rx_interval=1000,
             min_tx_interval=1000,
             detect_multiplier=10)
@@ -411,7 +411,7 @@ class VbrHealthCheck(pulumi.CustomResource):
             name = "terraform-example"
         default = alicloud.get_regions(current=True)
         default_get_physical_connections = alicloud.expressconnect.get_physical_connections(name_regex="^preserved-NODELETING")
-        vlan_id = random.index.Integer("vlan_id",
+        vlan_id = random.RandomInteger("vlan_id",
             max=2999,
             min=1)
         example = alicloud.expressconnect.VirtualBorderRouter("example",
@@ -420,7 +420,7 @@ class VbrHealthCheck(pulumi.CustomResource):
             peering_subnet_mask="255.255.255.252",
             physical_connection_id=default_get_physical_connections.connections[0].id,
             virtual_border_router_name=name,
-            vlan_id=vlan_id["id"],
+            vlan_id=vlan_id.id,
             min_rx_interval=1000,
             min_tx_interval=1000,
             detect_multiplier=10)

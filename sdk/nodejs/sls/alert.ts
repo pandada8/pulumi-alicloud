@@ -26,13 +26,13 @@ import * as utilities from "../utilities";
  * const name = config.get("name") || "terraform-example";
  * const alertName = config.get("alertName") || "openapi-terraform-alert";
  * const projectName = config.get("projectName") || "terraform-alert-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultINsMgl = new alicloud.log.Project("defaultINsMgl", {
- *     description: `${projectName}-${_default.result}`,
- *     projectName: `${projectName}-${_default.result}`,
+ *     description: pulumi.interpolate`${projectName}-${_default.result}`,
+ *     projectName: pulumi.interpolate`${projectName}-${_default.result}`,
  * });
  * const defaultAlert = new alicloud.sls.Alert("default", {
  *     schedule: {
@@ -200,35 +200,35 @@ export class Alert extends pulumi.CustomResource {
     /**
      * Alert rule ID, unique under Project.
      */
-    declare public readonly alertName: pulumi.Output<string>;
+    public readonly alertName!: pulumi.Output<string>;
     /**
      * Detailed configuration of alarm monitoring rules. See `configuration` below.
      */
-    declare public readonly configuration: pulumi.Output<outputs.sls.AlertConfiguration>;
+    public readonly configuration!: pulumi.Output<outputs.sls.AlertConfiguration>;
     /**
      * Alarm rule creation time.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<number>;
+    public /*out*/ readonly createTime!: pulumi.Output<number>;
     /**
      * Compatible fields, set to empty strings.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * Display name of the alarm rule.
      */
-    declare public readonly displayName: pulumi.Output<string>;
+    public readonly displayName!: pulumi.Output<string>;
     /**
      * Project Name.
      */
-    declare public readonly projectName: pulumi.Output<string>;
+    public readonly projectName!: pulumi.Output<string>;
     /**
      * Check the frequency-dependent configuration. See `schedule` below.
      */
-    declare public readonly schedule: pulumi.Output<outputs.sls.AlertSchedule>;
+    public readonly schedule!: pulumi.Output<outputs.sls.AlertSchedule>;
     /**
      * Resource attribute field representing alarm status.
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
 
     /**
      * Create a Alert resource with the given unique name, arguments, and options.
@@ -243,38 +243,38 @@ export class Alert extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AlertState | undefined;
-            resourceInputs["alertName"] = state?.alertName;
-            resourceInputs["configuration"] = state?.configuration;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["displayName"] = state?.displayName;
-            resourceInputs["projectName"] = state?.projectName;
-            resourceInputs["schedule"] = state?.schedule;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["alertName"] = state ? state.alertName : undefined;
+            resourceInputs["configuration"] = state ? state.configuration : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["displayName"] = state ? state.displayName : undefined;
+            resourceInputs["projectName"] = state ? state.projectName : undefined;
+            resourceInputs["schedule"] = state ? state.schedule : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as AlertArgs | undefined;
-            if (args?.alertName === undefined && !opts.urn) {
+            if ((!args || args.alertName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'alertName'");
             }
-            if (args?.configuration === undefined && !opts.urn) {
+            if ((!args || args.configuration === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'configuration'");
             }
-            if (args?.displayName === undefined && !opts.urn) {
+            if ((!args || args.displayName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'displayName'");
             }
-            if (args?.projectName === undefined && !opts.urn) {
+            if ((!args || args.projectName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'projectName'");
             }
-            if (args?.schedule === undefined && !opts.urn) {
+            if ((!args || args.schedule === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'schedule'");
             }
-            resourceInputs["alertName"] = args?.alertName;
-            resourceInputs["configuration"] = args?.configuration;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["displayName"] = args?.displayName;
-            resourceInputs["projectName"] = args?.projectName;
-            resourceInputs["schedule"] = args?.schedule;
-            resourceInputs["status"] = args?.status;
+            resourceInputs["alertName"] = args ? args.alertName : undefined;
+            resourceInputs["configuration"] = args ? args.configuration : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["displayName"] = args ? args.displayName : undefined;
+            resourceInputs["projectName"] = args ? args.projectName : undefined;
+            resourceInputs["schedule"] = args ? args.schedule : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

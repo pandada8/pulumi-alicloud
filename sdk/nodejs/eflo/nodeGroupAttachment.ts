@@ -75,39 +75,39 @@ export class NodeGroupAttachment extends pulumi.CustomResource {
     /**
      * Cluster ID
      */
-    declare public readonly clusterId: pulumi.Output<string>;
+    public readonly clusterId!: pulumi.Output<string>;
     /**
      * The data disk of the cloud disk to be attached to the node. See `dataDisk` below.
      */
-    declare public readonly dataDisks: pulumi.Output<outputs.eflo.NodeGroupAttachmentDataDisk[] | undefined>;
+    public readonly dataDisks!: pulumi.Output<outputs.eflo.NodeGroupAttachmentDataDisk[] | undefined>;
     /**
      * Node hostname
      */
-    declare public readonly hostname: pulumi.Output<string>;
+    public readonly hostname!: pulumi.Output<string>;
     /**
      * Node login password
      */
-    declare public readonly loginPassword: pulumi.Output<string | undefined>;
+    public readonly loginPassword!: pulumi.Output<string | undefined>;
     /**
      * Node group ID
      */
-    declare public readonly nodeGroupId: pulumi.Output<string>;
+    public readonly nodeGroupId!: pulumi.Output<string>;
     /**
      * Node ID
      */
-    declare public readonly nodeId: pulumi.Output<string>;
+    public readonly nodeId!: pulumi.Output<string>;
     /**
      * User-defined data
      */
-    declare public readonly userData: pulumi.Output<string | undefined>;
+    public readonly userData!: pulumi.Output<string | undefined>;
     /**
      * Vpc id
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
     /**
      * vswitch id
      */
-    declare public readonly vswitchId: pulumi.Output<string>;
+    public readonly vswitchId!: pulumi.Output<string>;
 
     /**
      * Create a NodeGroupAttachment resource with the given unique name, arguments, and options.
@@ -122,35 +122,35 @@ export class NodeGroupAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as NodeGroupAttachmentState | undefined;
-            resourceInputs["clusterId"] = state?.clusterId;
-            resourceInputs["dataDisks"] = state?.dataDisks;
-            resourceInputs["hostname"] = state?.hostname;
-            resourceInputs["loginPassword"] = state?.loginPassword;
-            resourceInputs["nodeGroupId"] = state?.nodeGroupId;
-            resourceInputs["nodeId"] = state?.nodeId;
-            resourceInputs["userData"] = state?.userData;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["vswitchId"] = state?.vswitchId;
+            resourceInputs["clusterId"] = state ? state.clusterId : undefined;
+            resourceInputs["dataDisks"] = state ? state.dataDisks : undefined;
+            resourceInputs["hostname"] = state ? state.hostname : undefined;
+            resourceInputs["loginPassword"] = state ? state.loginPassword : undefined;
+            resourceInputs["nodeGroupId"] = state ? state.nodeGroupId : undefined;
+            resourceInputs["nodeId"] = state ? state.nodeId : undefined;
+            resourceInputs["userData"] = state ? state.userData : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["vswitchId"] = state ? state.vswitchId : undefined;
         } else {
             const args = argsOrState as NodeGroupAttachmentArgs | undefined;
-            if (args?.hostname === undefined && !opts.urn) {
+            if ((!args || args.hostname === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'hostname'");
             }
-            if (args?.vpcId === undefined && !opts.urn) {
+            if ((!args || args.vpcId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vpcId'");
             }
-            if (args?.vswitchId === undefined && !opts.urn) {
+            if ((!args || args.vswitchId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vswitchId'");
             }
-            resourceInputs["clusterId"] = args?.clusterId;
-            resourceInputs["dataDisks"] = args?.dataDisks;
-            resourceInputs["hostname"] = args?.hostname;
-            resourceInputs["loginPassword"] = args?.loginPassword;
-            resourceInputs["nodeGroupId"] = args?.nodeGroupId;
-            resourceInputs["nodeId"] = args?.nodeId;
-            resourceInputs["userData"] = args?.userData;
-            resourceInputs["vpcId"] = args?.vpcId;
-            resourceInputs["vswitchId"] = args?.vswitchId;
+            resourceInputs["clusterId"] = args ? args.clusterId : undefined;
+            resourceInputs["dataDisks"] = args ? args.dataDisks : undefined;
+            resourceInputs["hostname"] = args ? args.hostname : undefined;
+            resourceInputs["loginPassword"] = args ? args.loginPassword : undefined;
+            resourceInputs["nodeGroupId"] = args ? args.nodeGroupId : undefined;
+            resourceInputs["nodeId"] = args ? args.nodeId : undefined;
+            resourceInputs["userData"] = args ? args.userData : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
+            resourceInputs["vswitchId"] = args ? args.vswitchId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(NodeGroupAttachment.__pulumiType, name, resourceInputs, opts);

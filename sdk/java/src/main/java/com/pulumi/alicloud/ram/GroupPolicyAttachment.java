@@ -33,8 +33,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.ram.Group;
  * import com.pulumi.alicloud.ram.GroupArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.ram.Policy;
  * import com.pulumi.alicloud.ram.PolicyArgs;
  * import com.pulumi.alicloud.ram.GroupPolicyAttachment;
@@ -58,13 +58,13 @@ import javax.annotation.Nullable;
  *             .comments("this is a group comments.")
  *             .build());
  * 
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var policy = new Policy("policy", PolicyArgs.builder()
- *             .policyName(String.format("tf-example-%s", default_.result()))
+ *             .policyName(default_.result().applyValue(_result -> String.format("tf-example-%s", _result)))
  *             .policyDocument("""
  *     {
  *       \"Statement\": [
@@ -194,6 +194,7 @@ public class GroupPolicyAttachment extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

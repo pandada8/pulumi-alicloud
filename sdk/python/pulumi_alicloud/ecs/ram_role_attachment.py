@@ -164,11 +164,11 @@ class RamRoleAttachment(pulumi.CustomResource):
             owners="system")
         default_get_instance_types = alicloud.ecs.get_instance_types(availability_zone=default.zones[0].id,
             image_id=default_get_images.images[0].id)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_role = alicloud.ram.Role("default",
-            name=f"{name}-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             document=\"\"\"\\t\\t{
         \\t\\t\\t\\"Statement\\": [
         \\t\\t\\t\\t{
@@ -186,10 +186,10 @@ class RamRoleAttachment(pulumi.CustomResource):
         \"\"\",
             force=True)
         default_network = alicloud.vpc.Network("default",
-            vpc_name=f"{name}-{default_integer['result']}",
+            vpc_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             cidr_block="192.168.0.0/16")
         default_switch = alicloud.vpc.Switch("default",
-            vswitch_name=f"{name}-{default_integer['result']}",
+            vswitch_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             vpc_id=default_network.id,
             cidr_block="192.168.192.0/24",
             zone_id=default.zones[0].id)
@@ -204,7 +204,7 @@ class RamRoleAttachment(pulumi.CustomResource):
             instance_charge_type="PostPaid",
             system_disk_category="cloud_efficiency",
             vswitch_id=default_switch.id,
-            instance_name=f"{name}-{default_integer['result']}")
+            instance_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_ram_role_attachment = alicloud.ecs.RamRoleAttachment("default",
             ram_role_name=default_role.id,
             instance_id=default_instance.id)
@@ -258,11 +258,11 @@ class RamRoleAttachment(pulumi.CustomResource):
             owners="system")
         default_get_instance_types = alicloud.ecs.get_instance_types(availability_zone=default.zones[0].id,
             image_id=default_get_images.images[0].id)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_role = alicloud.ram.Role("default",
-            name=f"{name}-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             document=\"\"\"\\t\\t{
         \\t\\t\\t\\"Statement\\": [
         \\t\\t\\t\\t{
@@ -280,10 +280,10 @@ class RamRoleAttachment(pulumi.CustomResource):
         \"\"\",
             force=True)
         default_network = alicloud.vpc.Network("default",
-            vpc_name=f"{name}-{default_integer['result']}",
+            vpc_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             cidr_block="192.168.0.0/16")
         default_switch = alicloud.vpc.Switch("default",
-            vswitch_name=f"{name}-{default_integer['result']}",
+            vswitch_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             vpc_id=default_network.id,
             cidr_block="192.168.192.0/24",
             zone_id=default.zones[0].id)
@@ -298,7 +298,7 @@ class RamRoleAttachment(pulumi.CustomResource):
             instance_charge_type="PostPaid",
             system_disk_category="cloud_efficiency",
             vswitch_id=default_switch.id,
-            instance_name=f"{name}-{default_integer['result']}")
+            instance_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_ram_role_attachment = alicloud.ecs.RamRoleAttachment("default",
             ram_role_name=default_role.id,
             instance_id=default_instance.id)

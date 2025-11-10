@@ -119,19 +119,19 @@ export class Account extends pulumi.CustomResource {
     /**
      * The status of the account. Valid values: `DISABLE`, `ENABLE`.
      */
-    declare public readonly accountStatus: pulumi.Output<string>;
+    public readonly accountStatus!: pulumi.Output<string>;
     /**
      * The instance ID.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * The password of the account.
      */
-    declare public readonly password: pulumi.Output<string>;
+    public readonly password!: pulumi.Output<string>;
     /**
      * The username of the account.
      */
-    declare public readonly username: pulumi.Output<string>;
+    public readonly username!: pulumi.Output<string>;
 
     /**
      * Create a Account resource with the given unique name, arguments, and options.
@@ -146,25 +146,25 @@ export class Account extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AccountState | undefined;
-            resourceInputs["accountStatus"] = state?.accountStatus;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["password"] = state?.password;
-            resourceInputs["username"] = state?.username;
+            resourceInputs["accountStatus"] = state ? state.accountStatus : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["password"] = state ? state.password : undefined;
+            resourceInputs["username"] = state ? state.username : undefined;
         } else {
             const args = argsOrState as AccountArgs | undefined;
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if (args?.password === undefined && !opts.urn) {
+            if ((!args || args.password === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'password'");
             }
-            if (args?.username === undefined && !opts.urn) {
+            if ((!args || args.username === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'username'");
             }
-            resourceInputs["accountStatus"] = args?.accountStatus;
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["password"] = args?.password;
-            resourceInputs["username"] = args?.username;
+            resourceInputs["accountStatus"] = args ? args.accountStatus : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["password"] = args ? args.password : undefined;
+            resourceInputs["username"] = args ? args.username : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Account.__pulumiType, name, resourceInputs, opts);

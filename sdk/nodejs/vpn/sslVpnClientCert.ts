@@ -100,31 +100,31 @@ export class SslVpnClientCert extends pulumi.CustomResource {
     /**
      * The client ca cert.
      */
-    declare public /*out*/ readonly caCert: pulumi.Output<string>;
+    public /*out*/ readonly caCert!: pulumi.Output<string>;
     /**
      * The client cert.
      */
-    declare public /*out*/ readonly clientCert: pulumi.Output<string>;
+    public /*out*/ readonly clientCert!: pulumi.Output<string>;
     /**
      * The vpn client config.
      */
-    declare public /*out*/ readonly clientConfig: pulumi.Output<string>;
+    public /*out*/ readonly clientConfig!: pulumi.Output<string>;
     /**
      * The client key.
      */
-    declare public /*out*/ readonly clientKey: pulumi.Output<string>;
+    public /*out*/ readonly clientKey!: pulumi.Output<string>;
     /**
      * The name of the client certificate.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
     /**
      * The ID of the SSL-VPN server.
      */
-    declare public readonly sslVpnServerId: pulumi.Output<string>;
+    public readonly sslVpnServerId!: pulumi.Output<string>;
     /**
      * The status of the client certificate.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a SslVpnClientCert resource with the given unique name, arguments, and options.
@@ -139,20 +139,20 @@ export class SslVpnClientCert extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SslVpnClientCertState | undefined;
-            resourceInputs["caCert"] = state?.caCert;
-            resourceInputs["clientCert"] = state?.clientCert;
-            resourceInputs["clientConfig"] = state?.clientConfig;
-            resourceInputs["clientKey"] = state?.clientKey;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["sslVpnServerId"] = state?.sslVpnServerId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["caCert"] = state ? state.caCert : undefined;
+            resourceInputs["clientCert"] = state ? state.clientCert : undefined;
+            resourceInputs["clientConfig"] = state ? state.clientConfig : undefined;
+            resourceInputs["clientKey"] = state ? state.clientKey : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["sslVpnServerId"] = state ? state.sslVpnServerId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as SslVpnClientCertArgs | undefined;
-            if (args?.sslVpnServerId === undefined && !opts.urn) {
+            if ((!args || args.sslVpnServerId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'sslVpnServerId'");
             }
-            resourceInputs["name"] = args?.name;
-            resourceInputs["sslVpnServerId"] = args?.sslVpnServerId;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["sslVpnServerId"] = args ? args.sslVpnServerId : undefined;
             resourceInputs["caCert"] = undefined /*out*/;
             resourceInputs["clientCert"] = undefined /*out*/;
             resourceInputs["clientConfig"] = undefined /*out*/;

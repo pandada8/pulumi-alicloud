@@ -81,64 +81,64 @@ export class Node extends pulumi.CustomResource {
     /**
      * Billing cycle
      */
-    declare public readonly billingCycle: pulumi.Output<string | undefined>;
+    public readonly billingCycle!: pulumi.Output<string | undefined>;
     /**
      * Classification
      */
-    declare public readonly classify: pulumi.Output<string | undefined>;
+    public readonly classify!: pulumi.Output<string | undefined>;
     /**
      * Node Model. Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.
      *
      * @deprecated Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.
      */
-    declare public readonly computingServer: pulumi.Output<string>;
+    public readonly computingServer!: pulumi.Output<string>;
     /**
      * The creation time of the resource
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Offer Information
      */
-    declare public readonly discountLevel: pulumi.Output<string | undefined>;
+    public readonly discountLevel!: pulumi.Output<string | undefined>;
     /**
      * Cluster Number
      */
-    declare public readonly hpnZone: pulumi.Output<string | undefined>;
+    public readonly hpnZone!: pulumi.Output<string | undefined>;
     /**
      * Whether to buy PAI. default value `false`.
      */
-    declare public readonly installPai: pulumi.Output<boolean | undefined>;
+    public readonly installPai!: pulumi.Output<boolean | undefined>;
     /**
      * Model
      */
-    declare public readonly machineType: pulumi.Output<string>;
+    public readonly machineType!: pulumi.Output<string>;
     /**
      * Down payment ratio
      */
-    declare public readonly paymentRatio: pulumi.Output<string | undefined>;
+    public readonly paymentRatio!: pulumi.Output<string | undefined>;
     /**
      * The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
      * The default is Subscription.
      */
-    declare public readonly paymentType: pulumi.Output<string>;
+    public readonly paymentType!: pulumi.Output<string>;
     /**
      * Prepaid cycle. The unit is Month, please enter an integer multiple of 12 for the annual payment product.
      */
-    declare public readonly period: pulumi.Output<number | undefined>;
+    public readonly period!: pulumi.Output<number | undefined>;
     /**
      * Form
      */
-    declare public readonly productForm: pulumi.Output<string | undefined>;
+    public readonly productForm!: pulumi.Output<string | undefined>;
     /**
      * The region ID of the resource
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * Automatic renewal period, in months.
      *
      * > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
      */
-    declare public readonly renewPeriod: pulumi.Output<number | undefined>;
+    public readonly renewPeriod!: pulumi.Output<number | undefined>;
     /**
      * Automatic renewal status, value:
      * - AutoRenewal: automatic renewal.
@@ -146,31 +146,31 @@ export class Node extends pulumi.CustomResource {
      *
      * The default ManualRenewal.
      */
-    declare public readonly renewalStatus: pulumi.Output<string | undefined>;
+    public readonly renewalStatus!: pulumi.Output<string | undefined>;
     /**
      * The ID of the resource group
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * Architecture
      */
-    declare public readonly serverArch: pulumi.Output<string | undefined>;
+    public readonly serverArch!: pulumi.Output<string | undefined>;
     /**
      * Number of stages
      */
-    declare public readonly stageNum: pulumi.Output<string | undefined>;
+    public readonly stageNum!: pulumi.Output<string | undefined>;
     /**
      * The status of the resource
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
     /**
      * The tag of the resource
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * Availability Zone
      */
-    declare public readonly zone: pulumi.Output<string | undefined>;
+    public readonly zone!: pulumi.Output<string | undefined>;
 
     /**
      * Create a Node resource with the given unique name, arguments, and options.
@@ -185,48 +185,48 @@ export class Node extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as NodeState | undefined;
-            resourceInputs["billingCycle"] = state?.billingCycle;
-            resourceInputs["classify"] = state?.classify;
-            resourceInputs["computingServer"] = state?.computingServer;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["discountLevel"] = state?.discountLevel;
-            resourceInputs["hpnZone"] = state?.hpnZone;
-            resourceInputs["installPai"] = state?.installPai;
-            resourceInputs["machineType"] = state?.machineType;
-            resourceInputs["paymentRatio"] = state?.paymentRatio;
-            resourceInputs["paymentType"] = state?.paymentType;
-            resourceInputs["period"] = state?.period;
-            resourceInputs["productForm"] = state?.productForm;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["renewPeriod"] = state?.renewPeriod;
-            resourceInputs["renewalStatus"] = state?.renewalStatus;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["serverArch"] = state?.serverArch;
-            resourceInputs["stageNum"] = state?.stageNum;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["zone"] = state?.zone;
+            resourceInputs["billingCycle"] = state ? state.billingCycle : undefined;
+            resourceInputs["classify"] = state ? state.classify : undefined;
+            resourceInputs["computingServer"] = state ? state.computingServer : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["discountLevel"] = state ? state.discountLevel : undefined;
+            resourceInputs["hpnZone"] = state ? state.hpnZone : undefined;
+            resourceInputs["installPai"] = state ? state.installPai : undefined;
+            resourceInputs["machineType"] = state ? state.machineType : undefined;
+            resourceInputs["paymentRatio"] = state ? state.paymentRatio : undefined;
+            resourceInputs["paymentType"] = state ? state.paymentType : undefined;
+            resourceInputs["period"] = state ? state.period : undefined;
+            resourceInputs["productForm"] = state ? state.productForm : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["renewPeriod"] = state ? state.renewPeriod : undefined;
+            resourceInputs["renewalStatus"] = state ? state.renewalStatus : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["serverArch"] = state ? state.serverArch : undefined;
+            resourceInputs["stageNum"] = state ? state.stageNum : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["zone"] = state ? state.zone : undefined;
         } else {
             const args = argsOrState as NodeArgs | undefined;
-            resourceInputs["billingCycle"] = args?.billingCycle;
-            resourceInputs["classify"] = args?.classify;
-            resourceInputs["computingServer"] = args?.computingServer;
-            resourceInputs["discountLevel"] = args?.discountLevel;
-            resourceInputs["hpnZone"] = args?.hpnZone;
-            resourceInputs["installPai"] = args?.installPai;
-            resourceInputs["machineType"] = args?.machineType;
-            resourceInputs["paymentRatio"] = args?.paymentRatio;
-            resourceInputs["paymentType"] = args?.paymentType;
-            resourceInputs["period"] = args?.period;
-            resourceInputs["productForm"] = args?.productForm;
-            resourceInputs["renewPeriod"] = args?.renewPeriod;
-            resourceInputs["renewalStatus"] = args?.renewalStatus;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["serverArch"] = args?.serverArch;
-            resourceInputs["stageNum"] = args?.stageNum;
-            resourceInputs["status"] = args?.status;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["zone"] = args?.zone;
+            resourceInputs["billingCycle"] = args ? args.billingCycle : undefined;
+            resourceInputs["classify"] = args ? args.classify : undefined;
+            resourceInputs["computingServer"] = args ? args.computingServer : undefined;
+            resourceInputs["discountLevel"] = args ? args.discountLevel : undefined;
+            resourceInputs["hpnZone"] = args ? args.hpnZone : undefined;
+            resourceInputs["installPai"] = args ? args.installPai : undefined;
+            resourceInputs["machineType"] = args ? args.machineType : undefined;
+            resourceInputs["paymentRatio"] = args ? args.paymentRatio : undefined;
+            resourceInputs["paymentType"] = args ? args.paymentType : undefined;
+            resourceInputs["period"] = args ? args.period : undefined;
+            resourceInputs["productForm"] = args ? args.productForm : undefined;
+            resourceInputs["renewPeriod"] = args ? args.renewPeriod : undefined;
+            resourceInputs["renewalStatus"] = args ? args.renewalStatus : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["serverArch"] = args ? args.serverArch : undefined;
+            resourceInputs["stageNum"] = args ? args.stageNum : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["zone"] = args ? args.zone : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
         }

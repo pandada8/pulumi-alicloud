@@ -26,9 +26,9 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Uuid("default", {});
+ * const _default = new random.RandomUuid("default", {});
  * const defaultnVj9x3 = new alicloud.oss.Bucket("defaultnVj9x3", {
- *     bucket: `${name}-${_default.result}`,
+ *     bucket: pulumi.interpolate`${name}-${_default.result}`,
  *     storageClass: "Standard",
  * });
  * const defaultBucketWebsite = new alicloud.oss.BucketWebsite("default", {
@@ -101,19 +101,19 @@ export class BucketWebsite extends pulumi.CustomResource {
     /**
      * The name of the bucket
      */
-    declare public readonly bucket: pulumi.Output<string>;
+    public readonly bucket!: pulumi.Output<string>;
     /**
      * The container that holds the error page configuration information. See `errorDocument` below.
      */
-    declare public readonly errorDocument: pulumi.Output<outputs.oss.BucketWebsiteErrorDocument | undefined>;
+    public readonly errorDocument!: pulumi.Output<outputs.oss.BucketWebsiteErrorDocument | undefined>;
     /**
      * Static Website Default Home Page Configuration See `indexDocument` below.
      */
-    declare public readonly indexDocument: pulumi.Output<outputs.oss.BucketWebsiteIndexDocument | undefined>;
+    public readonly indexDocument!: pulumi.Output<outputs.oss.BucketWebsiteIndexDocument | undefined>;
     /**
      * The container that holds the jump rule or the mirroring back-to-origin rule. See `routingRules` below.
      */
-    declare public readonly routingRules: pulumi.Output<outputs.oss.BucketWebsiteRoutingRules | undefined>;
+    public readonly routingRules!: pulumi.Output<outputs.oss.BucketWebsiteRoutingRules | undefined>;
 
     /**
      * Create a BucketWebsite resource with the given unique name, arguments, and options.
@@ -128,19 +128,19 @@ export class BucketWebsite extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BucketWebsiteState | undefined;
-            resourceInputs["bucket"] = state?.bucket;
-            resourceInputs["errorDocument"] = state?.errorDocument;
-            resourceInputs["indexDocument"] = state?.indexDocument;
-            resourceInputs["routingRules"] = state?.routingRules;
+            resourceInputs["bucket"] = state ? state.bucket : undefined;
+            resourceInputs["errorDocument"] = state ? state.errorDocument : undefined;
+            resourceInputs["indexDocument"] = state ? state.indexDocument : undefined;
+            resourceInputs["routingRules"] = state ? state.routingRules : undefined;
         } else {
             const args = argsOrState as BucketWebsiteArgs | undefined;
-            if (args?.bucket === undefined && !opts.urn) {
+            if ((!args || args.bucket === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucket'");
             }
-            resourceInputs["bucket"] = args?.bucket;
-            resourceInputs["errorDocument"] = args?.errorDocument;
-            resourceInputs["indexDocument"] = args?.indexDocument;
-            resourceInputs["routingRules"] = args?.routingRules;
+            resourceInputs["bucket"] = args ? args.bucket : undefined;
+            resourceInputs["errorDocument"] = args ? args.errorDocument : undefined;
+            resourceInputs["indexDocument"] = args ? args.indexDocument : undefined;
+            resourceInputs["routingRules"] = args ? args.routingRules : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(BucketWebsite.__pulumiType, name, resourceInputs, opts);

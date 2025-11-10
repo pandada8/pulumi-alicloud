@@ -27,12 +27,12 @@ import * as utilities from "../utilities";
  * const defaultGetRegions = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const defaultRole = new alicloud.ram.Role("default", {
- *     name: `examplerole${defaultInteger.result}`,
+ *     name: pulumi.interpolate`examplerole${defaultRandomInteger.result}`,
  *     document: `\\t{
  * \\t\\t\\"Statement\\": [
  * \\t\\t  {
@@ -52,7 +52,7 @@ import * as utilities from "../utilities";
  *     force: true,
  * });
  * const defaultPolicy = new alicloud.ram.Policy("default", {
- *     policyName: `examplepolicy${defaultInteger.result}`,
+ *     policyName: pulumi.interpolate`examplepolicy${defaultRandomInteger.result}`,
  *     policyDocument: `\\t{
  * \\t\\t\\"Version\\": \\"1\\",
  * \\t\\t\\"Statement\\": [
@@ -71,12 +71,12 @@ import * as utilities from "../utilities";
  *     policyType: "Custom",
  * });
  * const defaultService = new alicloud.fc.Service("default", {
- *     name: `example-value-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`example-value-${defaultRandomInteger.result}`,
  *     description: "example-value",
  *     role: defaultRole.arn,
  *     internetAccess: false,
  * });
- * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: `terraform-example-${defaultInteger.result}`});
+ * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`});
  * // If you upload the function by OSS Bucket, you need to specify path can't upload by content.
  * const defaultBucketObject = new alicloud.oss.BucketObject("default", {
  *     bucket: defaultBucket.id,
@@ -89,7 +89,7 @@ import * as utilities from "../utilities";
  * });
  * const defaultFunction = new alicloud.fc.Function("default", {
  *     service: defaultService.name,
- *     name: `terraform-example-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     description: "example",
  *     ossBucket: defaultBucket.id,
  *     ossKey: defaultBucketObject.key,
@@ -97,8 +97,8 @@ import * as utilities from "../utilities";
  *     runtime: "python3.10",
  *     handler: "hello.handler",
  * });
- * const defaultQueue = new alicloud.mns.Queue("default", {name: `terraform-example-${defaultInteger.result}`});
- * const defaultTopic = new alicloud.mns.Topic("default", {name: `terraform-example-${defaultInteger.result}`});
+ * const defaultQueue = new alicloud.mns.Queue("default", {name: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`});
+ * const defaultTopic = new alicloud.mns.Topic("default", {name: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`});
  * const defaultFunctionAsyncInvokeConfig = new alicloud.fc.FunctionAsyncInvokeConfig("default", {
  *     serviceName: defaultService.name,
  *     functionName: defaultFunction.name,
@@ -156,39 +156,39 @@ export class FunctionAsyncInvokeConfig extends pulumi.CustomResource {
     /**
      * The date this resource was created.
      */
-    declare public /*out*/ readonly createdTime: pulumi.Output<string>;
+    public /*out*/ readonly createdTime!: pulumi.Output<string>;
     /**
      * Configuration block with destination configuration. See `destinationConfig` below.
      */
-    declare public readonly destinationConfig: pulumi.Output<outputs.fc.FunctionAsyncInvokeConfigDestinationConfig | undefined>;
+    public readonly destinationConfig!: pulumi.Output<outputs.fc.FunctionAsyncInvokeConfigDestinationConfig | undefined>;
     /**
      * Name of the Function Compute Function.
      */
-    declare public readonly functionName: pulumi.Output<string>;
+    public readonly functionName!: pulumi.Output<string>;
     /**
      * The date this resource was last modified.
      */
-    declare public /*out*/ readonly lastModifiedTime: pulumi.Output<string>;
+    public /*out*/ readonly lastModifiedTime!: pulumi.Output<string>;
     /**
      * Maximum age of a request that Function Compute sends to a function for processing in seconds. Valid values between 1 and 2592000 (between 60 and 21600 before v1.167.0).
      */
-    declare public readonly maximumEventAgeInSeconds: pulumi.Output<number | undefined>;
+    public readonly maximumEventAgeInSeconds!: pulumi.Output<number | undefined>;
     /**
      * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
      */
-    declare public readonly maximumRetryAttempts: pulumi.Output<number | undefined>;
+    public readonly maximumRetryAttempts!: pulumi.Output<number | undefined>;
     /**
      * Function Compute Function published version, `LATEST`, or Function Compute Alias name. The default value is `LATEST`.
      */
-    declare public readonly qualifier: pulumi.Output<string | undefined>;
+    public readonly qualifier!: pulumi.Output<string | undefined>;
     /**
      * Name of the Function Compute Function, omitting any version or alias qualifier.
      */
-    declare public readonly serviceName: pulumi.Output<string>;
+    public readonly serviceName!: pulumi.Output<string>;
     /**
      * Function Compute async job configuration(also known as Task Mode). valid values true or false, default `false`
      */
-    declare public readonly statefulInvocation: pulumi.Output<boolean | undefined>;
+    public readonly statefulInvocation!: pulumi.Output<boolean | undefined>;
 
     /**
      * Create a FunctionAsyncInvokeConfig resource with the given unique name, arguments, and options.
@@ -203,30 +203,30 @@ export class FunctionAsyncInvokeConfig extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as FunctionAsyncInvokeConfigState | undefined;
-            resourceInputs["createdTime"] = state?.createdTime;
-            resourceInputs["destinationConfig"] = state?.destinationConfig;
-            resourceInputs["functionName"] = state?.functionName;
-            resourceInputs["lastModifiedTime"] = state?.lastModifiedTime;
-            resourceInputs["maximumEventAgeInSeconds"] = state?.maximumEventAgeInSeconds;
-            resourceInputs["maximumRetryAttempts"] = state?.maximumRetryAttempts;
-            resourceInputs["qualifier"] = state?.qualifier;
-            resourceInputs["serviceName"] = state?.serviceName;
-            resourceInputs["statefulInvocation"] = state?.statefulInvocation;
+            resourceInputs["createdTime"] = state ? state.createdTime : undefined;
+            resourceInputs["destinationConfig"] = state ? state.destinationConfig : undefined;
+            resourceInputs["functionName"] = state ? state.functionName : undefined;
+            resourceInputs["lastModifiedTime"] = state ? state.lastModifiedTime : undefined;
+            resourceInputs["maximumEventAgeInSeconds"] = state ? state.maximumEventAgeInSeconds : undefined;
+            resourceInputs["maximumRetryAttempts"] = state ? state.maximumRetryAttempts : undefined;
+            resourceInputs["qualifier"] = state ? state.qualifier : undefined;
+            resourceInputs["serviceName"] = state ? state.serviceName : undefined;
+            resourceInputs["statefulInvocation"] = state ? state.statefulInvocation : undefined;
         } else {
             const args = argsOrState as FunctionAsyncInvokeConfigArgs | undefined;
-            if (args?.functionName === undefined && !opts.urn) {
+            if ((!args || args.functionName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'functionName'");
             }
-            if (args?.serviceName === undefined && !opts.urn) {
+            if ((!args || args.serviceName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'serviceName'");
             }
-            resourceInputs["destinationConfig"] = args?.destinationConfig;
-            resourceInputs["functionName"] = args?.functionName;
-            resourceInputs["maximumEventAgeInSeconds"] = args?.maximumEventAgeInSeconds;
-            resourceInputs["maximumRetryAttempts"] = args?.maximumRetryAttempts;
-            resourceInputs["qualifier"] = args?.qualifier;
-            resourceInputs["serviceName"] = args?.serviceName;
-            resourceInputs["statefulInvocation"] = args?.statefulInvocation;
+            resourceInputs["destinationConfig"] = args ? args.destinationConfig : undefined;
+            resourceInputs["functionName"] = args ? args.functionName : undefined;
+            resourceInputs["maximumEventAgeInSeconds"] = args ? args.maximumEventAgeInSeconds : undefined;
+            resourceInputs["maximumRetryAttempts"] = args ? args.maximumRetryAttempts : undefined;
+            resourceInputs["qualifier"] = args ? args.qualifier : undefined;
+            resourceInputs["serviceName"] = args ? args.serviceName : undefined;
+            resourceInputs["statefulInvocation"] = args ? args.statefulInvocation : undefined;
             resourceInputs["createdTime"] = undefined /*out*/;
             resourceInputs["lastModifiedTime"] = undefined /*out*/;
         }

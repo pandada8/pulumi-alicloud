@@ -27,7 +27,7 @@ import * as utilities from "../utilities";
  * const _default = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -46,14 +46,14 @@ import * as utilities from "../utilities";
  * });
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {vpcId: defaultNetwork.id});
  * const defaultNamespace = new alicloud.sae.Namespace("default", {
- *     namespaceId: _default.then(_default => `${_default.regions?.[0]?.id}:example${defaultInteger.result}`),
+ *     namespaceId: pulumi.all([_default, defaultRandomInteger.result]).apply(([_default, result]) => `${_default.regions?.[0]?.id}:example${result}`),
  *     namespaceName: name,
  *     namespaceDescription: name,
  *     enableMicroRegistration: false,
  * });
  * const defaultApplication = new alicloud.sae.Application("default", {
  *     appDescription: name,
- *     appName: `${name}-${defaultInteger.result}`,
+ *     appName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     namespaceId: defaultNamespace.id,
  *     imageUrl: _default.then(_default => `registry-vpc.${_default.regions?.[0]?.id}.aliyuncs.com/sae-demo-image/consumer:1.0`),
  *     packageType: "Image",
@@ -128,43 +128,43 @@ export class Ingress extends pulumi.CustomResource {
     /**
      * The certificate ID of the HTTPS listener. The `certId` takes effect only when `loadBalanceType` is set to `clb`.
      */
-    declare public readonly certId: pulumi.Output<string | undefined>;
+    public readonly certId!: pulumi.Output<string | undefined>;
     /**
      * The certificate IDs of the HTTPS listener, and multiple certificate IDs are separated by commas. The `certIds` takes effect only when `loadBalanceType` is set to `alb`.
      */
-    declare public readonly certIds: pulumi.Output<string | undefined>;
+    public readonly certIds!: pulumi.Output<string | undefined>;
     /**
      * Default Rule. See `defaultRule` below.
      */
-    declare public readonly defaultRule: pulumi.Output<outputs.sae.IngressDefaultRule | undefined>;
+    public readonly defaultRule!: pulumi.Output<outputs.sae.IngressDefaultRule | undefined>;
     /**
      * Description.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * SLB listening port.
      */
-    declare public readonly listenerPort: pulumi.Output<number>;
+    public readonly listenerPort!: pulumi.Output<number>;
     /**
      * The protocol that is used to forward requests. Default value: `HTTP`. Valid values: `HTTP`, `HTTPS`.
      */
-    declare public readonly listenerProtocol: pulumi.Output<string>;
+    public readonly listenerProtocol!: pulumi.Output<string>;
     /**
      * The type of the SLB instance. Default value: `clb`. Valid values: `clb`, `alb`.
      */
-    declare public readonly loadBalanceType: pulumi.Output<string>;
+    public readonly loadBalanceType!: pulumi.Output<string>;
     /**
      * The ID of Namespace. It can contain 2 to 32 lowercase characters.The value is in format `{RegionId}:{namespace}`.
      */
-    declare public readonly namespaceId: pulumi.Output<string>;
+    public readonly namespaceId!: pulumi.Output<string>;
     /**
      * Forwarding rules. Forward traffic to the specified application according to the domain name and path. See `rules` below.
      */
-    declare public readonly rules: pulumi.Output<outputs.sae.IngressRule[]>;
+    public readonly rules!: pulumi.Output<outputs.sae.IngressRule[]>;
     /**
      * SLB ID.
      */
-    declare public readonly slbId: pulumi.Output<string>;
+    public readonly slbId!: pulumi.Output<string>;
 
     /**
      * Create a Ingress resource with the given unique name, arguments, and options.
@@ -179,40 +179,40 @@ export class Ingress extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as IngressState | undefined;
-            resourceInputs["certId"] = state?.certId;
-            resourceInputs["certIds"] = state?.certIds;
-            resourceInputs["defaultRule"] = state?.defaultRule;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["listenerPort"] = state?.listenerPort;
-            resourceInputs["listenerProtocol"] = state?.listenerProtocol;
-            resourceInputs["loadBalanceType"] = state?.loadBalanceType;
-            resourceInputs["namespaceId"] = state?.namespaceId;
-            resourceInputs["rules"] = state?.rules;
-            resourceInputs["slbId"] = state?.slbId;
+            resourceInputs["certId"] = state ? state.certId : undefined;
+            resourceInputs["certIds"] = state ? state.certIds : undefined;
+            resourceInputs["defaultRule"] = state ? state.defaultRule : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["listenerPort"] = state ? state.listenerPort : undefined;
+            resourceInputs["listenerProtocol"] = state ? state.listenerProtocol : undefined;
+            resourceInputs["loadBalanceType"] = state ? state.loadBalanceType : undefined;
+            resourceInputs["namespaceId"] = state ? state.namespaceId : undefined;
+            resourceInputs["rules"] = state ? state.rules : undefined;
+            resourceInputs["slbId"] = state ? state.slbId : undefined;
         } else {
             const args = argsOrState as IngressArgs | undefined;
-            if (args?.listenerPort === undefined && !opts.urn) {
+            if ((!args || args.listenerPort === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'listenerPort'");
             }
-            if (args?.namespaceId === undefined && !opts.urn) {
+            if ((!args || args.namespaceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'namespaceId'");
             }
-            if (args?.rules === undefined && !opts.urn) {
+            if ((!args || args.rules === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'rules'");
             }
-            if (args?.slbId === undefined && !opts.urn) {
+            if ((!args || args.slbId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'slbId'");
             }
-            resourceInputs["certId"] = args?.certId;
-            resourceInputs["certIds"] = args?.certIds;
-            resourceInputs["defaultRule"] = args?.defaultRule;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["listenerPort"] = args?.listenerPort;
-            resourceInputs["listenerProtocol"] = args?.listenerProtocol;
-            resourceInputs["loadBalanceType"] = args?.loadBalanceType;
-            resourceInputs["namespaceId"] = args?.namespaceId;
-            resourceInputs["rules"] = args?.rules;
-            resourceInputs["slbId"] = args?.slbId;
+            resourceInputs["certId"] = args ? args.certId : undefined;
+            resourceInputs["certIds"] = args ? args.certIds : undefined;
+            resourceInputs["defaultRule"] = args ? args.defaultRule : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["listenerPort"] = args ? args.listenerPort : undefined;
+            resourceInputs["listenerProtocol"] = args ? args.listenerProtocol : undefined;
+            resourceInputs["loadBalanceType"] = args ? args.loadBalanceType : undefined;
+            resourceInputs["namespaceId"] = args ? args.namespaceId : undefined;
+            resourceInputs["rules"] = args ? args.rules : undefined;
+            resourceInputs["slbId"] = args ? args.slbId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Ingress.__pulumiType, name, resourceInputs, opts);

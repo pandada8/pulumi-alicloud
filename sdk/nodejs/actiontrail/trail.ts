@@ -28,12 +28,12 @@ import * as utilities from "../utilities";
  *     current: true,
  * });
  * const defaultGetAccount = alicloud.getAccount({});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultProject = new alicloud.log.Project("default", {
- *     projectName: `${name}-${defaultInteger.result}`,
+ *     projectName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     description: "tf actiontrail example",
  * });
  * const defaultGetRoles = alicloud.ram.getRoles({
@@ -85,77 +85,77 @@ export class Trail extends pulumi.CustomResource {
     /**
      * (Available since v1.256.0) The time when the trail was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The read/write type of the events to be delivered. Default value: `All`. Valid values: `Read`, `Write`, `All`.
      */
-    declare public readonly eventRw: pulumi.Output<string>;
+    public readonly eventRw!: pulumi.Output<string>;
     /**
      * Specifies whether to create a multi-account trail. Default value: `false`. Valid values:
      */
-    declare public readonly isOrganizationTrail: pulumi.Output<boolean | undefined>;
+    public readonly isOrganizationTrail!: pulumi.Output<boolean | undefined>;
     /**
      * The ARN of the MaxCompute project to which you want to deliver events.
      */
-    declare public readonly maxComputeProjectArn: pulumi.Output<string | undefined>;
+    public readonly maxComputeProjectArn!: pulumi.Output<string | undefined>;
     /**
      * The ARN of the role that is assumed by ActionTrail to deliver events to the MaxCompute project.
      */
-    declare public readonly maxComputeWriteRoleArn: pulumi.Output<string>;
+    public readonly maxComputeWriteRoleArn!: pulumi.Output<string>;
     /**
      * Field `mnsTopicArn` has been deprecated from provider version 1.118.0.
      *
      * @deprecated Field `mnsTopicArn` has been deprecated from version 1.118.0
      */
-    declare public readonly mnsTopicArn: pulumi.Output<string | undefined>;
+    public readonly mnsTopicArn!: pulumi.Output<string | undefined>;
     /**
      * Field `name` has been deprecated from provider version 1.95.0. New field `trailName` instead.
      *
      * @deprecated Field `name` has been deprecated from provider version 1.95.0. New field `trailName` instead.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
     /**
      * The OSS bucket to which the trail delivers logs.
      */
-    declare public readonly ossBucketName: pulumi.Output<string | undefined>;
+    public readonly ossBucketName!: pulumi.Output<string | undefined>;
     /**
      * The prefix of the file name in the OSS bucket to which the trail delivers logs.
      */
-    declare public readonly ossKeyPrefix: pulumi.Output<string | undefined>;
+    public readonly ossKeyPrefix!: pulumi.Output<string | undefined>;
     /**
      * The name of the RAM role that the user allows ActionTrail to access OSS service.
      */
-    declare public readonly ossWriteRoleArn: pulumi.Output<string | undefined>;
+    public readonly ossWriteRoleArn!: pulumi.Output<string | undefined>;
     /**
      * (Available since v1.256.0) The home region of the trail.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * Field `roleName` has been deprecated from provider version 1.118.0.
      *
      * @deprecated Field `roleName` has been deprecated from version 1.118.0
      */
-    declare public readonly roleName: pulumi.Output<string | undefined>;
+    public readonly roleName!: pulumi.Output<string | undefined>;
     /**
      * The ARN of the Simple Log Service project to which the trail delivers logs.
      */
-    declare public readonly slsProjectArn: pulumi.Output<string | undefined>;
+    public readonly slsProjectArn!: pulumi.Output<string | undefined>;
     /**
      * The ARN of the role that ActionTrail assumes to deliver operation events to the Simple Log Service project.
      */
-    declare public readonly slsWriteRoleArn: pulumi.Output<string>;
+    public readonly slsWriteRoleArn!: pulumi.Output<string>;
     /**
      * The status of the trail. Default value: `Enable`. Valid values: `Enable`, `Disable`.
      */
-    declare public readonly status: pulumi.Output<string | undefined>;
+    public readonly status!: pulumi.Output<string | undefined>;
     /**
      * The name of the trail to be created.
      */
-    declare public readonly trailName: pulumi.Output<string>;
+    public readonly trailName!: pulumi.Output<string>;
     /**
      * The region of the trail.
      */
-    declare public readonly trailRegion: pulumi.Output<string>;
+    public readonly trailRegion!: pulumi.Output<string>;
 
     /**
      * Create a Trail resource with the given unique name, arguments, and options.
@@ -170,40 +170,40 @@ export class Trail extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as TrailState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["eventRw"] = state?.eventRw;
-            resourceInputs["isOrganizationTrail"] = state?.isOrganizationTrail;
-            resourceInputs["maxComputeProjectArn"] = state?.maxComputeProjectArn;
-            resourceInputs["maxComputeWriteRoleArn"] = state?.maxComputeWriteRoleArn;
-            resourceInputs["mnsTopicArn"] = state?.mnsTopicArn;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["ossBucketName"] = state?.ossBucketName;
-            resourceInputs["ossKeyPrefix"] = state?.ossKeyPrefix;
-            resourceInputs["ossWriteRoleArn"] = state?.ossWriteRoleArn;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["roleName"] = state?.roleName;
-            resourceInputs["slsProjectArn"] = state?.slsProjectArn;
-            resourceInputs["slsWriteRoleArn"] = state?.slsWriteRoleArn;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["trailName"] = state?.trailName;
-            resourceInputs["trailRegion"] = state?.trailRegion;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["eventRw"] = state ? state.eventRw : undefined;
+            resourceInputs["isOrganizationTrail"] = state ? state.isOrganizationTrail : undefined;
+            resourceInputs["maxComputeProjectArn"] = state ? state.maxComputeProjectArn : undefined;
+            resourceInputs["maxComputeWriteRoleArn"] = state ? state.maxComputeWriteRoleArn : undefined;
+            resourceInputs["mnsTopicArn"] = state ? state.mnsTopicArn : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["ossBucketName"] = state ? state.ossBucketName : undefined;
+            resourceInputs["ossKeyPrefix"] = state ? state.ossKeyPrefix : undefined;
+            resourceInputs["ossWriteRoleArn"] = state ? state.ossWriteRoleArn : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["roleName"] = state ? state.roleName : undefined;
+            resourceInputs["slsProjectArn"] = state ? state.slsProjectArn : undefined;
+            resourceInputs["slsWriteRoleArn"] = state ? state.slsWriteRoleArn : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["trailName"] = state ? state.trailName : undefined;
+            resourceInputs["trailRegion"] = state ? state.trailRegion : undefined;
         } else {
             const args = argsOrState as TrailArgs | undefined;
-            resourceInputs["eventRw"] = args?.eventRw;
-            resourceInputs["isOrganizationTrail"] = args?.isOrganizationTrail;
-            resourceInputs["maxComputeProjectArn"] = args?.maxComputeProjectArn;
-            resourceInputs["maxComputeWriteRoleArn"] = args?.maxComputeWriteRoleArn;
-            resourceInputs["mnsTopicArn"] = args?.mnsTopicArn;
-            resourceInputs["name"] = args?.name;
-            resourceInputs["ossBucketName"] = args?.ossBucketName;
-            resourceInputs["ossKeyPrefix"] = args?.ossKeyPrefix;
-            resourceInputs["ossWriteRoleArn"] = args?.ossWriteRoleArn;
-            resourceInputs["roleName"] = args?.roleName;
-            resourceInputs["slsProjectArn"] = args?.slsProjectArn;
-            resourceInputs["slsWriteRoleArn"] = args?.slsWriteRoleArn;
-            resourceInputs["status"] = args?.status;
-            resourceInputs["trailName"] = args?.trailName;
-            resourceInputs["trailRegion"] = args?.trailRegion;
+            resourceInputs["eventRw"] = args ? args.eventRw : undefined;
+            resourceInputs["isOrganizationTrail"] = args ? args.isOrganizationTrail : undefined;
+            resourceInputs["maxComputeProjectArn"] = args ? args.maxComputeProjectArn : undefined;
+            resourceInputs["maxComputeWriteRoleArn"] = args ? args.maxComputeWriteRoleArn : undefined;
+            resourceInputs["mnsTopicArn"] = args ? args.mnsTopicArn : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["ossBucketName"] = args ? args.ossBucketName : undefined;
+            resourceInputs["ossKeyPrefix"] = args ? args.ossKeyPrefix : undefined;
+            resourceInputs["ossWriteRoleArn"] = args ? args.ossWriteRoleArn : undefined;
+            resourceInputs["roleName"] = args ? args.roleName : undefined;
+            resourceInputs["slsProjectArn"] = args ? args.slsProjectArn : undefined;
+            resourceInputs["slsWriteRoleArn"] = args ? args.slsWriteRoleArn : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
+            resourceInputs["trailName"] = args ? args.trailName : undefined;
+            resourceInputs["trailRegion"] = args ? args.trailRegion : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
         }

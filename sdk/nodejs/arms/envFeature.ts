@@ -21,7 +21,7 @@ import * as utilities from "../utilities";
  * import * as random from "@pulumi/random";
  * import * as std from "@pulumi/std";
  *
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -66,7 +66,7 @@ import * as utilities from "../utilities";
  *     instanceTypeFamily: "ecs.sn1ne",
  * }));
  * const defaultManagedKubernetes = new alicloud.cs.ManagedKubernetes("default", {
- *     name: `terraform-example-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     clusterSpec: "ack.pro.small",
  *     version: "1.24.6-aliyun.1",
  *     newNatGateway: true,
@@ -76,7 +76,7 @@ import * as utilities from "../utilities";
  *     podCidr: "10.95.0.0/16",
  *     workerVswitchIds: [vswitch.id],
  * });
- * const defaultKeyPair = new alicloud.ecs.KeyPair("default", {keyPairName: `${name}-${defaultInteger.result}`});
+ * const defaultKeyPair = new alicloud.ecs.KeyPair("default", {keyPairName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`});
  * const defaultNodePool = new alicloud.cs.NodePool("default", {
  *     nodePoolName: "desired_size",
  *     clusterId: defaultManagedKubernetes.id,
@@ -91,7 +91,7 @@ import * as utilities from "../utilities";
  *     bindResourceId: defaultNodePool.clusterId,
  *     environmentSubType: "ManagedKubernetes",
  *     environmentType: "CS",
- *     environmentName: `terraform-example-${defaultInteger.result}`,
+ *     environmentName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  * });
  * const defaultEnvFeature = new alicloud.arms.EnvFeature("default", {
  *     envFeatureName: "metric-agent",
@@ -139,23 +139,23 @@ export class EnvFeature extends pulumi.CustomResource {
     /**
      * The name of the resource.
      */
-    declare public readonly envFeatureName: pulumi.Output<string>;
+    public readonly envFeatureName!: pulumi.Output<string>;
     /**
      * The first ID of the resource.
      */
-    declare public readonly environmentId: pulumi.Output<string>;
+    public readonly environmentId!: pulumi.Output<string>;
     /**
      * Version information of the Feature. You can query Feature information by using ListEnvironmentFeatures.
      */
-    declare public readonly featureVersion: pulumi.Output<string>;
+    public readonly featureVersion!: pulumi.Output<string>;
     /**
      * Namespace.
      */
-    declare public /*out*/ readonly namespace: pulumi.Output<string>;
+    public /*out*/ readonly namespace!: pulumi.Output<string>;
     /**
      * Status.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a EnvFeature resource with the given unique name, arguments, and options.
@@ -170,25 +170,25 @@ export class EnvFeature extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as EnvFeatureState | undefined;
-            resourceInputs["envFeatureName"] = state?.envFeatureName;
-            resourceInputs["environmentId"] = state?.environmentId;
-            resourceInputs["featureVersion"] = state?.featureVersion;
-            resourceInputs["namespace"] = state?.namespace;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["envFeatureName"] = state ? state.envFeatureName : undefined;
+            resourceInputs["environmentId"] = state ? state.environmentId : undefined;
+            resourceInputs["featureVersion"] = state ? state.featureVersion : undefined;
+            resourceInputs["namespace"] = state ? state.namespace : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as EnvFeatureArgs | undefined;
-            if (args?.envFeatureName === undefined && !opts.urn) {
+            if ((!args || args.envFeatureName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'envFeatureName'");
             }
-            if (args?.environmentId === undefined && !opts.urn) {
+            if ((!args || args.environmentId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'environmentId'");
             }
-            if (args?.featureVersion === undefined && !opts.urn) {
+            if ((!args || args.featureVersion === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'featureVersion'");
             }
-            resourceInputs["envFeatureName"] = args?.envFeatureName;
-            resourceInputs["environmentId"] = args?.environmentId;
-            resourceInputs["featureVersion"] = args?.featureVersion;
+            resourceInputs["envFeatureName"] = args ? args.envFeatureName : undefined;
+            resourceInputs["environmentId"] = args ? args.environmentId : undefined;
+            resourceInputs["featureVersion"] = args ? args.featureVersion : undefined;
             resourceInputs["namespace"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

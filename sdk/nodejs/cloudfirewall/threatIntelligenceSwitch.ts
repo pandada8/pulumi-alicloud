@@ -44,15 +44,15 @@ export class ThreatIntelligenceSwitch extends pulumi.CustomResource {
     /**
      * Rule action. Value:
      */
-    declare public readonly action: pulumi.Output<string | undefined>;
+    public readonly action!: pulumi.Output<string | undefined>;
     /**
      * The threat intelligence classification ID.
      */
-    declare public readonly categoryId: pulumi.Output<string>;
+    public readonly categoryId!: pulumi.Output<string>;
     /**
      * Switch status. Value:
      */
-    declare public readonly enableStatus: pulumi.Output<number | undefined>;
+    public readonly enableStatus!: pulumi.Output<number | undefined>;
 
     /**
      * Create a ThreatIntelligenceSwitch resource with the given unique name, arguments, and options.
@@ -67,14 +67,14 @@ export class ThreatIntelligenceSwitch extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ThreatIntelligenceSwitchState | undefined;
-            resourceInputs["action"] = state?.action;
-            resourceInputs["categoryId"] = state?.categoryId;
-            resourceInputs["enableStatus"] = state?.enableStatus;
+            resourceInputs["action"] = state ? state.action : undefined;
+            resourceInputs["categoryId"] = state ? state.categoryId : undefined;
+            resourceInputs["enableStatus"] = state ? state.enableStatus : undefined;
         } else {
             const args = argsOrState as ThreatIntelligenceSwitchArgs | undefined;
-            resourceInputs["action"] = args?.action;
-            resourceInputs["categoryId"] = args?.categoryId;
-            resourceInputs["enableStatus"] = args?.enableStatus;
+            resourceInputs["action"] = args ? args.action : undefined;
+            resourceInputs["categoryId"] = args ? args.categoryId : undefined;
+            resourceInputs["enableStatus"] = args ? args.enableStatus : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ThreatIntelligenceSwitch.__pulumiType, name, resourceInputs, opts);

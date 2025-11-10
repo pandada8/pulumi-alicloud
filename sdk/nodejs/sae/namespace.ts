@@ -25,12 +25,12 @@ import * as utilities from "../utilities";
  * const _default = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const example = new alicloud.sae.Namespace("example", {
- *     namespaceId: _default.then(_default => `${_default.regions?.[0]?.id}:example${defaultInteger.result}`),
+ *     namespaceId: pulumi.all([_default, defaultRandomInteger.result]).apply(([_default, result]) => `${_default.regions?.[0]?.id}:example${result}`),
  *     namespaceName: name,
  *     namespaceDescription: name,
  *     enableMicroRegistration: false,
@@ -76,23 +76,23 @@ export class Namespace extends pulumi.CustomResource {
     /**
      * Specifies whether to enable the SAE built-in registry. If you do not use the built-in registry, you can set `enableMicroRegistration` to `false` to accelerate the creation of the namespace. Default value: `true`. Valid values:
      */
-    declare public readonly enableMicroRegistration: pulumi.Output<boolean>;
+    public readonly enableMicroRegistration!: pulumi.Output<boolean>;
     /**
      * The Description of Namespace.
      */
-    declare public readonly namespaceDescription: pulumi.Output<string | undefined>;
+    public readonly namespaceDescription!: pulumi.Output<string | undefined>;
     /**
      * The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
      */
-    declare public readonly namespaceId: pulumi.Output<string>;
+    public readonly namespaceId!: pulumi.Output<string>;
     /**
      * The Name of Namespace.
      */
-    declare public readonly namespaceName: pulumi.Output<string>;
+    public readonly namespaceName!: pulumi.Output<string>;
     /**
      * The short ID of the Namespace. You do not need to specify a region ID. The value of `namespaceShortId` can be up to 20 characters in length and can contain only lowercase letters and digits.
      */
-    declare public readonly namespaceShortId: pulumi.Output<string>;
+    public readonly namespaceShortId!: pulumi.Output<string>;
 
     /**
      * Create a Namespace resource with the given unique name, arguments, and options.
@@ -107,21 +107,21 @@ export class Namespace extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as NamespaceState | undefined;
-            resourceInputs["enableMicroRegistration"] = state?.enableMicroRegistration;
-            resourceInputs["namespaceDescription"] = state?.namespaceDescription;
-            resourceInputs["namespaceId"] = state?.namespaceId;
-            resourceInputs["namespaceName"] = state?.namespaceName;
-            resourceInputs["namespaceShortId"] = state?.namespaceShortId;
+            resourceInputs["enableMicroRegistration"] = state ? state.enableMicroRegistration : undefined;
+            resourceInputs["namespaceDescription"] = state ? state.namespaceDescription : undefined;
+            resourceInputs["namespaceId"] = state ? state.namespaceId : undefined;
+            resourceInputs["namespaceName"] = state ? state.namespaceName : undefined;
+            resourceInputs["namespaceShortId"] = state ? state.namespaceShortId : undefined;
         } else {
             const args = argsOrState as NamespaceArgs | undefined;
-            if (args?.namespaceName === undefined && !opts.urn) {
+            if ((!args || args.namespaceName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'namespaceName'");
             }
-            resourceInputs["enableMicroRegistration"] = args?.enableMicroRegistration;
-            resourceInputs["namespaceDescription"] = args?.namespaceDescription;
-            resourceInputs["namespaceId"] = args?.namespaceId;
-            resourceInputs["namespaceName"] = args?.namespaceName;
-            resourceInputs["namespaceShortId"] = args?.namespaceShortId;
+            resourceInputs["enableMicroRegistration"] = args ? args.enableMicroRegistration : undefined;
+            resourceInputs["namespaceDescription"] = args ? args.namespaceDescription : undefined;
+            resourceInputs["namespaceId"] = args ? args.namespaceId : undefined;
+            resourceInputs["namespaceName"] = args ? args.namespaceName : undefined;
+            resourceInputs["namespaceShortId"] = args ? args.namespaceShortId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Namespace.__pulumiType, name, resourceInputs, opts);

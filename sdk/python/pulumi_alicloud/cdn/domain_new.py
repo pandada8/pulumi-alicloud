@@ -402,12 +402,12 @@ class DomainNew(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_domain_new = alicloud.cdn.DomainNew("default",
             scope="overseas",
-            domain_name=f"mycdndomain-{default['result']}.alicloud-provider.cn",
+            domain_name=default.result.apply(lambda result: f"mycdndomain-{result}.alicloud-provider.cn"),
             cdn_type="web",
             sources=[{
                 "type": "ipaddr",
@@ -463,12 +463,12 @@ class DomainNew(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_domain_new = alicloud.cdn.DomainNew("default",
             scope="overseas",
-            domain_name=f"mycdndomain-{default['result']}.alicloud-provider.cn",
+            domain_name=default.result.apply(lambda result: f"mycdndomain-{result}.alicloud-provider.cn"),
             cdn_type="web",
             sources=[{
                 "type": "ipaddr",

@@ -25,12 +25,12 @@ import * as utilities from "../utilities";
  * const _default = alicloud.esa.getSites({
  *     planSubscribeType: "enterpriseplan",
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const resourceSiteOriginPoolTest = new alicloud.esa.Site("resource_Site_OriginPool_test", {
- *     siteName: `gositecdn-${defaultInteger.result}.cn`,
+ *     siteName: pulumi.interpolate`gositecdn-${defaultRandomInteger.result}.cn`,
  *     instanceId: _default.then(_default => _default.sites?.[0]?.instanceId),
  *     coverage: "overseas",
  *     accessType: "NS",
@@ -97,19 +97,19 @@ export class EdgeContainerAppRecord extends pulumi.CustomResource {
     /**
      * The application ID
      */
-    declare public readonly appId: pulumi.Output<string>;
+    public readonly appId!: pulumi.Output<string>;
     /**
      * The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The associated domain name.
      */
-    declare public readonly recordName: pulumi.Output<string>;
+    public readonly recordName!: pulumi.Output<string>;
     /**
      * The website ID.
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
 
     /**
      * Create a EdgeContainerAppRecord resource with the given unique name, arguments, and options.
@@ -124,21 +124,21 @@ export class EdgeContainerAppRecord extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as EdgeContainerAppRecordState | undefined;
-            resourceInputs["appId"] = state?.appId;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["recordName"] = state?.recordName;
-            resourceInputs["siteId"] = state?.siteId;
+            resourceInputs["appId"] = state ? state.appId : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["recordName"] = state ? state.recordName : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
         } else {
             const args = argsOrState as EdgeContainerAppRecordArgs | undefined;
-            if (args?.appId === undefined && !opts.urn) {
+            if ((!args || args.appId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'appId'");
             }
-            if (args?.recordName === undefined && !opts.urn) {
+            if ((!args || args.recordName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'recordName'");
             }
-            resourceInputs["appId"] = args?.appId;
-            resourceInputs["recordName"] = args?.recordName;
-            resourceInputs["siteId"] = args?.siteId;
+            resourceInputs["appId"] = args ? args.appId : undefined;
+            resourceInputs["recordName"] = args ? args.recordName : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

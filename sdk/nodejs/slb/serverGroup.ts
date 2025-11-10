@@ -96,26 +96,26 @@ export class ServerGroup extends pulumi.CustomResource {
     /**
      * Checking DeleteProtection of SLB instance before deleting. Default value: `false`. If `deleteProtectionValidation` is set to `true`, this resource will not be deleted when its SLB instance enabled DeleteProtection.
      */
-    declare public readonly deleteProtectionValidation: pulumi.Output<boolean | undefined>;
+    public readonly deleteProtectionValidation!: pulumi.Output<boolean | undefined>;
     /**
      * The ID of the Server Load Balancer (SLB) instance.
      */
-    declare public readonly loadBalancerId: pulumi.Output<string>;
+    public readonly loadBalancerId!: pulumi.Output<string>;
     /**
      * The name of the vServer group. Default value: `tf-server-group`.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
     /**
      * The list of backend servers to be added. See `servers` below.
      * > **NOTE:** Field `servers` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.slb.ServerGroupServerAttachment`.
      *
      * @deprecated Field `servers` has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource `alicloud.slb.ServerGroupServerAttachment`.
      */
-    declare public readonly servers: pulumi.Output<outputs.slb.ServerGroupServer[]>;
+    public readonly servers!: pulumi.Output<outputs.slb.ServerGroupServer[]>;
     /**
      * A mapping of tags to assign to the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a ServerGroup resource with the given unique name, arguments, and options.
@@ -130,21 +130,21 @@ export class ServerGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ServerGroupState | undefined;
-            resourceInputs["deleteProtectionValidation"] = state?.deleteProtectionValidation;
-            resourceInputs["loadBalancerId"] = state?.loadBalancerId;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["servers"] = state?.servers;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["deleteProtectionValidation"] = state ? state.deleteProtectionValidation : undefined;
+            resourceInputs["loadBalancerId"] = state ? state.loadBalancerId : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["servers"] = state ? state.servers : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as ServerGroupArgs | undefined;
-            if (args?.loadBalancerId === undefined && !opts.urn) {
+            if ((!args || args.loadBalancerId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'loadBalancerId'");
             }
-            resourceInputs["deleteProtectionValidation"] = args?.deleteProtectionValidation;
-            resourceInputs["loadBalancerId"] = args?.loadBalancerId;
-            resourceInputs["name"] = args?.name;
-            resourceInputs["servers"] = args?.servers;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["deleteProtectionValidation"] = args ? args.deleteProtectionValidation : undefined;
+            resourceInputs["loadBalancerId"] = args ? args.loadBalancerId : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["servers"] = args ? args.servers : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ServerGroup.__pulumiType, name, resourceInputs, opts);

@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -49,7 +49,7 @@ import * as utilities from "../utilities";
  *   }
  * `,
  * });
- * const defaultFolder = new alicloud.resourcemanager.Folder("default", {folderName: `${name}-${_default.result}`});
+ * const defaultFolder = new alicloud.resourcemanager.Folder("default", {folderName: pulumi.interpolate`${name}-${_default.result}`});
  * const defaultControlPolicyAttachment = new alicloud.resourcemanager.ControlPolicyAttachment("default", {
  *     policyId: defaultControlPolicy.id,
  *     targetId: defaultFolder.id,
@@ -95,7 +95,7 @@ export class ControlPolicyAttachment extends pulumi.CustomResource {
     /**
      * The ID of the access control policy.
      */
-    declare public readonly policyId: pulumi.Output<string>;
+    public readonly policyId!: pulumi.Output<string>;
     /**
      * The ID of the object from which you want to detach the access control policy. Access control policies can be attached to the following objects:
      *
@@ -103,7 +103,7 @@ export class ControlPolicyAttachment extends pulumi.CustomResource {
      * - Subfolders of the Root folder
      * - Members
      */
-    declare public readonly targetId: pulumi.Output<string>;
+    public readonly targetId!: pulumi.Output<string>;
 
     /**
      * Create a ControlPolicyAttachment resource with the given unique name, arguments, and options.
@@ -118,18 +118,18 @@ export class ControlPolicyAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ControlPolicyAttachmentState | undefined;
-            resourceInputs["policyId"] = state?.policyId;
-            resourceInputs["targetId"] = state?.targetId;
+            resourceInputs["policyId"] = state ? state.policyId : undefined;
+            resourceInputs["targetId"] = state ? state.targetId : undefined;
         } else {
             const args = argsOrState as ControlPolicyAttachmentArgs | undefined;
-            if (args?.policyId === undefined && !opts.urn) {
+            if ((!args || args.policyId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'policyId'");
             }
-            if (args?.targetId === undefined && !opts.urn) {
+            if ((!args || args.targetId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetId'");
             }
-            resourceInputs["policyId"] = args?.policyId;
-            resourceInputs["targetId"] = args?.targetId;
+            resourceInputs["policyId"] = args ? args.policyId : undefined;
+            resourceInputs["targetId"] = args ? args.targetId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ControlPolicyAttachment.__pulumiType, name, resourceInputs, opts);

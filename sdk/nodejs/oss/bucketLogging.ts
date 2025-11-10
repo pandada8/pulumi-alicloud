@@ -78,19 +78,19 @@ export class BucketLogging extends pulumi.CustomResource {
     /**
      * The name of the bucket
      */
-    declare public readonly bucket: pulumi.Output<string>;
+    public readonly bucket!: pulumi.Output<string>;
     /**
      * Authorization role used for bucket logging
      */
-    declare public readonly loggingRole: pulumi.Output<string | undefined>;
+    public readonly loggingRole!: pulumi.Output<string | undefined>;
     /**
      * The bucket that stores access logs.
      */
-    declare public readonly targetBucket: pulumi.Output<string>;
+    public readonly targetBucket!: pulumi.Output<string>;
     /**
      * The prefix of the saved log objects. This element can be left empty.
      */
-    declare public readonly targetPrefix: pulumi.Output<string | undefined>;
+    public readonly targetPrefix!: pulumi.Output<string | undefined>;
 
     /**
      * Create a BucketLogging resource with the given unique name, arguments, and options.
@@ -105,22 +105,22 @@ export class BucketLogging extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BucketLoggingState | undefined;
-            resourceInputs["bucket"] = state?.bucket;
-            resourceInputs["loggingRole"] = state?.loggingRole;
-            resourceInputs["targetBucket"] = state?.targetBucket;
-            resourceInputs["targetPrefix"] = state?.targetPrefix;
+            resourceInputs["bucket"] = state ? state.bucket : undefined;
+            resourceInputs["loggingRole"] = state ? state.loggingRole : undefined;
+            resourceInputs["targetBucket"] = state ? state.targetBucket : undefined;
+            resourceInputs["targetPrefix"] = state ? state.targetPrefix : undefined;
         } else {
             const args = argsOrState as BucketLoggingArgs | undefined;
-            if (args?.bucket === undefined && !opts.urn) {
+            if ((!args || args.bucket === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucket'");
             }
-            if (args?.targetBucket === undefined && !opts.urn) {
+            if ((!args || args.targetBucket === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetBucket'");
             }
-            resourceInputs["bucket"] = args?.bucket;
-            resourceInputs["loggingRole"] = args?.loggingRole;
-            resourceInputs["targetBucket"] = args?.targetBucket;
-            resourceInputs["targetPrefix"] = args?.targetPrefix;
+            resourceInputs["bucket"] = args ? args.bucket : undefined;
+            resourceInputs["loggingRole"] = args ? args.loggingRole : undefined;
+            resourceInputs["targetBucket"] = args ? args.targetBucket : undefined;
+            resourceInputs["targetPrefix"] = args ? args.targetPrefix : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(BucketLogging.__pulumiType, name, resourceInputs, opts);

@@ -142,14 +142,14 @@ class FaceConfig(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf_example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.cloudauth.FaceConfig("example",
             biz_name=std.format(input="%s-biz",
                 args=[name]).result,
             biz_type=std.format(input="type-%s",
-                args=[default["result"]]).result)
+                args=[default.result]).result)
         ```
 
         ## Import
@@ -194,14 +194,14 @@ class FaceConfig(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf_example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.cloudauth.FaceConfig("example",
             biz_name=std.format(input="%s-biz",
                 args=[name]).result,
             biz_type=std.format(input="type-%s",
-                args=[default["result"]]).result)
+                args=[default.result]).result)
         ```
 
         ## Import

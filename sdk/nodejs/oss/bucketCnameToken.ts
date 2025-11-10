@@ -44,15 +44,15 @@ export class BucketCnameToken extends pulumi.CustomResource {
     /**
      * The name of the bucket
      */
-    declare public readonly bucket: pulumi.Output<string>;
+    public readonly bucket!: pulumi.Output<string>;
     /**
      * The custom domain
      */
-    declare public readonly domain: pulumi.Output<string>;
+    public readonly domain!: pulumi.Output<string>;
     /**
      * Token used to verify domain ownership
      */
-    declare public /*out*/ readonly token: pulumi.Output<string>;
+    public /*out*/ readonly token!: pulumi.Output<string>;
 
     /**
      * Create a BucketCnameToken resource with the given unique name, arguments, and options.
@@ -67,19 +67,19 @@ export class BucketCnameToken extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BucketCnameTokenState | undefined;
-            resourceInputs["bucket"] = state?.bucket;
-            resourceInputs["domain"] = state?.domain;
-            resourceInputs["token"] = state?.token;
+            resourceInputs["bucket"] = state ? state.bucket : undefined;
+            resourceInputs["domain"] = state ? state.domain : undefined;
+            resourceInputs["token"] = state ? state.token : undefined;
         } else {
             const args = argsOrState as BucketCnameTokenArgs | undefined;
-            if (args?.bucket === undefined && !opts.urn) {
+            if ((!args || args.bucket === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucket'");
             }
-            if (args?.domain === undefined && !opts.urn) {
+            if ((!args || args.domain === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'domain'");
             }
-            resourceInputs["bucket"] = args?.bucket;
-            resourceInputs["domain"] = args?.domain;
+            resourceInputs["bucket"] = args ? args.bucket : undefined;
+            resourceInputs["domain"] = args ? args.domain : undefined;
             resourceInputs["token"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

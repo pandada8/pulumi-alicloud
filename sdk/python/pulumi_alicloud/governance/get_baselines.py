@@ -125,7 +125,7 @@ def get_baselines(ids: Optional[Sequence[_builtins.str]] = None,
     name = config.get("name")
     if name is None:
         name = "terraform_example"
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
     item_password_policy = config.get("itemPasswordPolicy")
@@ -154,7 +154,7 @@ def get_baselines(ids: Optional[Sequence[_builtins.str]] = None,
             }),
         }],
         description=name,
-        baseline_name=f"{name}-{default_integer['result']}")
+        baseline_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
     default = pulumi.Output.all(
         id=default_baseline.id,
         baseline_name=default_baseline.baseline_name
@@ -204,7 +204,7 @@ def get_baselines_output(ids: Optional[pulumi.Input[Optional[Sequence[_builtins.
     name = config.get("name")
     if name is None:
         name = "terraform_example"
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
     item_password_policy = config.get("itemPasswordPolicy")
@@ -233,7 +233,7 @@ def get_baselines_output(ids: Optional[pulumi.Input[Optional[Sequence[_builtins.
             }),
         }],
         description=name,
-        baseline_name=f"{name}-{default_integer['result']}")
+        baseline_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
     default = pulumi.Output.all(
         id=default_baseline.id,
         baseline_name=default_baseline.baseline_name

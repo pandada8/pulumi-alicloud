@@ -92,23 +92,23 @@ export class DeliveryChannel extends pulumi.CustomResource {
     /**
      * The description of the delivery channel.
      */
-    declare public readonly deliveryChannelDescription: pulumi.Output<string | undefined>;
+    public readonly deliveryChannelDescription!: pulumi.Output<string | undefined>;
     /**
      * The effective scope of the delivery channel. See `deliveryChannelFilter` below.
      */
-    declare public readonly deliveryChannelFilter: pulumi.Output<outputs.resourcemanager.DeliveryChannelDeliveryChannelFilter>;
+    public readonly deliveryChannelFilter!: pulumi.Output<outputs.resourcemanager.DeliveryChannelDeliveryChannelFilter>;
     /**
      * The name of the delivery channel.
      */
-    declare public readonly deliveryChannelName: pulumi.Output<string>;
+    public readonly deliveryChannelName!: pulumi.Output<string>;
     /**
      * The configurations for delivery of resource configuration change events. See `resourceChangeDelivery` below.
      */
-    declare public readonly resourceChangeDelivery: pulumi.Output<outputs.resourcemanager.DeliveryChannelResourceChangeDelivery | undefined>;
+    public readonly resourceChangeDelivery!: pulumi.Output<outputs.resourcemanager.DeliveryChannelResourceChangeDelivery | undefined>;
     /**
      * The configurations for delivery of scheduled resource snapshots. See `resourceSnapshotDelivery` below.
      */
-    declare public readonly resourceSnapshotDelivery: pulumi.Output<outputs.resourcemanager.DeliveryChannelResourceSnapshotDelivery | undefined>;
+    public readonly resourceSnapshotDelivery!: pulumi.Output<outputs.resourcemanager.DeliveryChannelResourceSnapshotDelivery | undefined>;
 
     /**
      * Create a DeliveryChannel resource with the given unique name, arguments, and options.
@@ -123,24 +123,24 @@ export class DeliveryChannel extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DeliveryChannelState | undefined;
-            resourceInputs["deliveryChannelDescription"] = state?.deliveryChannelDescription;
-            resourceInputs["deliveryChannelFilter"] = state?.deliveryChannelFilter;
-            resourceInputs["deliveryChannelName"] = state?.deliveryChannelName;
-            resourceInputs["resourceChangeDelivery"] = state?.resourceChangeDelivery;
-            resourceInputs["resourceSnapshotDelivery"] = state?.resourceSnapshotDelivery;
+            resourceInputs["deliveryChannelDescription"] = state ? state.deliveryChannelDescription : undefined;
+            resourceInputs["deliveryChannelFilter"] = state ? state.deliveryChannelFilter : undefined;
+            resourceInputs["deliveryChannelName"] = state ? state.deliveryChannelName : undefined;
+            resourceInputs["resourceChangeDelivery"] = state ? state.resourceChangeDelivery : undefined;
+            resourceInputs["resourceSnapshotDelivery"] = state ? state.resourceSnapshotDelivery : undefined;
         } else {
             const args = argsOrState as DeliveryChannelArgs | undefined;
-            if (args?.deliveryChannelFilter === undefined && !opts.urn) {
+            if ((!args || args.deliveryChannelFilter === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'deliveryChannelFilter'");
             }
-            if (args?.deliveryChannelName === undefined && !opts.urn) {
+            if ((!args || args.deliveryChannelName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'deliveryChannelName'");
             }
-            resourceInputs["deliveryChannelDescription"] = args?.deliveryChannelDescription;
-            resourceInputs["deliveryChannelFilter"] = args?.deliveryChannelFilter;
-            resourceInputs["deliveryChannelName"] = args?.deliveryChannelName;
-            resourceInputs["resourceChangeDelivery"] = args?.resourceChangeDelivery;
-            resourceInputs["resourceSnapshotDelivery"] = args?.resourceSnapshotDelivery;
+            resourceInputs["deliveryChannelDescription"] = args ? args.deliveryChannelDescription : undefined;
+            resourceInputs["deliveryChannelFilter"] = args ? args.deliveryChannelFilter : undefined;
+            resourceInputs["deliveryChannelName"] = args ? args.deliveryChannelName : undefined;
+            resourceInputs["resourceChangeDelivery"] = args ? args.resourceChangeDelivery : undefined;
+            resourceInputs["resourceSnapshotDelivery"] = args ? args.resourceSnapshotDelivery : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(DeliveryChannel.__pulumiType, name, resourceInputs, opts);

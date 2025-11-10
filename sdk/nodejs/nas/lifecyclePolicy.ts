@@ -71,23 +71,23 @@ export class LifecyclePolicy extends pulumi.CustomResource {
     /**
      * The ID of the file system.
      */
-    declare public readonly fileSystemId: pulumi.Output<string>;
+    public readonly fileSystemId!: pulumi.Output<string>;
     /**
      * The name of the lifecycle management policy.
      */
-    declare public readonly lifecyclePolicyName: pulumi.Output<string>;
+    public readonly lifecyclePolicyName!: pulumi.Output<string>;
     /**
      * The rules in the lifecycle management policy. Valid values: `DEFAULT_ATIME_14`, `DEFAULT_ATIME_30`, `DEFAULT_ATIME_60`, `DEFAULT_ATIME_90`.
      */
-    declare public readonly lifecycleRuleName: pulumi.Output<string>;
+    public readonly lifecycleRuleName!: pulumi.Output<string>;
     /**
      * The absolute path of the directory for which the lifecycle management policy is configured. Set a maximum of `10` path. The path value must be prefixed by a forward slash (/) and must be an existing path in the mount target.
      */
-    declare public readonly paths: pulumi.Output<string[]>;
+    public readonly paths!: pulumi.Output<string[]>;
     /**
      * The storage type of the data that is dumped to the IA storage medium. Valid values: `InfrequentAccess`.
      */
-    declare public readonly storageType: pulumi.Output<string>;
+    public readonly storageType!: pulumi.Output<string>;
 
     /**
      * Create a LifecyclePolicy resource with the given unique name, arguments, and options.
@@ -102,33 +102,33 @@ export class LifecyclePolicy extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as LifecyclePolicyState | undefined;
-            resourceInputs["fileSystemId"] = state?.fileSystemId;
-            resourceInputs["lifecyclePolicyName"] = state?.lifecyclePolicyName;
-            resourceInputs["lifecycleRuleName"] = state?.lifecycleRuleName;
-            resourceInputs["paths"] = state?.paths;
-            resourceInputs["storageType"] = state?.storageType;
+            resourceInputs["fileSystemId"] = state ? state.fileSystemId : undefined;
+            resourceInputs["lifecyclePolicyName"] = state ? state.lifecyclePolicyName : undefined;
+            resourceInputs["lifecycleRuleName"] = state ? state.lifecycleRuleName : undefined;
+            resourceInputs["paths"] = state ? state.paths : undefined;
+            resourceInputs["storageType"] = state ? state.storageType : undefined;
         } else {
             const args = argsOrState as LifecyclePolicyArgs | undefined;
-            if (args?.fileSystemId === undefined && !opts.urn) {
+            if ((!args || args.fileSystemId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'fileSystemId'");
             }
-            if (args?.lifecyclePolicyName === undefined && !opts.urn) {
+            if ((!args || args.lifecyclePolicyName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'lifecyclePolicyName'");
             }
-            if (args?.lifecycleRuleName === undefined && !opts.urn) {
+            if ((!args || args.lifecycleRuleName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'lifecycleRuleName'");
             }
-            if (args?.paths === undefined && !opts.urn) {
+            if ((!args || args.paths === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'paths'");
             }
-            if (args?.storageType === undefined && !opts.urn) {
+            if ((!args || args.storageType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'storageType'");
             }
-            resourceInputs["fileSystemId"] = args?.fileSystemId;
-            resourceInputs["lifecyclePolicyName"] = args?.lifecyclePolicyName;
-            resourceInputs["lifecycleRuleName"] = args?.lifecycleRuleName;
-            resourceInputs["paths"] = args?.paths;
-            resourceInputs["storageType"] = args?.storageType;
+            resourceInputs["fileSystemId"] = args ? args.fileSystemId : undefined;
+            resourceInputs["lifecyclePolicyName"] = args ? args.lifecyclePolicyName : undefined;
+            resourceInputs["lifecycleRuleName"] = args ? args.lifecycleRuleName : undefined;
+            resourceInputs["paths"] = args ? args.paths : undefined;
+            resourceInputs["storageType"] = args ? args.storageType : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(LifecyclePolicy.__pulumiType, name, resourceInputs, opts);

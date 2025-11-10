@@ -173,11 +173,11 @@ class EdgeContainerAppRecord(pulumi.CustomResource):
         if name is None:
             name = "terraform.com"
         default = alicloud.esa.get_sites(plan_subscribe_type="enterpriseplan")
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         resource_site_origin_pool_test = alicloud.esa.Site("resource_Site_OriginPool_test",
-            site_name=f"gositecdn-{default_integer['result']}.cn",
+            site_name=default_random_integer.result.apply(lambda result: f"gositecdn-{result}.cn"),
             instance_id=default.sites[0].instance_id,
             coverage="overseas",
             access_type="NS")
@@ -243,11 +243,11 @@ class EdgeContainerAppRecord(pulumi.CustomResource):
         if name is None:
             name = "terraform.com"
         default = alicloud.esa.get_sites(plan_subscribe_type="enterpriseplan")
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         resource_site_origin_pool_test = alicloud.esa.Site("resource_Site_OriginPool_test",
-            site_name=f"gositecdn-{default_integer['result']}.cn",
+            site_name=default_random_integer.result.apply(lambda result: f"gositecdn-{result}.cn"),
             instance_id=default.sites[0].instance_id,
             coverage="overseas",
             access_type="NS")

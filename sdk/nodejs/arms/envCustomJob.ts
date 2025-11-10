@@ -20,7 +20,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -33,7 +33,7 @@ import * as utilities from "../utilities";
  * });
  * const env_ecs = new alicloud.arms.Environment("env-ecs", {
  *     environmentType: "ECS",
- *     environmentName: `terraform-example-${_default.result}`,
+ *     environmentName: pulumi.interpolate`terraform-example-${_default.result}`,
  *     bindResourceId: vpc.id,
  *     environmentSubType: "ECS",
  * });
@@ -95,23 +95,23 @@ export class EnvCustomJob extends pulumi.CustomResource {
     /**
      * The locale. The default is Chinese zh | en.
      */
-    declare public readonly aliyunLang: pulumi.Output<string | undefined>;
+    public readonly aliyunLang!: pulumi.Output<string | undefined>;
     /**
      * Yaml configuration string.
      */
-    declare public readonly configYaml: pulumi.Output<string>;
+    public readonly configYaml!: pulumi.Output<string>;
     /**
      * Custom job name.
      */
-    declare public readonly envCustomJobName: pulumi.Output<string>;
+    public readonly envCustomJobName!: pulumi.Output<string>;
     /**
      * Environment id.
      */
-    declare public readonly environmentId: pulumi.Output<string>;
+    public readonly environmentId!: pulumi.Output<string>;
     /**
      * Status: run, stop.
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
 
     /**
      * Create a EnvCustomJob resource with the given unique name, arguments, and options.
@@ -126,27 +126,27 @@ export class EnvCustomJob extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as EnvCustomJobState | undefined;
-            resourceInputs["aliyunLang"] = state?.aliyunLang;
-            resourceInputs["configYaml"] = state?.configYaml;
-            resourceInputs["envCustomJobName"] = state?.envCustomJobName;
-            resourceInputs["environmentId"] = state?.environmentId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["aliyunLang"] = state ? state.aliyunLang : undefined;
+            resourceInputs["configYaml"] = state ? state.configYaml : undefined;
+            resourceInputs["envCustomJobName"] = state ? state.envCustomJobName : undefined;
+            resourceInputs["environmentId"] = state ? state.environmentId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as EnvCustomJobArgs | undefined;
-            if (args?.configYaml === undefined && !opts.urn) {
+            if ((!args || args.configYaml === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'configYaml'");
             }
-            if (args?.envCustomJobName === undefined && !opts.urn) {
+            if ((!args || args.envCustomJobName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'envCustomJobName'");
             }
-            if (args?.environmentId === undefined && !opts.urn) {
+            if ((!args || args.environmentId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'environmentId'");
             }
-            resourceInputs["aliyunLang"] = args?.aliyunLang;
-            resourceInputs["configYaml"] = args?.configYaml;
-            resourceInputs["envCustomJobName"] = args?.envCustomJobName;
-            resourceInputs["environmentId"] = args?.environmentId;
-            resourceInputs["status"] = args?.status;
+            resourceInputs["aliyunLang"] = args ? args.aliyunLang : undefined;
+            resourceInputs["configYaml"] = args ? args.configYaml : undefined;
+            resourceInputs["envCustomJobName"] = args ? args.envCustomJobName : undefined;
+            resourceInputs["environmentId"] = args ? args.environmentId : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(EnvCustomJob.__pulumiType, name, resourceInputs, opts);

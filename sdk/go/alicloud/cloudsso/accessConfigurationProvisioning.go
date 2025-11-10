@@ -92,22 +92,26 @@ import (
 // directoryId := len(_default.Ids).ApplyT(func(length int) (*interface{}, error) {
 // return &tmp1, nil
 // }).(pulumi.Interface{}PtrOutput)
-// defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-// Min: 10000,
-// Max: 99999,
+// defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+// Min: pulumi.Int(10000),
+// Max: pulumi.Int(99999),
 // })
 // if err != nil {
 // return err
 // }
 // _, err = cloudsso.NewUser(ctx, "default", &cloudsso.UserArgs{
 // DirectoryId: pulumi.Any(directoryId),
-// UserName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// UserName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // })
 // if err != nil {
 // return err
 // }
 // defaultAccessConfiguration, err := cloudsso.NewAccessConfiguration(ctx, "default", &cloudsso.AccessConfigurationArgs{
-// AccessConfigurationName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// AccessConfigurationName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // DirectoryId: pulumi.Any(directoryId),
 // })
 // if err != nil {

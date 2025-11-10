@@ -102,47 +102,47 @@ export class DefenseRule extends pulumi.CustomResource {
      * > **NOTE:**  Depending on the specified **protection rule type**(`DefenseScene`), the specific parameters vary. For more information, see **Protection Rule Parameter Description**.
      * See `config` below.
      */
-    declare public readonly config: pulumi.Output<outputs.wafv3.DefenseRuleConfig>;
+    public readonly config!: pulumi.Output<outputs.wafv3.DefenseRuleConfig>;
     /**
      * Sources of protection. Value:
      */
-    declare public readonly defenseOrigin: pulumi.Output<string | undefined>;
+    public readonly defenseOrigin!: pulumi.Output<string | undefined>;
     /**
      * The WAF protection scenario to be created.
      *
      * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
      */
-    declare public readonly defenseScene: pulumi.Output<string>;
+    public readonly defenseScene!: pulumi.Output<string>;
     /**
      * The protection rule type. Value:
      */
-    declare public readonly defenseType: pulumi.Output<string>;
+    public readonly defenseType!: pulumi.Output<string>;
     /**
      * The ID of the Web Application Firewall (WAF) instance.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * The protection object corresponding to the rule to be queried.
      *
      * > **NOTE:**  This parameter is required only when `DefenseType` is set to `resource`.
      */
-    declare public readonly resource: pulumi.Output<string>;
+    public readonly resource!: pulumi.Output<string>;
     /**
      * The protection rule ID.
      */
-    declare public /*out*/ readonly ruleId: pulumi.Output<number>;
+    public /*out*/ readonly ruleId!: pulumi.Output<number>;
     /**
      * The rule name.
      */
-    declare public readonly ruleName: pulumi.Output<string>;
+    public readonly ruleName!: pulumi.Output<string>;
     /**
      * Protection rule status.
      */
-    declare public readonly ruleStatus: pulumi.Output<number | undefined>;
+    public readonly ruleStatus!: pulumi.Output<number | undefined>;
     /**
      * The protection template ID of the protection rule to be created.
      */
-    declare public readonly templateId: pulumi.Output<number | undefined>;
+    public readonly templateId!: pulumi.Output<number | undefined>;
 
     /**
      * Create a DefenseRule resource with the given unique name, arguments, and options.
@@ -157,39 +157,39 @@ export class DefenseRule extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DefenseRuleState | undefined;
-            resourceInputs["config"] = state?.config;
-            resourceInputs["defenseOrigin"] = state?.defenseOrigin;
-            resourceInputs["defenseScene"] = state?.defenseScene;
-            resourceInputs["defenseType"] = state?.defenseType;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["resource"] = state?.resource;
-            resourceInputs["ruleId"] = state?.ruleId;
-            resourceInputs["ruleName"] = state?.ruleName;
-            resourceInputs["ruleStatus"] = state?.ruleStatus;
-            resourceInputs["templateId"] = state?.templateId;
+            resourceInputs["config"] = state ? state.config : undefined;
+            resourceInputs["defenseOrigin"] = state ? state.defenseOrigin : undefined;
+            resourceInputs["defenseScene"] = state ? state.defenseScene : undefined;
+            resourceInputs["defenseType"] = state ? state.defenseType : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["resource"] = state ? state.resource : undefined;
+            resourceInputs["ruleId"] = state ? state.ruleId : undefined;
+            resourceInputs["ruleName"] = state ? state.ruleName : undefined;
+            resourceInputs["ruleStatus"] = state ? state.ruleStatus : undefined;
+            resourceInputs["templateId"] = state ? state.templateId : undefined;
         } else {
             const args = argsOrState as DefenseRuleArgs | undefined;
-            if (args?.config === undefined && !opts.urn) {
+            if ((!args || args.config === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'config'");
             }
-            if (args?.defenseScene === undefined && !opts.urn) {
+            if ((!args || args.defenseScene === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'defenseScene'");
             }
-            if (args?.defenseType === undefined && !opts.urn) {
+            if ((!args || args.defenseType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'defenseType'");
             }
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            resourceInputs["config"] = args?.config;
-            resourceInputs["defenseOrigin"] = args?.defenseOrigin;
-            resourceInputs["defenseScene"] = args?.defenseScene;
-            resourceInputs["defenseType"] = args?.defenseType;
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["resource"] = args?.resource;
-            resourceInputs["ruleName"] = args?.ruleName;
-            resourceInputs["ruleStatus"] = args?.ruleStatus;
-            resourceInputs["templateId"] = args?.templateId;
+            resourceInputs["config"] = args ? args.config : undefined;
+            resourceInputs["defenseOrigin"] = args ? args.defenseOrigin : undefined;
+            resourceInputs["defenseScene"] = args ? args.defenseScene : undefined;
+            resourceInputs["defenseType"] = args ? args.defenseType : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["resource"] = args ? args.resource : undefined;
+            resourceInputs["ruleName"] = args ? args.ruleName : undefined;
+            resourceInputs["ruleStatus"] = args ? args.ruleStatus : undefined;
+            resourceInputs["templateId"] = args ? args.templateId : undefined;
             resourceInputs["ruleId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

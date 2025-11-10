@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -118,39 +118,39 @@ export class LogtailConfig extends pulumi.CustomResource {
     /**
      * The creation time of the resource
      */
-    declare public readonly createTime: pulumi.Output<string>;
+    public readonly createTime!: pulumi.Output<string>;
     /**
      * The detailed configuration entered by logtail.
      */
-    declare public readonly inputDetail: pulumi.Output<string | undefined>;
+    public readonly inputDetail!: pulumi.Output<string | undefined>;
     /**
      * Method of log entry
      */
-    declare public readonly inputType: pulumi.Output<string | undefined>;
+    public readonly inputType!: pulumi.Output<string | undefined>;
     /**
      * Last modification time, unix timestamp
      */
-    declare public readonly lastModifyTime: pulumi.Output<number>;
+    public readonly lastModifyTime!: pulumi.Output<number>;
     /**
      * Sample log
      */
-    declare public readonly logSample: pulumi.Output<string | undefined>;
+    public readonly logSample!: pulumi.Output<string | undefined>;
     /**
      * The name of the resource
      */
-    declare public readonly logtailConfigName: pulumi.Output<string>;
+    public readonly logtailConfigName!: pulumi.Output<string>;
     /**
      * Detailed configuration of logtail output See `outputDetail` below.
      */
-    declare public readonly outputDetail: pulumi.Output<outputs.sls.LogtailConfigOutputDetail | undefined>;
+    public readonly outputDetail!: pulumi.Output<outputs.sls.LogtailConfigOutputDetail | undefined>;
     /**
      * Log output mode. You can only upload data to log service.
      */
-    declare public readonly outputType: pulumi.Output<string | undefined>;
+    public readonly outputType!: pulumi.Output<string | undefined>;
     /**
      * Project name
      */
-    declare public readonly projectName: pulumi.Output<string>;
+    public readonly projectName!: pulumi.Output<string>;
 
     /**
      * Create a LogtailConfig resource with the given unique name, arguments, and options.
@@ -165,29 +165,29 @@ export class LogtailConfig extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as LogtailConfigState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["inputDetail"] = state?.inputDetail;
-            resourceInputs["inputType"] = state?.inputType;
-            resourceInputs["lastModifyTime"] = state?.lastModifyTime;
-            resourceInputs["logSample"] = state?.logSample;
-            resourceInputs["logtailConfigName"] = state?.logtailConfigName;
-            resourceInputs["outputDetail"] = state?.outputDetail;
-            resourceInputs["outputType"] = state?.outputType;
-            resourceInputs["projectName"] = state?.projectName;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["inputDetail"] = state ? state.inputDetail : undefined;
+            resourceInputs["inputType"] = state ? state.inputType : undefined;
+            resourceInputs["lastModifyTime"] = state ? state.lastModifyTime : undefined;
+            resourceInputs["logSample"] = state ? state.logSample : undefined;
+            resourceInputs["logtailConfigName"] = state ? state.logtailConfigName : undefined;
+            resourceInputs["outputDetail"] = state ? state.outputDetail : undefined;
+            resourceInputs["outputType"] = state ? state.outputType : undefined;
+            resourceInputs["projectName"] = state ? state.projectName : undefined;
         } else {
             const args = argsOrState as LogtailConfigArgs | undefined;
-            if (args?.projectName === undefined && !opts.urn) {
+            if ((!args || args.projectName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'projectName'");
             }
-            resourceInputs["createTime"] = args?.createTime;
-            resourceInputs["inputDetail"] = args?.inputDetail;
-            resourceInputs["inputType"] = args?.inputType;
-            resourceInputs["lastModifyTime"] = args?.lastModifyTime;
-            resourceInputs["logSample"] = args?.logSample;
-            resourceInputs["logtailConfigName"] = args?.logtailConfigName;
-            resourceInputs["outputDetail"] = args?.outputDetail;
-            resourceInputs["outputType"] = args?.outputType;
-            resourceInputs["projectName"] = args?.projectName;
+            resourceInputs["createTime"] = args ? args.createTime : undefined;
+            resourceInputs["inputDetail"] = args ? args.inputDetail : undefined;
+            resourceInputs["inputType"] = args ? args.inputType : undefined;
+            resourceInputs["lastModifyTime"] = args ? args.lastModifyTime : undefined;
+            resourceInputs["logSample"] = args ? args.logSample : undefined;
+            resourceInputs["logtailConfigName"] = args ? args.logtailConfigName : undefined;
+            resourceInputs["outputDetail"] = args ? args.outputDetail : undefined;
+            resourceInputs["outputType"] = args ? args.outputType : undefined;
+            resourceInputs["projectName"] = args ? args.projectName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(LogtailConfig.__pulumiType, name, resourceInputs, opts);

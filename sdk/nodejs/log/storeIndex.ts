@@ -19,12 +19,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const example = new alicloud.log.Project("example", {
- *     projectName: `terraform-example-${_default.result}`,
+ *     projectName: pulumi.interpolate`terraform-example-${_default.result}`,
  *     description: "terraform-example",
  * });
  * const exampleStore = new alicloud.log.Store("example", {
@@ -97,19 +97,19 @@ export class StoreIndex extends pulumi.CustomResource {
     /**
      * List configurations of field search index. Valid item as follows:
      */
-    declare public readonly fieldSearches: pulumi.Output<outputs.log.StoreIndexFieldSearch[] | undefined>;
+    public readonly fieldSearches!: pulumi.Output<outputs.log.StoreIndexFieldSearch[] | undefined>;
     /**
      * The configuration of full text index. Valid item as follows:
      */
-    declare public readonly fullText: pulumi.Output<outputs.log.StoreIndexFullText | undefined>;
+    public readonly fullText!: pulumi.Output<outputs.log.StoreIndexFullText | undefined>;
     /**
      * The log store name to the query index belongs.
      */
-    declare public readonly logstore: pulumi.Output<string>;
+    public readonly logstore!: pulumi.Output<string>;
     /**
      * The project name to the log store belongs.
      */
-    declare public readonly project: pulumi.Output<string>;
+    public readonly project!: pulumi.Output<string>;
 
     /**
      * Create a StoreIndex resource with the given unique name, arguments, and options.
@@ -124,22 +124,22 @@ export class StoreIndex extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as StoreIndexState | undefined;
-            resourceInputs["fieldSearches"] = state?.fieldSearches;
-            resourceInputs["fullText"] = state?.fullText;
-            resourceInputs["logstore"] = state?.logstore;
-            resourceInputs["project"] = state?.project;
+            resourceInputs["fieldSearches"] = state ? state.fieldSearches : undefined;
+            resourceInputs["fullText"] = state ? state.fullText : undefined;
+            resourceInputs["logstore"] = state ? state.logstore : undefined;
+            resourceInputs["project"] = state ? state.project : undefined;
         } else {
             const args = argsOrState as StoreIndexArgs | undefined;
-            if (args?.logstore === undefined && !opts.urn) {
+            if ((!args || args.logstore === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'logstore'");
             }
-            if (args?.project === undefined && !opts.urn) {
+            if ((!args || args.project === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'project'");
             }
-            resourceInputs["fieldSearches"] = args?.fieldSearches;
-            resourceInputs["fullText"] = args?.fullText;
-            resourceInputs["logstore"] = args?.logstore;
-            resourceInputs["project"] = args?.project;
+            resourceInputs["fieldSearches"] = args ? args.fieldSearches : undefined;
+            resourceInputs["fullText"] = args ? args.fullText : undefined;
+            resourceInputs["logstore"] = args ? args.logstore : undefined;
+            resourceInputs["project"] = args ? args.project : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(StoreIndex.__pulumiType, name, resourceInputs, opts);

@@ -41,12 +41,12 @@ import * as utilities from "../utilities";
  * `,
  *     description: "this is a role test.",
  * });
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const policy = new alicloud.ram.Policy("policy", {
- *     policyName: `tf-example-${_default.result}`,
+ *     policyName: pulumi.interpolate`tf-example-${_default.result}`,
  *     policyDocument: `  {
  *     \\"Statement\\": [
  *       {
@@ -112,17 +112,17 @@ export class RolePolicyAttachment extends pulumi.CustomResource {
     /**
      * The name of the policy.
      */
-    declare public readonly policyName: pulumi.Output<string>;
+    public readonly policyName!: pulumi.Output<string>;
     /**
      * Policy type.
      * - Custom: Custom policy.
      * - System: System policy.
      */
-    declare public readonly policyType: pulumi.Output<string>;
+    public readonly policyType!: pulumi.Output<string>;
     /**
      * The RAM role name.
      */
-    declare public readonly roleName: pulumi.Output<string>;
+    public readonly roleName!: pulumi.Output<string>;
 
     /**
      * Create a RolePolicyAttachment resource with the given unique name, arguments, and options.
@@ -137,23 +137,23 @@ export class RolePolicyAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as RolePolicyAttachmentState | undefined;
-            resourceInputs["policyName"] = state?.policyName;
-            resourceInputs["policyType"] = state?.policyType;
-            resourceInputs["roleName"] = state?.roleName;
+            resourceInputs["policyName"] = state ? state.policyName : undefined;
+            resourceInputs["policyType"] = state ? state.policyType : undefined;
+            resourceInputs["roleName"] = state ? state.roleName : undefined;
         } else {
             const args = argsOrState as RolePolicyAttachmentArgs | undefined;
-            if (args?.policyName === undefined && !opts.urn) {
+            if ((!args || args.policyName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'policyName'");
             }
-            if (args?.policyType === undefined && !opts.urn) {
+            if ((!args || args.policyType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'policyType'");
             }
-            if (args?.roleName === undefined && !opts.urn) {
+            if ((!args || args.roleName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'roleName'");
             }
-            resourceInputs["policyName"] = args?.policyName;
-            resourceInputs["policyType"] = args?.policyType;
-            resourceInputs["roleName"] = args?.roleName;
+            resourceInputs["policyName"] = args ? args.policyName : undefined;
+            resourceInputs["policyType"] = args ? args.policyType : undefined;
+            resourceInputs["roleName"] = args ? args.roleName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(RolePolicyAttachment.__pulumiType, name, resourceInputs, opts);

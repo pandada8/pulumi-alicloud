@@ -22,12 +22,12 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultInstance = new alicloud.ots.Instance("default", {
- *     name: `${name}-${_default.result}`,
+ *     name: pulumi.interpolate`${name}-${_default.result}`,
  *     description: name,
  *     accessedBy: "Any",
  *     tags: {
@@ -104,43 +104,43 @@ export class Tunnel extends pulumi.CustomResource {
     /**
      * The channels of OTS tunnel. Each element contains the following attributes:
      */
-    declare public /*out*/ readonly channels: pulumi.Output<outputs.ots.TunnelChannel[]>;
+    public /*out*/ readonly channels!: pulumi.Output<outputs.ots.TunnelChannel[]>;
     /**
      * The creation time of the Tunnel.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<number>;
+    public /*out*/ readonly createTime!: pulumi.Output<number>;
     /**
      * Whether the tunnel has expired.
      */
-    declare public /*out*/ readonly expired: pulumi.Output<boolean>;
+    public /*out*/ readonly expired!: pulumi.Output<boolean>;
     /**
      * The name of the OTS instance in which table will located.
      */
-    declare public readonly instanceName: pulumi.Output<string>;
+    public readonly instanceName!: pulumi.Output<string>;
     /**
      * The name of the OTS table. If changed, a new table would be created.
      */
-    declare public readonly tableName: pulumi.Output<string>;
+    public readonly tableName!: pulumi.Output<string>;
     /**
      * The tunnel id of the OTS which could not be changed.
      */
-    declare public /*out*/ readonly tunnelId: pulumi.Output<string>;
+    public /*out*/ readonly tunnelId!: pulumi.Output<string>;
     /**
      * The name of the OTS tunnel. If changed, a new tunnel would be created.
      */
-    declare public readonly tunnelName: pulumi.Output<string>;
+    public readonly tunnelName!: pulumi.Output<string>;
     /**
      * The latest consumption time of the tunnel, unix time in nanosecond.
      */
-    declare public /*out*/ readonly tunnelRpo: pulumi.Output<number>;
+    public /*out*/ readonly tunnelRpo!: pulumi.Output<number>;
     /**
      * The stage of OTS tunnel, valid values: `InitBaseDataAndStreamShard`, `ProcessBaseData`, `ProcessStream`.
      */
-    declare public /*out*/ readonly tunnelStage: pulumi.Output<string>;
+    public /*out*/ readonly tunnelStage!: pulumi.Output<string>;
     /**
      * The type of the OTS tunnel. Only `BaseAndStream`, `BaseData` or `Stream` is allowed.
      */
-    declare public readonly tunnelType: pulumi.Output<string>;
+    public readonly tunnelType!: pulumi.Output<string>;
 
     /**
      * Create a Tunnel resource with the given unique name, arguments, and options.
@@ -155,34 +155,34 @@ export class Tunnel extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as TunnelState | undefined;
-            resourceInputs["channels"] = state?.channels;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["expired"] = state?.expired;
-            resourceInputs["instanceName"] = state?.instanceName;
-            resourceInputs["tableName"] = state?.tableName;
-            resourceInputs["tunnelId"] = state?.tunnelId;
-            resourceInputs["tunnelName"] = state?.tunnelName;
-            resourceInputs["tunnelRpo"] = state?.tunnelRpo;
-            resourceInputs["tunnelStage"] = state?.tunnelStage;
-            resourceInputs["tunnelType"] = state?.tunnelType;
+            resourceInputs["channels"] = state ? state.channels : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["expired"] = state ? state.expired : undefined;
+            resourceInputs["instanceName"] = state ? state.instanceName : undefined;
+            resourceInputs["tableName"] = state ? state.tableName : undefined;
+            resourceInputs["tunnelId"] = state ? state.tunnelId : undefined;
+            resourceInputs["tunnelName"] = state ? state.tunnelName : undefined;
+            resourceInputs["tunnelRpo"] = state ? state.tunnelRpo : undefined;
+            resourceInputs["tunnelStage"] = state ? state.tunnelStage : undefined;
+            resourceInputs["tunnelType"] = state ? state.tunnelType : undefined;
         } else {
             const args = argsOrState as TunnelArgs | undefined;
-            if (args?.instanceName === undefined && !opts.urn) {
+            if ((!args || args.instanceName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceName'");
             }
-            if (args?.tableName === undefined && !opts.urn) {
+            if ((!args || args.tableName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'tableName'");
             }
-            if (args?.tunnelName === undefined && !opts.urn) {
+            if ((!args || args.tunnelName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'tunnelName'");
             }
-            if (args?.tunnelType === undefined && !opts.urn) {
+            if ((!args || args.tunnelType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'tunnelType'");
             }
-            resourceInputs["instanceName"] = args?.instanceName;
-            resourceInputs["tableName"] = args?.tableName;
-            resourceInputs["tunnelName"] = args?.tunnelName;
-            resourceInputs["tunnelType"] = args?.tunnelType;
+            resourceInputs["instanceName"] = args ? args.instanceName : undefined;
+            resourceInputs["tableName"] = args ? args.tableName : undefined;
+            resourceInputs["tunnelName"] = args ? args.tunnelName : undefined;
+            resourceInputs["tunnelType"] = args ? args.tunnelType : undefined;
             resourceInputs["channels"] = undefined /*out*/;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["expired"] = undefined /*out*/;

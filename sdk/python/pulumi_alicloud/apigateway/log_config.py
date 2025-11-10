@@ -155,15 +155,15 @@ class LogConfig(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            project_name=f"{name}-{default['result']}",
+            project_name=default.result.apply(lambda result: f"{name}-{result}"),
             description=name)
         example_store = alicloud.log.Store("example",
             project_name=example.project_name,
-            logstore_name=f"{name}-{default['result']}",
+            logstore_name=default.result.apply(lambda result: f"{name}-{result}"),
             shard_count=3,
             auto_split=True,
             max_split_shard_count=60,
@@ -214,15 +214,15 @@ class LogConfig(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            project_name=f"{name}-{default['result']}",
+            project_name=default.result.apply(lambda result: f"{name}-{result}"),
             description=name)
         example_store = alicloud.log.Store("example",
             project_name=example.project_name,
-            logstore_name=f"{name}-{default['result']}",
+            logstore_name=default.result.apply(lambda result: f"{name}-{result}"),
             shard_count=3,
             auto_split=True,
             max_split_shard_count=60,

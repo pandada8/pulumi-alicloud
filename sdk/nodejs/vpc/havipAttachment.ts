@@ -111,29 +111,29 @@ export class HAVipAttachment extends pulumi.CustomResource {
     /**
      * Specifies whether to force delete the snapshot.
      */
-    declare public readonly force: pulumi.Output<boolean | undefined>;
+    public readonly force!: pulumi.Output<boolean | undefined>;
     /**
      * The ID of the HaVip instance.
      */
-    declare public readonly haVipId: pulumi.Output<string>;
+    public readonly haVipId!: pulumi.Output<string>;
     /**
      * . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
      *
      * @deprecated Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.
      */
-    declare public readonly havipId: pulumi.Output<string>;
+    public readonly havipId!: pulumi.Output<string>;
     /**
      * The ID of the ECS instance bound to the HaVip instance.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
      */
-    declare public readonly instanceType: pulumi.Output<string>;
+    public readonly instanceType!: pulumi.Output<string>;
     /**
      * The status of the resource
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a HAVipAttachment resource with the given unique name, arguments, and options.
@@ -148,22 +148,22 @@ export class HAVipAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as HAVipAttachmentState | undefined;
-            resourceInputs["force"] = state?.force;
-            resourceInputs["haVipId"] = state?.haVipId;
-            resourceInputs["havipId"] = state?.havipId;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["instanceType"] = state?.instanceType;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["force"] = state ? state.force : undefined;
+            resourceInputs["haVipId"] = state ? state.haVipId : undefined;
+            resourceInputs["havipId"] = state ? state.havipId : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["instanceType"] = state ? state.instanceType : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as HAVipAttachmentArgs | undefined;
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            resourceInputs["force"] = args?.force;
-            resourceInputs["haVipId"] = args?.haVipId;
-            resourceInputs["havipId"] = args?.havipId;
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["instanceType"] = args?.instanceType;
+            resourceInputs["force"] = args ? args.force : undefined;
+            resourceInputs["haVipId"] = args ? args.haVipId : undefined;
+            resourceInputs["havipId"] = args ? args.havipId : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["instanceType"] = args ? args.instanceType : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

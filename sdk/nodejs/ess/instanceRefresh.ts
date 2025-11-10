@@ -46,47 +46,47 @@ export class InstanceRefresh extends pulumi.CustomResource {
     /**
      * The duration of the pause when the task reaches a checkpoint. Unit: minutes.
      */
-    declare public readonly checkpointPauseTime: pulumi.Output<number>;
+    public readonly checkpointPauseTime!: pulumi.Output<number>;
     /**
      * The checkpoints for the refresh task. The task automatically pauses for the duration specified by CheckpointPauseTime when the percentage of new instances reaches a specified value. See `checkpoints` below for details.
      */
-    declare public readonly checkpoints: pulumi.Output<outputs.ess.InstanceRefreshCheckpoint[] | undefined>;
+    public readonly checkpoints!: pulumi.Output<outputs.ess.InstanceRefreshCheckpoint[] | undefined>;
     /**
      * The list of containers in the instance. See `desiredConfigurationContainers` below for details.
      */
-    declare public readonly desiredConfigurationContainers: pulumi.Output<outputs.ess.InstanceRefreshDesiredConfigurationContainer[] | undefined>;
+    public readonly desiredConfigurationContainers!: pulumi.Output<outputs.ess.InstanceRefreshDesiredConfigurationContainer[] | undefined>;
     /**
      * The ID of the image file. This is the image resource used for automatic instance creation.
      */
-    declare public readonly desiredConfigurationImageId: pulumi.Output<string | undefined>;
+    public readonly desiredConfigurationImageId!: pulumi.Output<string | undefined>;
     /**
      * The ID of the launch template. The scaling group uses this template to obtain launch configuration information.
      */
-    declare public readonly desiredConfigurationLaunchTemplateId: pulumi.Output<string | undefined>;
+    public readonly desiredConfigurationLaunchTemplateId!: pulumi.Output<string | undefined>;
     /**
      * The instance type information in the launch template overrides. See `desiredConfigurationLaunchTemplateOverrides` below for details.
      */
-    declare public readonly desiredConfigurationLaunchTemplateOverrides: pulumi.Output<outputs.ess.InstanceRefreshDesiredConfigurationLaunchTemplateOverride[] | undefined>;
+    public readonly desiredConfigurationLaunchTemplateOverrides!: pulumi.Output<outputs.ess.InstanceRefreshDesiredConfigurationLaunchTemplateOverride[] | undefined>;
     /**
      * The version of the launch template.
      */
-    declare public readonly desiredConfigurationLaunchTemplateVersion: pulumi.Output<string | undefined>;
+    public readonly desiredConfigurationLaunchTemplateVersion!: pulumi.Output<string | undefined>;
     /**
      * The percentage by which the number of instances in the scaling group can exceed the group's capacity during the instance refresh.
      */
-    declare public readonly maxHealthyPercentage: pulumi.Output<number>;
+    public readonly maxHealthyPercentage!: pulumi.Output<number>;
     /**
      * The percentage of instances that must be healthy in the scaling group during the instance refresh. The value is a percentage of the scaling group's capacity.
      */
-    declare public readonly minHealthyPercentage: pulumi.Output<number>;
+    public readonly minHealthyPercentage!: pulumi.Output<number>;
     /**
      * The ID of the scaling group.
      */
-    declare public readonly scalingGroupId: pulumi.Output<string>;
+    public readonly scalingGroupId!: pulumi.Output<string>;
     /**
      * Indicates whether to skip instances that match the desired configuration.
      */
-    declare public readonly skipMatching: pulumi.Output<boolean>;
+    public readonly skipMatching!: pulumi.Output<boolean>;
     /**
      * The current status of the instance refresh task. Possible values:
      * - Pending: The instance refresh task is created and waiting to be scheduled.
@@ -101,7 +101,7 @@ export class InstanceRefresh extends pulumi.CustomResource {
      * - RollbackFailed: The rollback of the instance refresh task failed.
      * - Cancelled:  The instance refresh task is canceled. Set Cancelled to cancel the instance refresh task.
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
 
     /**
      * Create a InstanceRefresh resource with the given unique name, arguments, and options.
@@ -116,35 +116,35 @@ export class InstanceRefresh extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as InstanceRefreshState | undefined;
-            resourceInputs["checkpointPauseTime"] = state?.checkpointPauseTime;
-            resourceInputs["checkpoints"] = state?.checkpoints;
-            resourceInputs["desiredConfigurationContainers"] = state?.desiredConfigurationContainers;
-            resourceInputs["desiredConfigurationImageId"] = state?.desiredConfigurationImageId;
-            resourceInputs["desiredConfigurationLaunchTemplateId"] = state?.desiredConfigurationLaunchTemplateId;
-            resourceInputs["desiredConfigurationLaunchTemplateOverrides"] = state?.desiredConfigurationLaunchTemplateOverrides;
-            resourceInputs["desiredConfigurationLaunchTemplateVersion"] = state?.desiredConfigurationLaunchTemplateVersion;
-            resourceInputs["maxHealthyPercentage"] = state?.maxHealthyPercentage;
-            resourceInputs["minHealthyPercentage"] = state?.minHealthyPercentage;
-            resourceInputs["scalingGroupId"] = state?.scalingGroupId;
-            resourceInputs["skipMatching"] = state?.skipMatching;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["checkpointPauseTime"] = state ? state.checkpointPauseTime : undefined;
+            resourceInputs["checkpoints"] = state ? state.checkpoints : undefined;
+            resourceInputs["desiredConfigurationContainers"] = state ? state.desiredConfigurationContainers : undefined;
+            resourceInputs["desiredConfigurationImageId"] = state ? state.desiredConfigurationImageId : undefined;
+            resourceInputs["desiredConfigurationLaunchTemplateId"] = state ? state.desiredConfigurationLaunchTemplateId : undefined;
+            resourceInputs["desiredConfigurationLaunchTemplateOverrides"] = state ? state.desiredConfigurationLaunchTemplateOverrides : undefined;
+            resourceInputs["desiredConfigurationLaunchTemplateVersion"] = state ? state.desiredConfigurationLaunchTemplateVersion : undefined;
+            resourceInputs["maxHealthyPercentage"] = state ? state.maxHealthyPercentage : undefined;
+            resourceInputs["minHealthyPercentage"] = state ? state.minHealthyPercentage : undefined;
+            resourceInputs["scalingGroupId"] = state ? state.scalingGroupId : undefined;
+            resourceInputs["skipMatching"] = state ? state.skipMatching : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as InstanceRefreshArgs | undefined;
-            if (args?.scalingGroupId === undefined && !opts.urn) {
+            if ((!args || args.scalingGroupId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'scalingGroupId'");
             }
-            resourceInputs["checkpointPauseTime"] = args?.checkpointPauseTime;
-            resourceInputs["checkpoints"] = args?.checkpoints;
-            resourceInputs["desiredConfigurationContainers"] = args?.desiredConfigurationContainers;
-            resourceInputs["desiredConfigurationImageId"] = args?.desiredConfigurationImageId;
-            resourceInputs["desiredConfigurationLaunchTemplateId"] = args?.desiredConfigurationLaunchTemplateId;
-            resourceInputs["desiredConfigurationLaunchTemplateOverrides"] = args?.desiredConfigurationLaunchTemplateOverrides;
-            resourceInputs["desiredConfigurationLaunchTemplateVersion"] = args?.desiredConfigurationLaunchTemplateVersion;
-            resourceInputs["maxHealthyPercentage"] = args?.maxHealthyPercentage;
-            resourceInputs["minHealthyPercentage"] = args?.minHealthyPercentage;
-            resourceInputs["scalingGroupId"] = args?.scalingGroupId;
-            resourceInputs["skipMatching"] = args?.skipMatching;
-            resourceInputs["status"] = args?.status;
+            resourceInputs["checkpointPauseTime"] = args ? args.checkpointPauseTime : undefined;
+            resourceInputs["checkpoints"] = args ? args.checkpoints : undefined;
+            resourceInputs["desiredConfigurationContainers"] = args ? args.desiredConfigurationContainers : undefined;
+            resourceInputs["desiredConfigurationImageId"] = args ? args.desiredConfigurationImageId : undefined;
+            resourceInputs["desiredConfigurationLaunchTemplateId"] = args ? args.desiredConfigurationLaunchTemplateId : undefined;
+            resourceInputs["desiredConfigurationLaunchTemplateOverrides"] = args ? args.desiredConfigurationLaunchTemplateOverrides : undefined;
+            resourceInputs["desiredConfigurationLaunchTemplateVersion"] = args ? args.desiredConfigurationLaunchTemplateVersion : undefined;
+            resourceInputs["maxHealthyPercentage"] = args ? args.maxHealthyPercentage : undefined;
+            resourceInputs["minHealthyPercentage"] = args ? args.minHealthyPercentage : undefined;
+            resourceInputs["scalingGroupId"] = args ? args.scalingGroupId : undefined;
+            resourceInputs["skipMatching"] = args ? args.skipMatching : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(InstanceRefresh.__pulumiType, name, resourceInputs, opts);

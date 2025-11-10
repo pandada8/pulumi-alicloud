@@ -46,61 +46,61 @@ export class Gateway extends pulumi.CustomResource {
     /**
      * The creation timestamp. Unit: milliseconds.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<number>;
+    public /*out*/ readonly createTime!: pulumi.Output<number>;
     /**
      * The name of the resource
      */
-    declare public readonly gatewayName: pulumi.Output<string | undefined>;
+    public readonly gatewayName!: pulumi.Output<string | undefined>;
     /**
      * Describes the gateway type, which is categorized into the following two types:
      * - API: indicates an API gateway
      * - AI: Indicates an AI gateway
      */
-    declare public readonly gatewayType: pulumi.Output<string>;
+    public readonly gatewayType!: pulumi.Output<string>;
     /**
      * Log Configuration See `logConfig` below.
      */
-    declare public readonly logConfig: pulumi.Output<outputs.apig.GatewayLogConfig | undefined>;
+    public readonly logConfig!: pulumi.Output<outputs.apig.GatewayLogConfig | undefined>;
     /**
      * Network Access Configuration See `networkAccessConfig` below.
      */
-    declare public readonly networkAccessConfig: pulumi.Output<outputs.apig.GatewayNetworkAccessConfig | undefined>;
+    public readonly networkAccessConfig!: pulumi.Output<outputs.apig.GatewayNetworkAccessConfig | undefined>;
     /**
      * The payment type of the resource
      */
-    declare public readonly paymentType: pulumi.Output<string>;
+    public readonly paymentType!: pulumi.Output<string>;
     /**
      * The ID of the resource group
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * Gateway instance specifications
      */
-    declare public readonly spec: pulumi.Output<string | undefined>;
+    public readonly spec!: pulumi.Output<string | undefined>;
     /**
      * The status of the resource
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The tag of the resource
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The VPC associated with the Gateway. See `vpc` below.
      */
-    declare public readonly vpc: pulumi.Output<outputs.apig.GatewayVpc | undefined>;
+    public readonly vpc!: pulumi.Output<outputs.apig.GatewayVpc | undefined>;
     /**
      * The virtual switch associated with the Gateway. See `vswitch` below.
      */
-    declare public readonly vswitch: pulumi.Output<outputs.apig.GatewayVswitch | undefined>;
+    public readonly vswitch!: pulumi.Output<outputs.apig.GatewayVswitch | undefined>;
     /**
      * Availability Zone Configuration See `zoneConfig` below.
      */
-    declare public readonly zoneConfig: pulumi.Output<outputs.apig.GatewayZoneConfig>;
+    public readonly zoneConfig!: pulumi.Output<outputs.apig.GatewayZoneConfig>;
     /**
      * The List of zones associated with the Gateway. See `zones` below.
      */
-    declare public readonly zones: pulumi.Output<outputs.apig.GatewayZone[]>;
+    public readonly zones!: pulumi.Output<outputs.apig.GatewayZone[]>;
 
     /**
      * Create a Gateway resource with the given unique name, arguments, and options.
@@ -115,40 +115,40 @@ export class Gateway extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as GatewayState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["gatewayName"] = state?.gatewayName;
-            resourceInputs["gatewayType"] = state?.gatewayType;
-            resourceInputs["logConfig"] = state?.logConfig;
-            resourceInputs["networkAccessConfig"] = state?.networkAccessConfig;
-            resourceInputs["paymentType"] = state?.paymentType;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["spec"] = state?.spec;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["vpc"] = state?.vpc;
-            resourceInputs["vswitch"] = state?.vswitch;
-            resourceInputs["zoneConfig"] = state?.zoneConfig;
-            resourceInputs["zones"] = state?.zones;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["gatewayName"] = state ? state.gatewayName : undefined;
+            resourceInputs["gatewayType"] = state ? state.gatewayType : undefined;
+            resourceInputs["logConfig"] = state ? state.logConfig : undefined;
+            resourceInputs["networkAccessConfig"] = state ? state.networkAccessConfig : undefined;
+            resourceInputs["paymentType"] = state ? state.paymentType : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["spec"] = state ? state.spec : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["vpc"] = state ? state.vpc : undefined;
+            resourceInputs["vswitch"] = state ? state.vswitch : undefined;
+            resourceInputs["zoneConfig"] = state ? state.zoneConfig : undefined;
+            resourceInputs["zones"] = state ? state.zones : undefined;
         } else {
             const args = argsOrState as GatewayArgs | undefined;
-            if (args?.paymentType === undefined && !opts.urn) {
+            if ((!args || args.paymentType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'paymentType'");
             }
-            if (args?.zoneConfig === undefined && !opts.urn) {
+            if ((!args || args.zoneConfig === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'zoneConfig'");
             }
-            resourceInputs["gatewayName"] = args?.gatewayName;
-            resourceInputs["gatewayType"] = args?.gatewayType;
-            resourceInputs["logConfig"] = args?.logConfig;
-            resourceInputs["networkAccessConfig"] = args?.networkAccessConfig;
-            resourceInputs["paymentType"] = args?.paymentType;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["spec"] = args?.spec;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["vpc"] = args?.vpc;
-            resourceInputs["vswitch"] = args?.vswitch;
-            resourceInputs["zoneConfig"] = args?.zoneConfig;
-            resourceInputs["zones"] = args?.zones;
+            resourceInputs["gatewayName"] = args ? args.gatewayName : undefined;
+            resourceInputs["gatewayType"] = args ? args.gatewayType : undefined;
+            resourceInputs["logConfig"] = args ? args.logConfig : undefined;
+            resourceInputs["networkAccessConfig"] = args ? args.networkAccessConfig : undefined;
+            resourceInputs["paymentType"] = args ? args.paymentType : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["spec"] = args ? args.spec : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["vpc"] = args ? args.vpc : undefined;
+            resourceInputs["vswitch"] = args ? args.vswitch : undefined;
+            resourceInputs["zoneConfig"] = args ? args.zoneConfig : undefined;
+            resourceInputs["zones"] = args ? args.zones : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

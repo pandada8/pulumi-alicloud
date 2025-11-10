@@ -102,23 +102,23 @@ export class MultiAccountDeliveryChannel extends pulumi.CustomResource {
     /**
      * The description of the delivery channel.
      */
-    declare public readonly deliveryChannelDescription: pulumi.Output<string>;
+    public readonly deliveryChannelDescription!: pulumi.Output<string>;
     /**
      * The effective scope of the delivery channel. See `deliveryChannelFilter` below.
      */
-    declare public readonly deliveryChannelFilter: pulumi.Output<outputs.resourcemanager.MultiAccountDeliveryChannelDeliveryChannelFilter>;
+    public readonly deliveryChannelFilter!: pulumi.Output<outputs.resourcemanager.MultiAccountDeliveryChannelDeliveryChannelFilter>;
     /**
      * The name of the delivery channel.
      */
-    declare public readonly multiAccountDeliveryChannelName: pulumi.Output<string>;
+    public readonly multiAccountDeliveryChannelName!: pulumi.Output<string>;
     /**
      * The configurations for delivery of resource configuration change events. See `resourceChangeDelivery` below.
      */
-    declare public readonly resourceChangeDelivery: pulumi.Output<outputs.resourcemanager.MultiAccountDeliveryChannelResourceChangeDelivery | undefined>;
+    public readonly resourceChangeDelivery!: pulumi.Output<outputs.resourcemanager.MultiAccountDeliveryChannelResourceChangeDelivery | undefined>;
     /**
      * The configurations for delivery of scheduled resource snapshots. See `resourceSnapshotDelivery` below.
      */
-    declare public readonly resourceSnapshotDelivery: pulumi.Output<outputs.resourcemanager.MultiAccountDeliveryChannelResourceSnapshotDelivery | undefined>;
+    public readonly resourceSnapshotDelivery!: pulumi.Output<outputs.resourcemanager.MultiAccountDeliveryChannelResourceSnapshotDelivery | undefined>;
 
     /**
      * Create a MultiAccountDeliveryChannel resource with the given unique name, arguments, and options.
@@ -133,27 +133,27 @@ export class MultiAccountDeliveryChannel extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as MultiAccountDeliveryChannelState | undefined;
-            resourceInputs["deliveryChannelDescription"] = state?.deliveryChannelDescription;
-            resourceInputs["deliveryChannelFilter"] = state?.deliveryChannelFilter;
-            resourceInputs["multiAccountDeliveryChannelName"] = state?.multiAccountDeliveryChannelName;
-            resourceInputs["resourceChangeDelivery"] = state?.resourceChangeDelivery;
-            resourceInputs["resourceSnapshotDelivery"] = state?.resourceSnapshotDelivery;
+            resourceInputs["deliveryChannelDescription"] = state ? state.deliveryChannelDescription : undefined;
+            resourceInputs["deliveryChannelFilter"] = state ? state.deliveryChannelFilter : undefined;
+            resourceInputs["multiAccountDeliveryChannelName"] = state ? state.multiAccountDeliveryChannelName : undefined;
+            resourceInputs["resourceChangeDelivery"] = state ? state.resourceChangeDelivery : undefined;
+            resourceInputs["resourceSnapshotDelivery"] = state ? state.resourceSnapshotDelivery : undefined;
         } else {
             const args = argsOrState as MultiAccountDeliveryChannelArgs | undefined;
-            if (args?.deliveryChannelDescription === undefined && !opts.urn) {
+            if ((!args || args.deliveryChannelDescription === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'deliveryChannelDescription'");
             }
-            if (args?.deliveryChannelFilter === undefined && !opts.urn) {
+            if ((!args || args.deliveryChannelFilter === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'deliveryChannelFilter'");
             }
-            if (args?.multiAccountDeliveryChannelName === undefined && !opts.urn) {
+            if ((!args || args.multiAccountDeliveryChannelName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'multiAccountDeliveryChannelName'");
             }
-            resourceInputs["deliveryChannelDescription"] = args?.deliveryChannelDescription;
-            resourceInputs["deliveryChannelFilter"] = args?.deliveryChannelFilter;
-            resourceInputs["multiAccountDeliveryChannelName"] = args?.multiAccountDeliveryChannelName;
-            resourceInputs["resourceChangeDelivery"] = args?.resourceChangeDelivery;
-            resourceInputs["resourceSnapshotDelivery"] = args?.resourceSnapshotDelivery;
+            resourceInputs["deliveryChannelDescription"] = args ? args.deliveryChannelDescription : undefined;
+            resourceInputs["deliveryChannelFilter"] = args ? args.deliveryChannelFilter : undefined;
+            resourceInputs["multiAccountDeliveryChannelName"] = args ? args.multiAccountDeliveryChannelName : undefined;
+            resourceInputs["resourceChangeDelivery"] = args ? args.resourceChangeDelivery : undefined;
+            resourceInputs["resourceSnapshotDelivery"] = args ? args.resourceSnapshotDelivery : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(MultiAccountDeliveryChannel.__pulumiType, name, resourceInputs, opts);

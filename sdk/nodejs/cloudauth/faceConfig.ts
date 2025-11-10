@@ -25,7 +25,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf_example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -80,15 +80,15 @@ export class FaceConfig extends pulumi.CustomResource {
     /**
      * Scene name.
      */
-    declare public readonly bizName: pulumi.Output<string>;
+    public readonly bizName!: pulumi.Output<string>;
     /**
      * Scene type. **NOTE:** The bizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
      */
-    declare public readonly bizType: pulumi.Output<string>;
+    public readonly bizType!: pulumi.Output<string>;
     /**
      * Last Modified Date.
      */
-    declare public /*out*/ readonly gmtModified: pulumi.Output<string>;
+    public /*out*/ readonly gmtModified!: pulumi.Output<string>;
 
     /**
      * Create a FaceConfig resource with the given unique name, arguments, and options.
@@ -103,19 +103,19 @@ export class FaceConfig extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as FaceConfigState | undefined;
-            resourceInputs["bizName"] = state?.bizName;
-            resourceInputs["bizType"] = state?.bizType;
-            resourceInputs["gmtModified"] = state?.gmtModified;
+            resourceInputs["bizName"] = state ? state.bizName : undefined;
+            resourceInputs["bizType"] = state ? state.bizType : undefined;
+            resourceInputs["gmtModified"] = state ? state.gmtModified : undefined;
         } else {
             const args = argsOrState as FaceConfigArgs | undefined;
-            if (args?.bizName === undefined && !opts.urn) {
+            if ((!args || args.bizName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bizName'");
             }
-            if (args?.bizType === undefined && !opts.urn) {
+            if ((!args || args.bizType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bizType'");
             }
-            resourceInputs["bizName"] = args?.bizName;
-            resourceInputs["bizType"] = args?.bizType;
+            resourceInputs["bizName"] = args ? args.bizName : undefined;
+            resourceInputs["bizType"] = args ? args.bizType : undefined;
             resourceInputs["gmtModified"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

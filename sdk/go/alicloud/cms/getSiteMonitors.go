@@ -37,16 +37,18 @@ import (
 // if param := cfg.Get("name"); param != ""{
 // name = param
 // }
-// defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-// Min: 10000,
-// Max: 99999,
+// defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+// Min: pulumi.Int(10000),
+// Max: pulumi.Int(99999),
 // })
 // if err != nil {
 // return err
 // }
 // defaultSiteMonitor, err := cms.NewSiteMonitor(ctx, "default", &cms.SiteMonitorArgs{
 // Address: pulumi.String("http://www.alibabacloud.com"),
-// TaskName: pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+// TaskName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("terraform-example-%v", result), nil
+// }).(pulumi.StringOutput),
 // TaskType: pulumi.String("HTTP"),
 // Interval: pulumi.String("5"),
 // IspCities: cms.SiteMonitorIspCityArray{

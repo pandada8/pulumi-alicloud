@@ -24,12 +24,12 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultMn8sVK = new alicloud.aligreen.BizType("defaultMn8sVK", {
- *     bizTypeName: `${name}${_default.result}`,
+ *     bizTypeName: pulumi.interpolate`${name}${_default.result}`,
  *     citeTemplate: true,
  *     industryInfo: "社交-注册信息-昵称",
  * });
@@ -85,39 +85,39 @@ export class KeywordLib extends pulumi.CustomResource {
     /**
      * The business scenario. Example:["bizTypeA","bizTypeB"]
      */
-    declare public readonly bizTypes: pulumi.Output<string[] | undefined>;
+    public readonly bizTypes!: pulumi.Output<string[] | undefined>;
     /**
      * The category of the text library. Valid values: BLACK: a blacklist. WHITE: a whitelist. REVIEW: a review list
      */
-    declare public readonly category: pulumi.Output<string>;
+    public readonly category!: pulumi.Output<string>;
     /**
      * Specifies whether to enable text library.true: Enable the text library. This is the default value.false: Disable the text library.
      */
-    declare public readonly enable: pulumi.Output<boolean>;
+    public readonly enable!: pulumi.Output<boolean>;
     /**
      * The name of the keyword library defined by the customer. It can contain no more than 20 characters in Chinese, English, and underscore (_).
      */
-    declare public readonly keywordLibName: pulumi.Output<string>;
+    public readonly keywordLibName!: pulumi.Output<string>;
     /**
      * Language.
      */
-    declare public readonly lang: pulumi.Output<string | undefined>;
+    public readonly lang!: pulumi.Output<string | undefined>;
     /**
      * Language used by the text Library
      */
-    declare public readonly language: pulumi.Output<string>;
+    public readonly language!: pulumi.Output<string>;
     /**
      * The category of the text library in each moderation scenario. Valid values: textKeyword: a text library against which terms in text are matched. similarText: a text library against which text patterns are matched. textKeyword: a text library against which terms extracted from images are matched. voiceText: a text library against which terms converted from audio are matched.
      */
-    declare public readonly libType: pulumi.Output<string>;
+    public readonly libType!: pulumi.Output<string>;
     /**
      * The matching method. Valid values:fuzzy: fuzzy match precise: exact match
      */
-    declare public readonly matchMode: pulumi.Output<string>;
+    public readonly matchMode!: pulumi.Output<string>;
     /**
      * The moderation scenario to which the text library applies. Valid values:TEXT: text anti-spam、IMAGE: ad violation detection、VOICE: audio anti-spam
      */
-    declare public readonly resourceType: pulumi.Output<string>;
+    public readonly resourceType!: pulumi.Output<string>;
 
     /**
      * Create a KeywordLib resource with the given unique name, arguments, and options.
@@ -132,32 +132,32 @@ export class KeywordLib extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as KeywordLibState | undefined;
-            resourceInputs["bizTypes"] = state?.bizTypes;
-            resourceInputs["category"] = state?.category;
-            resourceInputs["enable"] = state?.enable;
-            resourceInputs["keywordLibName"] = state?.keywordLibName;
-            resourceInputs["lang"] = state?.lang;
-            resourceInputs["language"] = state?.language;
-            resourceInputs["libType"] = state?.libType;
-            resourceInputs["matchMode"] = state?.matchMode;
-            resourceInputs["resourceType"] = state?.resourceType;
+            resourceInputs["bizTypes"] = state ? state.bizTypes : undefined;
+            resourceInputs["category"] = state ? state.category : undefined;
+            resourceInputs["enable"] = state ? state.enable : undefined;
+            resourceInputs["keywordLibName"] = state ? state.keywordLibName : undefined;
+            resourceInputs["lang"] = state ? state.lang : undefined;
+            resourceInputs["language"] = state ? state.language : undefined;
+            resourceInputs["libType"] = state ? state.libType : undefined;
+            resourceInputs["matchMode"] = state ? state.matchMode : undefined;
+            resourceInputs["resourceType"] = state ? state.resourceType : undefined;
         } else {
             const args = argsOrState as KeywordLibArgs | undefined;
-            if (args?.keywordLibName === undefined && !opts.urn) {
+            if ((!args || args.keywordLibName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'keywordLibName'");
             }
-            if (args?.resourceType === undefined && !opts.urn) {
+            if ((!args || args.resourceType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'resourceType'");
             }
-            resourceInputs["bizTypes"] = args?.bizTypes;
-            resourceInputs["category"] = args?.category;
-            resourceInputs["enable"] = args?.enable;
-            resourceInputs["keywordLibName"] = args?.keywordLibName;
-            resourceInputs["lang"] = args?.lang;
-            resourceInputs["language"] = args?.language;
-            resourceInputs["libType"] = args?.libType;
-            resourceInputs["matchMode"] = args?.matchMode;
-            resourceInputs["resourceType"] = args?.resourceType;
+            resourceInputs["bizTypes"] = args ? args.bizTypes : undefined;
+            resourceInputs["category"] = args ? args.category : undefined;
+            resourceInputs["enable"] = args ? args.enable : undefined;
+            resourceInputs["keywordLibName"] = args ? args.keywordLibName : undefined;
+            resourceInputs["lang"] = args ? args.lang : undefined;
+            resourceInputs["language"] = args ? args.language : undefined;
+            resourceInputs["libType"] = args ? args.libType : undefined;
+            resourceInputs["matchMode"] = args ? args.matchMode : undefined;
+            resourceInputs["resourceType"] = args ? args.resourceType : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(KeywordLib.__pulumiType, name, resourceInputs, opts);

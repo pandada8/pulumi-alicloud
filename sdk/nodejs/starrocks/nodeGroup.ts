@@ -126,29 +126,29 @@ export class NodeGroup extends pulumi.CustomResource {
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
-    declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
+    public readonly autoRenew!: pulumi.Output<boolean | undefined>;
     /**
      * The creation time of the node group.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Number of CUs. CU (Compute Unit) is the basic unit of service measurement, where 1 CU = 1 vCPU + 4 GiB memory. When SpecType is memory-optimized, 1 CU = 1 vCPU + 8 GiB memory.
      */
-    declare public readonly cu: pulumi.Output<number | undefined>;
+    public readonly cu!: pulumi.Output<number | undefined>;
     /**
      * Description of node group.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * Number of disks.
      */
-    declare public readonly diskNumber: pulumi.Output<number | undefined>;
+    public readonly diskNumber!: pulumi.Output<number | undefined>;
     /**
      * Duration of node group.
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
-    declare public readonly duration: pulumi.Output<number | undefined>;
+    public readonly duration!: pulumi.Output<number | undefined>;
     /**
      * Whether to restart in fast restart mode. The default is false.
      * - true: Reboots the compute node in fast restart mode. Restart computing nodes in multiple batches, restart in parallel within a batch, and execute serially between batches;
@@ -156,29 +156,29 @@ export class NodeGroup extends pulumi.CustomResource {
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
-    declare public readonly fastMode: pulumi.Output<boolean | undefined>;
+    public readonly fastMode!: pulumi.Output<boolean | undefined>;
     /**
      * The ID of the instance.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * Node group local SSD instance specification. This value is only relevant when based on ECS instances and SpecType is set to local SSD/large-scale storage.
      */
-    declare public readonly localStorageInstanceType: pulumi.Output<string | undefined>;
+    public readonly localStorageInstanceType!: pulumi.Output<string | undefined>;
     /**
      * The ID of the node group.
      */
-    declare public /*out*/ readonly nodeGroupId: pulumi.Output<string>;
+    public /*out*/ readonly nodeGroupId!: pulumi.Output<string>;
     /**
      * The name of the node group.
      */
-    declare public readonly nodeGroupName: pulumi.Output<string | undefined>;
+    public readonly nodeGroupName!: pulumi.Output<string | undefined>;
     /**
      * Payment type:
      * - PrePaid: Subscription (prepaid).
      * - PostPaid: Pay-as-you-go (postpaid).
      */
-    declare public readonly payType: pulumi.Output<string | undefined>;
+    public readonly payType!: pulumi.Output<string | undefined>;
     /**
      * Unit of purchase duration:
      * - Month
@@ -188,16 +188,16 @@ export class NodeGroup extends pulumi.CustomResource {
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
-    declare public readonly pricingCycle: pulumi.Output<string | undefined>;
-    declare public readonly promotionOptionNo: pulumi.Output<string | undefined>;
+    public readonly pricingCycle!: pulumi.Output<string | undefined>;
+    public readonly promotionOptionNo!: pulumi.Output<string | undefined>;
     /**
      * The region ID of the node group.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * Number of nodes.
      */
-    declare public readonly residentNodeNumber: pulumi.Output<number | undefined>;
+    public readonly residentNodeNumber!: pulumi.Output<number | undefined>;
     /**
      * Node group spec types include the following:
      * - standard: Standard edition.
@@ -206,11 +206,11 @@ export class NodeGroup extends pulumi.CustomResource {
      * - ramEnhanced: Memory-enhanced type.
      * - networkEnhanced: Network-enhanced type.
      */
-    declare public readonly specType: pulumi.Output<string | undefined>;
+    public readonly specType!: pulumi.Output<string | undefined>;
     /**
      * Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * Performance levels of the cloud disk. Includes the following values:
      * - pl0: Maximum random read/write IOPS of a single disk is 10,000.
@@ -218,11 +218,11 @@ export class NodeGroup extends pulumi.CustomResource {
      * - pl2: Maximum random read/write IOPS of a single disk is 100,000.
      * - pl3: Maximum random read/write IOPS of a single disk is 1,000,000.
      */
-    declare public readonly storagePerformanceLevel: pulumi.Output<string | undefined>;
+    public readonly storagePerformanceLevel!: pulumi.Output<string | undefined>;
     /**
      * Storage size, measured in GiB.
      */
-    declare public readonly storageSize: pulumi.Output<number | undefined>;
+    public readonly storageSize!: pulumi.Output<number | undefined>;
 
     /**
      * Create a NodeGroup resource with the given unique name, arguments, and options.
@@ -237,44 +237,44 @@ export class NodeGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as NodeGroupState | undefined;
-            resourceInputs["autoRenew"] = state?.autoRenew;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["cu"] = state?.cu;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["diskNumber"] = state?.diskNumber;
-            resourceInputs["duration"] = state?.duration;
-            resourceInputs["fastMode"] = state?.fastMode;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["localStorageInstanceType"] = state?.localStorageInstanceType;
-            resourceInputs["nodeGroupId"] = state?.nodeGroupId;
-            resourceInputs["nodeGroupName"] = state?.nodeGroupName;
-            resourceInputs["payType"] = state?.payType;
-            resourceInputs["pricingCycle"] = state?.pricingCycle;
-            resourceInputs["promotionOptionNo"] = state?.promotionOptionNo;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["residentNodeNumber"] = state?.residentNodeNumber;
-            resourceInputs["specType"] = state?.specType;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["storagePerformanceLevel"] = state?.storagePerformanceLevel;
-            resourceInputs["storageSize"] = state?.storageSize;
+            resourceInputs["autoRenew"] = state ? state.autoRenew : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["cu"] = state ? state.cu : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["diskNumber"] = state ? state.diskNumber : undefined;
+            resourceInputs["duration"] = state ? state.duration : undefined;
+            resourceInputs["fastMode"] = state ? state.fastMode : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["localStorageInstanceType"] = state ? state.localStorageInstanceType : undefined;
+            resourceInputs["nodeGroupId"] = state ? state.nodeGroupId : undefined;
+            resourceInputs["nodeGroupName"] = state ? state.nodeGroupName : undefined;
+            resourceInputs["payType"] = state ? state.payType : undefined;
+            resourceInputs["pricingCycle"] = state ? state.pricingCycle : undefined;
+            resourceInputs["promotionOptionNo"] = state ? state.promotionOptionNo : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["residentNodeNumber"] = state ? state.residentNodeNumber : undefined;
+            resourceInputs["specType"] = state ? state.specType : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["storagePerformanceLevel"] = state ? state.storagePerformanceLevel : undefined;
+            resourceInputs["storageSize"] = state ? state.storageSize : undefined;
         } else {
             const args = argsOrState as NodeGroupArgs | undefined;
-            resourceInputs["autoRenew"] = args?.autoRenew;
-            resourceInputs["cu"] = args?.cu;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["diskNumber"] = args?.diskNumber;
-            resourceInputs["duration"] = args?.duration;
-            resourceInputs["fastMode"] = args?.fastMode;
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["localStorageInstanceType"] = args?.localStorageInstanceType;
-            resourceInputs["nodeGroupName"] = args?.nodeGroupName;
-            resourceInputs["payType"] = args?.payType;
-            resourceInputs["pricingCycle"] = args?.pricingCycle;
-            resourceInputs["promotionOptionNo"] = args?.promotionOptionNo;
-            resourceInputs["residentNodeNumber"] = args?.residentNodeNumber;
-            resourceInputs["specType"] = args?.specType;
-            resourceInputs["storagePerformanceLevel"] = args?.storagePerformanceLevel;
-            resourceInputs["storageSize"] = args?.storageSize;
+            resourceInputs["autoRenew"] = args ? args.autoRenew : undefined;
+            resourceInputs["cu"] = args ? args.cu : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["diskNumber"] = args ? args.diskNumber : undefined;
+            resourceInputs["duration"] = args ? args.duration : undefined;
+            resourceInputs["fastMode"] = args ? args.fastMode : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["localStorageInstanceType"] = args ? args.localStorageInstanceType : undefined;
+            resourceInputs["nodeGroupName"] = args ? args.nodeGroupName : undefined;
+            resourceInputs["payType"] = args ? args.payType : undefined;
+            resourceInputs["pricingCycle"] = args ? args.pricingCycle : undefined;
+            resourceInputs["promotionOptionNo"] = args ? args.promotionOptionNo : undefined;
+            resourceInputs["residentNodeNumber"] = args ? args.residentNodeNumber : undefined;
+            resourceInputs["specType"] = args ? args.specType : undefined;
+            resourceInputs["storagePerformanceLevel"] = args ? args.storagePerformanceLevel : undefined;
+            resourceInputs["storageSize"] = args ? args.storageSize : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["nodeGroupId"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;

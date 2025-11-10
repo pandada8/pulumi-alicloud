@@ -538,10 +538,10 @@ class BucketObject(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default.result.apply(lambda result: f"terraform-example-{result}"))
         default_bucket_acl = alicloud.oss.BucketAcl("default",
             bucket=default_bucket.bucket,
             acl="private")
@@ -558,10 +558,10 @@ class BucketObject(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default.result.apply(lambda result: f"terraform-example-{result}"))
         default_bucket_acl = alicloud.oss.BucketAcl("default",
             bucket=default_bucket.bucket,
             acl="private")
@@ -608,10 +608,10 @@ class BucketObject(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default.result.apply(lambda result: f"terraform-example-{result}"))
         default_bucket_acl = alicloud.oss.BucketAcl("default",
             bucket=default_bucket.bucket,
             acl="private")
@@ -628,10 +628,10 @@ class BucketObject(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default.result.apply(lambda result: f"terraform-example-{result}"))
         default_bucket_acl = alicloud.oss.BucketAcl("default",
             bucket=default_bucket.bucket,
             acl="private")

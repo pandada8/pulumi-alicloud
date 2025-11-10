@@ -46,37 +46,45 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			bucketRandom := _default.Result
 //			default8j4t1R, err := oss.NewBucket(ctx, "default8j4t1R", &oss.BucketArgs{
-//				Bucket:       pulumi.Sprintf("%v-1-%v", name, bucketRandom),
+//				Bucket: bucketRandom.ApplyT(func(bucketRandom int) (string, error) {
+//					return fmt.Sprintf("%v-1-%v", name, bucketRandom), nil
+//				}).(pulumi.StringOutput),
 //				StorageClass: pulumi.String("Standard"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			default9HMqfT, err := oss.NewBucket(ctx, "default9HMqfT", &oss.BucketArgs{
-//				Bucket:       pulumi.Sprintf("%v-2-%v", name, bucketRandom),
+//				Bucket: bucketRandom.ApplyT(func(bucketRandom int) (string, error) {
+//					return fmt.Sprintf("%v-2-%v", name, bucketRandom), nil
+//				}).(pulumi.StringOutput),
 //				StorageClass: pulumi.String("Standard"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultxBXqFQ, err := oss.NewBucket(ctx, "defaultxBXqFQ", &oss.BucketArgs{
-//				Bucket:       pulumi.Sprintf("%v-3-%v", name, bucketRandom),
+//				Bucket: bucketRandom.ApplyT(func(bucketRandom int) (string, error) {
+//					return fmt.Sprintf("%v-3-%v", name, bucketRandom), nil
+//				}).(pulumi.StringOutput),
 //				StorageClass: pulumi.String("Standard"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = oss.NewBucket(ctx, "defaulthZvCmR", &oss.BucketArgs{
-//				Bucket:       pulumi.Sprintf("%v-4-%v", name, bucketRandom),
+//				Bucket: bucketRandom.ApplyT(func(bucketRandom int) (string, error) {
+//					return fmt.Sprintf("%v-4-%v", name, bucketRandom), nil
+//				}).(pulumi.StringOutput),
 //				StorageClass: pulumi.String("Standard"),
 //			})
 //			if err != nil {

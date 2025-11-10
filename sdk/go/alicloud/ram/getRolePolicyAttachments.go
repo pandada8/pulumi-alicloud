@@ -62,15 +62,17 @@ import (
 // if err != nil {
 // return err
 // }
-// defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-// Min: 10000,
-// Max: 99999,
+// defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+// Min: pulumi.Int(10000),
+// Max: pulumi.Int(99999),
 // })
 // if err != nil {
 // return err
 // }
 // policy, err := ram.NewPolicy(ctx, "policy", &ram.PolicyArgs{
-// PolicyName: pulumi.Sprintf("tf-example-%v", defaultInteger.Result),
+// PolicyName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("tf-example-%v", result), nil
+// }).(pulumi.StringOutput),
 //
 //	PolicyDocument: pulumi.String(`  {
 //	    \"Statement\": [

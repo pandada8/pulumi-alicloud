@@ -25,7 +25,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf_example";
- * const randint = new random.index.Integer("randint", {
+ * const randint = new random.RandomInteger("randint", {
  *     max: 999,
  *     min: 1,
  * });
@@ -116,27 +116,27 @@ export class DataSourceSharedRule extends pulumi.CustomResource {
     /**
      * The creation time of the data source sharing rule.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<number>;
+    public /*out*/ readonly createTime!: pulumi.Output<number>;
     /**
      * The ID of the data source, that is, the unique identifier of the data source.
      */
-    declare public readonly dataSourceId: pulumi.Output<number>;
+    public readonly dataSourceId!: pulumi.Output<number>;
     /**
      * The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
      */
-    declare public /*out*/ readonly dataSourceSharedRuleId: pulumi.Output<string>;
+    public /*out*/ readonly dataSourceSharedRuleId!: pulumi.Output<string>;
     /**
      * The environment type of the data source shared to the target project, such as Dev (Development Environment) and Prod (production environment).
      */
-    declare public readonly envType: pulumi.Output<string>;
+    public readonly envType!: pulumi.Output<string>;
     /**
      * The target user of the data source permission policy, which is null to share to the project.
      */
-    declare public readonly sharedUser: pulumi.Output<string | undefined>;
+    public readonly sharedUser!: pulumi.Output<string | undefined>;
     /**
      * The ID of the project to which the data source is shared.
      */
-    declare public readonly targetProjectId: pulumi.Output<number>;
+    public readonly targetProjectId!: pulumi.Output<number>;
 
     /**
      * Create a DataSourceSharedRule resource with the given unique name, arguments, and options.
@@ -151,27 +151,27 @@ export class DataSourceSharedRule extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DataSourceSharedRuleState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["dataSourceId"] = state?.dataSourceId;
-            resourceInputs["dataSourceSharedRuleId"] = state?.dataSourceSharedRuleId;
-            resourceInputs["envType"] = state?.envType;
-            resourceInputs["sharedUser"] = state?.sharedUser;
-            resourceInputs["targetProjectId"] = state?.targetProjectId;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["dataSourceId"] = state ? state.dataSourceId : undefined;
+            resourceInputs["dataSourceSharedRuleId"] = state ? state.dataSourceSharedRuleId : undefined;
+            resourceInputs["envType"] = state ? state.envType : undefined;
+            resourceInputs["sharedUser"] = state ? state.sharedUser : undefined;
+            resourceInputs["targetProjectId"] = state ? state.targetProjectId : undefined;
         } else {
             const args = argsOrState as DataSourceSharedRuleArgs | undefined;
-            if (args?.dataSourceId === undefined && !opts.urn) {
+            if ((!args || args.dataSourceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'dataSourceId'");
             }
-            if (args?.envType === undefined && !opts.urn) {
+            if ((!args || args.envType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'envType'");
             }
-            if (args?.targetProjectId === undefined && !opts.urn) {
+            if ((!args || args.targetProjectId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetProjectId'");
             }
-            resourceInputs["dataSourceId"] = args?.dataSourceId;
-            resourceInputs["envType"] = args?.envType;
-            resourceInputs["sharedUser"] = args?.sharedUser;
-            resourceInputs["targetProjectId"] = args?.targetProjectId;
+            resourceInputs["dataSourceId"] = args ? args.dataSourceId : undefined;
+            resourceInputs["envType"] = args ? args.envType : undefined;
+            resourceInputs["sharedUser"] = args ? args.sharedUser : undefined;
+            resourceInputs["targetProjectId"] = args ? args.targetProjectId : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["dataSourceSharedRuleId"] = undefined /*out*/;
         }

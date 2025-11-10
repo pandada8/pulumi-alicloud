@@ -63,11 +63,11 @@ export class Group extends pulumi.CustomResource {
     /**
      * GroupId.
      */
-    declare public readonly groupId: pulumi.Output<string>;
+    public readonly groupId!: pulumi.Output<string>;
     /**
      * GroupName.
      */
-    declare public readonly groupName: pulumi.Output<string | undefined>;
+    public readonly groupName!: pulumi.Output<string | undefined>;
 
     /**
      * Create a Group resource with the given unique name, arguments, and options.
@@ -82,12 +82,12 @@ export class Group extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as GroupState | undefined;
-            resourceInputs["groupId"] = state?.groupId;
-            resourceInputs["groupName"] = state?.groupName;
+            resourceInputs["groupId"] = state ? state.groupId : undefined;
+            resourceInputs["groupName"] = state ? state.groupName : undefined;
         } else {
             const args = argsOrState as GroupArgs | undefined;
-            resourceInputs["groupId"] = args?.groupId;
-            resourceInputs["groupName"] = args?.groupName;
+            resourceInputs["groupId"] = args ? args.groupId : undefined;
+            resourceInputs["groupName"] = args ? args.groupName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Group.__pulumiType, name, resourceInputs, opts);

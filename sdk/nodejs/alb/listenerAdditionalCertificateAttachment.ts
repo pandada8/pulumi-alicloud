@@ -83,21 +83,21 @@ import * as utilities from "../utilities";
  *         Created: "TF",
  *     },
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultServiceCertificate: alicloud.cas.ServiceCertificate[] = [];
  * for (const range = {value: 0}; range.value < 2; range.value++) {
  *     defaultServiceCertificate.push(new alicloud.cas.ServiceCertificate(`default-${range.value}`, {
- *         certificateName: std.join({
+ *         certificateName: std.joinOutput({
  *             separator: "-",
  *             input: [
  *                 name,
- *                 defaultInteger.result,
+ *                 defaultRandomInteger.result,
  *                 range.value,
  *             ],
- *         }).then(invoke => invoke.result),
+ *         }).apply(invoke => invoke.result),
  *         cert: `-----BEGIN CERTIFICATE-----
  * MIIDeDCCAmCgAwIBAgIEN3ZT6zANBgkqhkiG9w0BAQsFADBVMQswCQYDVQQGEwJD
  * TjEVMBMGA1UEAwwMKi50ZnRlc3QudG9wMRAwDgYDVQQIDAdCZWlKaW5nMRAwDgYD
@@ -225,19 +225,19 @@ export class ListenerAdditionalCertificateAttachment extends pulumi.CustomResour
     /**
      * The Certificate ID.
      */
-    declare public readonly certificateId: pulumi.Output<string>;
+    public readonly certificateId!: pulumi.Output<string>;
     /**
      * The type of the certificate.
      */
-    declare public /*out*/ readonly certificateType: pulumi.Output<string>;
+    public /*out*/ readonly certificateType!: pulumi.Output<string>;
     /**
      * The ID of the ALB listener.
      */
-    declare public readonly listenerId: pulumi.Output<string>;
+    public readonly listenerId!: pulumi.Output<string>;
     /**
      * The status of the certificate.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a ListenerAdditionalCertificateAttachment resource with the given unique name, arguments, and options.
@@ -252,20 +252,20 @@ export class ListenerAdditionalCertificateAttachment extends pulumi.CustomResour
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ListenerAdditionalCertificateAttachmentState | undefined;
-            resourceInputs["certificateId"] = state?.certificateId;
-            resourceInputs["certificateType"] = state?.certificateType;
-            resourceInputs["listenerId"] = state?.listenerId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["certificateId"] = state ? state.certificateId : undefined;
+            resourceInputs["certificateType"] = state ? state.certificateType : undefined;
+            resourceInputs["listenerId"] = state ? state.listenerId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as ListenerAdditionalCertificateAttachmentArgs | undefined;
-            if (args?.certificateId === undefined && !opts.urn) {
+            if ((!args || args.certificateId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'certificateId'");
             }
-            if (args?.listenerId === undefined && !opts.urn) {
+            if ((!args || args.listenerId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'listenerId'");
             }
-            resourceInputs["certificateId"] = args?.certificateId;
-            resourceInputs["listenerId"] = args?.listenerId;
+            resourceInputs["certificateId"] = args ? args.certificateId : undefined;
+            resourceInputs["listenerId"] = args ? args.listenerId : undefined;
             resourceInputs["certificateType"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }
