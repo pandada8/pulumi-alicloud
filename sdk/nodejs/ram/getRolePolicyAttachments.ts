@@ -40,12 +40,12 @@ import * as utilities from "../utilities";
  * `,
  *     description: "this is a role test.",
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const policy = new alicloud.ram.Policy("policy", {
- *     policyName: `tf-example-${defaultInteger.result}`,
+ *     policyName: pulumi.interpolate`tf-example-${defaultRandomInteger.result}`,
  *     policyDocument: `  {
  *     \\"Statement\\": [
  *       {
@@ -157,12 +157,12 @@ export interface GetRolePolicyAttachmentsResult {
  * `,
  *     description: "this is a role test.",
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const policy = new alicloud.ram.Policy("policy", {
- *     policyName: `tf-example-${defaultInteger.result}`,
+ *     policyName: pulumi.interpolate`tf-example-${defaultRandomInteger.result}`,
  *     policyDocument: `  {
  *     \\"Statement\\": [
  *       {

@@ -242,12 +242,12 @@ class RealTimeLogDelivery(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_domain_new = alicloud.cdn.DomainNew("default",
             scope="overseas",
-            domain_name=f"mycdndomain-{default_integer['result']}.alicloud-provider.cn",
+            domain_name=default_random_integer.result.apply(lambda result: f"mycdndomain-{result}.alicloud-provider.cn"),
             cdn_type="web",
             sources=[{
                 "type": "ipaddr",
@@ -257,7 +257,7 @@ class RealTimeLogDelivery(pulumi.CustomResource):
                 "weight": 15,
             }])
         default_project = alicloud.log.Project("default",
-            project_name=f"terraform-example-{default_integer['result']}",
+            project_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
         default_store = alicloud.log.Store("default",
             project_name=default_project.project_name,
@@ -320,12 +320,12 @@ class RealTimeLogDelivery(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_domain_new = alicloud.cdn.DomainNew("default",
             scope="overseas",
-            domain_name=f"mycdndomain-{default_integer['result']}.alicloud-provider.cn",
+            domain_name=default_random_integer.result.apply(lambda result: f"mycdndomain-{result}.alicloud-provider.cn"),
             cdn_type="web",
             sources=[{
                 "type": "ipaddr",
@@ -335,7 +335,7 @@ class RealTimeLogDelivery(pulumi.CustomResource):
                 "weight": 15,
             }])
         default_project = alicloud.log.Project("default",
-            project_name=f"terraform-example-{default_integer['result']}",
+            project_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
         default_store = alicloud.log.Store("default",
             project_name=default_project.project_name,

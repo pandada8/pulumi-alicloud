@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.Log
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -40,7 +40,7 @@ namespace Pulumi.AliCloud.Log
     /// 
     ///     var example = new AliCloud.Log.Project("example", new()
     ///     {
-    ///         ProjectName = $"terraform-example-{@default.Result}",
+    ///         ProjectName = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         Description = "terraform-example",
     ///     });
     /// 
@@ -291,6 +291,7 @@ namespace Pulumi.AliCloud.Log
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "accessKeyId",

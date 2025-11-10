@@ -16,11 +16,11 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
- * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: `terraform-example-${_default.result}`});
+ * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: pulumi.interpolate`terraform-example-${_default.result}`});
  * const defaultBucketAcl = new alicloud.oss.BucketAcl("default", {
  *     bucket: defaultBucket.bucket,
  *     acl: "private",
@@ -39,11 +39,11 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
- * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: `terraform-example-${_default.result}`});
+ * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: pulumi.interpolate`terraform-example-${_default.result}`});
  * const defaultBucketAcl = new alicloud.oss.BucketAcl("default", {
  *     bucket: defaultBucket.bucket,
  *     acl: "private",

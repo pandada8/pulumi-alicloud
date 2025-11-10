@@ -22,12 +22,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultRole = new alicloud.ram.Role("default", {
- *     roleName: `terraform-example-${_default.result}`,
+ *     roleName: pulumi.interpolate`terraform-example-${_default.result}`,
  *     assumeRolePolicyDocument: `  {
  *     \\"Statement\\": [
  *       {

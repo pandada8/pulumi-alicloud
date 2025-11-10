@@ -37,12 +37,12 @@ import * as utilities from "../utilities";
  *     zoneId: _default.then(_default => _default.zones?.[0]?.id),
  * });
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {vpcId: defaultNetwork.id});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultInstance = new alicloud.alikafka.Instance("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     partitionNum: 50,
  *     diskType: 1,
  *     diskSize: 500,

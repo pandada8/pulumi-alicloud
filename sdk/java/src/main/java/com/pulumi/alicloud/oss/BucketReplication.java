@@ -38,8 +38,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.ram.Role;
@@ -70,21 +70,21 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var bucketSrc = new Bucket("bucketSrc", BucketArgs.builder()
- *             .bucket(String.format("example-src-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-src-%s", _result)))
  *             .build());
  * 
  *         var bucketDest = new Bucket("bucketDest", BucketArgs.builder()
- *             .bucket(String.format("example-dest-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-dest-%s", _result)))
  *             .build());
  * 
  *         var role = new Role("role", RoleArgs.builder()
- *             .roleName(String.format("example-role-%s", default_.result()))
+ *             .roleName(default_.result().applyValue(_result -> String.format("example-role-%s", _result)))
  *             .assumeRolePolicyDocument("""
  * \t\t{
  * \t\t  \"Statement\": [
@@ -106,7 +106,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var policy = new Policy("policy", PolicyArgs.builder()
- *             .policyName(String.format("example-policy-%s", default_.result()))
+ *             .policyName(default_.result().applyValue(_result -> String.format("example-policy-%s", _result)))
  *             .policyDocument("""
  * \t\t{
  * \t\t  \"Statement\": [
@@ -387,6 +387,7 @@ public class BucketReplication extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

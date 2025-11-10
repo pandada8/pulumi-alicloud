@@ -32,17 +32,17 @@ import * as utilities from "../utilities";
  *     vpcName: name,
  *     cidrBlock: "10.4.0.0/16",
  * });
- * const exampleUuid = new random.index.Uuid("example", {});
+ * const exampleRandomUuid = new random.RandomUuid("example", {});
  * const exampleProject = new alicloud.log.Project("example", {
- *     projectName: std.replace({
- *         text: exampleUuid.result,
+ *     projectName: std.replaceOutput({
+ *         text: exampleRandomUuid.result,
  *         search: "-",
  *         replace: "",
- *     }).then(invoke => std.substr({
+ *     }).apply(invoke => std.substrOutput({
  *         input: `tf-example-${invoke.result}`,
  *         offset: 0,
  *         length: 16,
- *     })).then(invoke => invoke.result),
+ *     })).apply(invoke => invoke.result),
  *     description: name,
  * });
  * const exampleStore = new alicloud.log.Store("example", {

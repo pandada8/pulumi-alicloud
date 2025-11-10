@@ -158,10 +158,10 @@ class BucketCors(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Uuid("default")
+        default = random.RandomUuid("default")
         create_bucket = alicloud.oss.Bucket("CreateBucket",
             storage_class="Standard",
-            bucket=f"{name}-{default['result']}")
+            bucket=default.result.apply(lambda result: f"{name}-{result}"))
         default_bucket_cors = alicloud.oss.BucketCors("default",
             bucket=create_bucket.bucket,
             response_vary=True,
@@ -217,10 +217,10 @@ class BucketCors(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Uuid("default")
+        default = random.RandomUuid("default")
         create_bucket = alicloud.oss.Bucket("CreateBucket",
             storage_class="Standard",
-            bucket=f"{name}-{default['result']}")
+            bucket=default.result.apply(lambda result: f"{name}-{result}"))
         default_bucket_cors = alicloud.oss.BucketCors("default",
             bucket=create_bucket.bucket,
             response_vary=True,

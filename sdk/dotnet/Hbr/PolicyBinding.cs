@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Hbr
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -40,12 +40,12 @@ namespace Pulumi.AliCloud.Hbr
     ///     var defaultyk84Hc = new AliCloud.Hbr.Vault("defaultyk84Hc", new()
     ///     {
     ///         VaultType = "STANDARD",
-    ///         VaultName = $"example-value-{@default.Result}",
+    ///         VaultName = @default.Result.Apply(result =&gt; $"example-value-{result}"),
     ///     });
     /// 
     ///     var defaultoqWvHQ = new AliCloud.Hbr.Policy("defaultoqWvHQ", new()
     ///     {
-    ///         PolicyName = $"example-value-{@default.Result}",
+    ///         PolicyName = @default.Result.Apply(result =&gt; $"example-value-{result}"),
     ///         Rules = new[]
     ///         {
     ///             new AliCloud.Hbr.Inputs.PolicyRuleArgs
@@ -64,7 +64,7 @@ namespace Pulumi.AliCloud.Hbr
     ///     var defaultKtt2XY = new AliCloud.Oss.Bucket("defaultKtt2XY", new()
     ///     {
     ///         StorageClass = "Standard",
-    ///         BucketName = $"example-value-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-value-{result}"),
     ///     });
     /// 
     ///     var defaultPolicyBinding = new AliCloud.Hbr.PolicyBinding("default", new()
@@ -206,6 +206,7 @@ namespace Pulumi.AliCloud.Hbr
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

@@ -1027,11 +1027,11 @@ class Alert(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            name=f"terraform-example-{default['result']}",
+            name=default.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
         example_store = alicloud.log.Store("example",
             project=example.name,
@@ -1094,11 +1094,11 @@ class Alert(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            project_name=f"terraform-example-{default['result']}",
+            project_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
         example_store = alicloud.log.Store("example",
             project_name=example.project_name,
@@ -1216,11 +1216,11 @@ class Alert(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            project_name=f"terraform-example-{default['result']}",
+            project_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
         example_store = alicloud.log.Store("example",
             project_name=example.project_name,
@@ -1325,11 +1325,11 @@ class Alert(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            name=f"terraform-example-{default['result']}",
+            name=default.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
         example_store = alicloud.log.Store("example",
             project=example.name,
@@ -1392,11 +1392,11 @@ class Alert(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            project_name=f"terraform-example-{default['result']}",
+            project_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
         example_store = alicloud.log.Store("example",
             project_name=example.project_name,
@@ -1514,11 +1514,11 @@ class Alert(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            project_name=f"terraform-example-{default['result']}",
+            project_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
         example_store = alicloud.log.Store("example",
             project_name=example.project_name,

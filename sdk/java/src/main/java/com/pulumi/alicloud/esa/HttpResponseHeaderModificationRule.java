@@ -37,8 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.esa.RatePlanInstance;
  * import com.pulumi.alicloud.esa.RatePlanInstanceArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.esa.Site;
  * import com.pulumi.alicloud.esa.SiteArgs;
  * import com.pulumi.alicloud.esa.HttpResponseHeaderModificationRule;
@@ -69,13 +69,13 @@ import javax.annotation.Nullable;
  *             .planName("high")
  *             .build());
  * 
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var resourceSiteHttpResponseHeaderModificationRuleExample = new Site("resourceSiteHttpResponseHeaderModificationRuleExample", SiteArgs.builder()
- *             .siteName(String.format("gositecdn-%s.cn", default_.result()))
+ *             .siteName(default_.result().applyValue(_result -> String.format("gositecdn-%s.cn", _result)))
  *             .instanceId(resourceHttpResponseHeaderModificationRuleExample.id())
  *             .coverage("overseas")
  *             .accessType("NS")
@@ -149,46 +149,64 @@ public class HttpResponseHeaderModificationRule extends com.pulumi.resources.Cus
         return this.responseHeaderModifications;
     }
     /**
-     * Rule content.
+     * Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
+     * - Match all incoming requests: value set to true
+     * - Match specified request: Set the value to a custom expression, for example: (http.host eq \&#34;video.example.com\&#34;)
      * 
      */
     @Export(name="rule", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> rule;
 
     /**
-     * @return Rule content.
+     * @return Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
+     * - Match all incoming requests: value set to true
+     * - Match specified request: Set the value to a custom expression, for example: (http.host eq \&#34;video.example.com\&#34;)
      * 
      */
     public Output<Optional<String>> rule() {
         return Codegen.optional(this.rule);
     }
     /**
-     * Rule switch. Possible values:
+     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
      * 
      */
     @Export(name="ruleEnable", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ruleEnable;
 
     /**
-     * @return Rule switch. Possible values:
+     * @return Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
      * 
      */
     public Output<Optional<String>> ruleEnable() {
         return Codegen.optional(this.ruleEnable);
     }
     /**
-     * Rule name.
+     * Rule name. When adding global configuration, this parameter does not need to be set.
      * 
      */
     @Export(name="ruleName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ruleName;
 
     /**
-     * @return Rule name.
+     * @return Rule name. When adding global configuration, this parameter does not need to be set.
      * 
      */
     public Output<Optional<String>> ruleName() {
         return Codegen.optional(this.ruleName);
+    }
+    /**
+     * The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
+     * 
+     */
+    @Export(name="sequence", refs={Integer.class}, tree="[0]")
+    private Output<Integer> sequence;
+
+    /**
+     * @return The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
+     * 
+     */
+    public Output<Integer> sequence() {
+        return this.sequence;
     }
     /**
      * The site ID.
@@ -205,14 +223,14 @@ public class HttpResponseHeaderModificationRule extends com.pulumi.resources.Cus
         return this.siteId;
     }
     /**
-     * The version number of the website configurations.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
      * 
      */
     @Export(name="siteVersion", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> siteVersion;
 
     /**
-     * @return The version number of the website configurations.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
      * 
      */
     public Output<Optional<Integer>> siteVersion() {
@@ -258,6 +276,7 @@ public class HttpResponseHeaderModificationRule extends com.pulumi.resources.Cus
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

@@ -40,8 +40,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.inputs.GetZonesArgs;
  * import com.pulumi.alicloud.ecs.EcsFunctions;
@@ -72,12 +72,12 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
- *         final var myName = String.format("%s-%s", name,defaultInteger.result());
+ *         final var myName = defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result));
  * 
  *         final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()
  *             .availableDiskCategory("cloud_efficiency")
@@ -194,6 +194,20 @@ public class ScalingGroup extends com.pulumi.resources.CustomResource {
         return this.allocationStrategy;
     }
     /**
+     * Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+     * 
+     */
+    @Export(name="autoRebalance", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> autoRebalance;
+
+    /**
+     * @return Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+     * 
+     */
+    public Output<Optional<Boolean>> autoRebalance() {
+        return Codegen.optional(this.autoRebalance);
+    }
+    /**
      * Specifies whether to evenly distribute instances in the scaling group across multiple zones. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
      * 
      */
@@ -206,6 +220,20 @@ public class ScalingGroup extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<Boolean>> azBalance() {
         return Codegen.optional(this.azBalance);
+    }
+    /**
+     * The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+     * 
+     */
+    @Export(name="balanceMode", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> balanceMode;
+
+    /**
+     * @return The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+     * 
+     */
+    public Output<Optional<String>> balanceMode() {
+        return Codegen.optional(this.balanceMode);
     }
     /**
      * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set &#39;multi_az_policy&#39; to COST_OPTIMIZED. Valid values: true, false.
@@ -799,6 +827,7 @@ public class ScalingGroup extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

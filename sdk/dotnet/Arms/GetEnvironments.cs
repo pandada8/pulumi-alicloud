@@ -41,7 +41,7 @@ namespace Pulumi.AliCloud.Arms
         ///         NameRegex = "^default-NODELETING$",
         ///     });
         /// 
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.Arms
         ///         BindResourceId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
         ///         EnvironmentSubType = "ECS",
         ///         EnvironmentType = "ECS",
-        ///         EnvironmentName = $"{name}-{defaultInteger.Result}",
+        ///         EnvironmentName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         ResourceGroupId = @default.Apply(@default =&gt; @default.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Ids[1])),
         ///         Tags = 
         ///         {
@@ -109,7 +109,7 @@ namespace Pulumi.AliCloud.Arms
         ///         NameRegex = "^default-NODELETING$",
         ///     });
         /// 
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -120,7 +120,7 @@ namespace Pulumi.AliCloud.Arms
         ///         BindResourceId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
         ///         EnvironmentSubType = "ECS",
         ///         EnvironmentType = "ECS",
-        ///         EnvironmentName = $"{name}-{defaultInteger.Result}",
+        ///         EnvironmentName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         ResourceGroupId = @default.Apply(@default =&gt; @default.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Ids[1])),
         ///         Tags = 
         ///         {
@@ -177,7 +177,7 @@ namespace Pulumi.AliCloud.Arms
         ///         NameRegex = "^default-NODELETING$",
         ///     });
         /// 
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -188,7 +188,7 @@ namespace Pulumi.AliCloud.Arms
         ///         BindResourceId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
         ///         EnvironmentSubType = "ECS",
         ///         EnvironmentType = "ECS",
-        ///         EnvironmentName = $"{name}-{defaultInteger.Result}",
+        ///         EnvironmentName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         ResourceGroupId = @default.Apply(@default =&gt; @default.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Ids[1])),
         ///         Tags = 
         ///         {

@@ -508,11 +508,11 @@ class Role(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_role = alicloud.ram.Role("default",
-            role_name=f"terraform-example-{default['result']}",
+            role_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             assume_role_policy_document=\"\"\"  {
             \\"Statement\\": [
               {
@@ -578,11 +578,11 @@ class Role(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_role = alicloud.ram.Role("default",
-            role_name=f"terraform-example-{default['result']}",
+            role_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             assume_role_policy_document=\"\"\"  {
             \\"Statement\\": [
               {

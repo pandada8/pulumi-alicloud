@@ -189,12 +189,12 @@ class BucketServerSideEncryption(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         create_bucket = alicloud.oss.Bucket("CreateBucket",
             storage_class="Standard",
-            bucket=f"{name}-{default['result']}")
+            bucket=default.result.apply(lambda result: f"{name}-{result}"))
         get_kms = alicloud.kms.Key("GetKMS",
             origin="Aliyun_KMS",
             protection_level="SOFTWARE",
@@ -251,12 +251,12 @@ class BucketServerSideEncryption(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         create_bucket = alicloud.oss.Bucket("CreateBucket",
             storage_class="Standard",
-            bucket=f"{name}-{default['result']}")
+            bucket=default.result.apply(lambda result: f"{name}-{result}"))
         get_kms = alicloud.kms.Key("GetKMS",
             origin="Aliyun_KMS",
             protection_level="SOFTWARE",

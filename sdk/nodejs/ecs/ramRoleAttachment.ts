@@ -36,12 +36,12 @@ import * as utilities from "../utilities";
  *     availabilityZone: _default.zones?.[0]?.id,
  *     imageId: defaultGetImages.images?.[0]?.id,
  * }));
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultRole = new alicloud.ram.Role("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     document: `\\t\\t{
  * \\t\\t\\t\\"Statement\\": [
  * \\t\\t\\t\\t{
@@ -60,11 +60,11 @@ import * as utilities from "../utilities";
  *     force: true,
  * });
  * const defaultNetwork = new alicloud.vpc.Network("default", {
- *     vpcName: `${name}-${defaultInteger.result}`,
+ *     vpcName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     cidrBlock: "192.168.0.0/16",
  * });
  * const defaultSwitch = new alicloud.vpc.Switch("default", {
- *     vswitchName: `${name}-${defaultInteger.result}`,
+ *     vswitchName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     vpcId: defaultNetwork.id,
  *     cidrBlock: "192.168.192.0/24",
  *     zoneId: _default.then(_default => _default.zones?.[0]?.id),
@@ -80,7 +80,7 @@ import * as utilities from "../utilities";
  *     instanceChargeType: "PostPaid",
  *     systemDiskCategory: "cloud_efficiency",
  *     vswitchId: defaultSwitch.id,
- *     instanceName: `${name}-${defaultInteger.result}`,
+ *     instanceName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * const defaultRamRoleAttachment = new alicloud.ecs.RamRoleAttachment("default", {
  *     ramRoleName: defaultRole.id,

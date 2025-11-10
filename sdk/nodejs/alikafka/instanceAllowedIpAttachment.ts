@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -41,7 +41,7 @@ import * as utilities from "../utilities";
  * });
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {vpcId: defaultNetwork.id});
  * const defaultInstance = new alicloud.alikafka.Instance("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     partitionNum: 50,
  *     diskType: 1,
  *     diskSize: 500,

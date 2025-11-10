@@ -47,9 +47,9 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_, err := random.NewInteger(ctx, "randint", &random.IntegerArgs{
-//				Max: 999,
-//				Min: 1,
+//			_, err := random.NewRandomInteger(ctx, "randint", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(999),
+//				Min: pulumi.Int(1),
 //			})
 //			if err != nil {
 //				return err

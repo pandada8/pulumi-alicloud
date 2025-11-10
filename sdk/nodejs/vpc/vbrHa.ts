@@ -31,7 +31,7 @@ import * as utilities from "../utilities";
  * const example = alicloud.expressconnect.getPhysicalConnections({
  *     nameRegex: "^preserved-NODELETING",
  * });
- * const vlanId = new random.index.Integer("vlan_id", {
+ * const vlanId = new random.RandomInteger("vlan_id", {
  *     max: 2999,
  *     min: 1,
  * });
@@ -46,7 +46,7 @@ import * as utilities from "../utilities";
  *             input: `${name}-%d`,
  *             args: [range.value + 1],
  *         }).then(invoke => invoke.result),
- *         vlanId: vlanId.id + range.value,
+ *         vlanId: vlanId.id.apply(id => id + range.value),
  *         minRxInterval: 1000,
  *         minTxInterval: 1000,
  *         detectMultiplier: 10,

@@ -47,9 +47,9 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 100000,
-//				Max: 999999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(100000),
+//				Max: pulumi.Int(999999),
 //			})
 //			if err != nil {
 //				return err
@@ -152,9 +152,13 @@ import (
 //				return err
 //			}
 //			_, err = alb.NewLoadBalancerAccessLogConfigAttachment(ctx, "default", &alb.LoadBalancerAccessLogConfigAttachmentArgs{
-//				LogStore:       pulumi.Sprintf("%v-%v", name, _default.Result),
+//				LogStore: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				LoadBalancerId: defaultDYswYo.ID(),
-//				LogProject:     pulumi.Sprintf("%v-%v", name, _default.Result),
+//				LogProject: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err

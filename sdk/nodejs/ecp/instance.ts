@@ -24,26 +24,26 @@ import * as utilities from "../utilities";
  * const name = config.get("name") || "terraform-example";
  * const _default = alicloud.ecp.getZones({});
  * const defaultGetInstanceTypes = alicloud.ecp.getInstanceTypes({});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultNetwork = new alicloud.vpc.Network("default", {
- *     vpcName: `${name}-${defaultInteger.result}`,
+ *     vpcName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     cidrBlock: "192.168.0.0/16",
  * });
  * const defaultSwitch = new alicloud.vpc.Switch("default", {
- *     vswitchName: `${name}-${defaultInteger.result}`,
+ *     vswitchName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     vpcId: defaultNetwork.id,
  *     cidrBlock: "192.168.192.0/24",
  *     zoneId: _default.then(_default => _default.zones?.[0]?.zoneId),
  * });
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     vpcId: defaultNetwork.id,
  * });
  * const defaultKeyPair = new alicloud.ecp.KeyPair("default", {
- *     keyPairName: `${name}-${defaultInteger.result}`,
+ *     keyPairName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     publicKeyBody: "ssh-rsa AAAAB3Nza12345678qwertyuudsfsg",
  * });
  * const defaultInstance = new alicloud.ecp.Instance("default", {

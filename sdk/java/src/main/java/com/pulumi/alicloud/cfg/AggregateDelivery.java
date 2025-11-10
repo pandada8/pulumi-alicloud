@@ -43,7 +43,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.cfg.Aggregator;
  * import com.pulumi.alicloud.cfg.AggregatorArgs;
  * import com.pulumi.alicloud.cfg.inputs.AggregatorAggregatorAccountArgs;
- * import com.pulumi.random.Uuid;
+ * import com.pulumi.random.RandomUuid;
  * import com.pulumi.alicloud.log.Project;
  * import com.pulumi.alicloud.log.ProjectArgs;
  * import com.pulumi.std.StdFunctions;
@@ -91,18 +91,18 @@ import javax.annotation.Nullable;
  *             .aggregatorType("CUSTOM")
  *             .build());
  * 
- *         var defaultUuid = new Uuid("defaultUuid");
+ *         var defaultRandomUuid = new RandomUuid("defaultRandomUuid");
  * 
  *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
- *             .projectName(StdFunctions.substr(SubstrArgs.builder()
- *                 .input(String.format("tf-example-%s", StdFunctions.replace(ReplaceArgs.builder()
- *                     .text(defaultUuid.result())
- *                     .search("-")
- *                     .replace("")
- *                     .build()).result()))
+ *             .projectName(StdFunctions.replace(ReplaceArgs.builder()
+ *                 .text(defaultRandomUuid.result())
+ *                 .search("-")
+ *                 .replace("")
+ *                 .build()).applyValue(_invoke -> StdFunctions.substr(SubstrArgs.builder()
+ *                 .input(String.format("tf-example-%s", _invoke.result()))
  *                 .offset(0)
  *                 .length(16)
- *                 .build()).result())
+ *                 .build())).applyValue(_invoke -> _invoke.result()))
  *             .build());
  * 
  *         var defaultStore = new Store("defaultStore", StoreArgs.builder()
@@ -396,6 +396,7 @@ public class AggregateDelivery extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

@@ -418,12 +418,12 @@ class PrometheusAlertRule(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_prometheus = alicloud.arms.Prometheus("default",
             cluster_type="remote-write",
-            cluster_name=f"{name}-{default['result']}",
+            cluster_name=default.result.apply(lambda result: f"{name}-{result}"),
             grafana_instance_id="free")
         example = alicloud.arms.PrometheusAlertRule("example",
             cluster_id=default_prometheus.cluster_id,
@@ -481,12 +481,12 @@ class PrometheusAlertRule(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_prometheus = alicloud.arms.Prometheus("default",
             cluster_type="remote-write",
-            cluster_name=f"{name}-{default['result']}",
+            cluster_name=default.result.apply(lambda result: f"{name}-{result}"),
             grafana_instance_id="free")
         example = alicloud.arms.PrometheusAlertRule("example",
             cluster_id=default_prometheus.cluster_id,

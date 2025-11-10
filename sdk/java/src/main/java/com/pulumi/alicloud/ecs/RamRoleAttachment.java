@@ -39,8 +39,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.ecs.EcsFunctions;
  * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
  * import com.pulumi.alicloud.ecs.inputs.GetInstanceTypesArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.ram.Role;
  * import com.pulumi.alicloud.ram.RoleArgs;
  * import com.pulumi.alicloud.vpc.Network;
@@ -83,13 +83,13 @@ import javax.annotation.Nullable;
  *             .imageId(defaultGetImages.images()[0].id())
  *             .build());
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
- *             .name(String.format("%s-%s", name,defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .document("""
  * \t\t{
  * \t\t\t\"Statement\": [
@@ -110,12 +110,12 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
- *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .cidrBlock("192.168.0.0/16")
  *             .build());
  * 
  *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
- *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .vpcId(defaultNetwork.id())
  *             .cidrBlock("192.168.192.0/24")
  *             .zoneId(default_.zones()[0].id())
@@ -135,7 +135,7 @@ import javax.annotation.Nullable;
  *             .instanceChargeType("PostPaid")
  *             .systemDiskCategory("cloud_efficiency")
  *             .vswitchId(defaultSwitch.id())
- *             .instanceName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .instanceName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .build());
  * 
  *         var defaultRamRoleAttachment = new RamRoleAttachment("defaultRamRoleAttachment", RamRoleAttachmentArgs.builder()
@@ -241,6 +241,7 @@ public class RamRoleAttachment extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

@@ -164,14 +164,14 @@ def get_environments(environment_type: Optional[_builtins.str] = None,
         name = "terraform-example"
     default = alicloud.resourcemanager.get_resource_groups(status="OK")
     default_get_networks = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
     default_environment = alicloud.arms.Environment("default",
         bind_resource_id=default_get_networks.ids[0],
         environment_sub_type="ECS",
         environment_type="ECS",
-        environment_name=f"{name}-{default_integer['result']}",
+        environment_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         resource_group_id=default.ids[1],
         tags={
             "Created": "TF",
@@ -236,14 +236,14 @@ def get_environments_output(environment_type: Optional[pulumi.Input[Optional[_bu
         name = "terraform-example"
     default = alicloud.resourcemanager.get_resource_groups(status="OK")
     default_get_networks = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
     default_environment = alicloud.arms.Environment("default",
         bind_resource_id=default_get_networks.ids[0],
         environment_sub_type="ECS",
         environment_type="ECS",
-        environment_name=f"{name}-{default_integer['result']}",
+        environment_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         resource_group_id=default.ids[1],
         tags={
             "Created": "TF",

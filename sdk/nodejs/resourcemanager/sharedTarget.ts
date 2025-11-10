@@ -23,11 +23,11 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
  * const _default = alicloud.resourcemanager.getAccounts({});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const defaultResourceShare = new alicloud.resourcemanager.ResourceShare("default", {resourceShareName: `${name}-${defaultInteger.result}`});
+ * const defaultResourceShare = new alicloud.resourcemanager.ResourceShare("default", {resourceShareName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`});
  * const defaultSharedTarget = new alicloud.resourcemanager.SharedTarget("default", {
  *     resourceShareId: defaultResourceShare.id,
  *     targetId: _default.then(_default => _default.ids?.[0]),

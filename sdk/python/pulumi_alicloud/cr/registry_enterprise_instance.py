@@ -687,7 +687,7 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000000,
             max=99999999)
         default_registry_enterprise_instance = alicloud.cr.RegistryEnterpriseInstance("default",
@@ -696,7 +696,7 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
             renew_period=1,
             renewal_status="AutoRenewal",
             instance_type="Advanced",
-            instance_name=f"{name}-{default['result']}")
+            instance_name=default.result.apply(lambda result: f"{name}-{result}"))
         ```
 
         ## Import
@@ -774,7 +774,7 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000000,
             max=99999999)
         default_registry_enterprise_instance = alicloud.cr.RegistryEnterpriseInstance("default",
@@ -783,7 +783,7 @@ class RegistryEnterpriseInstance(pulumi.CustomResource):
             renew_period=1,
             renewal_status="AutoRenewal",
             instance_type="Advanced",
-            instance_name=f"{name}-{default['result']}")
+            instance_name=default.result.apply(lambda result: f"{name}-{result}"))
         ```
 
         ## Import

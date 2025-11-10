@@ -20,7 +20,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -31,7 +31,7 @@ import * as utilities from "../utilities";
  *     bindResourceId: _default.then(_default => _default.ids?.[0]),
  *     environmentSubType: "ECS",
  *     environmentType: "ECS",
- *     environmentName: `${name}-${defaultInteger.result}`,
+ *     environmentName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     tags: {
  *         Created: "TF",
  *         For: "Environment",
@@ -40,7 +40,7 @@ import * as utilities from "../utilities";
  * const defaultEnvCustomJob = new alicloud.arms.EnvCustomJob("default", {
  *     status: "run",
  *     environmentId: defaultEnvironment.id,
- *     envCustomJobName: `${name}-${defaultInteger.result}`,
+ *     envCustomJobName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     configYaml: `scrape_configs:
  * - job_name: job-demo1
  *   honor_timestamps: false
@@ -131,7 +131,7 @@ export interface GetEnvCustomJobsResult {
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -142,7 +142,7 @@ export interface GetEnvCustomJobsResult {
  *     bindResourceId: _default.then(_default => _default.ids?.[0]),
  *     environmentSubType: "ECS",
  *     environmentType: "ECS",
- *     environmentName: `${name}-${defaultInteger.result}`,
+ *     environmentName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     tags: {
  *         Created: "TF",
  *         For: "Environment",
@@ -151,7 +151,7 @@ export interface GetEnvCustomJobsResult {
  * const defaultEnvCustomJob = new alicloud.arms.EnvCustomJob("default", {
  *     status: "run",
  *     environmentId: defaultEnvironment.id,
- *     envCustomJobName: `${name}-${defaultInteger.result}`,
+ *     envCustomJobName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     configYaml: `scrape_configs:
  * - job_name: job-demo1
  *   honor_timestamps: false

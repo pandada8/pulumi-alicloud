@@ -47,9 +47,9 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
@@ -60,42 +60,42 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultUuid, err := random.NewUuid(ctx, "default", nil)
-//			if err != nil {
-//				return err
-//			}
-//			invokeSubstr, err := std.Substr(ctx, &std.SubstrArgs{
-//				Input: fmt.Sprintf("tf-example-%v", std.Replace(ctx, &std.ReplaceArgs{
-//					Text:    defaultUuid.Result,
-//					Search:  "-",
-//					Replace: "",
-//				}, nil).Result),
-//				Offset: 0,
-//				Length: 16,
-//			}, nil)
+//			defaultRandomUuid, err := random.NewRandomUuid(ctx, "default", nil)
 //			if err != nil {
 //				return err
 //			}
 //			defaultStorageBundle, err := cloudstoragegateway.NewStorageBundle(ctx, "default", &cloudstoragegateway.StorageBundleArgs{
-//				StorageBundleName: pulumi.String(invokeSubstr.Result),
+//				StorageBundleName: pulumi.String(std.ReplaceOutput(ctx, std.ReplaceOutputArgs{
+//					Text:    defaultRandomUuid.Result,
+//					Search:  pulumi.String("-"),
+//					Replace: pulumi.String(""),
+//				}, nil).ApplyT(func(invoke std.ReplaceResult) (std.SubstrResult, error) {
+//					return std.SubstrResult(interface{}(std.SubstrOutput(ctx, std.SubstrOutputArgs{
+//						Input:  fmt.Sprintf("tf-example-%v", invoke.Result),
+//						Offset: 0,
+//						Length: 16,
+//					}, nil))), nil
+//				}).(std.SubstrResultOutput).ApplyT(func(invoke std.SubstrResult) (*string, error) {
+//					return invoke.Result, nil
+//				}).(pulumi.StringPtrOutput)),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			invokeSubstr1, err := std.Substr(ctx, &std.SubstrArgs{
-//				Input: fmt.Sprintf("tf-example-%v", std.Replace(ctx, &std.ReplaceArgs{
-//					Text:    defaultUuid.Result,
-//					Search:  "-",
-//					Replace: "",
-//				}, nil).Result),
-//				Offset: 0,
-//				Length: 16,
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
 //			defaultBucket, err := oss.NewBucket(ctx, "default", &oss.BucketArgs{
-//				Bucket: pulumi.String(invokeSubstr1.Result),
+//				Bucket: pulumi.String(std.ReplaceOutput(ctx, std.ReplaceOutputArgs{
+//					Text:    defaultRandomUuid.Result,
+//					Search:  pulumi.String("-"),
+//					Replace: pulumi.String(""),
+//				}, nil).ApplyT(func(invoke std.ReplaceResult) (std.SubstrResult, error) {
+//					return std.SubstrResult(interface{}(std.SubstrOutput(ctx, std.SubstrOutputArgs{
+//						Input:  fmt.Sprintf("tf-example-%v", invoke.Result),
+//						Offset: 0,
+//						Length: 16,
+//					}, nil))), nil
+//				}).(std.SubstrResultOutput).ApplyT(func(invoke std.SubstrResult) (*string, error) {
+//					return invoke.Result, nil
+//				}).(pulumi.StringPtrOutput)),
 //			})
 //			if err != nil {
 //				return err
@@ -171,10 +171,12 @@ import (
 //				return err
 //			}
 //			_, err = cloudstoragegateway.NewExpressSync(ctx, "default", &cloudstoragegateway.ExpressSyncArgs{
-//				BucketName:      defaultGatewayFileShare.OssBucketName,
-//				BucketRegion:    pulumi.String(_default.Regions[0].Id),
-//				Description:     pulumi.String(name),
-//				ExpressSyncName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+//				BucketName:   defaultGatewayFileShare.OssBucketName,
+//				BucketRegion: pulumi.String(_default.Regions[0].Id),
+//				Description:  pulumi.String(name),
+//				ExpressSyncName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err

@@ -466,14 +466,14 @@ class OtsBackupPlan(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_vault = alicloud.hbr.Vault("default",
-            vault_name=f"terraform-example-{default_integer['result']}",
+            vault_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             vault_type="STANDARD")
         default_instance = alicloud.ots.Instance("default",
-            name=f"Example-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"Example-{result}"),
             description="terraform-example",
             accessed_by="Any",
             tags={
@@ -510,7 +510,7 @@ class OtsBackupPlan(pulumi.CustomResource):
             force=True)
         default = alicloud.get_account()
         example = alicloud.hbr.OtsBackupPlan("example",
-            ots_backup_plan_name=f"terraform-example-{default_integer['result']}",
+            ots_backup_plan_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             vault_id=default_vault.id,
             backup_type="COMPLETE",
             retention="1",
@@ -580,14 +580,14 @@ class OtsBackupPlan(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_vault = alicloud.hbr.Vault("default",
-            vault_name=f"terraform-example-{default_integer['result']}",
+            vault_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             vault_type="STANDARD")
         default_instance = alicloud.ots.Instance("default",
-            name=f"Example-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"Example-{result}"),
             description="terraform-example",
             accessed_by="Any",
             tags={
@@ -624,7 +624,7 @@ class OtsBackupPlan(pulumi.CustomResource):
             force=True)
         default = alicloud.get_account()
         example = alicloud.hbr.OtsBackupPlan("example",
-            ots_backup_plan_name=f"terraform-example-{default_integer['result']}",
+            ots_backup_plan_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             vault_id=default_vault.id,
             backup_type="COMPLETE",
             retention="1",

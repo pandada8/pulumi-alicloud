@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -30,7 +30,7 @@ import * as utilities from "../utilities";
  *     cidrBlock: "172.16.0.0/12",
  *     enableAdminAccess: true,
  *     desktopAccessType: "Internet",
- *     officeSiteName: `${name}-${defaultInteger.result}`,
+ *     officeSiteName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * const defaultEcdPolicyGroup = new alicloud.eds.EcdPolicyGroup("default", {
  *     policyGroupName: name,

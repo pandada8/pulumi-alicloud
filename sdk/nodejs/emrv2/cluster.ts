@@ -43,11 +43,11 @@ import * as utilities from "../utilities";
  *     zoneId: defaultGetZones.then(defaultGetZones => defaultGetZones.zones?.[0]?.id),
  *     vswitchName: name,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
- * const defaultEcsKeyPair = new alicloud.ecs.EcsKeyPair("default", {keyPairName: `${name}-${defaultInteger.result}`});
+ * const defaultEcsKeyPair = new alicloud.ecs.EcsKeyPair("default", {keyPairName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`});
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {
  *     name: name,
  *     vpcId: defaultNetwork.id,

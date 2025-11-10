@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -36,7 +36,7 @@ import * as utilities from "../utilities";
  *     }],
  *     thresholdPercent: 80,
  *     productCode: "gws",
- *     quotaAlarmName: `${name}-${_default.result}`,
+ *     quotaAlarmName: pulumi.interpolate`${name}-${_default.result}`,
  *     thresholdType: "used",
  * });
  * ```

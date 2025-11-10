@@ -88,7 +88,7 @@ namespace Pulumi.AliCloud.Rds
     ///         VswitchId = exampleSwitch.Id,
     ///     });
     /// 
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.Rds
     ///     var exampleReadWriteSplittingConnection = new AliCloud.Rds.ReadWriteSplittingConnection("example", new()
     ///     {
     ///         InstanceId = exampleReadOnlyInstance.MasterDbInstanceId,
-    ///         ConnectionPrefix = $"example-con-{@default.Result}",
+    ///         ConnectionPrefix = @default.Result.Apply(result =&gt; $"example-con-{result}"),
     ///         DistributionType = "Standard",
     ///     });
     /// 
@@ -182,6 +182,7 @@ namespace Pulumi.AliCloud.Rds
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

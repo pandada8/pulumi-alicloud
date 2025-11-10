@@ -383,11 +383,11 @@ class Certificate(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_certificate = alicloud.cas.Certificate("default",
-            name=f"tf-example-{default['result']}",
+            name=default.result.apply(lambda result: f"tf-example-{result}"),
             cert=\"\"\"-----BEGIN CERTIFICATE-----
         MIIDeDCCAmCgAwIBAgIEN3ZT6zANBgkqhkiG9w0BAQsFADBVMQswCQYDVQQGEwJD
         TjEVMBMGA1UEAwwMKi50ZnRlc3QudG9wMRAwDgYDVQQIDAdCZWlKaW5nMRAwDgYD
@@ -477,11 +477,11 @@ class Certificate(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_certificate = alicloud.cas.Certificate("default",
-            name=f"tf-example-{default['result']}",
+            name=default.result.apply(lambda result: f"tf-example-{result}"),
             cert=\"\"\"-----BEGIN CERTIFICATE-----
         MIIDeDCCAmCgAwIBAgIEN3ZT6zANBgkqhkiG9w0BAQsFADBVMQswCQYDVQQGEwJD
         TjEVMBMGA1UEAwwMKi50ZnRlc3QudG9wMRAwDgYDVQQIDAdCZWlKaW5nMRAwDgYD

@@ -307,14 +307,14 @@ class EventSource(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_queue = alicloud.mns.Queue("default", name=f"{name}-{default['result']}")
-        default_event_bus = alicloud.eventbridge.EventBus("default", event_bus_name=f"{name}-{default['result']}")
+        default_queue = alicloud.mns.Queue("default", name=default.result.apply(lambda result: f"{name}-{result}"))
+        default_event_bus = alicloud.eventbridge.EventBus("default", event_bus_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_event_source = alicloud.eventbridge.EventSource("default",
             event_bus_name=default_event_bus.event_bus_name,
-            event_source_name=f"{name}-{default['result']}",
+            event_source_name=default.result.apply(lambda result: f"{name}-{result}"),
             description=name,
             linked_external_source=True,
             external_source_type="MNS",
@@ -379,14 +379,14 @@ class EventSource(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_queue = alicloud.mns.Queue("default", name=f"{name}-{default['result']}")
-        default_event_bus = alicloud.eventbridge.EventBus("default", event_bus_name=f"{name}-{default['result']}")
+        default_queue = alicloud.mns.Queue("default", name=default.result.apply(lambda result: f"{name}-{result}"))
+        default_event_bus = alicloud.eventbridge.EventBus("default", event_bus_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_event_source = alicloud.eventbridge.EventSource("default",
             event_bus_name=default_event_bus.event_bus_name,
-            event_source_name=f"{name}-{default['result']}",
+            event_source_name=default.result.apply(lambda result: f"{name}-{result}"),
             description=name,
             linked_external_source=True,
             external_source_type="MNS",

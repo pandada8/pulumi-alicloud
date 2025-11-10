@@ -83,21 +83,21 @@ import * as utilities from "../utilities";
  *         Created: "TF",
  *     },
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultServiceCertificate: alicloud.cas.ServiceCertificate[] = [];
  * for (const range = {value: 0}; range.value < 2; range.value++) {
  *     defaultServiceCertificate.push(new alicloud.cas.ServiceCertificate(`default-${range.value}`, {
- *         certificateName: std.join({
+ *         certificateName: std.joinOutput({
  *             separator: "-",
  *             input: [
  *                 name,
- *                 defaultInteger.result,
+ *                 defaultRandomInteger.result,
  *                 range.value,
  *             ],
- *         }).then(invoke => invoke.result),
+ *         }).apply(invoke => invoke.result),
  *         cert: `-----BEGIN CERTIFICATE-----
  * MIIDeDCCAmCgAwIBAgIEN3ZT6zANBgkqhkiG9w0BAQsFADBVMQswCQYDVQQGEwJD
  * TjEVMBMGA1UEAwwMKi50ZnRlc3QudG9wMRAwDgYDVQQIDAdCZWlKaW5nMRAwDgYD

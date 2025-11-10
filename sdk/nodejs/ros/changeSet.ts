@@ -22,13 +22,13 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const example = new alicloud.ros.ChangeSet("example", {
  *     changeSetName: "example_value",
- *     stackName: `tf-example-${_default.result}`,
+ *     stackName: pulumi.interpolate`tf-example-${_default.result}`,
  *     changeSetType: "CREATE",
  *     description: "Test From Terraform",
  *     templateBody: "{\"ROSTemplateFormatVersion\":\"2015-09-01\"}",

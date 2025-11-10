@@ -37,8 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.threatdetection.OssScanConfig;
@@ -58,7 +58,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
@@ -66,22 +66,22 @@ import javax.annotation.Nullable;
  *         final var bucketRandom = default_.result();
  * 
  *         var default8j4t1R = new Bucket("default8j4t1R", BucketArgs.builder()
- *             .bucket(String.format("%s-1-%s", name,bucketRandom))
+ *             .bucket(bucketRandom.applyValue(_bucketRandom -> String.format("%s-1-%s", name,_bucketRandom)))
  *             .storageClass("Standard")
  *             .build());
  * 
  *         var default9HMqfT = new Bucket("default9HMqfT", BucketArgs.builder()
- *             .bucket(String.format("%s-2-%s", name,bucketRandom))
+ *             .bucket(bucketRandom.applyValue(_bucketRandom -> String.format("%s-2-%s", name,_bucketRandom)))
  *             .storageClass("Standard")
  *             .build());
  * 
  *         var defaultxBXqFQ = new Bucket("defaultxBXqFQ", BucketArgs.builder()
- *             .bucket(String.format("%s-3-%s", name,bucketRandom))
+ *             .bucket(bucketRandom.applyValue(_bucketRandom -> String.format("%s-3-%s", name,_bucketRandom)))
  *             .storageClass("Standard")
  *             .build());
  * 
  *         var defaulthZvCmR = new Bucket("defaulthZvCmR", BucketArgs.builder()
- *             .bucket(String.format("%s-4-%s", name,bucketRandom))
+ *             .bucket(bucketRandom.applyValue(_bucketRandom -> String.format("%s-4-%s", name,_bucketRandom)))
  *             .storageClass("Standard")
  *             .build());
  * 
@@ -348,6 +348,7 @@ public class OssScanConfig extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

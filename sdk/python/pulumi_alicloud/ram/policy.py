@@ -514,11 +514,11 @@ class Policy(pulumi.CustomResource):
         import pulumi_random as random
 
         # Create a new RAM Policy.
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         policy = alicloud.ram.Policy("policy",
-            policy_name=f"tf-example-{default['result']}",
+            policy_name=default.result.apply(lambda result: f"tf-example-{result}"),
             policy_document=\"\"\"  {
             \\"Statement\\": [
               {
@@ -591,11 +591,11 @@ class Policy(pulumi.CustomResource):
         import pulumi_random as random
 
         # Create a new RAM Policy.
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         policy = alicloud.ram.Policy("policy",
-            policy_name=f"tf-example-{default['result']}",
+            policy_name=default.result.apply(lambda result: f"tf-example-{result}"),
             policy_document=\"\"\"  {
             \\"Statement\\": [
               {

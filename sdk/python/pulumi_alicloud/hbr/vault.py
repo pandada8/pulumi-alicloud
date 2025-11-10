@@ -417,10 +417,10 @@ class Vault(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        example = alicloud.hbr.Vault("example", vault_name=f"example_value_{default['result']}")
+        example = alicloud.hbr.Vault("example", vault_name=default.result.apply(lambda result: f"example_value_{result}"))
         ```
 
         ## Import
@@ -471,10 +471,10 @@ class Vault(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        example = alicloud.hbr.Vault("example", vault_name=f"example_value_{default['result']}")
+        example = alicloud.hbr.Vault("example", vault_name=default.result.apply(lambda result: f"example_value_{result}"))
         ```
 
         ## Import

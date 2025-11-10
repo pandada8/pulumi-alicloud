@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -55,7 +55,7 @@ import * as utilities from "../utilities";
  *         workspaceId: "your_workspace_id",
  *         endpoint: "your_endpoint",
  *     },
- *     clusterId: `terraform-${_default.result}`,
+ *     clusterId: pulumi.interpolate`terraform-${_default.result}`,
  *     machineTypes: {
  *         memoryInfo: "32x 64GB DDR4 4800 Memory",
  *         type: "Private",

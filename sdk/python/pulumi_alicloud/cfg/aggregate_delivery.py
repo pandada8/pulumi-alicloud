@@ -547,12 +547,12 @@ class AggregateDelivery(pulumi.CustomResource):
             aggregator_name=name,
             description=name,
             aggregator_type="CUSTOM")
-        default_uuid = random.index.Uuid("default")
-        default_project = alicloud.log.Project("default", project_name=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                search='-',
-                replace='').result}",
+        default_random_uuid = random.RandomUuid("default")
+        default_project = alicloud.log.Project("default", project_name=std.replace_output(text=default_random_uuid.result,
+            search="-",
+            replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
             offset=0,
-            length=16).result)
+            length=16)).apply(lambda invoke: invoke.result))
         default_store = alicloud.log.Store("default",
             logstore_name=name,
             project_name=default_project.project_name)
@@ -658,12 +658,12 @@ class AggregateDelivery(pulumi.CustomResource):
             aggregator_name=name,
             description=name,
             aggregator_type="CUSTOM")
-        default_uuid = random.index.Uuid("default")
-        default_project = alicloud.log.Project("default", project_name=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                search='-',
-                replace='').result}",
+        default_random_uuid = random.RandomUuid("default")
+        default_project = alicloud.log.Project("default", project_name=std.replace_output(text=default_random_uuid.result,
+            search="-",
+            replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
             offset=0,
-            length=16).result)
+            length=16)).apply(lambda invoke: invoke.result))
         default_store = alicloud.log.Store("default",
             logstore_name=name,
             project_name=default_project.project_name)

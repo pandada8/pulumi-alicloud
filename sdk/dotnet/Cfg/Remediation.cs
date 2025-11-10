@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.Cfg
     ///         Current = true,
     ///     });
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Cfg
     /// 
     ///     var defaultBucket = new AliCloud.Oss.Bucket("default", new()
     ///     {
-    ///         BucketName = $"{name}-{defaultInteger.Result}",
+    ///         BucketName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Tags = 
     ///         {
     ///             { "For", "example" },
@@ -170,6 +170,7 @@ namespace Pulumi.AliCloud.Cfg
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

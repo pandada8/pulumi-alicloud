@@ -61,24 +61,24 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleUuid, err := random.NewUuid(ctx, "example", nil)
-//			if err != nil {
-//				return err
-//			}
-//			invokeSubstr, err := std.Substr(ctx, &std.SubstrArgs{
-//				Input: fmt.Sprintf("tf-example-%v", std.Replace(ctx, &std.ReplaceArgs{
-//					Text:    exampleUuid.Result,
-//					Search:  "-",
-//					Replace: "",
-//				}, nil).Result),
-//				Offset: 0,
-//				Length: 16,
-//			}, nil)
+//			exampleRandomUuid, err := random.NewRandomUuid(ctx, "example", nil)
 //			if err != nil {
 //				return err
 //			}
 //			exampleProject, err := log.NewProject(ctx, "example", &log.ProjectArgs{
-//				ProjectName: pulumi.String(invokeSubstr.Result),
+//				ProjectName: pulumi.String(std.ReplaceOutput(ctx, std.ReplaceOutputArgs{
+//					Text:    exampleRandomUuid.Result,
+//					Search:  pulumi.String("-"),
+//					Replace: pulumi.String(""),
+//				}, nil).ApplyT(func(invoke std.ReplaceResult) (std.SubstrResult, error) {
+//					return std.SubstrResult(interface{}(std.SubstrOutput(ctx, std.SubstrOutputArgs{
+//						Input:  fmt.Sprintf("tf-example-%v", invoke.Result),
+//						Offset: 0,
+//						Length: 16,
+//					}, nil))), nil
+//				}).(std.SubstrResultOutput).ApplyT(func(invoke std.SubstrResult) (*string, error) {
+//					return invoke.Result, nil
+//				}).(pulumi.StringPtrOutput)),
 //				Description: pulumi.String(name),
 //			})
 //			if err != nil {

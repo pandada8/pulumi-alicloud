@@ -878,11 +878,11 @@ class OssExport(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            project_name=f"terraform-example-{default['result']}",
+            project_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example",
             tags={
                 "Created": "TF",
@@ -975,11 +975,11 @@ class OssExport(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            project_name=f"terraform-example-{default['result']}",
+            project_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example",
             tags={
                 "Created": "TF",

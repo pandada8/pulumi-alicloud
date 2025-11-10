@@ -36,8 +36,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.inputs.GetRegionsArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.cr.RegistryEnterpriseInstance;
  * import com.pulumi.alicloud.cr.RegistryEnterpriseInstanceArgs;
  * import com.pulumi.alicloud.cs.RegistryEnterpriseNamespace;
@@ -65,7 +65,7 @@ import javax.annotation.Nullable;
  *             .current(true)
  *             .build());
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
@@ -76,7 +76,7 @@ import javax.annotation.Nullable;
  *             .renewPeriod(0)
  *             .renewalStatus("ManualRenewal")
  *             .instanceType("Advanced")
- *             .instanceName(String.format("%s-source-%s", name,defaultInteger.result()))
+ *             .instanceName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-source-%s", name,_result)))
  *             .build());
  * 
  *         var target = new RegistryEnterpriseInstance("target", RegistryEnterpriseInstanceArgs.builder()
@@ -85,19 +85,19 @@ import javax.annotation.Nullable;
  *             .renewPeriod(0)
  *             .renewalStatus("ManualRenewal")
  *             .instanceType("Advanced")
- *             .instanceName(String.format("%s-target-%s", name,defaultInteger.result()))
+ *             .instanceName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-target-%s", name,_result)))
  *             .build());
  * 
  *         var sourceRegistryEnterpriseNamespace = new RegistryEnterpriseNamespace("sourceRegistryEnterpriseNamespace", RegistryEnterpriseNamespaceArgs.builder()
  *             .instanceId(source.id())
- *             .name(String.format("%s-%s", name,defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .autoCreate(false)
  *             .defaultVisibility("PUBLIC")
  *             .build());
  * 
  *         var targetRegistryEnterpriseNamespace = new RegistryEnterpriseNamespace("targetRegistryEnterpriseNamespace", RegistryEnterpriseNamespaceArgs.builder()
  *             .instanceId(target.id())
- *             .name(String.format("%s-%s", name,defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .autoCreate(false)
  *             .defaultVisibility("PUBLIC")
  *             .build());
@@ -105,7 +105,7 @@ import javax.annotation.Nullable;
  *         var sourceRegistryEnterpriseRepo = new RegistryEnterpriseRepo("sourceRegistryEnterpriseRepo", RegistryEnterpriseRepoArgs.builder()
  *             .instanceId(source.id())
  *             .namespace(sourceRegistryEnterpriseNamespace.name())
- *             .name(String.format("%s-%s", name,defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .summary("this is summary of my new repo")
  *             .repoType("PUBLIC")
  *             .build());
@@ -113,7 +113,7 @@ import javax.annotation.Nullable;
  *         var targetRegistryEnterpriseRepo = new RegistryEnterpriseRepo("targetRegistryEnterpriseRepo", RegistryEnterpriseRepoArgs.builder()
  *             .instanceId(target.id())
  *             .namespace(targetRegistryEnterpriseNamespace.name())
- *             .name(String.format("%s-%s", name,defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .summary("this is summary of my new repo")
  *             .repoType("PUBLIC")
  *             .build());
@@ -121,7 +121,7 @@ import javax.annotation.Nullable;
  *         var defaultRegistryEnterpriseSyncRule = new RegistryEnterpriseSyncRule("defaultRegistryEnterpriseSyncRule", RegistryEnterpriseSyncRuleArgs.builder()
  *             .instanceId(source.id())
  *             .namespaceName(sourceRegistryEnterpriseNamespace.name())
- *             .syncRuleName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .syncRuleName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .targetInstanceId(target.id())
  *             .targetNamespaceName(targetRegistryEnterpriseNamespace.name())
  *             .targetRegionId(default_.regions()[0].id())
@@ -456,6 +456,7 @@ public class RegistryEnterpriseSyncRule extends com.pulumi.resources.CustomResou
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

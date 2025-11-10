@@ -20,7 +20,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -33,7 +33,7 @@ import * as utilities from "../utilities";
  * });
  * const env_ecs = new alicloud.arms.Environment("env-ecs", {
  *     environmentType: "ECS",
- *     environmentName: `terraform-example-${_default.result}`,
+ *     environmentName: pulumi.interpolate`terraform-example-${_default.result}`,
  *     bindResourceId: vpc.id,
  *     environmentSubType: "ECS",
  * });

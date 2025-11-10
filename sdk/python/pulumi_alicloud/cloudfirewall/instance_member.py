@@ -188,12 +188,12 @@ class InstanceMember(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "AliyunTerraform"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_account = alicloud.resourcemanager.Account("default", display_name=f"{name}-{default['result']}")
+        default_account = alicloud.resourcemanager.Account("default", display_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_instance_member = alicloud.cloudfirewall.InstanceMember("default",
-            member_desc=f"{name}-{default['result']}",
+            member_desc=default.result.apply(lambda result: f"{name}-{result}"),
             member_uid=default_account.id)
         ```
 
@@ -236,12 +236,12 @@ class InstanceMember(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "AliyunTerraform"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_account = alicloud.resourcemanager.Account("default", display_name=f"{name}-{default['result']}")
+        default_account = alicloud.resourcemanager.Account("default", display_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_instance_member = alicloud.cloudfirewall.InstanceMember("default",
-            member_desc=f"{name}-{default['result']}",
+            member_desc=default.result.apply(lambda result: f"{name}-{result}"),
             member_uid=default_account.id)
         ```
 

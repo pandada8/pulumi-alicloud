@@ -422,7 +422,7 @@ class AccessPoint(pulumi.CustomResource):
         if azone is None:
             azone = "cn-hangzhou-g"
         default = alicloud.get_zones(available_resource_creation="VSwitch")
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         defaultky_vc70 = alicloud.vpc.Network("defaultkyVC70",
@@ -434,7 +434,7 @@ class AccessPoint(pulumi.CustomResource):
             cidr_block="172.16.0.0/24")
         default_bbc7ev = alicloud.nas.AccessGroup("defaultBbc7ev",
             access_group_type="Vpc",
-            access_group_name=f"{name}-{default_integer['result']}",
+            access_group_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             file_system_type="standard")
         default_vt_up_dh = alicloud.nas.FileSystem("defaultVtUpDh",
             storage_type="Performance",
@@ -510,7 +510,7 @@ class AccessPoint(pulumi.CustomResource):
         if azone is None:
             azone = "cn-hangzhou-g"
         default = alicloud.get_zones(available_resource_creation="VSwitch")
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         defaultky_vc70 = alicloud.vpc.Network("defaultkyVC70",
@@ -522,7 +522,7 @@ class AccessPoint(pulumi.CustomResource):
             cidr_block="172.16.0.0/24")
         default_bbc7ev = alicloud.nas.AccessGroup("defaultBbc7ev",
             access_group_type="Vpc",
-            access_group_name=f"{name}-{default_integer['result']}",
+            access_group_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             file_system_type="standard")
         default_vt_up_dh = alicloud.nas.FileSystem("defaultVtUpDh",
             storage_type="Performance",

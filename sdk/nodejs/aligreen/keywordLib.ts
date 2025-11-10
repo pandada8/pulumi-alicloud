@@ -24,12 +24,12 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultMn8sVK = new alicloud.aligreen.BizType("defaultMn8sVK", {
- *     bizTypeName: `${name}${_default.result}`,
+ *     bizTypeName: pulumi.interpolate`${name}${_default.result}`,
  *     citeTemplate: true,
  *     industryInfo: "社交-注册信息-昵称",
  * });

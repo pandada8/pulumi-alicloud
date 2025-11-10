@@ -43,9 +43,9 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
@@ -57,14 +57,18 @@ import (
 //				return err
 //			}
 //			defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
-//				VpcName:   pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+//				VpcName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				CidrBlock: pulumi.String("10.4.0.0/16"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultCluster, err := edas.NewCluster(ctx, "default", &edas.ClusterArgs{
-//				ClusterName:     pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+//				ClusterName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				ClusterType:     pulumi.Int(2),
 //				NetworkMode:     pulumi.Int(2),
 //				LogicalRegionId: pulumi.String(_default.Regions[0].Id),
@@ -74,9 +78,11 @@ import (
 //				return err
 //			}
 //			_, err = edas.NewApplication(ctx, "default", &edas.ApplicationArgs{
-//				ApplicationName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
-//				ClusterId:       defaultCluster.ID(),
-//				PackageType:     pulumi.String("JAR"),
+//				ApplicationName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
+//				ClusterId:   defaultCluster.ID(),
+//				PackageType: pulumi.String("JAR"),
 //			})
 //			if err != nil {
 //				return err

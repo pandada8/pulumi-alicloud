@@ -33,7 +33,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Uuid;
+ * import com.pulumi.random.RandomUuid;
  * import com.pulumi.alicloud.cloudstoragegateway.StorageBundle;
  * import com.pulumi.alicloud.cloudstoragegateway.StorageBundleArgs;
  * import com.pulumi.std.StdFunctions;
@@ -64,18 +64,18 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("tf-example");
- *         var defaultUuid = new Uuid("defaultUuid");
+ *         var defaultRandomUuid = new RandomUuid("defaultRandomUuid");
  * 
  *         var defaultStorageBundle = new StorageBundle("defaultStorageBundle", StorageBundleArgs.builder()
- *             .storageBundleName(StdFunctions.substr(SubstrArgs.builder()
- *                 .input(String.format("tf-example-%s", StdFunctions.replace(ReplaceArgs.builder()
- *                     .text(defaultUuid.result())
- *                     .search("-")
- *                     .replace("")
- *                     .build()).result()))
+ *             .storageBundleName(StdFunctions.replace(ReplaceArgs.builder()
+ *                 .text(defaultRandomUuid.result())
+ *                 .search("-")
+ *                 .replace("")
+ *                 .build()).applyValue(_invoke -> StdFunctions.substr(SubstrArgs.builder()
+ *                 .input(String.format("tf-example-%s", _invoke.result()))
  *                 .offset(0)
  *                 .length(16)
- *                 .build()).result())
+ *                 .build())).applyValue(_invoke -> _invoke.result()))
  *             .build());
  * 
  *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
@@ -267,6 +267,7 @@ public class GatewayCacheDisk extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

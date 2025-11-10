@@ -24,7 +24,7 @@ namespace Pulumi.AliCloud.CS
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.CS
     /// 
     ///     var defaultManagedKubernetes = new AliCloud.CS.ManagedKubernetes("default", new()
     ///     {
-    ///         NamePrefix = $"terraform-example-{@default.Result}",
+    ///         NamePrefix = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         ClusterSpec = "ack.pro.small",
     ///         WorkerVswitchIds = new[]
     ///         {
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.CS
     /// 
     ///     var defaultKeyPair = new AliCloud.Ecs.KeyPair("default", new()
     ///     {
-    ///         KeyPairName = $"terraform-example-{@default.Result}",
+    ///         KeyPairName = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///     });
     /// 
     ///     var defaultNodePool = new AliCloud.CS.NodePool("default", new()
@@ -871,6 +871,7 @@ namespace Pulumi.AliCloud.CS
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "kmsEncryptedPassword",

@@ -29,7 +29,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -37,17 +37,17 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucketSrc = new AliCloud.Oss.Bucket("bucket_src", new()
     ///     {
-    ///         BucketName = $"example-src-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-src-{result}"),
     ///     });
     /// 
     ///     var bucketDest = new AliCloud.Oss.Bucket("bucket_dest", new()
     ///     {
-    ///         BucketName = $"example-dest-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-dest-{result}"),
     ///     });
     /// 
     ///     var role = new AliCloud.Ram.Role("role", new()
     ///     {
-    ///         RoleName = $"example-role-{@default.Result}",
+    ///         RoleName = @default.Result.Apply(result =&gt; $"example-role-{result}"),
     ///         AssumeRolePolicyDocument = @"\t\t{
     /// \t\t  \""Statement\"": [
     /// \t\t\t{
@@ -69,7 +69,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var policy = new AliCloud.Ram.Policy("policy", new()
     ///     {
-    ///         PolicyName = $"example-policy-{@default.Result}",
+    ///         PolicyName = @default.Result.Apply(result =&gt; $"example-policy-{result}"),
     ///         PolicyDocument = @"\t\t{
     /// \t\t  \""Statement\"": [
     /// \t\t\t{
@@ -244,6 +244,7 @@ namespace Pulumi.AliCloud.Oss
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

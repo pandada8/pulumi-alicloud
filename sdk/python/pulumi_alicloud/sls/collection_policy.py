@@ -356,7 +356,7 @@ class CollectionPolicy(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         project_create01 = alicloud.log.Project("project_create_01",
@@ -364,7 +364,7 @@ class CollectionPolicy(pulumi.CustomResource):
             project_name=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         logstore_create01 = alicloud.log.Store("logstore_create_01",
             retention_period=30,
@@ -373,14 +373,14 @@ class CollectionPolicy(pulumi.CustomResource):
             logstore_name=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         update01 = alicloud.log.Project("update_01",
             description=name,
             project_name=std.format(input="%s2%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         logstore002 = alicloud.log.Store("logstore002",
             retention_period=30,
@@ -389,7 +389,7 @@ class CollectionPolicy(pulumi.CustomResource):
             logstore_name=std.format(input="%s2%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         default_collection_policy = alicloud.sls.CollectionPolicy("default",
             policy_config={
@@ -428,7 +428,7 @@ class CollectionPolicy(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example-on-single-bucket"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         project_create01 = alicloud.log.Project("project_create_01",
@@ -436,7 +436,7 @@ class CollectionPolicy(pulumi.CustomResource):
             project_name=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         logstore_create01 = alicloud.log.Store("logstore_create_01",
             retention_period=30,
@@ -445,14 +445,14 @@ class CollectionPolicy(pulumi.CustomResource):
             logstore_name=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         update01 = alicloud.log.Project("update_01",
             description=name,
             project_name=std.format(input="%s2%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         logstore002 = alicloud.log.Store("logstore002",
             retention_period=30,
@@ -461,12 +461,12 @@ class CollectionPolicy(pulumi.CustomResource):
             logstore_name=std.format(input="%s2%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         bucket = alicloud.oss.Bucket("bucket", bucket=std.format(input="%s1%s",
             args=[
                 name,
-                default["result"],
+                default.result,
             ]).result)
         default_collection_policy = alicloud.sls.CollectionPolicy("default",
             policy_config={
@@ -529,7 +529,7 @@ class CollectionPolicy(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         project_create01 = alicloud.log.Project("project_create_01",
@@ -537,7 +537,7 @@ class CollectionPolicy(pulumi.CustomResource):
             project_name=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         logstore_create01 = alicloud.log.Store("logstore_create_01",
             retention_period=30,
@@ -546,14 +546,14 @@ class CollectionPolicy(pulumi.CustomResource):
             logstore_name=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         update01 = alicloud.log.Project("update_01",
             description=name,
             project_name=std.format(input="%s2%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         logstore002 = alicloud.log.Store("logstore002",
             retention_period=30,
@@ -562,7 +562,7 @@ class CollectionPolicy(pulumi.CustomResource):
             logstore_name=std.format(input="%s2%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         default_collection_policy = alicloud.sls.CollectionPolicy("default",
             policy_config={
@@ -601,7 +601,7 @@ class CollectionPolicy(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example-on-single-bucket"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         project_create01 = alicloud.log.Project("project_create_01",
@@ -609,7 +609,7 @@ class CollectionPolicy(pulumi.CustomResource):
             project_name=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         logstore_create01 = alicloud.log.Store("logstore_create_01",
             retention_period=30,
@@ -618,14 +618,14 @@ class CollectionPolicy(pulumi.CustomResource):
             logstore_name=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         update01 = alicloud.log.Project("update_01",
             description=name,
             project_name=std.format(input="%s2%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         logstore002 = alicloud.log.Store("logstore002",
             retention_period=30,
@@ -634,12 +634,12 @@ class CollectionPolicy(pulumi.CustomResource):
             logstore_name=std.format(input="%s2%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         bucket = alicloud.oss.Bucket("bucket", bucket=std.format(input="%s1%s",
             args=[
                 name,
-                default["result"],
+                default.result,
             ]).result)
         default_collection_policy = alicloud.sls.CollectionPolicy("default",
             policy_config={

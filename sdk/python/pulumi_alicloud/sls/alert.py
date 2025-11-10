@@ -309,12 +309,12 @@ class Alert(pulumi.CustomResource):
         project_name = config.get("projectName")
         if project_name is None:
             project_name = "terraform-alert-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_ins_mgl = alicloud.log.Project("defaultINsMgl",
-            description=f"{project_name}-{default['result']}",
-            project_name=f"{project_name}-{default['result']}")
+            description=default.result.apply(lambda result: f"{project_name}-{result}"),
+            project_name=default.result.apply(lambda result: f"{project_name}-{result}"))
         default_alert = alicloud.sls.Alert("default",
             schedule={
                 "type": "FixedRate",
@@ -491,12 +491,12 @@ class Alert(pulumi.CustomResource):
         project_name = config.get("projectName")
         if project_name is None:
             project_name = "terraform-alert-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_ins_mgl = alicloud.log.Project("defaultINsMgl",
-            description=f"{project_name}-{default['result']}",
-            project_name=f"{project_name}-{default['result']}")
+            description=default.result.apply(lambda result: f"{project_name}-{result}"),
+            project_name=default.result.apply(lambda result: f"{project_name}-{result}"))
         default_alert = alicloud.sls.Alert("default",
             schedule={
                 "type": "FixedRate",

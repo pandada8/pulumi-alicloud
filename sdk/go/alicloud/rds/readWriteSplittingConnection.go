@@ -108,16 +108,18 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = rds.NewReadWriteSplittingConnection(ctx, "example", &rds.ReadWriteSplittingConnectionArgs{
-//				InstanceId:       exampleReadOnlyInstance.MasterDbInstanceId,
-//				ConnectionPrefix: pulumi.Sprintf("example-con-%v", _default.Result),
+//				InstanceId: exampleReadOnlyInstance.MasterDbInstanceId,
+//				ConnectionPrefix: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-con-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				DistributionType: pulumi.String("Standard"),
 //			})
 //			if err != nil {

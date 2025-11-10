@@ -43,9 +43,9 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 100000,
-//				Max: 999999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(100000),
+//				Max: pulumi.Int(999999),
 //			})
 //			if err != nil {
 //				return err
@@ -56,14 +56,18 @@ import (
 //				RenewPeriod:   pulumi.Int(0),
 //				RenewalStatus: pulumi.String("ManualRenewal"),
 //				InstanceType:  pulumi.String("Advanced"),
-//				InstanceName:  pulumi.Sprintf("%v-%v", name, _default.Result),
+//				InstanceName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			exampleChartNamespace, err := cr.NewChartNamespace(ctx, "example", &cr.ChartNamespaceArgs{
-//				InstanceId:    example.ID(),
-//				NamespaceName: pulumi.Sprintf("%v-%v", name, _default.Result),
+//				InstanceId: example.ID(),
+//				NamespaceName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
@@ -71,7 +75,9 @@ import (
 //			_, err = cr.NewChartRepository(ctx, "example", &cr.ChartRepositoryArgs{
 //				RepoNamespaceName: exampleChartNamespace.NamespaceName,
 //				InstanceId:        exampleChartNamespace.InstanceId,
-//				RepoName:          pulumi.Sprintf("%v-%v", name, _default.Result),
+//				RepoName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err

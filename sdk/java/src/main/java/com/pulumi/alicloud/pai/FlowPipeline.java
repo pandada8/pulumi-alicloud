@@ -32,8 +32,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.AlicloudFunctions;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.pai.WorkspaceWorkspace;
  * import com.pulumi.alicloud.pai.WorkspaceWorkspaceArgs;
  * import com.pulumi.alicloud.pai.FlowPipeline;
@@ -55,7 +55,7 @@ import javax.annotation.Nullable;
  *         final var name = config.get("name").orElse("terraform_example");
  *         final var default = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
@@ -69,7 +69,7 @@ import javax.annotation.Nullable;
  * 
  *         var defaultFlowPipeline = new FlowPipeline("defaultFlowPipeline", FlowPipelineArgs.builder()
  *             .workspaceId(defaultWjQD1e.id())
- *             .manifest("""
+ *             .manifest(defaultRandomInteger.result().applyValue(_result -> """
  * apiVersion: \"core/v1\"
  * metadata:
  *   provider: \"%s\"
@@ -161,7 +161,7 @@ import javax.annotation.Nullable;
  *       pipelines: []
  *       volumes: []
  *   volumes: []
- * ", default_.id(),defaultInteger.result()))
+ * ", default_.id(),_result)))
  *             .build());
  * 
  *     }
@@ -262,6 +262,7 @@ public class FlowPipeline extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

@@ -168,11 +168,11 @@ class AccessGroup(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_access_group = alicloud.dfs.AccessGroup("default",
-            access_group_name=f"tf-example-{default['result']}",
+            access_group_name=default.result.apply(lambda result: f"tf-example-{result}"),
             network_type="VPC")
         ```
 
@@ -212,11 +212,11 @@ class AccessGroup(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_access_group = alicloud.dfs.AccessGroup("default",
-            access_group_name=f"tf-example-{default['result']}",
+            access_group_name=default.result.apply(lambda result: f"tf-example-{result}"),
             network_type="VPC")
         ```
 

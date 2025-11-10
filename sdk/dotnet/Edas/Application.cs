@@ -29,7 +29,7 @@ namespace Pulumi.AliCloud.Edas
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf-example";
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -42,13 +42,13 @@ namespace Pulumi.AliCloud.Edas
     /// 
     ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
     ///     {
-    ///         VpcName = $"{name}-{defaultInteger.Result}",
+    ///         VpcName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         CidrBlock = "10.4.0.0/16",
     ///     });
     /// 
     ///     var defaultCluster = new AliCloud.Edas.Cluster("default", new()
     ///     {
-    ///         ClusterName = $"{name}-{defaultInteger.Result}",
+    ///         ClusterName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         ClusterType = 2,
     ///         NetworkMode = 2,
     ///         LogicalRegionId = @default.Apply(@default =&gt; @default.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.Id)),
@@ -57,7 +57,7 @@ namespace Pulumi.AliCloud.Edas
     /// 
     ///     var defaultApplication = new AliCloud.Edas.Application("default", new()
     ///     {
-    ///         ApplicationName = $"{name}-{defaultInteger.Result}",
+    ///         ApplicationName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         ClusterId = defaultCluster.Id,
     ///         PackageType = "JAR",
     ///     });
@@ -165,6 +165,7 @@ namespace Pulumi.AliCloud.Edas
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

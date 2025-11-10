@@ -107,10 +107,10 @@ def get_buckets(name_regex: Optional[_builtins.str] = None,
     import pulumi_alicloud as alicloud
     import pulumi_random as random
 
-    default = random.index.Integer("default",
+    default = random.RandomInteger("default",
         max=99999,
         min=10000)
-    bucket = alicloud.oss.Bucket("bucket", bucket=f"oss-tf-example-{default['result']}")
+    bucket = alicloud.oss.Bucket("bucket", bucket=default.result.apply(lambda result: f"oss-tf-example-{result}"))
     oss_buckets_ds = alicloud.oss.get_buckets_output(name_regex=bucket.bucket)
     pulumi.export("firstOssBucketName", oss_buckets_ds.buckets[0].name)
     ```
@@ -146,10 +146,10 @@ def get_buckets_output(name_regex: Optional[pulumi.Input[Optional[_builtins.str]
     import pulumi_alicloud as alicloud
     import pulumi_random as random
 
-    default = random.index.Integer("default",
+    default = random.RandomInteger("default",
         max=99999,
         min=10000)
-    bucket = alicloud.oss.Bucket("bucket", bucket=f"oss-tf-example-{default['result']}")
+    bucket = alicloud.oss.Bucket("bucket", bucket=default.result.apply(lambda result: f"oss-tf-example-{result}"))
     oss_buckets_ds = alicloud.oss.get_buckets_output(name_regex=bucket.bucket)
     pulumi.export("firstOssBucketName", oss_buckets_ds.buckets[0].name)
     ```

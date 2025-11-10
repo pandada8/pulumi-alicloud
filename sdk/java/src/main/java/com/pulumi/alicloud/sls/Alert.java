@@ -35,8 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.log.Project;
  * import com.pulumi.alicloud.log.ProjectArgs;
  * import com.pulumi.alicloud.sls.Alert;
@@ -67,14 +67,14 @@ import javax.annotation.Nullable;
  *         final var name = config.get("name").orElse("terraform-example");
  *         final var alertName = config.get("alertName").orElse("openapi-terraform-alert");
  *         final var projectName = config.get("projectName").orElse("terraform-alert-example");
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var defaultINsMgl = new Project("defaultINsMgl", ProjectArgs.builder()
- *             .description(String.format("%s-%s", projectName,default_.result()))
- *             .projectName(String.format("%s-%s", projectName,default_.result()))
+ *             .description(default_.result().applyValue(_result -> String.format("%s-%s", projectName,_result)))
+ *             .projectName(default_.result().applyValue(_result -> String.format("%s-%s", projectName,_result)))
  *             .build());
  * 
  *         var defaultAlert = new Alert("defaultAlert", AlertArgs.builder()
@@ -363,6 +363,7 @@ public class Alert extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

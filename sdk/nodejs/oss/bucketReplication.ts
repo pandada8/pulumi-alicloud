@@ -22,14 +22,14 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
- * const bucketSrc = new alicloud.oss.Bucket("bucket_src", {bucket: `example-src-${_default.result}`});
- * const bucketDest = new alicloud.oss.Bucket("bucket_dest", {bucket: `example-dest-${_default.result}`});
+ * const bucketSrc = new alicloud.oss.Bucket("bucket_src", {bucket: pulumi.interpolate`example-src-${_default.result}`});
+ * const bucketDest = new alicloud.oss.Bucket("bucket_dest", {bucket: pulumi.interpolate`example-dest-${_default.result}`});
  * const role = new alicloud.ram.Role("role", {
- *     roleName: `example-role-${_default.result}`,
+ *     roleName: pulumi.interpolate`example-role-${_default.result}`,
  *     assumeRolePolicyDocument: `\\t\\t{
  * \\t\\t  \\"Statement\\": [
  * \\t\\t\\t{
@@ -49,7 +49,7 @@ import * as utilities from "../utilities";
  *     force: true,
  * });
  * const policy = new alicloud.ram.Policy("policy", {
- *     policyName: `example-policy-${_default.result}`,
+ *     policyName: pulumi.interpolate`example-policy-${_default.result}`,
  *     policyDocument: `\\t\\t{
  * \\t\\t  \\"Statement\\": [
  * \\t\\t\\t{

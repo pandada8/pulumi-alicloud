@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Arms
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Arms
     /// 
     ///     var defaultManagedKubernetes = new AliCloud.CS.ManagedKubernetes("default", new()
     ///     {
-    ///         Name = $"terraform-example-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         ClusterSpec = "ack.pro.small",
     ///         Version = "1.24.6-aliyun.1",
     ///         NewNatGateway = true,
@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.Arms
     /// 
     ///     var defaultKeyPair = new AliCloud.Ecs.KeyPair("default", new()
     ///     {
-    ///         KeyPairName = $"terraform-example-{defaultInteger.Result}",
+    ///         KeyPairName = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///     });
     /// 
     ///     var defaultNodePool = new AliCloud.CS.NodePool("default", new()
@@ -132,7 +132,7 @@ namespace Pulumi.AliCloud.Arms
     ///         BindResourceId = defaultNodePool.ClusterId,
     ///         EnvironmentSubType = "ManagedKubernetes",
     ///         EnvironmentType = "CS",
-    ///         EnvironmentName = $"terraform-example-{defaultInteger.Result}",
+    ///         EnvironmentName = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///     });
     /// 
     /// });
@@ -238,6 +238,7 @@ namespace Pulumi.AliCloud.Arms
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

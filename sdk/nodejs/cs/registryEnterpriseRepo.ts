@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000000,
  *     max: 99999999,
  * });
@@ -34,18 +34,18 @@ import * as utilities from "../utilities";
  *     renewPeriod: 0,
  *     renewalStatus: "ManualRenewal",
  *     instanceType: "Advanced",
- *     instanceName: `${name}-${_default.result}`,
+ *     instanceName: pulumi.interpolate`${name}-${_default.result}`,
  * });
  * const defaultRegistryEnterpriseNamespace = new alicloud.cs.RegistryEnterpriseNamespace("default", {
  *     instanceId: defaultRegistryEnterpriseInstance.id,
- *     name: `${name}-${_default.result}`,
+ *     name: pulumi.interpolate`${name}-${_default.result}`,
  *     autoCreate: false,
  *     defaultVisibility: "PUBLIC",
  * });
  * const example = new alicloud.cs.RegistryEnterpriseRepo("example", {
  *     instanceId: defaultRegistryEnterpriseInstance.id,
  *     namespace: defaultRegistryEnterpriseNamespace.name,
- *     name: `${name}-${_default.result}`,
+ *     name: pulumi.interpolate`${name}-${_default.result}`,
  *     repoType: "PUBLIC",
  *     summary: "this is summary of my new repo",
  *     detail: "this is a public repo",

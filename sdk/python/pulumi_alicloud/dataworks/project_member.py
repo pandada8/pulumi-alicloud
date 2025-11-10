@@ -177,17 +177,17 @@ class ProjectMember(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf_example"
-        randint = random.index.Integer("randint",
+        randint = random.RandomInteger("randint",
             max=999,
             min=1)
         default_kc_tr_b2 = alicloud.ram.User("defaultKCTrB2",
-            display_name=f"{name}{randint['id']}",
-            name=f"{name}{randint['id']}")
+            display_name=randint.id.apply(lambda id: f"{name}{id}"),
+            name=randint.id.apply(lambda id: f"{name}{id}"))
         default = alicloud.resourcemanager.get_resource_groups()
         default_qe_rfv_u = alicloud.dataworks.Project("defaultQeRfvU",
             status="Available",
             description="tf_desc",
-            project_name=f"{name}{randint['id']}",
+            project_name=randint.id.apply(lambda id: f"{name}{id}"),
             pai_task_enabled=False,
             display_name="tf_new_api_display",
             dev_role_disabled=True,
@@ -244,17 +244,17 @@ class ProjectMember(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf_example"
-        randint = random.index.Integer("randint",
+        randint = random.RandomInteger("randint",
             max=999,
             min=1)
         default_kc_tr_b2 = alicloud.ram.User("defaultKCTrB2",
-            display_name=f"{name}{randint['id']}",
-            name=f"{name}{randint['id']}")
+            display_name=randint.id.apply(lambda id: f"{name}{id}"),
+            name=randint.id.apply(lambda id: f"{name}{id}"))
         default = alicloud.resourcemanager.get_resource_groups()
         default_qe_rfv_u = alicloud.dataworks.Project("defaultQeRfvU",
             status="Available",
             description="tf_desc",
-            project_name=f"{name}{randint['id']}",
+            project_name=randint.id.apply(lambda id: f"{name}{id}"),
             pai_task_enabled=False,
             display_name="tf_new_api_display",
             dev_role_disabled=True,

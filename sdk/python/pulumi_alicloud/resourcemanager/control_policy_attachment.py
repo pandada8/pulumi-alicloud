@@ -141,7 +141,7 @@ class ControlPolicyAttachment(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_control_policy = alicloud.resourcemanager.ControlPolicy("default",
@@ -164,7 +164,7 @@ class ControlPolicyAttachment(pulumi.CustomResource):
             ]
           }
         \"\"\")
-        default_folder = alicloud.resourcemanager.Folder("default", folder_name=f"{name}-{default['result']}")
+        default_folder = alicloud.resourcemanager.Folder("default", folder_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_control_policy_attachment = alicloud.resourcemanager.ControlPolicyAttachment("default",
             policy_id=default_control_policy.id,
             target_id=default_folder.id)
@@ -215,7 +215,7 @@ class ControlPolicyAttachment(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_control_policy = alicloud.resourcemanager.ControlPolicy("default",
@@ -238,7 +238,7 @@ class ControlPolicyAttachment(pulumi.CustomResource):
             ]
           }
         \"\"\")
-        default_folder = alicloud.resourcemanager.Folder("default", folder_name=f"{name}-{default['result']}")
+        default_folder = alicloud.resourcemanager.Folder("default", folder_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_control_policy_attachment = alicloud.resourcemanager.ControlPolicyAttachment("default",
             policy_id=default_control_policy.id,
             target_id=default_folder.id)

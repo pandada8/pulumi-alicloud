@@ -417,13 +417,13 @@ class BucketReplication(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        bucket_src = alicloud.oss.Bucket("bucket_src", bucket=f"example-src-{default['result']}")
-        bucket_dest = alicloud.oss.Bucket("bucket_dest", bucket=f"example-dest-{default['result']}")
+        bucket_src = alicloud.oss.Bucket("bucket_src", bucket=default.result.apply(lambda result: f"example-src-{result}"))
+        bucket_dest = alicloud.oss.Bucket("bucket_dest", bucket=default.result.apply(lambda result: f"example-dest-{result}"))
         role = alicloud.ram.Role("role",
-            role_name=f"example-role-{default['result']}",
+            role_name=default.result.apply(lambda result: f"example-role-{result}"),
             assume_role_policy_document=\"\"\"\\t\\t{
         \\t\\t  \\"Statement\\": [
         \\t\\t\\t{
@@ -442,7 +442,7 @@ class BucketReplication(pulumi.CustomResource):
             description="this is a test",
             force=True)
         policy = alicloud.ram.Policy("policy",
-            policy_name=f"example-policy-{default['result']}",
+            policy_name=default.result.apply(lambda result: f"example-policy-{result}"),
             policy_document=\"\"\"\\t\\t{
         \\t\\t  \\"Statement\\": [
         \\t\\t\\t{
@@ -536,13 +536,13 @@ class BucketReplication(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        bucket_src = alicloud.oss.Bucket("bucket_src", bucket=f"example-src-{default['result']}")
-        bucket_dest = alicloud.oss.Bucket("bucket_dest", bucket=f"example-dest-{default['result']}")
+        bucket_src = alicloud.oss.Bucket("bucket_src", bucket=default.result.apply(lambda result: f"example-src-{result}"))
+        bucket_dest = alicloud.oss.Bucket("bucket_dest", bucket=default.result.apply(lambda result: f"example-dest-{result}"))
         role = alicloud.ram.Role("role",
-            role_name=f"example-role-{default['result']}",
+            role_name=default.result.apply(lambda result: f"example-role-{result}"),
             assume_role_policy_document=\"\"\"\\t\\t{
         \\t\\t  \\"Statement\\": [
         \\t\\t\\t{
@@ -561,7 +561,7 @@ class BucketReplication(pulumi.CustomResource):
             description="this is a test",
             force=True)
         policy = alicloud.ram.Policy("policy",
-            policy_name=f"example-policy-{default['result']}",
+            policy_name=default.result.apply(lambda result: f"example-policy-{result}"),
             policy_document=\"\"\"\\t\\t{
         \\t\\t  \\"Statement\\": [
         \\t\\t\\t{

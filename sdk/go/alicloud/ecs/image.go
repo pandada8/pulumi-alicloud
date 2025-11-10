@@ -105,16 +105,18 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = ecs.NewImage(ctx, "default", &ecs.ImageArgs{
-//				InstanceId:      defaultInstance.ID(),
-//				ImageName:       pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+//				InstanceId: defaultInstance.ID(),
+//				ImageName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Description:     pulumi.String("terraform-example"),
 //				Architecture:    pulumi.String("x86_64"),
 //				ResourceGroupId: pulumi.String(defaultGetResourceGroups.Ids[0]),

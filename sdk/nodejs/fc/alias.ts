@@ -21,12 +21,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const defaultService = new alicloud.fc.Service("default", {
- *     name: `example-value-${_default.result}`,
+ *     name: pulumi.interpolate`example-value-${_default.result}`,
  *     description: "example-value",
  *     publish: true,
  * });

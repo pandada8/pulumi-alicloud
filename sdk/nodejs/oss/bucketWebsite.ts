@@ -26,9 +26,9 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Uuid("default", {});
+ * const _default = new random.RandomUuid("default", {});
  * const defaultnVj9x3 = new alicloud.oss.Bucket("defaultnVj9x3", {
- *     bucket: `${name}-${_default.result}`,
+ *     bucket: pulumi.interpolate`${name}-${_default.result}`,
  *     storageClass: "Standard",
  * });
  * const defaultBucketWebsite = new alicloud.oss.BucketWebsite("default", {

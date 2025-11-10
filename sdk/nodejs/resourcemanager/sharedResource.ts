@@ -25,21 +25,21 @@ import * as utilities from "../utilities";
  * const _default = alicloud.getZones({
  *     availableResourceCreation: "VSwitch",
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultNetwork = new alicloud.vpc.Network("default", {
- *     vpcName: `${name}-${defaultInteger.result}`,
+ *     vpcName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     cidrBlock: "192.168.0.0/16",
  * });
  * const defaultSwitch = new alicloud.vpc.Switch("default", {
  *     zoneId: _default.then(_default => _default.zones?.[0]?.id),
  *     cidrBlock: "192.168.0.0/16",
  *     vpcId: defaultNetwork.id,
- *     vswitchName: `${name}-${defaultInteger.result}`,
+ *     vswitchName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
- * const defaultResourceShare = new alicloud.resourcemanager.ResourceShare("default", {resourceShareName: `${name}-${defaultInteger.result}`});
+ * const defaultResourceShare = new alicloud.resourcemanager.ResourceShare("default", {resourceShareName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`});
  * const defaultSharedResource = new alicloud.resourcemanager.SharedResource("default", {
  *     resourceShareId: defaultResourceShare.id,
  *     resourceId: defaultSwitch.id,

@@ -179,11 +179,11 @@ class RolePolicyAttachment(pulumi.CustomResource):
             }
         \"\"\",
             description="this is a role test.")
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         policy = alicloud.ram.Policy("policy",
-            policy_name=f"tf-example-{default['result']}",
+            policy_name=default.result.apply(lambda result: f"tf-example-{result}"),
             policy_document=\"\"\"  {
             \\"Statement\\": [
               {
@@ -266,11 +266,11 @@ class RolePolicyAttachment(pulumi.CustomResource):
             }
         \"\"\",
             description="this is a role test.")
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         policy = alicloud.ram.Policy("policy",
-            policy_name=f"tf-example-{default['result']}",
+            policy_name=default.result.apply(lambda result: f"tf-example-{result}"),
             policy_document=\"\"\"  {
             \\"Statement\\": [
               {

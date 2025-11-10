@@ -304,12 +304,12 @@ class ReadWriteSplittingConnection(pulumi.CustomResource):
             instance_type=example_instance.instance_type,
             instance_name=f"{name}readonly",
             vswitch_id=example_switch.id)
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         example_read_write_splitting_connection = alicloud.rds.ReadWriteSplittingConnection("example",
             instance_id=example_read_only_instance.master_db_instance_id,
-            connection_prefix=f"example-con-{default['result']}",
+            connection_prefix=default.result.apply(lambda result: f"example-con-{result}"),
             distribution_type="Standard")
         ```
 
@@ -391,12 +391,12 @@ class ReadWriteSplittingConnection(pulumi.CustomResource):
             instance_type=example_instance.instance_type,
             instance_name=f"{name}readonly",
             vswitch_id=example_switch.id)
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         example_read_write_splitting_connection = alicloud.rds.ReadWriteSplittingConnection("example",
             instance_id=example_read_only_instance.master_db_instance_id,
-            connection_prefix=f"example-con-{default['result']}",
+            connection_prefix=default.result.apply(lambda result: f"example-con-{result}"),
             distribution_type="Standard")
         ```
 

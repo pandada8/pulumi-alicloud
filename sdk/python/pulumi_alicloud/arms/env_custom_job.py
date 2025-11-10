@@ -217,7 +217,7 @@ class EnvCustomJob(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         config = pulumi.Config()
@@ -230,7 +230,7 @@ class EnvCustomJob(pulumi.CustomResource):
             vpc_name=name)
         env_ecs = alicloud.arms.Environment("env-ecs",
             environment_type="ECS",
-            environment_name=f"terraform-example-{default['result']}",
+            environment_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             bind_resource_id=vpc.id,
             environment_sub_type="ECS")
         default_env_custom_job = alicloud.arms.EnvCustomJob("default",
@@ -289,7 +289,7 @@ class EnvCustomJob(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         config = pulumi.Config()
@@ -302,7 +302,7 @@ class EnvCustomJob(pulumi.CustomResource):
             vpc_name=name)
         env_ecs = alicloud.arms.Environment("env-ecs",
             environment_type="ECS",
-            environment_name=f"terraform-example-{default['result']}",
+            environment_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             bind_resource_id=vpc.id,
             environment_sub_type="ECS")
         default_env_custom_job = alicloud.arms.EnvCustomJob("default",

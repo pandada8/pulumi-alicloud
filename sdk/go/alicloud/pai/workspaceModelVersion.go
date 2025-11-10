@@ -43,17 +43,19 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultDI9fsL, err := pai.NewWorkspaceWorkspace(ctx, "defaultDI9fsL", &pai.WorkspaceWorkspaceArgs{
-//				Description:   pulumi.String("802"),
-//				DisplayName:   pulumi.String(name),
-//				WorkspaceName: pulumi.Sprintf("%v_%v", name, _default.Result),
+//				Description: pulumi.String("802"),
+//				DisplayName: pulumi.String(name),
+//				WorkspaceName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v_%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				EnvTypes: pulumi.StringArray{
 //					pulumi.String("prod"),
 //				},

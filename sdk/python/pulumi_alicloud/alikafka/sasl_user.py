@@ -268,11 +268,11 @@ class SaslUser(pulumi.CustomResource):
             vpc_id=default_network.id,
             zone_id=default.zones[0].id)
         default_security_group = alicloud.ecs.SecurityGroup("default", vpc_id=default_network.id)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_instance = alicloud.alikafka.Instance("default",
-            name=f"{name}-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             partition_num=50,
             disk_type=1,
             disk_size=500,
@@ -348,11 +348,11 @@ class SaslUser(pulumi.CustomResource):
             vpc_id=default_network.id,
             zone_id=default.zones[0].id)
         default_security_group = alicloud.ecs.SecurityGroup("default", vpc_id=default_network.id)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_instance = alicloud.alikafka.Instance("default",
-            name=f"{name}-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             partition_num=50,
             disk_type=1,
             disk_size=500,

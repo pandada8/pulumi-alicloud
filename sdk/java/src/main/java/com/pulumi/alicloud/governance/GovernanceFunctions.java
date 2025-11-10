@@ -29,8 +29,8 @@ public final class GovernanceFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.governance.Baseline;
      * import com.pulumi.alicloud.governance.BaselineArgs;
      * import com.pulumi.alicloud.governance.inputs.BaselineBaselineItemArgs;
@@ -52,7 +52,7 @@ public final class GovernanceFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -78,7 +78,7 @@ public final class GovernanceFunctions {
      *                     )))
      *                 .build())
      *             .description(name)
-     *             .baselineName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .baselineName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         final var default = Output.tuple(defaultBaseline.id(), defaultBaseline.baselineName()).applyValue(values -> {
@@ -114,8 +114,8 @@ public final class GovernanceFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.governance.Baseline;
      * import com.pulumi.alicloud.governance.BaselineArgs;
      * import com.pulumi.alicloud.governance.inputs.BaselineBaselineItemArgs;
@@ -137,7 +137,7 @@ public final class GovernanceFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -163,7 +163,7 @@ public final class GovernanceFunctions {
      *                     )))
      *                 .build())
      *             .description(name)
-     *             .baselineName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .baselineName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         final var default = Output.tuple(defaultBaseline.id(), defaultBaseline.baselineName()).applyValue(values -> {
@@ -199,8 +199,8 @@ public final class GovernanceFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.governance.Baseline;
      * import com.pulumi.alicloud.governance.BaselineArgs;
      * import com.pulumi.alicloud.governance.inputs.BaselineBaselineItemArgs;
@@ -222,7 +222,7 @@ public final class GovernanceFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -248,7 +248,7 @@ public final class GovernanceFunctions {
      *                     )))
      *                 .build())
      *             .description(name)
-     *             .baselineName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .baselineName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         final var default = Output.tuple(defaultBaseline.id(), defaultBaseline.baselineName()).applyValue(values -> {
@@ -284,8 +284,8 @@ public final class GovernanceFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.governance.Baseline;
      * import com.pulumi.alicloud.governance.BaselineArgs;
      * import com.pulumi.alicloud.governance.inputs.BaselineBaselineItemArgs;
@@ -307,7 +307,7 @@ public final class GovernanceFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -333,7 +333,7 @@ public final class GovernanceFunctions {
      *                     )))
      *                 .build())
      *             .description(name)
-     *             .baselineName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .baselineName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         final var default = Output.tuple(defaultBaseline.id(), defaultBaseline.baselineName()).applyValue(values -> {
@@ -369,8 +369,8 @@ public final class GovernanceFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.governance.Baseline;
      * import com.pulumi.alicloud.governance.BaselineArgs;
      * import com.pulumi.alicloud.governance.inputs.BaselineBaselineItemArgs;
@@ -392,7 +392,7 @@ public final class GovernanceFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -418,7 +418,7 @@ public final class GovernanceFunctions {
      *                     )))
      *                 .build())
      *             .description(name)
-     *             .baselineName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .baselineName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         final var default = Output.tuple(defaultBaseline.id(), defaultBaseline.baselineName()).applyValue(values -> {
@@ -454,8 +454,8 @@ public final class GovernanceFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.governance.Baseline;
      * import com.pulumi.alicloud.governance.BaselineArgs;
      * import com.pulumi.alicloud.governance.inputs.BaselineBaselineItemArgs;
@@ -477,7 +477,7 @@ public final class GovernanceFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -503,7 +503,7 @@ public final class GovernanceFunctions {
      *                     )))
      *                 .build())
      *             .description(name)
-     *             .baselineName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .baselineName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         final var default = Output.tuple(defaultBaseline.id(), defaultBaseline.baselineName()).applyValue(values -> {
@@ -539,8 +539,8 @@ public final class GovernanceFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.governance.Baseline;
      * import com.pulumi.alicloud.governance.BaselineArgs;
      * import com.pulumi.alicloud.governance.inputs.BaselineBaselineItemArgs;
@@ -562,7 +562,7 @@ public final class GovernanceFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -588,7 +588,7 @@ public final class GovernanceFunctions {
      *                     )))
      *                 .build())
      *             .description(name)
-     *             .baselineName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .baselineName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         final var default = Output.tuple(defaultBaseline.id(), defaultBaseline.baselineName()).applyValue(values -> {

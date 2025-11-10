@@ -41,12 +41,12 @@ import * as utilities from "../utilities";
  * `,
  *     description: "this is a role test.",
  * });
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const policy = new alicloud.ram.Policy("policy", {
- *     policyName: `tf-example-${_default.result}`,
+ *     policyName: pulumi.interpolate`tf-example-${_default.result}`,
  *     policyDocument: `  {
  *     \\"Statement\\": [
  *       {

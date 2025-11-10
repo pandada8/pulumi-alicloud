@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Eflo
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -75,7 +75,7 @@ namespace Pulumi.AliCloud.Eflo
     ///             WorkspaceId = "your_workspace_id",
     ///             Endpoint = "your_endpoint",
     ///         },
-    ///         ClusterId = $"terraform-{@default.Result}",
+    ///         ClusterId = @default.Result.Apply(result =&gt; $"terraform-{result}"),
     ///         MachineTypes = new AliCloud.Eflo.Inputs.ResourceMachineTypesArgs
     ///         {
     ///             MemoryInfo = "32x 64GB DDR4 4800 Memory",
@@ -179,6 +179,7 @@ namespace Pulumi.AliCloud.Eflo
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

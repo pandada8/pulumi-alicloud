@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf_example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -45,7 +45,7 @@ import * as utilities from "../utilities";
  * });
  * const defaultSnapshot = new alicloud.simpleapplicationserver.Snapshot("default", {
  *     diskId: defaultGetServerDisks.apply(defaultGetServerDisks => defaultGetServerDisks.ids?.[0]),
- *     snapshotName: `${name}-${defaultInteger.result}`,
+ *     snapshotName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * ```
  *

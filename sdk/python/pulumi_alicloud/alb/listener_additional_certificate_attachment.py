@@ -207,18 +207,18 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
             tags={
                 "Created": "TF",
             })
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_service_certificate = []
         for range in [{"value": i} for i in range(0, 2)]:
             default_service_certificate.append(alicloud.cas.ServiceCertificate(f"default-{range['value']}",
-                certificate_name=std.join(separator="-",
+                certificate_name=std.join_output(separator="-",
                     input=[
                         name,
-                        default_integer["result"],
+                        default_random_integer.result,
                         range["value"],
-                    ]).result,
+                    ]).apply(lambda invoke: invoke.result),
                 cert=\"\"\"-----BEGIN CERTIFICATE-----
         MIIDeDCCAmCgAwIBAgIEN3ZT6zANBgkqhkiG9w0BAQsFADBVMQswCQYDVQQGEwJD
         TjEVMBMGA1UEAwwMKi50ZnRlc3QudG9wMRAwDgYDVQQIDAdCZWlKaW5nMRAwDgYD
@@ -390,18 +390,18 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
             tags={
                 "Created": "TF",
             })
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_service_certificate = []
         for range in [{"value": i} for i in range(0, 2)]:
             default_service_certificate.append(alicloud.cas.ServiceCertificate(f"default-{range['value']}",
-                certificate_name=std.join(separator="-",
+                certificate_name=std.join_output(separator="-",
                     input=[
                         name,
-                        default_integer["result"],
+                        default_random_integer.result,
                         range["value"],
-                    ]).result,
+                    ]).apply(lambda invoke: invoke.result),
                 cert=\"\"\"-----BEGIN CERTIFICATE-----
         MIIDeDCCAmCgAwIBAgIEN3ZT6zANBgkqhkiG9w0BAQsFADBVMQswCQYDVQQGEwJD
         TjEVMBMGA1UEAwwMKi50ZnRlc3QudG9wMRAwDgYDVQQIDAdCZWlKaW5nMRAwDgYD

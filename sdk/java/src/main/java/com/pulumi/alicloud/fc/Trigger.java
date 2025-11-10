@@ -35,8 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.inputs.GetRegionsArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.log.Project;
  * import com.pulumi.alicloud.log.ProjectArgs;
  * import com.pulumi.alicloud.log.Store;
@@ -75,13 +75,13 @@ import javax.annotation.Nullable;
  *             .current(true)
  *             .build());
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
- *             .projectName(String.format("example-value-%s", defaultInteger.result()))
+ *             .projectName(defaultRandomInteger.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .build());
  * 
  *         var defaultStore = new Store("defaultStore", StoreArgs.builder()
@@ -95,7 +95,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
- *             .name(String.format("fcservicerole-%s", defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("fcservicerole-%s", _result)))
  *             .document("""
  *   {
  *       \"Statement\": [
@@ -123,7 +123,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultService = new Service("defaultService", ServiceArgs.builder()
- *             .name(String.format("example-value-%s", defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .description("example-value")
  *             .role(defaultRole.arn())
  *             .logConfig(ServiceLogConfigArgs.builder()
@@ -135,7 +135,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
- *             .bucket(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .bucket(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .build());
  * 
  *         // If you upload the function by OSS Bucket, you need to specify path can't upload by content.
@@ -213,8 +213,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.inputs.GetRegionsArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.mns.Topic;
  * import com.pulumi.alicloud.mns.TopicArgs;
  * import com.pulumi.alicloud.ram.Role;
@@ -250,17 +250,17 @@ import javax.annotation.Nullable;
  *             .current(true)
  *             .build());
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var defaultTopic = new Topic("defaultTopic", TopicArgs.builder()
- *             .name(String.format("example-value-%s", defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .build());
  * 
  *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
- *             .name(String.format("fcservicerole-%s", defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("fcservicerole-%s", _result)))
  *             .document("""
  *   {
  *       \"Statement\": [
@@ -288,13 +288,13 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultService = new Service("defaultService", ServiceArgs.builder()
- *             .name(String.format("example-value-%s", defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .description("example-value")
  *             .internetAccess(false)
  *             .build());
  * 
  *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
- *             .bucket(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .bucket(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .build());
  * 
  *         // If you upload the function by OSS Bucket, you need to specify path can't upload by content.
@@ -311,7 +311,7 @@ import javax.annotation.Nullable;
  * 
  *         var defaultFunction = new Function("defaultFunction", FunctionArgs.builder()
  *             .service(defaultService.name())
- *             .name(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .description("example")
  *             .ossBucket(defaultBucket.id())
  *             .ossKey(defaultBucketObject.key())
@@ -351,8 +351,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.AlicloudFunctions;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.cdn.DomainNew;
  * import com.pulumi.alicloud.cdn.DomainNewArgs;
  * import com.pulumi.alicloud.cdn.inputs.DomainNewSourceArgs;
@@ -387,13 +387,13 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) }{{@code
  *         final var default = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var defaultDomainNew = new DomainNew("defaultDomainNew", DomainNewArgs.builder()
- *             .domainName(String.format("example%s.tf.com", defaultInteger.result()))
+ *             .domainName(defaultRandomInteger.result().applyValue(_result -> String.format("example%s.tf.com", _result)))
  *             .cdnType("web")
  *             .scope("overseas")
  *             .sources(DomainNewSourceArgs.builder()
@@ -406,13 +406,13 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultService = new Service("defaultService", ServiceArgs.builder()
- *             .name(String.format("example-value-%s", defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .description("example-value")
  *             .internetAccess(false)
  *             .build());
  * 
  *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
- *             .name(String.format("fcservicerole-%s", defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("fcservicerole-%s", _result)))
  *             .document("""
  *     }{{@code
  *       \"Statement\": [
@@ -434,7 +434,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
- *             .policyName(String.format("fcservicepolicy-%s", defaultInteger.result()))
+ *             .policyName(defaultRandomInteger.result().applyValue(_result -> String.format("fcservicepolicy-%s", _result)))
  *             .policyDocument(Output.tuple(defaultService.name(), defaultService.name()).applyValue(values -> }{{@code
  *                 var defaultServiceName = values.t1;
  *                 var defaultServiceName1 = values.t2;
@@ -467,7 +467,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
- *             .bucket(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .bucket(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .build());
  * 
  *         // If you upload the function by OSS Bucket, you need to specify path can't upload by content.
@@ -484,7 +484,7 @@ import javax.annotation.Nullable;
  * 
  *         var defaultFunction = new Function("defaultFunction", FunctionArgs.builder()
  *             .service(defaultService.name())
- *             .name(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .description("example")
  *             .ossBucket(defaultBucket.id())
  *             .ossKey(defaultBucketObject.key())
@@ -527,8 +527,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.inputs.GetRegionsArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.eventbridge.ServiceLinkedRole;
  * import com.pulumi.alicloud.eventbridge.ServiceLinkedRoleArgs;
  * import com.pulumi.alicloud.fc.Service;
@@ -569,7 +569,7 @@ import javax.annotation.Nullable;
  *             .current(true)
  *             .build());
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
@@ -579,13 +579,13 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultService = new Service("defaultService", ServiceArgs.builder()
- *             .name(String.format("example-value-%s", defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .description("example-value")
  *             .internetAccess(false)
  *             .build());
  * 
  *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
- *             .bucket(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .bucket(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .build());
  * 
  *         // If you upload the function by OSS Bucket, you need to specify path can't upload by content.
@@ -677,7 +677,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultInstance = new com.pulumi.alicloud.rocketmq.Instance("defaultInstance", com.pulumi.alicloud.rocketmq.InstanceArgs.builder()
- *             .instanceName(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .instanceName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .remark("terraform-example")
  *             .build());
  * 
@@ -740,7 +740,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultInstance2 = new com.pulumi.alicloud.amqp.Instance("defaultInstance2", com.pulumi.alicloud.amqp.InstanceArgs.builder()
- *             .instanceName(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .instanceName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .instanceType("professional")
  *             .maxTps("1000")
  *             .queueCapacity("50")
@@ -1026,6 +1026,7 @@ public class Trigger extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

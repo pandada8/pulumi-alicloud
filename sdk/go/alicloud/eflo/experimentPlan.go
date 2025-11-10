@@ -43,9 +43,9 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
@@ -84,7 +84,9 @@ import (
 //					WorkspaceId: pulumi.String("your_workspace_id"),
 //					Endpoint:    pulumi.String("your_endpoint"),
 //				},
-//				ClusterId: pulumi.Sprintf("terraform-%v", _default.Result),
+//				ClusterId: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				MachineTypes: &eflo.ResourceMachineTypesArgs{
 //					MemoryInfo:  pulumi.String("32x 64GB DDR4 4800 Memory"),
 //					Type:        pulumi.String("Private"),

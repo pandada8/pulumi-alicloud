@@ -55,11 +55,11 @@ import * as utilities from "../utilities";
  *     internetChargeType: "PayByBandwidth",
  *     vswitchId: exampleSwitch.id,
  * });
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const exampleEcsKeyPair = new alicloud.ecs.EcsKeyPair("example", {keyPairName: `tf-example-${_default.result}`});
+ * const exampleEcsKeyPair = new alicloud.ecs.EcsKeyPair("example", {keyPairName: pulumi.interpolate`tf-example-${_default.result}`});
  * const exampleEcsKeyPairAttachment = new alicloud.ecs.EcsKeyPairAttachment("example", {
  *     keyPairName: exampleEcsKeyPair.keyPairName,
  *     instanceIds: [exampleInstance.id],

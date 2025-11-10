@@ -2730,7 +2730,7 @@ class NodePool(pulumi.CustomResource):
         import pulumi_random as random
         import pulumi_std as std
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         config = pulumi.Config()
@@ -2752,7 +2752,7 @@ class NodePool(pulumi.CustomResource):
             vpc_id=default_network.id,
             zone_id=enhanced.zones[0].zone_id)
         default_managed_kubernetes = alicloud.cs.ManagedKubernetes("default",
-            name_prefix=f"terraform-example-{default['result']}",
+            name_prefix=default.result.apply(lambda result: f"terraform-example-{result}"),
             cluster_spec="ack.pro.small",
             worker_vswitch_ids=[default_switch.id],
             new_nat_gateway=True,
@@ -2764,7 +2764,7 @@ class NodePool(pulumi.CustomResource):
                 netnum=7).result,
             slb_internet_enabled=True,
             enable_rrsa=True)
-        default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=f"terraform-example-{default['result']}")
+        default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=default.result.apply(lambda result: f"terraform-example-{result}"))
         default_node_pool = alicloud.cs.NodePool("default",
             node_pool_name=name,
             cluster_id=default_managed_kubernetes.id,
@@ -3068,7 +3068,7 @@ class NodePool(pulumi.CustomResource):
         import pulumi_random as random
         import pulumi_std as std
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         config = pulumi.Config()
@@ -3090,7 +3090,7 @@ class NodePool(pulumi.CustomResource):
             vpc_id=default_network.id,
             zone_id=enhanced.zones[0].zone_id)
         default_managed_kubernetes = alicloud.cs.ManagedKubernetes("default",
-            name_prefix=f"terraform-example-{default['result']}",
+            name_prefix=default.result.apply(lambda result: f"terraform-example-{result}"),
             cluster_spec="ack.pro.small",
             worker_vswitch_ids=[default_switch.id],
             new_nat_gateway=True,
@@ -3102,7 +3102,7 @@ class NodePool(pulumi.CustomResource):
                 netnum=7).result,
             slb_internet_enabled=True,
             enable_rrsa=True)
-        default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=f"terraform-example-{default['result']}")
+        default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=default.result.apply(lambda result: f"terraform-example-{result}"))
         default_node_pool = alicloud.cs.NodePool("default",
             node_pool_name=name,
             cluster_id=default_managed_kubernetes.id,

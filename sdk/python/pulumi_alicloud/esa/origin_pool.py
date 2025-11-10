@@ -204,11 +204,11 @@ class OriginPool(pulumi.CustomResource):
         import pulumi_random as random
 
         default = alicloud.esa.get_sites(plan_subscribe_type="enterpriseplan")
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_site = alicloud.esa.Site("default",
-            site_name=f"gositecdn-{default_integer['result']}.cn",
+            site_name=default_random_integer.result.apply(lambda result: f"gositecdn-{result}.cn"),
             instance_id=default.sites[0].instance_id,
             coverage="overseas",
             access_type="NS")
@@ -301,11 +301,11 @@ class OriginPool(pulumi.CustomResource):
         import pulumi_random as random
 
         default = alicloud.esa.get_sites(plan_subscribe_type="enterpriseplan")
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_site = alicloud.esa.Site("default",
-            site_name=f"gositecdn-{default_integer['result']}.cn",
+            site_name=default_random_integer.result.apply(lambda result: f"gositecdn-{result}.cn"),
             instance_id=default.sites[0].instance_id,
             coverage="overseas",
             access_type="NS")

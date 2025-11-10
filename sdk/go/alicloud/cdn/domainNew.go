@@ -39,17 +39,19 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = cdn.NewDomainNew(ctx, "default", &cdn.DomainNewArgs{
-//				Scope:      pulumi.String("overseas"),
-//				DomainName: pulumi.Sprintf("mycdndomain-%v.alicloud-provider.cn", _default.Result),
-//				CdnType:    pulumi.String("web"),
+//				Scope: pulumi.String("overseas"),
+//				DomainName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("mycdndomain-%v.alicloud-provider.cn", result), nil
+//				}).(pulumi.StringOutput),
+//				CdnType: pulumi.String("web"),
 //				Sources: cdn.DomainNewSourceArray{
 //					&cdn.DomainNewSourceArgs{
 //						Type:     pulumi.String("ipaddr"),

@@ -140,30 +140,28 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
-//			if err != nil {
-//				return err
-//			}
-//			invokeJoin2, err := std.Join(ctx, &std.JoinArgs{
-//				Separator: "-",
-//				Input: []interface{}{
-//					name,
-//					defaultInteger.Result,
-//					val0,
-//				},
-//			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			var defaultServiceCertificate []*cas.ServiceCertificate
 //			for index := 0; index < 2; index++ {
 //				key0 := index
-//				_ := index
+//				val0 := index
 //				__res, err := cas.NewServiceCertificate(ctx, fmt.Sprintf("default-%v", key0), &cas.ServiceCertificateArgs{
-//					CertificateName: pulumi.String(invokeJoin2.Result),
+//					CertificateName: pulumi.String(std.JoinOutput(ctx, std.JoinOutputArgs{
+//						Separator: pulumi.String("-"),
+//						Input: pulumi.StringArray{
+//							pulumi.String(name),
+//							defaultRandomInteger.Result,
+//							pulumi.Int(val0),
+//						},
+//					}, nil).ApplyT(func(invoke std.JoinResult) (*string, error) {
+//						return invoke.Result, nil
+//					}).(pulumi.StringPtrOutput)),
 //					Cert: pulumi.String(`-----BEGIN CERTIFICATE-----
 //
 // MIIDeDCCAmCgAwIBAgIEN3ZT6zANBgkqhkiG9w0BAQsFADBVMQswCQYDVQQGEwJD

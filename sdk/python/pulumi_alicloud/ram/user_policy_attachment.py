@@ -166,11 +166,11 @@ class UserPolicyAttachment(pulumi.CustomResource):
             mobile="86-18688888888",
             email="hello.uuu@aaa.com",
             comments="yoyoyo")
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         policy = alicloud.ram.Policy("policy",
-            policy_name=f"tf-example-{default['result']}",
+            policy_name=default.result.apply(lambda result: f"tf-example-{result}"),
             policy_document=\"\"\"  {
             \\"Statement\\": [
               {
@@ -240,11 +240,11 @@ class UserPolicyAttachment(pulumi.CustomResource):
             mobile="86-18688888888",
             email="hello.uuu@aaa.com",
             comments="yoyoyo")
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         policy = alicloud.ram.Policy("policy",
-            policy_name=f"tf-example-{default['result']}",
+            policy_name=default.result.apply(lambda result: f"tf-example-{result}"),
             policy_document=\"\"\"  {
             \\"Statement\\": [
               {

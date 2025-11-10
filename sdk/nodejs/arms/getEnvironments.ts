@@ -28,7 +28,7 @@ import * as utilities from "../utilities";
  * const defaultGetNetworks = alicloud.vpc.getNetworks({
  *     nameRegex: "^default-NODELETING$",
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -36,7 +36,7 @@ import * as utilities from "../utilities";
  *     bindResourceId: defaultGetNetworks.then(defaultGetNetworks => defaultGetNetworks.ids?.[0]),
  *     environmentSubType: "ECS",
  *     environmentType: "ECS",
- *     environmentName: `${name}-${defaultInteger.result}`,
+ *     environmentName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     resourceGroupId: _default.then(_default => _default.ids?.[1]),
  *     tags: {
  *         Created: "TF",
@@ -146,7 +146,7 @@ export interface GetEnvironmentsResult {
  * const defaultGetNetworks = alicloud.vpc.getNetworks({
  *     nameRegex: "^default-NODELETING$",
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -154,7 +154,7 @@ export interface GetEnvironmentsResult {
  *     bindResourceId: defaultGetNetworks.then(defaultGetNetworks => defaultGetNetworks.ids?.[0]),
  *     environmentSubType: "ECS",
  *     environmentType: "ECS",
- *     environmentName: `${name}-${defaultInteger.result}`,
+ *     environmentName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     resourceGroupId: _default.then(_default => _default.ids?.[1]),
  *     tags: {
  *         Created: "TF",

@@ -434,11 +434,11 @@ class ServiceCertificate(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_service_certificate = alicloud.cas.ServiceCertificate("default",
-            certificate_name=f"terraform-example-{default['result']}",
+            certificate_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             cert=\"\"\"-----BEGIN CERTIFICATE-----
         MIID1jCCAr6gAwIBAgIQQ7/8/QOOTbywxdgSX9aMqDANBgkqhkiG9w0BAQsFADBe
         MQswCQYDVQQGEwJDTjEOMAwGA1UEChMFTXlTU0wxKzApBgNVBAsTIk15U1NMIFRl
@@ -537,11 +537,11 @@ class ServiceCertificate(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_service_certificate = alicloud.cas.ServiceCertificate("default",
-            certificate_name=f"terraform-example-{default['result']}",
+            certificate_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             cert=\"\"\"-----BEGIN CERTIFICATE-----
         MIID1jCCAr6gAwIBAgIQQ7/8/QOOTbywxdgSX9aMqDANBgkqhkiG9w0BAQsFADBe
         MQswCQYDVQQGEwJDTjEOMAwGA1UEChMFTXlTU0wxKzApBgNVBAsTIk15U1NMIFRl

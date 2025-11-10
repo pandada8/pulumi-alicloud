@@ -307,6 +307,7 @@ namespace Pulumi.AliCloud.starRocks
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 Aliases =
                 {
                     new global::Pulumi.Alias { Type = "alicloud:index/starRocksInstance:StarRocksInstance" },

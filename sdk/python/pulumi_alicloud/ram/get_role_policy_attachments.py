@@ -131,11 +131,11 @@ def get_role_policy_attachments(ids: Optional[Sequence[_builtins.str]] = None,
         }
     \"\"\",
         description="this is a role test.")
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
     policy = alicloud.ram.Policy("policy",
-        policy_name=f"tf-example-{default_integer['result']}",
+        policy_name=default_random_integer.result.apply(lambda result: f"tf-example-{result}"),
         policy_document=\"\"\"  {
         \\"Statement\\": [
           {
@@ -220,11 +220,11 @@ def get_role_policy_attachments_output(ids: Optional[pulumi.Input[Optional[Seque
         }
     \"\"\",
         description="this is a role test.")
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
     policy = alicloud.ram.Policy("policy",
-        policy_name=f"tf-example-{default_integer['result']}",
+        policy_name=default_random_integer.result.apply(lambda result: f"tf-example-{result}"),
         policy_document=\"\"\"  {
         \\"Statement\\": [
           {

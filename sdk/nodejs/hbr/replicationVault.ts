@@ -25,11 +25,11 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const sourceRegion = config.get("sourceRegion") || "cn-hangzhou";
  * const _default = alicloud.hbr.getReplicationVaultRegions({});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const defaultVault = new alicloud.hbr.Vault("default", {vaultName: `terraform-example-${defaultInteger.result}`});
+ * const defaultVault = new alicloud.hbr.Vault("default", {vaultName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`});
  * const defaultReplicationVault = new alicloud.hbr.ReplicationVault("default", {
  *     replicationSourceRegionId: sourceRegion,
  *     replicationSourceVaultId: defaultVault.id,

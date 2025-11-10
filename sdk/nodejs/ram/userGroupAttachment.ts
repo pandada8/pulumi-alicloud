@@ -22,15 +22,15 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultUser = new alicloud.ram.User("default", {
- *     name: `terraform-example-${_default.result}`,
- *     displayName: `terraform-example-${_default.result}`,
+ *     name: pulumi.interpolate`terraform-example-${_default.result}`,
+ *     displayName: pulumi.interpolate`terraform-example-${_default.result}`,
  * });
- * const defaultGroup = new alicloud.ram.Group("default", {name: `terraform-example-${_default.result}`});
+ * const defaultGroup = new alicloud.ram.Group("default", {name: pulumi.interpolate`terraform-example-${_default.result}`});
  * const defaultUserGroupAttachment = new alicloud.ram.UserGroupAttachment("default", {
  *     groupName: defaultGroup.id,
  *     userName: defaultUser.name,

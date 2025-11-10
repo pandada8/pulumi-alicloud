@@ -25,14 +25,14 @@ import * as utilities from "../utilities";
  * const example = alicloud.resourcemanager.getResourceGroups({
  *     status: "OK",
  * });
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const exampleVault = new alicloud.hbr.Vault("example", {vaultName: `terraform-example-${_default.result}`});
+ * const exampleVault = new alicloud.hbr.Vault("example", {vaultName: pulumi.interpolate`terraform-example-${_default.result}`});
  * const exampleHanaInstance = new alicloud.hbr.HanaInstance("example", {
  *     alertSetting: "INHERITED",
- *     hanaName: `terraform-example-${_default.result}`,
+ *     hanaName: pulumi.interpolate`terraform-example-${_default.result}`,
  *     host: "1.1.1.1",
  *     instanceNumber: 1,
  *     password: "YouPassword123",

@@ -20,7 +20,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform_example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -44,7 +44,7 @@ import * as utilities from "../utilities";
  *         }),
  *     }],
  *     description: name,
- *     baselineName: `${name}-${defaultInteger.result}`,
+ *     baselineName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * const _default = pulumi.all([defaultBaseline.id, defaultBaseline.baselineName]).apply(([id, baselineName]) => alicloud.governance.getBaselinesOutput({
  *     ids: [id],
@@ -118,7 +118,7 @@ export interface GetBaselinesResult {
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform_example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -142,7 +142,7 @@ export interface GetBaselinesResult {
  *         }),
  *     }],
  *     description: name,
- *     baselineName: `${name}-${defaultInteger.result}`,
+ *     baselineName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * const _default = pulumi.all([defaultBaseline.id, defaultBaseline.baselineName]).apply(([id, baselineName]) => alicloud.governance.getBaselinesOutput({
  *     ids: [id],
