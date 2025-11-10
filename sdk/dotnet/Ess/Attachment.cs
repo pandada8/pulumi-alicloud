@@ -31,13 +31,13 @@ namespace Pulumi.AliCloud.Ess
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
     ///     });
     /// 
-    ///     var myName = $"{name}-{defaultInteger.Result}";
+    ///     var myName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}");
     /// 
     ///     var @default = AliCloud.GetZones.Invoke(new()
     ///     {
@@ -49,12 +49,13 @@ namespace Pulumi.AliCloud.Ess
     ///     {
     ///         AvailabilityZone = @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
     ///         CpuCoreCount = 2,
-    ///         MemorySize = 4,
+    ///         MemorySize = 8,
+    ///         InstanceTypeFamily = "ecs.g9i",
     ///     });
     /// 
     ///     var defaultGetImages = AliCloud.Ecs.GetImages.Invoke(new()
     ///     {
-    ///         NameRegex = "^ubuntu_18.*64",
+    ///         InstanceType = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
     ///         MostRecent = true,
     ///         Owners = "system",
     ///     });
@@ -111,6 +112,7 @@ namespace Pulumi.AliCloud.Ess
     ///         ImageId = defaultGetImages.Apply(getImagesResult =&gt; getImagesResult.Images[0]?.Id),
     ///         InstanceType = defaultGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
     ///         SecurityGroupId = defaultSecurityGroup.Id,
+    ///         SystemDiskCategory = "cloud_essd",
     ///         ForceDelete = true,
     ///         Active = true,
     ///         Enable = true,
@@ -131,7 +133,7 @@ namespace Pulumi.AliCloud.Ess
     ///             InternetChargeType = "PayByTraffic",
     ///             InternetMaxBandwidthOut = 10,
     ///             InstanceChargeType = "PostPaid",
-    ///             SystemDiskCategory = "cloud_efficiency",
+    ///             SystemDiskCategory = "cloud_essd",
     ///             VswitchId = defaultGetSwitches.Apply(getSwitchesResult =&gt; getSwitchesResult.Ids[0]),
     ///             InstanceName = name,
     ///         }));
@@ -230,6 +232,7 @@ namespace Pulumi.AliCloud.Ess
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

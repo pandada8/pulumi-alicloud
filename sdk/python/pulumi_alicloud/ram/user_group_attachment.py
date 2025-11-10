@@ -123,13 +123,13 @@ class UserGroupAttachment(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_user = alicloud.ram.User("default",
-            name=f"terraform-example-{default['result']}",
-            display_name=f"terraform-example-{default['result']}")
-        default_group = alicloud.ram.Group("default", name=f"terraform-example-{default['result']}")
+            name=default.result.apply(lambda result: f"terraform-example-{result}"),
+            display_name=default.result.apply(lambda result: f"terraform-example-{result}"))
+        default_group = alicloud.ram.Group("default", name=default.result.apply(lambda result: f"terraform-example-{result}"))
         default_user_group_attachment = alicloud.ram.UserGroupAttachment("default",
             group_name=default_group.id,
             user_name=default_user.name)
@@ -174,13 +174,13 @@ class UserGroupAttachment(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_user = alicloud.ram.User("default",
-            name=f"terraform-example-{default['result']}",
-            display_name=f"terraform-example-{default['result']}")
-        default_group = alicloud.ram.Group("default", name=f"terraform-example-{default['result']}")
+            name=default.result.apply(lambda result: f"terraform-example-{result}"),
+            display_name=default.result.apply(lambda result: f"terraform-example-{result}"))
+        default_group = alicloud.ram.Group("default", name=default.result.apply(lambda result: f"terraform-example-{result}"))
         default_user_group_attachment = alicloud.ram.UserGroupAttachment("default",
             group_name=default_group.id,
             user_name=default_user.name)

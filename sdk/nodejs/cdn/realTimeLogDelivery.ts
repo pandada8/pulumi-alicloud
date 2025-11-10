@@ -22,13 +22,13 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const defaultDomainNew = new alicloud.cdn.DomainNew("default", {
  *     scope: "overseas",
- *     domainName: `mycdndomain-${defaultInteger.result}.alicloud-provider.cn`,
+ *     domainName: pulumi.interpolate`mycdndomain-${defaultRandomInteger.result}.alicloud-provider.cn`,
  *     cdnType: "web",
  *     sources: [{
  *         type: "ipaddr",
@@ -39,7 +39,7 @@ import * as utilities from "../utilities";
  *     }],
  * });
  * const defaultProject = new alicloud.log.Project("default", {
- *     projectName: `terraform-example-${defaultInteger.result}`,
+ *     projectName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     description: "terraform-example",
  * });
  * const defaultStore = new alicloud.log.Store("default", {

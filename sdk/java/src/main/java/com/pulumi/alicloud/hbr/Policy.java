@@ -34,8 +34,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.hbr.Vault;
  * import com.pulumi.alicloud.hbr.VaultArgs;
  * import com.pulumi.alicloud.hbr.Policy;
@@ -56,18 +56,18 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var defaultyk84Hc = new Vault("defaultyk84Hc", VaultArgs.builder()
  *             .vaultType("STANDARD")
- *             .vaultName(String.format("example-value-%s", default_.result()))
+ *             .vaultName(default_.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .build());
  * 
  *         var defaultoqWvHQ = new Policy("defaultoqWvHQ", PolicyArgs.builder()
- *             .policyName(String.format("example-value-%s", default_.result()))
+ *             .policyName(default_.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .rules(PolicyRuleArgs.builder()
  *                 .ruleType("BACKUP")
  *                 .backupType("COMPLETE")
@@ -209,6 +209,7 @@ public class Policy extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

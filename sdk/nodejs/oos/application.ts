@@ -22,14 +22,14 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const _default = alicloud.resourcemanager.getResourceGroups({});
  * const defaultApplication = new alicloud.oos.Application("default", {
  *     resourceGroupId: _default.then(_default => _default.groups?.[0]?.id),
- *     applicationName: `${name}-${defaultInteger.result}`,
+ *     applicationName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     description: name,
  *     tags: {
  *         Created: "TF",

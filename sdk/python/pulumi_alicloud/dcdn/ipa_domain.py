@@ -220,12 +220,12 @@ class IpaDomain(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default = alicloud.resourcemanager.get_resource_groups()
         example = alicloud.dcdn.IpaDomain("example",
-            domain_name=f"example-{default_integer['result']}.com",
+            domain_name=default_random_integer.result.apply(lambda result: f"example-{result}.com"),
             resource_group_id=default.groups[0].id,
             scope="overseas",
             status="online",
@@ -276,12 +276,12 @@ class IpaDomain(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default = alicloud.resourcemanager.get_resource_groups()
         example = alicloud.dcdn.IpaDomain("example",
-            domain_name=f"example-{default_integer['result']}.com",
+            domain_name=default_random_integer.result.apply(lambda result: f"example-{result}.com"),
             resource_group_id=default.groups[0].id,
             scope="overseas",
             status="online",

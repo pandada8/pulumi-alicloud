@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.Sae
     ///         Current = true,
     ///     });
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -44,7 +44,12 @@ namespace Pulumi.AliCloud.Sae
     /// 
     ///     var example = new AliCloud.Sae.Namespace("example", new()
     ///     {
-    ///         NamespaceId = @default.Apply(@default =&gt; $"{@default.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.Id)}:example{defaultInteger.Result}"),
+    ///         NamespaceId = Output.Tuple(@default, defaultRandomInteger.Result).Apply(values =&gt;
+    ///         {
+    ///             var @default = values.Item1;
+    ///             var result = values.Item2;
+    ///             return $"{@default.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.Id)}:example{result}";
+    ///         }),
     ///         NamespaceName = name,
     ///         NamespaceDescription = name,
     ///         EnableMicroRegistration = false,
@@ -117,6 +122,7 @@ namespace Pulumi.AliCloud.Sae
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

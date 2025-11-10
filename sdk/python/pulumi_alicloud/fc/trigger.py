@@ -400,10 +400,10 @@ class Trigger(pulumi.CustomResource):
 
         default = alicloud.get_account()
         default_get_regions = alicloud.get_regions(current=True)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_project = alicloud.log.Project("default", project_name=f"example-value-{default_integer['result']}")
+        default_project = alicloud.log.Project("default", project_name=default_random_integer.result.apply(lambda result: f"example-value-{result}"))
         default_store = alicloud.log.Store("default",
             project_name=default_project.project_name,
             logstore_name="example-value")
@@ -411,7 +411,7 @@ class Trigger(pulumi.CustomResource):
             project_name=default_project.project_name,
             logstore_name="example-source-store")
         default_role = alicloud.ram.Role("default",
-            name=f"fcservicerole-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"fcservicerole-{result}"),
             document=\"\"\"  {
               \\"Statement\\": [
                 {
@@ -434,7 +434,7 @@ class Trigger(pulumi.CustomResource):
             policy_name="AliyunLogFullAccess",
             policy_type="System")
         default_service = alicloud.fc.Service("default",
-            name=f"example-value-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"example-value-{result}"),
             description="example-value",
             role=default_role.arn,
             log_config={
@@ -443,7 +443,7 @@ class Trigger(pulumi.CustomResource):
                 "enable_instance_metrics": True,
                 "enable_request_metrics": True,
             })
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default_integer['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
         # If you upload the function by OSS Bucket, you need to specify path can't upload by content.
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.id,
@@ -506,12 +506,12 @@ class Trigger(pulumi.CustomResource):
 
         default = alicloud.get_account()
         default_get_regions = alicloud.get_regions(current=True)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_topic = alicloud.mns.Topic("default", name=f"example-value-{default_integer['result']}")
+        default_topic = alicloud.mns.Topic("default", name=default_random_integer.result.apply(lambda result: f"example-value-{result}"))
         default_role = alicloud.ram.Role("default",
-            name=f"fcservicerole-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"fcservicerole-{result}"),
             document=\"\"\"  {
               \\"Statement\\": [
                 {
@@ -534,10 +534,10 @@ class Trigger(pulumi.CustomResource):
             policy_name="AliyunMNSNotificationRolePolicy",
             policy_type="System")
         default_service = alicloud.fc.Service("default",
-            name=f"example-value-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"example-value-{result}"),
             description="example-value",
             internet_access=False)
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default_integer['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
         # If you upload the function by OSS Bucket, you need to specify path can't upload by content.
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.id,
@@ -549,7 +549,7 @@ class Trigger(pulumi.CustomResource):
         return 'hello world'\"\"\")
         default_function = alicloud.fc.Function("default",
             service=default_service.name,
-            name=f"terraform-example-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             description="example",
             oss_bucket=default_bucket.id,
             oss_key=default_bucket_object.key,
@@ -579,11 +579,11 @@ class Trigger(pulumi.CustomResource):
         import pulumi_random as random
 
         default = alicloud.get_account()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_domain_new = alicloud.cdn.DomainNew("default",
-            domain_name=f"example{default_integer['result']}.tf.com",
+            domain_name=default_random_integer.result.apply(lambda result: f"example{result}.tf.com"),
             cdn_type="web",
             scope="overseas",
             sources=[{
@@ -594,11 +594,11 @@ class Trigger(pulumi.CustomResource):
                 "weight": 10,
             }])
         default_service = alicloud.fc.Service("default",
-            name=f"example-value-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"example-value-{result}"),
             description="example-value",
             internet_access=False)
         default_role = alicloud.ram.Role("default",
-            name=f"fcservicerole-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"fcservicerole-{result}"),
             document=\"\"\"    {
               \\"Statement\\": [
                 {
@@ -617,7 +617,7 @@ class Trigger(pulumi.CustomResource):
             description="this is a example",
             force=True)
         default_policy = alicloud.ram.Policy("default",
-            policy_name=f"fcservicepolicy-{default_integer['result']}",
+            policy_name=default_random_integer.result.apply(lambda result: f"fcservicepolicy-{result}"),
             policy_document=pulumi.Output.all(
                 defaultServiceName=default_service.name,
                 defaultServiceName1=default_service.name
@@ -644,7 +644,7 @@ class Trigger(pulumi.CustomResource):
             role_name=default_role.name,
             policy_name=default_policy.policy_name,
             policy_type="Custom")
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default_integer['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
         # If you upload the function by OSS Bucket, you need to specify path can't upload by content.
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.id,
@@ -656,7 +656,7 @@ class Trigger(pulumi.CustomResource):
         return 'hello world'\"\"\")
         default_function = alicloud.fc.Function("default",
             service=default_service.name,
-            name=f"terraform-example-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             description="example",
             oss_bucket=default_bucket.id,
             oss_key=default_bucket_object.key,
@@ -690,15 +690,15 @@ class Trigger(pulumi.CustomResource):
 
         default = alicloud.get_account()
         default_get_regions = alicloud.get_regions(current=True)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         service_linked_role = alicloud.eventbridge.ServiceLinkedRole("service_linked_role", product_name="AliyunServiceRoleForEventBridgeSendToFC")
         default_service = alicloud.fc.Service("default",
-            name=f"example-value-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"example-value-{result}"),
             description="example-value",
             internet_access=False)
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default_integer['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
         # If you upload the function by OSS Bucket, you need to specify path can't upload by content.
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.id,
@@ -777,7 +777,7 @@ class Trigger(pulumi.CustomResource):
                 },
             }))
         default_instance = alicloud.rocketmq.Instance("default",
-            instance_name=f"terraform-example-{default_integer['result']}",
+            instance_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             remark="terraform-example")
         default_group = alicloud.rocketmq.Group("default",
             group_name="GID-example",
@@ -826,7 +826,7 @@ class Trigger(pulumi.CustomResource):
                 },
             }))
         default_instance2 = alicloud.amqp.Instance("default",
-            instance_name=f"terraform-example-{default_integer['result']}",
+            instance_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             instance_type="professional",
             max_tps="1000",
             queue_capacity="50",
@@ -931,10 +931,10 @@ class Trigger(pulumi.CustomResource):
 
         default = alicloud.get_account()
         default_get_regions = alicloud.get_regions(current=True)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_project = alicloud.log.Project("default", project_name=f"example-value-{default_integer['result']}")
+        default_project = alicloud.log.Project("default", project_name=default_random_integer.result.apply(lambda result: f"example-value-{result}"))
         default_store = alicloud.log.Store("default",
             project_name=default_project.project_name,
             logstore_name="example-value")
@@ -942,7 +942,7 @@ class Trigger(pulumi.CustomResource):
             project_name=default_project.project_name,
             logstore_name="example-source-store")
         default_role = alicloud.ram.Role("default",
-            name=f"fcservicerole-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"fcservicerole-{result}"),
             document=\"\"\"  {
               \\"Statement\\": [
                 {
@@ -965,7 +965,7 @@ class Trigger(pulumi.CustomResource):
             policy_name="AliyunLogFullAccess",
             policy_type="System")
         default_service = alicloud.fc.Service("default",
-            name=f"example-value-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"example-value-{result}"),
             description="example-value",
             role=default_role.arn,
             log_config={
@@ -974,7 +974,7 @@ class Trigger(pulumi.CustomResource):
                 "enable_instance_metrics": True,
                 "enable_request_metrics": True,
             })
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default_integer['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
         # If you upload the function by OSS Bucket, you need to specify path can't upload by content.
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.id,
@@ -1037,12 +1037,12 @@ class Trigger(pulumi.CustomResource):
 
         default = alicloud.get_account()
         default_get_regions = alicloud.get_regions(current=True)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_topic = alicloud.mns.Topic("default", name=f"example-value-{default_integer['result']}")
+        default_topic = alicloud.mns.Topic("default", name=default_random_integer.result.apply(lambda result: f"example-value-{result}"))
         default_role = alicloud.ram.Role("default",
-            name=f"fcservicerole-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"fcservicerole-{result}"),
             document=\"\"\"  {
               \\"Statement\\": [
                 {
@@ -1065,10 +1065,10 @@ class Trigger(pulumi.CustomResource):
             policy_name="AliyunMNSNotificationRolePolicy",
             policy_type="System")
         default_service = alicloud.fc.Service("default",
-            name=f"example-value-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"example-value-{result}"),
             description="example-value",
             internet_access=False)
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default_integer['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
         # If you upload the function by OSS Bucket, you need to specify path can't upload by content.
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.id,
@@ -1080,7 +1080,7 @@ class Trigger(pulumi.CustomResource):
         return 'hello world'\"\"\")
         default_function = alicloud.fc.Function("default",
             service=default_service.name,
-            name=f"terraform-example-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             description="example",
             oss_bucket=default_bucket.id,
             oss_key=default_bucket_object.key,
@@ -1110,11 +1110,11 @@ class Trigger(pulumi.CustomResource):
         import pulumi_random as random
 
         default = alicloud.get_account()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_domain_new = alicloud.cdn.DomainNew("default",
-            domain_name=f"example{default_integer['result']}.tf.com",
+            domain_name=default_random_integer.result.apply(lambda result: f"example{result}.tf.com"),
             cdn_type="web",
             scope="overseas",
             sources=[{
@@ -1125,11 +1125,11 @@ class Trigger(pulumi.CustomResource):
                 "weight": 10,
             }])
         default_service = alicloud.fc.Service("default",
-            name=f"example-value-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"example-value-{result}"),
             description="example-value",
             internet_access=False)
         default_role = alicloud.ram.Role("default",
-            name=f"fcservicerole-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"fcservicerole-{result}"),
             document=\"\"\"    {
               \\"Statement\\": [
                 {
@@ -1148,7 +1148,7 @@ class Trigger(pulumi.CustomResource):
             description="this is a example",
             force=True)
         default_policy = alicloud.ram.Policy("default",
-            policy_name=f"fcservicepolicy-{default_integer['result']}",
+            policy_name=default_random_integer.result.apply(lambda result: f"fcservicepolicy-{result}"),
             policy_document=pulumi.Output.all(
                 defaultServiceName=default_service.name,
                 defaultServiceName1=default_service.name
@@ -1175,7 +1175,7 @@ class Trigger(pulumi.CustomResource):
             role_name=default_role.name,
             policy_name=default_policy.policy_name,
             policy_type="Custom")
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default_integer['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
         # If you upload the function by OSS Bucket, you need to specify path can't upload by content.
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.id,
@@ -1187,7 +1187,7 @@ class Trigger(pulumi.CustomResource):
         return 'hello world'\"\"\")
         default_function = alicloud.fc.Function("default",
             service=default_service.name,
-            name=f"terraform-example-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             description="example",
             oss_bucket=default_bucket.id,
             oss_key=default_bucket_object.key,
@@ -1221,15 +1221,15 @@ class Trigger(pulumi.CustomResource):
 
         default = alicloud.get_account()
         default_get_regions = alicloud.get_regions(current=True)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         service_linked_role = alicloud.eventbridge.ServiceLinkedRole("service_linked_role", product_name="AliyunServiceRoleForEventBridgeSendToFC")
         default_service = alicloud.fc.Service("default",
-            name=f"example-value-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"example-value-{result}"),
             description="example-value",
             internet_access=False)
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default_integer['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
         # If you upload the function by OSS Bucket, you need to specify path can't upload by content.
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.id,
@@ -1308,7 +1308,7 @@ class Trigger(pulumi.CustomResource):
                 },
             }))
         default_instance = alicloud.rocketmq.Instance("default",
-            instance_name=f"terraform-example-{default_integer['result']}",
+            instance_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             remark="terraform-example")
         default_group = alicloud.rocketmq.Group("default",
             group_name="GID-example",
@@ -1357,7 +1357,7 @@ class Trigger(pulumi.CustomResource):
                 },
             }))
         default_instance2 = alicloud.amqp.Instance("default",
-            instance_name=f"terraform-example-{default_integer['result']}",
+            instance_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             instance_type="professional",
             max_tps="1000",
             queue_capacity="50",

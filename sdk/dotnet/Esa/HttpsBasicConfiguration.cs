@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Esa
     ///         PlanName = "high",
     ///     });
     /// 
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Esa
     /// 
     ///     var resourceHttpBasicConfigurationSetExample = new AliCloud.Esa.Site("resource_HttpBasicConfiguration_set_example", new()
     ///     {
-    ///         SiteName = $"gositecdn-{@default.Result}.cn",
+    ///         SiteName = @default.Result.Apply(result =&gt; $"gositecdn-{result}.cn"),
     ///         InstanceId = example.Id,
     ///         Coverage = "overseas",
     ///         AccessType = "NS",
@@ -155,7 +155,13 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> RuleName { get; private set; } = null!;
 
         /// <summary>
-        /// Site ID, which can be obtained by calling the [ListSites](https://next.api.alibabacloud.com/document/ESA/2024-09-10/ListSites) interface.
+        /// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
+        /// </summary>
+        [Output("sequence")]
+        public Output<int> Sequence { get; private set; } = null!;
+
+        /// <summary>
+        /// Site ID, which can be obtained by calling the ListSites interface.
         /// </summary>
         [Output("siteId")]
         public Output<int> SiteId { get; private set; } = null!;
@@ -215,6 +221,7 @@ namespace Pulumi.AliCloud.Esa
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -308,7 +315,13 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? RuleName { get; set; }
 
         /// <summary>
-        /// Site ID, which can be obtained by calling the [ListSites](https://next.api.alibabacloud.com/document/ESA/2024-09-10/ListSites) interface.
+        /// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
+        /// </summary>
+        [Input("sequence")]
+        public Input<int>? Sequence { get; set; }
+
+        /// <summary>
+        /// Site ID, which can be obtained by calling the ListSites interface.
         /// </summary>
         [Input("siteId", required: true)]
         public Input<int> SiteId { get; set; } = null!;
@@ -429,7 +442,13 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? RuleName { get; set; }
 
         /// <summary>
-        /// Site ID, which can be obtained by calling the [ListSites](https://next.api.alibabacloud.com/document/ESA/2024-09-10/ListSites) interface.
+        /// The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
+        /// </summary>
+        [Input("sequence")]
+        public Input<int>? Sequence { get; set; }
+
+        /// <summary>
+        /// Site ID, which can be obtained by calling the ListSites interface.
         /// </summary>
         [Input("siteId")]
         public Input<int>? SiteId { get; set; }

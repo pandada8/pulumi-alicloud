@@ -289,24 +289,24 @@ def get_flowlogs(cen_id: Optional[_builtins.str] = None,
     name = config.get("name")
     if name is None:
         name = "tf-example"
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
     defaultc5kxy_c = alicloud.cen.Instance("defaultc5kxyC", cen_instance_name=name)
     default_vw2_u9u = alicloud.cen.TransitRouter("defaultVw2U9u", cen_id=defaultc5kxy_c.id)
     default_project = alicloud.log.Project("default",
-        project_name=f"{name}-{default_integer['result']}",
+        project_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         description="terraform-example")
     default_store = alicloud.log.Store("default",
         project_name=default_project.project_name,
-        logstore_name=f"{name}-{default_integer['result']}",
+        logstore_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         shard_count=3,
         auto_split=True,
         max_split_shard_count=60,
         append_meta=True)
     default_flow_log = alicloud.cen.FlowLog("default",
         project_name=default_store.project_name,
-        flow_log_name=f"{name}-{default_integer['result']}",
+        flow_log_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         log_format_string="${srcaddr}${dstaddr}${bytes}",
         cen_id=defaultc5kxy_c.id,
         log_store_name=default_store.logstore_name,
@@ -411,24 +411,24 @@ def get_flowlogs_output(cen_id: Optional[pulumi.Input[Optional[_builtins.str]]] 
     name = config.get("name")
     if name is None:
         name = "tf-example"
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
     defaultc5kxy_c = alicloud.cen.Instance("defaultc5kxyC", cen_instance_name=name)
     default_vw2_u9u = alicloud.cen.TransitRouter("defaultVw2U9u", cen_id=defaultc5kxy_c.id)
     default_project = alicloud.log.Project("default",
-        project_name=f"{name}-{default_integer['result']}",
+        project_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         description="terraform-example")
     default_store = alicloud.log.Store("default",
         project_name=default_project.project_name,
-        logstore_name=f"{name}-{default_integer['result']}",
+        logstore_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         shard_count=3,
         auto_split=True,
         max_split_shard_count=60,
         append_meta=True)
     default_flow_log = alicloud.cen.FlowLog("default",
         project_name=default_store.project_name,
-        flow_log_name=f"{name}-{default_integer['result']}",
+        flow_log_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         log_format_string="${srcaddr}${dstaddr}${bytes}",
         cen_id=defaultc5kxy_c.id,
         log_store_name=default_store.logstore_name,

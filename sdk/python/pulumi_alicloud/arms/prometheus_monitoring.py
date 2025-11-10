@@ -245,10 +245,10 @@ class PrometheusMonitoring(pulumi.CustomResource):
             service_cidr="172.23.0.0/16",
             pod_cidr="10.95.0.0/16",
             worker_vswitch_ids=[vswitch.id])
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=f"{name}-{default_integer['result']}")
+        default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_node_pool = alicloud.cs.NodePool("default",
             node_pool_name="desired_size",
             cluster_id=default_managed_kubernetes.id,
@@ -368,10 +368,10 @@ class PrometheusMonitoring(pulumi.CustomResource):
             service_cidr="172.23.0.0/16",
             pod_cidr="10.95.0.0/16",
             worker_vswitch_ids=[vswitch.id])
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=f"{name}-{default_integer['result']}")
+        default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_node_pool = alicloud.cs.NodePool("default",
             node_pool_name="desired_size",
             cluster_id=default_managed_kubernetes.id,

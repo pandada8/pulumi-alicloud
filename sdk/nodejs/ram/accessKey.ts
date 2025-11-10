@@ -24,13 +24,13 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * // Create a new RAM access key for user.
  * const user = new alicloud.ram.User("user", {
- *     name: `terraform-example-${_default.result}`,
+ *     name: pulumi.interpolate`terraform-example-${_default.result}`,
  *     displayName: "user_display_name",
  *     mobile: "86-18688888888",
  *     email: "hello.uuu@aaa.com",
@@ -50,13 +50,13 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * // Create a new RAM access key for user.
  * const user = new alicloud.ram.User("user", {
- *     name: `terraform-example-${_default.result}`,
+ *     name: pulumi.interpolate`terraform-example-${_default.result}`,
  *     displayName: "user_display_name",
  *     mobile: "86-18688888888",
  *     email: "hello.uuu@aaa.com",

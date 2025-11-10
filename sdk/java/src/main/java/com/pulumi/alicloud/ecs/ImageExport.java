@@ -47,8 +47,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.ecs.SecurityGroupArgs;
  * import com.pulumi.alicloud.ecs.Instance;
  * import com.pulumi.alicloud.ecs.InstanceArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.ecs.Image;
  * import com.pulumi.alicloud.ecs.ImageArgs;
  * import com.pulumi.alicloud.oss.Bucket;
@@ -108,19 +108,19 @@ import javax.annotation.Nullable;
  *             .internetMaxBandwidthOut(10)
  *             .build());
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var defaultImage = new Image("defaultImage", ImageArgs.builder()
  *             .instanceId(defaultInstance.id())
- *             .imageName(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .imageName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .description("terraform-example")
  *             .build());
  * 
  *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
- *             .bucket(String.format("example-value-%s", defaultInteger.result()))
+ *             .bucket(defaultRandomInteger.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .build());
  * 
  *         var defaultImageExport = new ImageExport("defaultImageExport", ImageExportArgs.builder()
@@ -219,6 +219,7 @@ public class ImageExport extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

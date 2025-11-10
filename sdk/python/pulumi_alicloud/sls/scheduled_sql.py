@@ -254,18 +254,18 @@ class ScheduledSql(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_k_ie4_kv = alicloud.log.Project("defaultKIe4KV",
-            description=f"{name}-{default['result']}",
-            project_name=f"{name}-{default['result']}")
+            description=default.result.apply(lambda result: f"{name}-{result}"),
+            project_name=default.result.apply(lambda result: f"{name}-{result}"))
         default1_li9we = alicloud.log.Store("default1LI9we",
             hot_ttl=8,
             retention_period=30,
             shard_count=2,
             project_name=default_k_ie4_kv.project_name,
-            logstore_name=f"{name}-{default['result']}")
+            logstore_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_scheduled_sql = alicloud.sls.ScheduledSql("default",
             description="example-tf-scheduled-sql-0006",
             schedule={
@@ -340,18 +340,18 @@ class ScheduledSql(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_k_ie4_kv = alicloud.log.Project("defaultKIe4KV",
-            description=f"{name}-{default['result']}",
-            project_name=f"{name}-{default['result']}")
+            description=default.result.apply(lambda result: f"{name}-{result}"),
+            project_name=default.result.apply(lambda result: f"{name}-{result}"))
         default1_li9we = alicloud.log.Store("default1LI9we",
             hot_ttl=8,
             retention_period=30,
             shard_count=2,
             project_name=default_k_ie4_kv.project_name,
-            logstore_name=f"{name}-{default['result']}")
+            logstore_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_scheduled_sql = alicloud.sls.ScheduledSql("default",
             description="example-tf-scheduled-sql-0006",
             schedule={

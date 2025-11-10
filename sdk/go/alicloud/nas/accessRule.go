@@ -43,9 +43,9 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
@@ -53,8 +53,10 @@ import (
 //			defaultAccessGroup, err := nas.NewAccessGroup(ctx, "default", &nas.AccessGroupArgs{
 //				AccessGroupType: pulumi.String("Vpc"),
 //				Description:     pulumi.String("ExtremeAccessGroup"),
-//				AccessGroupName: pulumi.Sprintf("terraform-example-%v", _default.Result),
-//				FileSystemType:  pulumi.String("extreme"),
+//				AccessGroupName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
+//				FileSystemType: pulumi.String("extreme"),
 //			})
 //			if err != nil {
 //				return err

@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -49,7 +49,7 @@ import * as utilities from "../utilities";
  *   }
  * `,
  * });
- * const defaultFolder = new alicloud.resourcemanager.Folder("default", {folderName: `${name}-${_default.result}`});
+ * const defaultFolder = new alicloud.resourcemanager.Folder("default", {folderName: pulumi.interpolate`${name}-${_default.result}`});
  * const defaultControlPolicyAttachment = new alicloud.resourcemanager.ControlPolicyAttachment("default", {
  *     policyId: defaultControlPolicy.id,
  *     targetId: defaultFolder.id,

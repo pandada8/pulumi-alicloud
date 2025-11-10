@@ -40,7 +40,7 @@ namespace Pulumi.AliCloud.ActionTrail
     /// 
     ///     var defaultGetAccount = AliCloud.GetAccount.Invoke();
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -48,7 +48,7 @@ namespace Pulumi.AliCloud.ActionTrail
     /// 
     ///     var defaultProject = new AliCloud.Log.Project("default", new()
     ///     {
-    ///         ProjectName = $"{name}-{defaultInteger.Result}",
+    ///         ProjectName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Description = "tf actiontrail example",
     ///     });
     /// 
@@ -209,6 +209,7 @@ namespace Pulumi.AliCloud.ActionTrail
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

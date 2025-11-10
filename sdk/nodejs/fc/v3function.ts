@@ -26,8 +26,8 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Uuid("default", {});
- * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: `${name}-${_default.result}`});
+ * const _default = new random.RandomUuid("default", {});
+ * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: pulumi.interpolate`${name}-${_default.result}`});
  * const defaultBucketObject = new alicloud.oss.BucketObject("default", {
  *     bucket: defaultBucket.bucket,
  *     key: "FCV3Py39.zip",
@@ -82,7 +82,7 @@ import * as utilities from "../utilities";
  *     },
  *     cpu: 0.5,
  *     instanceConcurrency: 2,
- *     functionName: `${name}-${_default.result}`,
+ *     functionName: pulumi.interpolate`${name}-${_default.result}`,
  *     environmentVariables: {
  *         EnvKey: "EnvVal",
  *     },

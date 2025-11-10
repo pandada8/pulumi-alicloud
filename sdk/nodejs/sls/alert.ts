@@ -26,13 +26,13 @@ import * as utilities from "../utilities";
  * const name = config.get("name") || "terraform-example";
  * const alertName = config.get("alertName") || "openapi-terraform-alert";
  * const projectName = config.get("projectName") || "terraform-alert-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultINsMgl = new alicloud.log.Project("defaultINsMgl", {
- *     description: `${projectName}-${_default.result}`,
- *     projectName: `${projectName}-${_default.result}`,
+ *     description: pulumi.interpolate`${projectName}-${_default.result}`,
+ *     projectName: pulumi.interpolate`${projectName}-${_default.result}`,
  * });
  * const defaultAlert = new alicloud.sls.Alert("default", {
  *     schedule: {

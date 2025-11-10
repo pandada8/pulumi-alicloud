@@ -36,15 +36,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			bucket_acl, err := oss.NewBucket(ctx, "bucket-acl", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-value-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-value-%v", result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
@@ -79,15 +81,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = oss.NewBucket(ctx, "bucket-website", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-value-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-value-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Website: &oss.BucketWebsiteTypeArgs{
 //					IndexDocument: pulumi.String("index.html"),
 //					ErrorDocument: pulumi.String("error.html"),
@@ -119,15 +123,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			bucket_target, err := oss.NewBucket(ctx, "bucket-target", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-value-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-value-%v", result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
@@ -140,7 +146,9 @@ import (
 //				return err
 //			}
 //			_, err = oss.NewBucket(ctx, "bucket-logging", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-logging-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-logging-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Logging: &oss.BucketLoggingTypeArgs{
 //					TargetBucket: bucket_target.ID(),
 //					TargetPrefix: pulumi.String("log/"),
@@ -172,15 +180,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			bucket_referer, err := oss.NewBucket(ctx, "bucket-referer", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-value-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-value-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				RefererConfig: &oss.BucketRefererConfigArgs{
 //					AllowEmpty: pulumi.Bool(false),
 //					Referers: pulumi.StringArray{
@@ -223,15 +233,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			bucket_lifecycle1, err := oss.NewBucket(ctx, "bucket-lifecycle1", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-lifecycle1-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-lifecycle1-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				LifecycleRules: oss.BucketLifecycleRuleArray{
 //					&oss.BucketLifecycleRuleArgs{
 //						Id:      pulumi.String("rule-days"),
@@ -266,7 +278,9 @@ import (
 //				return err
 //			}
 //			bucket_lifecycle2, err := oss.NewBucket(ctx, "bucket-lifecycle2", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-lifecycle2-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-lifecycle2-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				LifecycleRules: oss.BucketLifecycleRuleArray{
 //					&oss.BucketLifecycleRuleArgs{
 //						Id:      pulumi.String("rule-days-transition"),
@@ -296,7 +310,9 @@ import (
 //				return err
 //			}
 //			bucket_lifecycle3, err := oss.NewBucket(ctx, "bucket-lifecycle3", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-lifecycle3-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-lifecycle3-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				LifecycleRules: oss.BucketLifecycleRuleArray{
 //					&oss.BucketLifecycleRuleArgs{
 //						Id:      pulumi.String("rule-days-transition"),
@@ -326,7 +342,9 @@ import (
 //				return err
 //			}
 //			bucket_lifecycle4, err := oss.NewBucket(ctx, "bucket-lifecycle4", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-lifecycle4-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-lifecycle4-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				LifecycleRules: oss.BucketLifecycleRuleArray{
 //					&oss.BucketLifecycleRuleArgs{
 //						Id:      pulumi.String("rule-abort-multipart-upload"),
@@ -351,7 +369,9 @@ import (
 //				return err
 //			}
 //			bucket_versioning_lifecycle, err := oss.NewBucket(ctx, "bucket-versioning-lifecycle", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-lifecycle5-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-lifecycle5-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Versioning: &oss.BucketVersioningTypeArgs{
 //					Status: pulumi.String("Enabled"),
 //				},
@@ -395,7 +415,7 @@ import (
 //			}
 //			invokeFormat, err := std.Format(ctx, &std.FormatArgs{
 //				Input: "example-lifecycle6-%s",
-//				Args: []interface{}{
+//				Args: pulumi.IntArray{
 //					_default.Result,
 //				},
 //			}, nil)
@@ -435,7 +455,7 @@ import (
 //			}
 //			invokeFormat1, err := std.Format(ctx, &std.FormatArgs{
 //				Input: "example-lifecycle7-%s",
-//				Args: []interface{}{
+//				Args: pulumi.IntArray{
 //					_default.Result,
 //				},
 //			}, nil)
@@ -495,15 +515,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			bucket_policy, err := oss.NewBucket(ctx, "bucket-policy", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("example-policy-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-policy-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Policy: pulumi.String(`  {\"Statement\":
 //	      [{\"Action\":
 //	          [\"oss:PutObject\", \"oss:GetObject\", \"oss:DeleteBucket\"],
@@ -548,15 +570,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = oss.NewBucket(ctx, "default", &oss.BucketArgs{
-//				Bucket:       pulumi.Sprintf("example-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				StorageClass: pulumi.String("IA"),
 //			})
 //			if err != nil {
@@ -586,15 +610,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			bucket_sserule, err := oss.NewBucket(ctx, "bucket-sserule", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("terraform-example-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				ServerSideEncryptionRule: &oss.BucketServerSideEncryptionRuleArgs{
 //					SseAlgorithm: pulumi.String("AES256"),
 //				},
@@ -618,7 +644,9 @@ import (
 //				return err
 //			}
 //			bucket_kms, err := oss.NewBucket(ctx, "bucket-kms", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("terraform-example-kms-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-kms-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				ServerSideEncryptionRule: &oss.BucketServerSideEncryptionRuleArgs{
 //					SseAlgorithm:   pulumi.String("KMS"),
 //					KmsMasterKeyId: kms.ID(),
@@ -657,15 +685,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			bucket_tags, err := oss.NewBucket(ctx, "bucket-tags", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("terraform-example-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Tags: pulumi.StringMap{
 //					"key1": pulumi.String("value1"),
 //					"key2": pulumi.String("value2"),
@@ -704,15 +734,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			bucket_versioning, err := oss.NewBucket(ctx, "bucket-versioning", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("terraform-example-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Versioning: &oss.BucketVersioningTypeArgs{
 //					Status: pulumi.String("Enabled"),
 //				},
@@ -750,15 +782,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = oss.NewBucket(ctx, "bucket-redundancytype", &oss.BucketArgs{
-//				Bucket:         pulumi.Sprintf("terraform-example-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				RedundancyType: pulumi.String("ZRS"),
 //			})
 //			if err != nil {
@@ -787,15 +821,17 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = oss.NewBucket(ctx, "bucket-accelerate", &oss.BucketArgs{
-//				Bucket: pulumi.Sprintf("terraform-example-%v", _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				TransferAcceleration: &oss.BucketTransferAccelerationTypeArgs{
 //					Enabled: pulumi.Bool(false),
 //				},
@@ -827,9 +863,9 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
@@ -841,7 +877,9 @@ import (
 //				return err
 //			}
 //			_, err = oss.NewBucket(ctx, "bucket-accelerate", &oss.BucketArgs{
-//				Bucket:          pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+//				Bucket: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				ResourceGroupId: pulumi.String(_default.Groups[0].Id),
 //			})
 //			if err != nil {

@@ -29,7 +29,7 @@ import * as utilities from "../utilities";
  * const defaultGetPhysicalConnections = alicloud.expressconnect.getPhysicalConnections({
  *     nameRegex: "^preserved-NODELETING",
  * });
- * const vlanId = new random.index.Integer("vlan_id", {
+ * const vlanId = new random.RandomInteger("vlan_id", {
  *     max: 2999,
  *     min: 1,
  * });

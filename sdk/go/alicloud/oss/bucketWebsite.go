@@ -45,12 +45,14 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewUuid(ctx, "default", nil)
+//			_default, err := random.NewRandomUuid(ctx, "default", nil)
 //			if err != nil {
 //				return err
 //			}
 //			defaultnVj9x3, err := oss.NewBucket(ctx, "defaultnVj9x3", &oss.BucketArgs{
-//				Bucket:       pulumi.Sprintf("%v-%v", name, _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result string) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				StorageClass: pulumi.String("Standard"),
 //			})
 //			if err != nil {

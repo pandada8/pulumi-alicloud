@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.Sae
     ///     var config = new Config();
     ///     var region = config.Get("region") ?? "cn-hangzhou";
     ///     var name = config.Get("name") ?? "tf-example";
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -69,7 +69,12 @@ namespace Pulumi.AliCloud.Sae
     /// 
     ///     var defaultNamespace = new AliCloud.Sae.Namespace("default", new()
     ///     {
-    ///         NamespaceId = @default.Apply(@default =&gt; $"{@default.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.Id)}:example{defaultInteger.Result}"),
+    ///         NamespaceId = Output.Tuple(@default, defaultRandomInteger.Result).Apply(values =&gt;
+    ///         {
+    ///             var @default = values.Item1;
+    ///             var result = values.Item2;
+    ///             return $"{@default.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.Id)}:example{result}";
+    ///         }),
     ///         NamespaceName = name,
     ///         NamespaceDescription = name,
     ///         EnableMicroRegistration = false,
@@ -78,7 +83,7 @@ namespace Pulumi.AliCloud.Sae
     ///     var defaultApplication = new AliCloud.Sae.Application("default", new()
     ///     {
     ///         AppDescription = name,
-    ///         AppName = $"{name}-{defaultInteger.Result}",
+    ///         AppName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         NamespaceId = defaultNamespace.Id,
     ///         ImageUrl = @default.Apply(@default =&gt; $"registry-vpc.{@default.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.Id)}.aliyuncs.com/sae-demo-image/consumer:1.0"),
     ///         PackageType = "Image",
@@ -558,6 +563,7 @@ namespace Pulumi.AliCloud.Sae
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "ossAkId",

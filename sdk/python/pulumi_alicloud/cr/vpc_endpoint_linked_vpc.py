@@ -244,15 +244,15 @@ class VpcEndpointLinkedVpc(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=100000,
             max=999999)
         default = alicloud.get_zones(available_resource_creation="VSwitch")
         default_network = alicloud.vpc.Network("default",
-            vpc_name=f"{name}-{default_integer['result']}",
+            vpc_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             cidr_block="10.4.0.0/16")
         default_switch = alicloud.vpc.Switch("default",
-            vswitch_name=f"{name}-{default_integer['result']}",
+            vswitch_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             cidr_block="10.4.0.0/24",
             vpc_id=default_network.id,
             zone_id=default.zones[0].id)
@@ -262,7 +262,7 @@ class VpcEndpointLinkedVpc(pulumi.CustomResource):
             renew_period=0,
             renewal_status="ManualRenewal",
             instance_type="Advanced",
-            instance_name=f"{name}-{default_integer['result']}")
+            instance_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_vpc_endpoint_linked_vpc = alicloud.cr.VpcEndpointLinkedVpc("default",
             instance_id=default_registry_enterprise_instance.id,
             vpc_id=default_network.id,
@@ -315,15 +315,15 @@ class VpcEndpointLinkedVpc(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=100000,
             max=999999)
         default = alicloud.get_zones(available_resource_creation="VSwitch")
         default_network = alicloud.vpc.Network("default",
-            vpc_name=f"{name}-{default_integer['result']}",
+            vpc_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             cidr_block="10.4.0.0/16")
         default_switch = alicloud.vpc.Switch("default",
-            vswitch_name=f"{name}-{default_integer['result']}",
+            vswitch_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             cidr_block="10.4.0.0/24",
             vpc_id=default_network.id,
             zone_id=default.zones[0].id)
@@ -333,7 +333,7 @@ class VpcEndpointLinkedVpc(pulumi.CustomResource):
             renew_period=0,
             renewal_status="ManualRenewal",
             instance_type="Advanced",
-            instance_name=f"{name}-{default_integer['result']}")
+            instance_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_vpc_endpoint_linked_vpc = alicloud.cr.VpcEndpointLinkedVpc("default",
             instance_id=default_registry_enterprise_instance.id,
             vpc_id=default_network.id,

@@ -1961,8 +1961,8 @@ public final class SlsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.log.Project;
      * import com.pulumi.alicloud.log.ProjectArgs;
      * import com.pulumi.alicloud.sls.LogtailConfig;
@@ -1985,7 +1985,7 @@ public final class SlsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
@@ -2078,8 +2078,8 @@ public final class SlsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.log.Project;
      * import com.pulumi.alicloud.log.ProjectArgs;
      * import com.pulumi.alicloud.sls.LogtailConfig;
@@ -2102,7 +2102,7 @@ public final class SlsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
@@ -2195,8 +2195,8 @@ public final class SlsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.log.Project;
      * import com.pulumi.alicloud.log.ProjectArgs;
      * import com.pulumi.alicloud.sls.LogtailConfig;
@@ -2219,7 +2219,7 @@ public final class SlsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
@@ -2312,8 +2312,8 @@ public final class SlsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.log.Project;
      * import com.pulumi.alicloud.log.ProjectArgs;
      * import com.pulumi.alicloud.sls.LogtailConfig;
@@ -2336,7 +2336,7 @@ public final class SlsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
@@ -2429,8 +2429,8 @@ public final class SlsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.log.Project;
      * import com.pulumi.alicloud.log.ProjectArgs;
      * import com.pulumi.alicloud.sls.LogtailConfig;
@@ -2453,7 +2453,7 @@ public final class SlsFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());

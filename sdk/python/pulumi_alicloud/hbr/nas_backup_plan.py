@@ -501,10 +501,10 @@ class NasBackupPlan(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_vault = alicloud.hbr.Vault("default", vault_name=f"terraform-example-{default['result']}")
+        default_vault = alicloud.hbr.Vault("default", vault_name=default.result.apply(lambda result: f"terraform-example-{result}"))
         default_file_system = alicloud.nas.FileSystem("default",
             protocol_type="NFS",
             storage_type="Performance",
@@ -573,10 +573,10 @@ class NasBackupPlan(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_vault = alicloud.hbr.Vault("default", vault_name=f"terraform-example-{default['result']}")
+        default_vault = alicloud.hbr.Vault("default", vault_name=default.result.apply(lambda result: f"terraform-example-{result}"))
         default_file_system = alicloud.nas.FileSystem("default",
             protocol_type="NFS",
             storage_type="Performance",

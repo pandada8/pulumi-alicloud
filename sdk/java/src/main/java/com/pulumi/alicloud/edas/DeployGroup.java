@@ -30,8 +30,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.inputs.GetRegionsArgs;
  * import com.pulumi.alicloud.vpc.Network;
@@ -57,7 +57,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("tf-example");
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
@@ -67,12 +67,12 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
- *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .cidrBlock("10.4.0.0/16")
  *             .build());
  * 
  *         var defaultCluster = new Cluster("defaultCluster", ClusterArgs.builder()
- *             .clusterName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .clusterName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .clusterType(2)
  *             .networkMode(2)
  *             .logicalRegionId(default_.regions()[0].id())
@@ -80,14 +80,14 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
- *             .applicationName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .applicationName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .clusterId(defaultCluster.id())
  *             .packageType("JAR")
  *             .build());
  * 
  *         var defaultDeployGroup = new DeployGroup("defaultDeployGroup", DeployGroupArgs.builder()
  *             .appId(defaultApplication.id())
- *             .groupName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .groupName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .build());
  * 
  *     }
@@ -188,6 +188,7 @@ public class DeployGroup extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

@@ -103,10 +103,10 @@ class Domain(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        example = alicloud.directmail.Domain("example", domain_name=f"alicloud-provider-{default['result']}.online")
+        example = alicloud.directmail.Domain("example", domain_name=default.result.apply(lambda result: f"alicloud-provider-{result}.online"))
         ```
 
         ## Import
@@ -143,10 +143,10 @@ class Domain(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        example = alicloud.directmail.Domain("example", domain_name=f"alicloud-provider-{default['result']}.online")
+        example = alicloud.directmail.Domain("example", domain_name=default.result.apply(lambda result: f"alicloud-provider-{result}.online"))
         ```
 
         ## Import

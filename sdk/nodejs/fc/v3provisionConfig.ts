@@ -27,17 +27,17 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultProject = new alicloud.log.Project("default", {
- *     projectName: `${name}-${_default.result}`,
+ *     projectName: pulumi.interpolate`${name}-${_default.result}`,
  *     description: name,
  * });
  * const defaultStore = new alicloud.log.Store("default", {
  *     projectName: defaultProject.name,
- *     logstoreName: `${name}-${_default.result}`,
+ *     logstoreName: pulumi.interpolate`${name}-${_default.result}`,
  *     shardCount: 3,
  *     autoSplit: true,
  *     maxSplitShardCount: 60,
@@ -50,7 +50,7 @@ import * as utilities from "../utilities";
  *     memorySize: 512,
  *     cpu: 0.5,
  *     handler: "index.handler",
- *     functionName: `${name}-${_default.result}`,
+ *     functionName: pulumi.interpolate`${name}-${_default.result}`,
  *     runtime: "python3.10",
  *     diskSize: 512,
  *     code: {

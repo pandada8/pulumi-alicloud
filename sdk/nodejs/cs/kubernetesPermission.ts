@@ -26,7 +26,7 @@ import * as utilities from "../utilities";
  * import * as random from "@pulumi/random";
  * import * as std from "@pulumi/std";
  *
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -59,7 +59,7 @@ import * as utilities from "../utilities";
  * }
  * // Create a new RAM cluster.
  * const defaultManagedKubernetes = new alicloud.cs.ManagedKubernetes("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     clusterSpec: "ack.pro.small",
  *     version: _default.then(_default => _default.metadatas?.[0]?.version),
  *     workerVswitchIds: std.joinOutput({
@@ -75,7 +75,7 @@ import * as utilities from "../utilities";
  *     slbInternetEnabled: false,
  * });
  * // Create a new RAM user.
- * const user = new alicloud.ram.User("user", {name: `${name}-${defaultInteger.result}`});
+ * const user = new alicloud.ram.User("user", {name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`});
  * // Create a cluster permission for user.
  * const defaultKubernetesPermission = new alicloud.cs.KubernetesPermission("default", {
  *     uid: user.id,

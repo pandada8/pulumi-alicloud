@@ -49,16 +49,20 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			randint, err := random.NewInteger(ctx, "randint", &random.IntegerArgs{
-//				Max: 999,
-//				Min: 1,
+//			randint, err := random.NewRandomInteger(ctx, "randint", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(999),
+//				Min: pulumi.Int(1),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultKCTrB2, err := ram.NewUser(ctx, "defaultKCTrB2", &ram.UserArgs{
-//				DisplayName: pulumi.Sprintf("%v%v", name, randint.Id),
-//				Name:        pulumi.Sprintf("%v%v", name, randint.Id),
+//				DisplayName: randint.ID().ApplyT(func(id string) (string, error) {
+//					return fmt.Sprintf("%v%v", name, id), nil
+//				}).(pulumi.StringOutput),
+//				Name: randint.ID().ApplyT(func(id string) (string, error) {
+//					return fmt.Sprintf("%v%v", name, id), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
@@ -68,9 +72,11 @@ import (
 //				return err
 //			}
 //			defaultQeRfvU, err := dataworks.NewProject(ctx, "defaultQeRfvU", &dataworks.ProjectArgs{
-//				Status:                pulumi.String("Available"),
-//				Description:           pulumi.String("tf_desc"),
-//				ProjectName:           pulumi.Sprintf("%v%v", name, randint.Id),
+//				Status:      pulumi.String("Available"),
+//				Description: pulumi.String("tf_desc"),
+//				ProjectName: randint.ID().ApplyT(func(id string) (string, error) {
+//					return fmt.Sprintf("%v%v", name, id), nil
+//				}).(pulumi.StringOutput),
 //				PaiTaskEnabled:        pulumi.Bool(false),
 //				DisplayName:           pulumi.String("tf_new_api_display"),
 //				DevRoleDisabled:       pulumi.Bool(true),

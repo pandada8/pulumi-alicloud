@@ -50,15 +50,17 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			listener, err := slb.NewApplicationLoadBalancer(ctx, "listener", &slb.ApplicationLoadBalancerArgs{
-//				LoadBalancerName:   pulumi.Sprintf("%v-%v", name, _default.Result),
+//				LoadBalancerName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				InternetChargeType: pulumi.String("PayByTraffic"),
 //				AddressType:        pulumi.String("internet"),
 //				InstanceChargeType: pulumi.String("PayByCLCU"),
@@ -67,7 +69,9 @@ import (
 //				return err
 //			}
 //			listenerAcl, err := slb.NewAcl(ctx, "listener", &slb.AclArgs{
-//				Name:      pulumi.Sprintf("%v-%v", name, _default.Result),
+//				Name: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				IpVersion: pulumi.String("ipv4"),
 //			})
 //			if err != nil {

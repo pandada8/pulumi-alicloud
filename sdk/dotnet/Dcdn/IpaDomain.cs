@@ -29,7 +29,7 @@ namespace Pulumi.AliCloud.Dcdn
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -39,7 +39,7 @@ namespace Pulumi.AliCloud.Dcdn
     /// 
     ///     var example = new AliCloud.Dcdn.IpaDomain("example", new()
     ///     {
-    ///         DomainName = $"example-{defaultInteger.Result}.com",
+    ///         DomainName = defaultRandomInteger.Result.Apply(result =&gt; $"example-{result}.com"),
     ///         ResourceGroupId = @default.Apply(@default =&gt; @default.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Groups[0]?.Id)),
     ///         Scope = "overseas",
     ///         Status = "online",
@@ -123,6 +123,7 @@ namespace Pulumi.AliCloud.Dcdn
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

@@ -45,9 +45,9 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 1,
-//				Max: 2999,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(1),
+//				Max: pulumi.Int(2999),
 //			})
 //			if err != nil {
 //				return err
@@ -71,7 +71,7 @@ import (
 //				PeeringSubnetMask:       pulumi.String("255.255.255.252"),
 //				PhysicalConnectionId:    pulumi.String(_default.Connections[0].Id),
 //				VirtualBorderRouterName: pulumi.String(name),
-//				VlanId:                  defaultInteger.Id,
+//				VlanId:                  defaultRandomInteger.ID(),
 //				MinRxInterval:           pulumi.Int(1000),
 //				MinTxInterval:           pulumi.Int(1000),
 //				DetectMultiplier:        pulumi.Int(10),

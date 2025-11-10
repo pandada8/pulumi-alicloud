@@ -38,8 +38,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.ecp.EcpFunctions;
  * import com.pulumi.alicloud.ecp.inputs.GetZonesArgs;
  * import com.pulumi.alicloud.ecp.inputs.GetInstanceTypesArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.vpc.Network;
  * import com.pulumi.alicloud.vpc.NetworkArgs;
  * import com.pulumi.alicloud.vpc.Switch;
@@ -71,30 +71,30 @@ import javax.annotation.Nullable;
  *         final var defaultGetInstanceTypes = EcpFunctions.getInstanceTypes(GetInstanceTypesArgs.builder()
  *             .build());
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
- *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .cidrBlock("192.168.0.0/16")
  *             .build());
  * 
  *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
- *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .vpcId(defaultNetwork.id())
  *             .cidrBlock("192.168.192.0/24")
  *             .zoneId(default_.zones()[0].zoneId())
  *             .build());
  * 
  *         var defaultSecurityGroup = new SecurityGroup("defaultSecurityGroup", SecurityGroupArgs.builder()
- *             .name(String.format("%s-%s", name,defaultInteger.result()))
+ *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .vpcId(defaultNetwork.id())
  *             .build());
  * 
  *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
- *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .publicKeyBody("ssh-rsa AAAAB3Nza12345678qwertyuudsfsg")
  *             .build());
  * 
@@ -409,6 +409,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .additionalSecretOutputs(List.of(
                 "vncPassword"
             ))

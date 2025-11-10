@@ -138,23 +138,23 @@ def get_env_pod_monitors(environment_id: Optional[_builtins.str] = None,
     if name is None:
         name = "terraform-example"
     enhanced = alicloud.vpc.get_enhanced_nat_available_zones()
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         max=99999,
         min=10000)
     vpc = alicloud.vpc.Network("vpc",
-        description=f"{name}-{default_integer['result']}",
+        description=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         cidr_block="192.168.0.0/16",
-        vpc_name=f"{name}-{default_integer['result']}")
+        vpc_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
     vswitch = alicloud.vpc.Switch("vswitch",
-        description=f"{name}-{default_integer['result']}",
+        description=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         vpc_id=vpc.id,
-        vswitch_name=f"{name}-{default_integer['result']}",
+        vswitch_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         zone_id=enhanced.zones[0].zone_id,
         cidr_block=vpc.cidr_block.apply(lambda cidr_block: std.cidrsubnet_output(input=cidr_block,
             newbits=8,
             netnum=8)).apply(lambda invoke: invoke.result))
     default_snapshot_policy = alicloud.ecs.SnapshotPolicy("default",
-        name=f"{name}-{default_integer['result']}",
+        name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         repeat_weekdays=[
             "1",
             "2",
@@ -172,7 +172,7 @@ def get_env_pod_monitors(environment_id: Optional[_builtins.str] = None,
         kubernetes_node_role="Worker",
         instance_type_family="ecs.sn1ne"))
     default_managed_kubernetes = alicloud.cs.ManagedKubernetes("default",
-        name=f"terraform-example-{default_integer['result']}",
+        name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
         cluster_spec="ack.pro.small",
         version="1.24.6-aliyun.1",
         new_nat_gateway=True,
@@ -181,7 +181,7 @@ def get_env_pod_monitors(environment_id: Optional[_builtins.str] = None,
         service_cidr="172.23.0.0/16",
         pod_cidr="10.95.0.0/16",
         worker_vswitch_ids=[vswitch.id])
-    default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=f"terraform-example-{default_integer['result']}")
+    default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
     default_node_pool = alicloud.cs.NodePool("default",
         name="desired_size",
         cluster_id=default_managed_kubernetes.id,
@@ -193,7 +193,7 @@ def get_env_pod_monitors(environment_id: Optional[_builtins.str] = None,
         desired_size="2")
     environment_cs = alicloud.arms.Environment("environment-cs",
         environment_type="CS",
-        environment_name=f"{name}-{default_integer['result']}",
+        environment_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         bind_resource_id=default_node_pool.cluster_id,
         environment_sub_type="ManagedKubernetes")
     default_env_pod_monitor = alicloud.arms.EnvPodMonitor("default",
@@ -276,23 +276,23 @@ def get_env_pod_monitors_output(environment_id: Optional[pulumi.Input[_builtins.
     if name is None:
         name = "terraform-example"
     enhanced = alicloud.vpc.get_enhanced_nat_available_zones()
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         max=99999,
         min=10000)
     vpc = alicloud.vpc.Network("vpc",
-        description=f"{name}-{default_integer['result']}",
+        description=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         cidr_block="192.168.0.0/16",
-        vpc_name=f"{name}-{default_integer['result']}")
+        vpc_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
     vswitch = alicloud.vpc.Switch("vswitch",
-        description=f"{name}-{default_integer['result']}",
+        description=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         vpc_id=vpc.id,
-        vswitch_name=f"{name}-{default_integer['result']}",
+        vswitch_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         zone_id=enhanced.zones[0].zone_id,
         cidr_block=vpc.cidr_block.apply(lambda cidr_block: std.cidrsubnet_output(input=cidr_block,
             newbits=8,
             netnum=8)).apply(lambda invoke: invoke.result))
     default_snapshot_policy = alicloud.ecs.SnapshotPolicy("default",
-        name=f"{name}-{default_integer['result']}",
+        name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         repeat_weekdays=[
             "1",
             "2",
@@ -310,7 +310,7 @@ def get_env_pod_monitors_output(environment_id: Optional[pulumi.Input[_builtins.
         kubernetes_node_role="Worker",
         instance_type_family="ecs.sn1ne"))
     default_managed_kubernetes = alicloud.cs.ManagedKubernetes("default",
-        name=f"terraform-example-{default_integer['result']}",
+        name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
         cluster_spec="ack.pro.small",
         version="1.24.6-aliyun.1",
         new_nat_gateway=True,
@@ -319,7 +319,7 @@ def get_env_pod_monitors_output(environment_id: Optional[pulumi.Input[_builtins.
         service_cidr="172.23.0.0/16",
         pod_cidr="10.95.0.0/16",
         worker_vswitch_ids=[vswitch.id])
-    default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=f"terraform-example-{default_integer['result']}")
+    default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
     default_node_pool = alicloud.cs.NodePool("default",
         name="desired_size",
         cluster_id=default_managed_kubernetes.id,
@@ -331,7 +331,7 @@ def get_env_pod_monitors_output(environment_id: Optional[pulumi.Input[_builtins.
         desired_size="2")
     environment_cs = alicloud.arms.Environment("environment-cs",
         environment_type="CS",
-        environment_name=f"{name}-{default_integer['result']}",
+        environment_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         bind_resource_id=default_node_pool.cluster_id,
         environment_sub_type="ManagedKubernetes")
     default_env_pod_monitor = alicloud.arms.EnvPodMonitor("default",

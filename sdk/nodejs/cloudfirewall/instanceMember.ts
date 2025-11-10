@@ -22,13 +22,13 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "AliyunTerraform";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const defaultAccount = new alicloud.resourcemanager.Account("default", {displayName: `${name}-${_default.result}`});
+ * const defaultAccount = new alicloud.resourcemanager.Account("default", {displayName: pulumi.interpolate`${name}-${_default.result}`});
  * const defaultInstanceMember = new alicloud.cloudfirewall.InstanceMember("default", {
- *     memberDesc: `${name}-${_default.result}`,
+ *     memberDesc: pulumi.interpolate`${name}-${_default.result}`,
  *     memberUid: defaultAccount.id,
  * });
  * ```

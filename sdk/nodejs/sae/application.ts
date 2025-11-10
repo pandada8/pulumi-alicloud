@@ -25,7 +25,7 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const region = config.get("region") || "cn-hangzhou";
  * const name = config.get("name") || "tf-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -47,14 +47,14 @@ import * as utilities from "../utilities";
  * });
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {vpcId: defaultNetwork.id});
  * const defaultNamespace = new alicloud.sae.Namespace("default", {
- *     namespaceId: _default.then(_default => `${_default.regions?.[0]?.id}:example${defaultInteger.result}`),
+ *     namespaceId: pulumi.all([_default, defaultRandomInteger.result]).apply(([_default, result]) => `${_default.regions?.[0]?.id}:example${result}`),
  *     namespaceName: name,
  *     namespaceDescription: name,
  *     enableMicroRegistration: false,
  * });
  * const defaultApplication = new alicloud.sae.Application("default", {
  *     appDescription: name,
- *     appName: `${name}-${defaultInteger.result}`,
+ *     appName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     namespaceId: defaultNamespace.id,
  *     imageUrl: _default.then(_default => `registry-vpc.${_default.regions?.[0]?.id}.aliyuncs.com/sae-demo-image/consumer:1.0`),
  *     packageType: "Image",

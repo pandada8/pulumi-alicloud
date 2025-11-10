@@ -539,7 +539,7 @@ class Execution(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_template = alicloud.oos.Template("default",
@@ -566,7 +566,7 @@ class Execution(pulumi.CustomResource):
               }]
           }
         \"\"\",
-            template_name=f"tf-example-name-{default['result']}",
+            template_name=default.result.apply(lambda result: f"tf-example-name-{result}"),
             version_name="example",
             tags={
                 "Created": "TF",
@@ -616,7 +616,7 @@ class Execution(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_template = alicloud.oos.Template("default",
@@ -643,7 +643,7 @@ class Execution(pulumi.CustomResource):
               }]
           }
         \"\"\",
-            template_name=f"tf-example-name-{default['result']}",
+            template_name=default.result.apply(lambda result: f"tf-example-name-{result}"),
             version_name="example",
             tags={
                 "Created": "TF",

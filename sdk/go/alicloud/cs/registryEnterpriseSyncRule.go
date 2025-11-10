@@ -53,9 +53,9 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
@@ -66,7 +66,9 @@ import (
 //				RenewPeriod:   pulumi.Int(0),
 //				RenewalStatus: pulumi.String("ManualRenewal"),
 //				InstanceType:  pulumi.String("Advanced"),
-//				InstanceName:  pulumi.Sprintf("%v-source-%v", name, defaultInteger.Result),
+//				InstanceName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-source-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
@@ -77,14 +79,18 @@ import (
 //				RenewPeriod:   pulumi.Int(0),
 //				RenewalStatus: pulumi.String("ManualRenewal"),
 //				InstanceType:  pulumi.String("Advanced"),
-//				InstanceName:  pulumi.Sprintf("%v-target-%v", name, defaultInteger.Result),
+//				InstanceName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-target-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			sourceRegistryEnterpriseNamespace, err := cs.NewRegistryEnterpriseNamespace(ctx, "source", &cs.RegistryEnterpriseNamespaceArgs{
-//				InstanceId:        source.ID(),
-//				Name:              pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+//				InstanceId: source.ID(),
+//				Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				AutoCreate:        pulumi.Bool(false),
 //				DefaultVisibility: pulumi.String("PUBLIC"),
 //			})
@@ -92,8 +98,10 @@ import (
 //				return err
 //			}
 //			targetRegistryEnterpriseNamespace, err := cs.NewRegistryEnterpriseNamespace(ctx, "target", &cs.RegistryEnterpriseNamespaceArgs{
-//				InstanceId:        target.ID(),
-//				Name:              pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+//				InstanceId: target.ID(),
+//				Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				AutoCreate:        pulumi.Bool(false),
 //				DefaultVisibility: pulumi.String("PUBLIC"),
 //			})
@@ -103,9 +111,11 @@ import (
 //			sourceRegistryEnterpriseRepo, err := cs.NewRegistryEnterpriseRepo(ctx, "source", &cs.RegistryEnterpriseRepoArgs{
 //				InstanceId: source.ID(),
 //				Namespace:  sourceRegistryEnterpriseNamespace.Name,
-//				Name:       pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
-//				Summary:    pulumi.String("this is summary of my new repo"),
-//				RepoType:   pulumi.String("PUBLIC"),
+//				Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
+//				Summary:  pulumi.String("this is summary of my new repo"),
+//				RepoType: pulumi.String("PUBLIC"),
 //			})
 //			if err != nil {
 //				return err
@@ -113,17 +123,21 @@ import (
 //			targetRegistryEnterpriseRepo, err := cs.NewRegistryEnterpriseRepo(ctx, "target", &cs.RegistryEnterpriseRepoArgs{
 //				InstanceId: target.ID(),
 //				Namespace:  targetRegistryEnterpriseNamespace.Name,
-//				Name:       pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
-//				Summary:    pulumi.String("this is summary of my new repo"),
-//				RepoType:   pulumi.String("PUBLIC"),
+//				Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
+//				Summary:  pulumi.String("this is summary of my new repo"),
+//				RepoType: pulumi.String("PUBLIC"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = cs.NewRegistryEnterpriseSyncRule(ctx, "default", &cs.RegistryEnterpriseSyncRuleArgs{
-//				InstanceId:          source.ID(),
-//				NamespaceName:       sourceRegistryEnterpriseNamespace.Name,
-//				SyncRuleName:        pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+//				InstanceId:    source.ID(),
+//				NamespaceName: sourceRegistryEnterpriseNamespace.Name,
+//				SyncRuleName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				TargetInstanceId:    target.ID(),
 //				TargetNamespaceName: targetRegistryEnterpriseNamespace.Name,
 //				TargetRegionId:      pulumi.String(_default.Regions[0].Id),

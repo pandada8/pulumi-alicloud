@@ -55,16 +55,16 @@ import * as utilities from "../utilities";
  *     imageId: defaultGetImages.then(defaultGetImages => defaultGetImages.ids?.[0]),
  *     internetMaxBandwidthOut: 10,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const defaultImage = new alicloud.ecs.Image("default", {
  *     instanceId: defaultInstance.id,
- *     imageName: `terraform-example-${defaultInteger.result}`,
+ *     imageName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     description: "terraform-example",
  * });
- * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: `example-value-${defaultInteger.result}`});
+ * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: pulumi.interpolate`example-value-${defaultRandomInteger.result}`});
  * const defaultImageExport = new alicloud.ecs.ImageExport("default", {
  *     imageId: defaultImage.id,
  *     ossBucket: defaultBucket.id,

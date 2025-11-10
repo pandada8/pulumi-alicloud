@@ -321,13 +321,13 @@ class AccessRule(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_access_group = alicloud.nas.AccessGroup("default",
             access_group_type="Vpc",
             description="ExtremeAccessGroup",
-            access_group_name=f"terraform-example-{default['result']}",
+            access_group_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             file_system_type="extreme")
         default_access_rule = alicloud.nas.AccessRule("default",
             access_group_name=default_access_group.access_group_name,
@@ -382,13 +382,13 @@ class AccessRule(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_access_group = alicloud.nas.AccessGroup("default",
             access_group_type="Vpc",
             description="ExtremeAccessGroup",
-            access_group_name=f"terraform-example-{default['result']}",
+            access_group_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             file_system_type="extreme")
         default_access_rule = alicloud.nas.AccessRule("default",
             access_group_name=default_access_group.access_group_name,

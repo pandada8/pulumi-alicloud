@@ -29,7 +29,7 @@ import * as utilities from "../utilities";
  * const name = config.get("name") || "terraform-example";
  * const _default = alicloud.getAccount({});
  * const defaultGetDirectories = alicloud.cloudsso.getDirectories({});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -47,7 +47,7 @@ import * as utilities from "../utilities";
  * })]).apply(([length, defaultGetDirectories, invoke]) => length > 0 ? defaultGetDirectories.ids?.[0] : invoke.result?.[0]);
  * const defaultUser = new alicloud.cloudsso.User("default", {
  *     directoryId: directoryId,
- *     userName: `${name}-${defaultInteger.result}`,
+ *     userName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * const defaultGroup = new alicloud.cloudsso.Group("default", {
  *     directoryId: directoryId,

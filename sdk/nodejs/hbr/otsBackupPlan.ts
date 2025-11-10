@@ -26,16 +26,16 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const defaultVault = new alicloud.hbr.Vault("default", {
- *     vaultName: `terraform-example-${defaultInteger.result}`,
+ *     vaultName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     vaultType: "STANDARD",
  * });
  * const defaultInstance = new alicloud.ots.Instance("default", {
- *     name: `Example-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`Example-${defaultRandomInteger.result}`,
  *     description: "terraform-example",
  *     accessedBy: "Any",
  *     tags: {
@@ -75,7 +75,7 @@ import * as utilities from "../utilities";
  * });
  * const _default = alicloud.getAccount({});
  * const example = new alicloud.hbr.OtsBackupPlan("example", {
- *     otsBackupPlanName: `terraform-example-${defaultInteger.result}`,
+ *     otsBackupPlanName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     vaultId: defaultVault.id,
  *     backupType: "COMPLETE",
  *     retention: "1",

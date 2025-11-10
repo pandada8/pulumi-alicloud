@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.Cen
         ///         NameRegex = "^preserved-NODELETING",
         ///     });
         /// 
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 1,
         ///         Max = 2999,
@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.Cen
         ///         PeeringSubnetMask = "255.255.255.252",
         ///         PhysicalConnectionId = @default.Apply(@default =&gt; @default.Apply(getPhysicalConnectionsResult =&gt; getPhysicalConnectionsResult.Connections[0]?.Id)),
         ///         VirtualBorderRouterName = name,
-        ///         VlanId = defaultInteger.Id,
+        ///         VlanId = defaultRandomInteger.Id,
         ///         MinRxInterval = 1000,
         ///         MinTxInterval = 1000,
         ///         DetectMultiplier = 10,
@@ -132,7 +132,7 @@ namespace Pulumi.AliCloud.Cen
         ///         NameRegex = "^preserved-NODELETING",
         ///     });
         /// 
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 1,
         ///         Max = 2999,
@@ -156,7 +156,7 @@ namespace Pulumi.AliCloud.Cen
         ///         PeeringSubnetMask = "255.255.255.252",
         ///         PhysicalConnectionId = @default.Apply(@default =&gt; @default.Apply(getPhysicalConnectionsResult =&gt; getPhysicalConnectionsResult.Connections[0]?.Id)),
         ///         VirtualBorderRouterName = name,
-        ///         VlanId = defaultInteger.Id,
+        ///         VlanId = defaultRandomInteger.Id,
         ///         MinRxInterval = 1000,
         ///         MinTxInterval = 1000,
         ///         DetectMultiplier = 10,
@@ -228,7 +228,7 @@ namespace Pulumi.AliCloud.Cen
         ///         NameRegex = "^preserved-NODELETING",
         ///     });
         /// 
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 1,
         ///         Max = 2999,
@@ -252,7 +252,7 @@ namespace Pulumi.AliCloud.Cen
         ///         PeeringSubnetMask = "255.255.255.252",
         ///         PhysicalConnectionId = @default.Apply(@default =&gt; @default.Apply(getPhysicalConnectionsResult =&gt; getPhysicalConnectionsResult.Connections[0]?.Id)),
         ///         VirtualBorderRouterName = name,
-        ///         VlanId = defaultInteger.Id,
+        ///         VlanId = defaultRandomInteger.Id,
         ///         MinRxInterval = 1000,
         ///         MinTxInterval = 1000,
         ///         DetectMultiplier = 10,

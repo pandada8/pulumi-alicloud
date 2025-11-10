@@ -134,7 +134,7 @@ def get_env_custom_jobs(environment_id: Optional[_builtins.str] = None,
     name = config.get("name")
     if name is None:
         name = "terraform-example"
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
     default = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
@@ -142,7 +142,7 @@ def get_env_custom_jobs(environment_id: Optional[_builtins.str] = None,
         bind_resource_id=default.ids[0],
         environment_sub_type="ECS",
         environment_type="ECS",
-        environment_name=f"{name}-{default_integer['result']}",
+        environment_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         tags={
             "Created": "TF",
             "For": "Environment",
@@ -150,7 +150,7 @@ def get_env_custom_jobs(environment_id: Optional[_builtins.str] = None,
     default_env_custom_job = alicloud.arms.EnvCustomJob("default",
         status="run",
         environment_id=default_environment.id,
-        env_custom_job_name=f"{name}-{default_integer['result']}",
+        env_custom_job_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         config_yaml=\"\"\"scrape_configs:
     - job_name: job-demo1
       honor_timestamps: false
@@ -211,7 +211,7 @@ def get_env_custom_jobs_output(environment_id: Optional[pulumi.Input[_builtins.s
     name = config.get("name")
     if name is None:
         name = "terraform-example"
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
     default = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
@@ -219,7 +219,7 @@ def get_env_custom_jobs_output(environment_id: Optional[pulumi.Input[_builtins.s
         bind_resource_id=default.ids[0],
         environment_sub_type="ECS",
         environment_type="ECS",
-        environment_name=f"{name}-{default_integer['result']}",
+        environment_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         tags={
             "Created": "TF",
             "For": "Environment",
@@ -227,7 +227,7 @@ def get_env_custom_jobs_output(environment_id: Optional[pulumi.Input[_builtins.s
     default_env_custom_job = alicloud.arms.EnvCustomJob("default",
         status="run",
         environment_id=default_environment.id,
-        env_custom_job_name=f"{name}-{default_integer['result']}",
+        env_custom_job_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
         config_yaml=\"\"\"scrape_configs:
     - job_name: job-demo1
       honor_timestamps: false

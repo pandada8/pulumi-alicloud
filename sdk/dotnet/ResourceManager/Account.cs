@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.ResourceManager
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf-example";
     ///     var displayName = config.Get("displayName") ?? "EAccount";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.ResourceManager
     /// 
     ///     var exampleAccount = new AliCloud.ResourceManager.Account("example", new()
     ///     {
-    ///         DisplayName = $"{displayName}-{@default.Result}",
+    ///         DisplayName = @default.Result.Apply(result =&gt; $"{displayName}-{result}"),
     ///         FolderId = example.Apply(getFoldersResult =&gt; getFoldersResult.Ids[0]),
     ///     });
     /// 
@@ -183,6 +183,7 @@ namespace Pulumi.AliCloud.ResourceManager
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

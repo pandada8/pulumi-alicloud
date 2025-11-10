@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.EventBridge
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -39,18 +39,18 @@ namespace Pulumi.AliCloud.EventBridge
     /// 
     ///     var defaultQueue = new AliCloud.Mns.Queue("default", new()
     ///     {
-    ///         Name = $"{name}-{@default.Result}",
+    ///         Name = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     ///     var defaultEventBus = new AliCloud.EventBridge.EventBus("default", new()
     ///     {
-    ///         EventBusName = $"{name}-{@default.Result}",
+    ///         EventBusName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     ///     var defaultEventSource = new AliCloud.EventBridge.EventSource("default", new()
     ///     {
     ///         EventBusName = defaultEventBus.EventBusName,
-    ///         EventSourceName = $"{name}-{@default.Result}",
+    ///         EventSourceName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Description = name,
     ///         LinkedExternalSource = true,
     ///         ExternalSourceType = "MNS",
@@ -146,6 +146,7 @@ namespace Pulumi.AliCloud.EventBridge
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

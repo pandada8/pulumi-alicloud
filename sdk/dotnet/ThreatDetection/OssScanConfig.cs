@@ -33,7 +33,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -43,25 +43,25 @@ namespace Pulumi.AliCloud.ThreatDetection
     /// 
     ///     var default8j4t1R = new AliCloud.Oss.Bucket("default8j4t1R", new()
     ///     {
-    ///         BucketName = $"{name}-1-{bucketRandom}",
+    ///         BucketName = bucketRandom.Apply(bucketRandom =&gt; $"{name}-1-{bucketRandom}"),
     ///         StorageClass = "Standard",
     ///     });
     /// 
     ///     var default9HMqfT = new AliCloud.Oss.Bucket("default9HMqfT", new()
     ///     {
-    ///         BucketName = $"{name}-2-{bucketRandom}",
+    ///         BucketName = bucketRandom.Apply(bucketRandom =&gt; $"{name}-2-{bucketRandom}"),
     ///         StorageClass = "Standard",
     ///     });
     /// 
     ///     var defaultxBXqFQ = new AliCloud.Oss.Bucket("defaultxBXqFQ", new()
     ///     {
-    ///         BucketName = $"{name}-3-{bucketRandom}",
+    ///         BucketName = bucketRandom.Apply(bucketRandom =&gt; $"{name}-3-{bucketRandom}"),
     ///         StorageClass = "Standard",
     ///     });
     /// 
     ///     var defaulthZvCmR = new AliCloud.Oss.Bucket("defaulthZvCmR", new()
     ///     {
-    ///         BucketName = $"{name}-4-{bucketRandom}",
+    ///         BucketName = bucketRandom.Apply(bucketRandom =&gt; $"{name}-4-{bucketRandom}"),
     ///         StorageClass = "Standard",
     ///     });
     /// 
@@ -214,6 +214,7 @@ namespace Pulumi.AliCloud.ThreatDetection
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

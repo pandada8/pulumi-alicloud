@@ -273,11 +273,11 @@ class Instance(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         example = alicloud.rocketmq.Instance("example",
-            instance_name=f"{name}-{default['result']}",
+            instance_name=default.result.apply(lambda result: f"{name}-{result}"),
             remark=name)
         ```
 
@@ -326,11 +326,11 @@ class Instance(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         example = alicloud.rocketmq.Instance("example",
-            instance_name=f"{name}-{default['result']}",
+            instance_name=default.result.apply(lambda result: f"{name}-{result}"),
             remark=name)
         ```
 

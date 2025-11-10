@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.RocketMQ
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "onsInstanceName";
     ///     var topic = config.Get("topic") ?? "onsTopicName";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -40,7 +40,7 @@ namespace Pulumi.AliCloud.RocketMQ
     /// 
     ///     var defaultInstance = new AliCloud.RocketMQ.Instance("default", new()
     ///     {
-    ///         InstanceName = $"{name}-{@default.Result}",
+    ///         InstanceName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Remark = "default_ons_instance_remark",
     ///     });
     /// 
@@ -135,6 +135,7 @@ namespace Pulumi.AliCloud.RocketMQ
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

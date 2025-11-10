@@ -59,11 +59,11 @@ import * as utilities from "../utilities";
  *     internetChargeType: "PayByBandwidth",
  *     vswitchId: exampleSwitch.id,
  * });
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const exampleVault = new alicloud.hbr.Vault("example", {vaultName: `terraform-example-${_default.result}`});
+ * const exampleVault = new alicloud.hbr.Vault("example", {vaultName: pulumi.interpolate`terraform-example-${_default.result}`});
  * const exampleEcsBackupPlan = new alicloud.hbr.EcsBackupPlan("example", {
  *     ecsBackupPlanName: "terraform-example",
  *     instanceId: exampleInstance.id,

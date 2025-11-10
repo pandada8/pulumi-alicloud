@@ -37,16 +37,16 @@ import * as utilities from "../utilities";
  *         [""],
  *     ],
  * })]).apply(([length, _default, invoke]) => length > 0 ? _default.ids?.[0] : invoke.result?.[0]);
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultUser = new alicloud.cloudsso.User("default", {
  *     directoryId: directoryId,
- *     userName: `${name}-${defaultInteger.result}`,
+ *     userName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * const defaultAccessConfiguration = new alicloud.cloudsso.AccessConfiguration("default", {
- *     accessConfigurationName: `${name}-${defaultInteger.result}`,
+ *     accessConfigurationName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     directoryId: directoryId,
  * });
  * const defaultAccessConfigurationProvisioning = new alicloud.cloudsso.AccessConfigurationProvisioning("default", {

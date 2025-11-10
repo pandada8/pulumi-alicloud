@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.Dcdn
     ///     var config = new Config();
     ///     var domainName = config.Get("domainName") ?? "tf-example.com";
     ///     var name = config.Get("name") ?? "tf_example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -40,7 +40,7 @@ namespace Pulumi.AliCloud.Dcdn
     /// 
     ///     var example = new AliCloud.Dcdn.Domain("example", new()
     ///     {
-    ///         DomainName = $"{domainName}-{@default.Result}",
+    ///         DomainName = @default.Result.Apply(result =&gt; $"{domainName}-{result}"),
     ///         Scope = "overseas",
     ///         Sources = new[]
     ///         {
@@ -64,7 +64,7 @@ namespace Pulumi.AliCloud.Dcdn
     ///     var exampleWafPolicy = new AliCloud.Dcdn.WafPolicy("example", new()
     ///     {
     ///         DefenseScene = "waf_group",
-    ///         PolicyName = $"{name}_{@default.Result}",
+    ///         PolicyName = @default.Result.Apply(result =&gt; $"{name}_{result}"),
     ///         PolicyType = "custom",
     ///         Status = "on",
     ///     });
@@ -124,6 +124,7 @@ namespace Pulumi.AliCloud.Dcdn
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -30,7 +30,7 @@ import * as utilities from "../utilities";
  *     cidrBlock: "172.16.0.0/12",
  *     enableAdminAccess: false,
  *     desktopAccessType: "Internet",
- *     officeSiteName: `${name}-${_default.result}`,
+ *     officeSiteName: pulumi.interpolate`${name}-${_default.result}`,
  * });
  * const example = new alicloud.eds.NasFileSystem("example", {
  *     nasFileSystemName: name,

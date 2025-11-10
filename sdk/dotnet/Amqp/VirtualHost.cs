@@ -33,7 +33,7 @@ namespace Pulumi.AliCloud.Amqp
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -41,7 +41,7 @@ namespace Pulumi.AliCloud.Amqp
     /// 
     ///     var defaultInstance = new AliCloud.Amqp.Instance("default", new()
     ///     {
-    ///         InstanceName = $"{name}-{@default.Result}",
+    ///         InstanceName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         InstanceType = "enterprise",
     ///         MaxTps = "3000",
     ///         MaxConnections = 2000,
@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.Amqp
     ///     var defaultVirtualHost = new AliCloud.Amqp.VirtualHost("default", new()
     ///     {
     ///         InstanceId = defaultInstance.Id,
-    ///         VirtualHostName = $"{name}-{@default.Result}",
+    ///         VirtualHostName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     /// });
@@ -73,6 +73,9 @@ namespace Pulumi.AliCloud.Amqp
     [AliCloudResourceType("alicloud:amqp/virtualHost:VirtualHost")]
     public partial class VirtualHost : global::Pulumi.CustomResource
     {
+        [Output("forceDelete")]
+        public Output<bool?> ForceDelete { get; private set; } = null!;
+
         /// <summary>
         /// InstanceId.
         /// </summary>
@@ -108,6 +111,7 @@ namespace Pulumi.AliCloud.Amqp
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -131,6 +135,9 @@ namespace Pulumi.AliCloud.Amqp
 
     public sealed class VirtualHostArgs : global::Pulumi.ResourceArgs
     {
+        [Input("forceDelete")]
+        public Input<bool>? ForceDelete { get; set; }
+
         /// <summary>
         /// InstanceId.
         /// </summary>
@@ -151,6 +158,9 @@ namespace Pulumi.AliCloud.Amqp
 
     public sealed class VirtualHostState : global::Pulumi.ResourceArgs
     {
+        [Input("forceDelete")]
+        public Input<bool>? ForceDelete { get; set; }
+
         /// <summary>
         /// InstanceId.
         /// </summary>

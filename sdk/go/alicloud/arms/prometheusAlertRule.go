@@ -43,16 +43,18 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultPrometheus, err := arms.NewPrometheus(ctx, "default", &arms.PrometheusArgs{
-//				ClusterType:       pulumi.String("remote-write"),
-//				ClusterName:       pulumi.Sprintf("%v-%v", name, _default.Result),
+//				ClusterType: pulumi.String("remote-write"),
+//				ClusterName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				GrafanaInstanceId: pulumi.String("free"),
 //			})
 //			if err != nil {

@@ -32,8 +32,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.dcdn.Domain;
  * import com.pulumi.alicloud.dcdn.DomainArgs;
  * import com.pulumi.alicloud.dcdn.inputs.DomainSourceArgs;
@@ -54,13 +54,13 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var domainName = config.get("domainName").orElse("tf-example.com");
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         var example = new Domain("example", DomainArgs.builder()
- *             .domainName(String.format("%s-%s", domainName,default_.result()))
+ *             .domainName(default_.result().applyValue(_result -> String.format("%s-%s", domainName,_result)))
  *             .scope("overseas")
  *             .sources(DomainSourceArgs.builder()
  *                 .content("1.1.1.1")
@@ -160,6 +160,7 @@ public class WafDomain extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

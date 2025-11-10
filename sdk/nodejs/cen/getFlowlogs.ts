@@ -22,19 +22,19 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultc5kxyC = new alicloud.cen.Instance("defaultc5kxyC", {cenInstanceName: name});
  * const defaultVw2U9u = new alicloud.cen.TransitRouter("defaultVw2U9u", {cenId: defaultc5kxyC.id});
  * const defaultProject = new alicloud.log.Project("default", {
- *     projectName: `${name}-${defaultInteger.result}`,
+ *     projectName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     description: "terraform-example",
  * });
  * const defaultStore = new alicloud.log.Store("default", {
  *     projectName: defaultProject.projectName,
- *     logstoreName: `${name}-${defaultInteger.result}`,
+ *     logstoreName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     shardCount: 3,
  *     autoSplit: true,
  *     maxSplitShardCount: 60,
@@ -42,7 +42,7 @@ import * as utilities from "../utilities";
  * });
  * const defaultFlowLog = new alicloud.cen.FlowLog("default", {
  *     projectName: defaultStore.projectName,
- *     flowLogName: `${name}-${defaultInteger.result}`,
+ *     flowLogName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     logFormatString: "${srcaddr}${dstaddr}${bytes}",
  *     cenId: defaultc5kxyC.id,
  *     logStoreName: defaultStore.logstoreName,
@@ -235,19 +235,19 @@ export interface GetFlowlogsResult {
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultc5kxyC = new alicloud.cen.Instance("defaultc5kxyC", {cenInstanceName: name});
  * const defaultVw2U9u = new alicloud.cen.TransitRouter("defaultVw2U9u", {cenId: defaultc5kxyC.id});
  * const defaultProject = new alicloud.log.Project("default", {
- *     projectName: `${name}-${defaultInteger.result}`,
+ *     projectName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     description: "terraform-example",
  * });
  * const defaultStore = new alicloud.log.Store("default", {
  *     projectName: defaultProject.projectName,
- *     logstoreName: `${name}-${defaultInteger.result}`,
+ *     logstoreName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     shardCount: 3,
  *     autoSplit: true,
  *     maxSplitShardCount: 60,
@@ -255,7 +255,7 @@ export interface GetFlowlogsResult {
  * });
  * const defaultFlowLog = new alicloud.cen.FlowLog("default", {
  *     projectName: defaultStore.projectName,
- *     flowLogName: `${name}-${defaultInteger.result}`,
+ *     flowLogName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     logFormatString: "${srcaddr}${dstaddr}${bytes}",
  *     cenId: defaultc5kxyC.id,
  *     logStoreName: defaultStore.logstoreName,

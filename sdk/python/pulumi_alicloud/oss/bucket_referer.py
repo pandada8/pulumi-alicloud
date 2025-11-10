@@ -255,12 +255,12 @@ class BucketReferer(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         create_bucket = alicloud.oss.Bucket("CreateBucket",
             storage_class="Standard",
-            bucket=f"{name}-{default['result']}")
+            bucket=default.result.apply(lambda result: f"{name}-{result}"))
         default_bucket_referer = alicloud.oss.BucketReferer("default",
             allow_empty_referer=True,
             referer_blacklists=["*.forbidden.com"],
@@ -316,12 +316,12 @@ class BucketReferer(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         create_bucket = alicloud.oss.Bucket("CreateBucket",
             storage_class="Standard",
-            bucket=f"{name}-{default['result']}")
+            bucket=default.result.apply(lambda result: f"{name}-{result}"))
         default_bucket_referer = alicloud.oss.BucketReferer("default",
             allow_empty_referer=True,
             referer_blacklists=["*.forbidden.com"],

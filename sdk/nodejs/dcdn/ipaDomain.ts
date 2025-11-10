@@ -22,13 +22,13 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const _default = alicloud.resourcemanager.getResourceGroups({});
  * const example = new alicloud.dcdn.IpaDomain("example", {
- *     domainName: `example-${defaultInteger.result}.com`,
+ *     domainName: pulumi.interpolate`example-${defaultRandomInteger.result}.com`,
  *     resourceGroupId: _default.then(_default => _default.groups?.[0]?.id),
  *     scope: "overseas",
  *     status: "online",

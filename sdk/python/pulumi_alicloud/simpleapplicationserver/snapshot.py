@@ -139,7 +139,7 @@ class Snapshot(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf_example"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default = alicloud.simpleapplicationserver.get_images(platform="Linux")
@@ -154,7 +154,7 @@ class Snapshot(pulumi.CustomResource):
         default_get_server_disks = alicloud.simpleapplicationserver.get_server_disks_output(instance_id=default_instance.id)
         default_snapshot = alicloud.simpleapplicationserver.Snapshot("default",
             disk_id=default_get_server_disks.ids[0],
-            snapshot_name=f"{name}-{default_integer['result']}")
+            snapshot_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         ```
 
         ## Import
@@ -196,7 +196,7 @@ class Snapshot(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf_example"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default = alicloud.simpleapplicationserver.get_images(platform="Linux")
@@ -211,7 +211,7 @@ class Snapshot(pulumi.CustomResource):
         default_get_server_disks = alicloud.simpleapplicationserver.get_server_disks_output(instance_id=default_instance.id)
         default_snapshot = alicloud.simpleapplicationserver.Snapshot("default",
             disk_id=default_get_server_disks.ids[0],
-            snapshot_name=f"{name}-{default_integer['result']}")
+            snapshot_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         ```
 
         ## Import

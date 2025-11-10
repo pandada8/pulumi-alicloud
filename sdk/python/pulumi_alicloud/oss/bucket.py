@@ -772,10 +772,10 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        bucket_acl = alicloud.oss.Bucket("bucket-acl", bucket=f"example-value-{default['result']}")
+        bucket_acl = alicloud.oss.Bucket("bucket-acl", bucket=default.result.apply(lambda result: f"example-value-{result}"))
         bucket_acl_bucket_acl = alicloud.oss.BucketAcl("bucket-acl",
             bucket=bucket_acl.bucket,
             acl="private")
@@ -788,11 +788,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_website = alicloud.oss.Bucket("bucket-website",
-            bucket=f"example-value-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-value-{result}"),
             website={
                 "index_document": "index.html",
                 "error_document": "error.html",
@@ -806,15 +806,15 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        bucket_target = alicloud.oss.Bucket("bucket-target", bucket=f"example-value-{default['result']}")
+        bucket_target = alicloud.oss.Bucket("bucket-target", bucket=default.result.apply(lambda result: f"example-value-{result}"))
         bucket_target_bucket_acl = alicloud.oss.BucketAcl("bucket-target",
             bucket=bucket_target.bucket,
             acl="public-read")
         bucket_logging = alicloud.oss.Bucket("bucket-logging",
-            bucket=f"example-logging-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-logging-{result}"),
             logging={
                 "target_bucket": bucket_target.id,
                 "target_prefix": "log/",
@@ -828,11 +828,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_referer = alicloud.oss.Bucket("bucket-referer",
-            bucket=f"example-value-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-value-{result}"),
             referer_config={
                 "allow_empty": False,
                 "referers": [
@@ -853,11 +853,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_random as random
         import pulumi_std as std
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_lifecycle1 = alicloud.oss.Bucket("bucket-lifecycle1",
-            bucket=f"example-lifecycle1-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-lifecycle1-{result}"),
             lifecycle_rules=[
                 {
                     "id": "rule-days",
@@ -880,7 +880,7 @@ class Bucket(pulumi.CustomResource):
             bucket=bucket_lifecycle1.bucket,
             acl="public-read")
         bucket_lifecycle2 = alicloud.oss.Bucket("bucket-lifecycle2",
-            bucket=f"example-lifecycle2-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-lifecycle2-{result}"),
             lifecycle_rules=[{
                 "id": "rule-days-transition",
                 "prefix": "path3/",
@@ -900,7 +900,7 @@ class Bucket(pulumi.CustomResource):
             bucket=bucket_lifecycle2.bucket,
             acl="public-read")
         bucket_lifecycle3 = alicloud.oss.Bucket("bucket-lifecycle3",
-            bucket=f"example-lifecycle3-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-lifecycle3-{result}"),
             lifecycle_rules=[{
                 "id": "rule-days-transition",
                 "prefix": "path3/",
@@ -920,7 +920,7 @@ class Bucket(pulumi.CustomResource):
             bucket=bucket_lifecycle3.bucket,
             acl="public-read")
         bucket_lifecycle4 = alicloud.oss.Bucket("bucket-lifecycle4",
-            bucket=f"example-lifecycle4-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-lifecycle4-{result}"),
             lifecycle_rules=[{
                 "id": "rule-abort-multipart-upload",
                 "prefix": "path3/",
@@ -933,7 +933,7 @@ class Bucket(pulumi.CustomResource):
             bucket=bucket_lifecycle4.bucket,
             acl="public-read")
         bucket_versioning_lifecycle = alicloud.oss.Bucket("bucket-versioning-lifecycle",
-            bucket=f"example-lifecycle5-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-lifecycle5-{result}"),
             versioning={
                 "status": "Enabled",
             },
@@ -963,7 +963,7 @@ class Bucket(pulumi.CustomResource):
             acl="private")
         bucket_access_monitor_lifecycle = alicloud.oss.Bucket("bucket-access-monitor-lifecycle",
             bucket=std.format(input="example-lifecycle6-%s",
-                args=[default["result"]]).result,
+                args=[default.result]).result,
             access_monitor={
                 "status": "Enabled",
             },
@@ -983,7 +983,7 @@ class Bucket(pulumi.CustomResource):
             acl="private")
         bucket_tag_lifecycle = alicloud.oss.Bucket("bucket-tag-lifecycle",
             bucket=std.format(input="example-lifecycle7-%s",
-                args=[default["result"]]).result,
+                args=[default.result]).result,
             lifecycle_rules=[{
                 "id": "rule-days-transition",
                 "prefix": "path/",
@@ -1009,11 +1009,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_policy = alicloud.oss.Bucket("bucket-policy",
-            bucket=f"example-policy-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-policy-{result}"),
             policy=\"\"\"  {\\"Statement\\":
               [{\\"Action\\":
                   [\\"oss:PutObject\\", \\"oss:GetObject\\", \\"oss:DeleteBucket\\"],
@@ -1034,11 +1034,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_bucket = alicloud.oss.Bucket("default",
-            bucket=f"example-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-{result}"),
             storage_class="IA")
         ```
 
@@ -1049,11 +1049,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_sserule = alicloud.oss.Bucket("bucket-sserule",
-            bucket=f"terraform-example-{default['result']}",
+            bucket=default.result.apply(lambda result: f"terraform-example-{result}"),
             server_side_encryption_rule={
                 "sse_algorithm": "AES256",
             })
@@ -1065,7 +1065,7 @@ class Bucket(pulumi.CustomResource):
             pending_window_in_days=7,
             status="Enabled")
         bucket_kms = alicloud.oss.Bucket("bucket-kms",
-            bucket=f"terraform-example-kms-{default['result']}",
+            bucket=default.result.apply(lambda result: f"terraform-example-kms-{result}"),
             server_side_encryption_rule={
                 "sse_algorithm": "KMS",
                 "kms_master_key_id": kms.id,
@@ -1082,11 +1082,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_tags = alicloud.oss.Bucket("bucket-tags",
-            bucket=f"terraform-example-{default['result']}",
+            bucket=default.result.apply(lambda result: f"terraform-example-{result}"),
             tags={
                 "key1": "value1",
                 "key2": "value2",
@@ -1103,11 +1103,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_versioning = alicloud.oss.Bucket("bucket-versioning",
-            bucket=f"terraform-example-{default['result']}",
+            bucket=default.result.apply(lambda result: f"terraform-example-{result}"),
             versioning={
                 "status": "Enabled",
             })
@@ -1123,11 +1123,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_redundancytype = alicloud.oss.Bucket("bucket-redundancytype",
-            bucket=f"terraform-example-{default['result']}",
+            bucket=default.result.apply(lambda result: f"terraform-example-{result}"),
             redundancy_type="ZRS")
         ```
 
@@ -1138,11 +1138,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_accelerate = alicloud.oss.Bucket("bucket-accelerate",
-            bucket=f"terraform-example-{default['result']}",
+            bucket=default.result.apply(lambda result: f"terraform-example-{result}"),
             transfer_acceleration={
                 "enabled": False,
             })
@@ -1155,12 +1155,12 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default = alicloud.resourcemanager.get_resource_groups(name_regex="default")
         bucket_accelerate = alicloud.oss.Bucket("bucket-accelerate",
-            bucket=f"terraform-example-{default_integer['result']}",
+            bucket=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             resource_group_id=default.groups[0].id)
         ```
 
@@ -1215,10 +1215,10 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        bucket_acl = alicloud.oss.Bucket("bucket-acl", bucket=f"example-value-{default['result']}")
+        bucket_acl = alicloud.oss.Bucket("bucket-acl", bucket=default.result.apply(lambda result: f"example-value-{result}"))
         bucket_acl_bucket_acl = alicloud.oss.BucketAcl("bucket-acl",
             bucket=bucket_acl.bucket,
             acl="private")
@@ -1231,11 +1231,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_website = alicloud.oss.Bucket("bucket-website",
-            bucket=f"example-value-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-value-{result}"),
             website={
                 "index_document": "index.html",
                 "error_document": "error.html",
@@ -1249,15 +1249,15 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        bucket_target = alicloud.oss.Bucket("bucket-target", bucket=f"example-value-{default['result']}")
+        bucket_target = alicloud.oss.Bucket("bucket-target", bucket=default.result.apply(lambda result: f"example-value-{result}"))
         bucket_target_bucket_acl = alicloud.oss.BucketAcl("bucket-target",
             bucket=bucket_target.bucket,
             acl="public-read")
         bucket_logging = alicloud.oss.Bucket("bucket-logging",
-            bucket=f"example-logging-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-logging-{result}"),
             logging={
                 "target_bucket": bucket_target.id,
                 "target_prefix": "log/",
@@ -1271,11 +1271,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_referer = alicloud.oss.Bucket("bucket-referer",
-            bucket=f"example-value-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-value-{result}"),
             referer_config={
                 "allow_empty": False,
                 "referers": [
@@ -1296,11 +1296,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_random as random
         import pulumi_std as std
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_lifecycle1 = alicloud.oss.Bucket("bucket-lifecycle1",
-            bucket=f"example-lifecycle1-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-lifecycle1-{result}"),
             lifecycle_rules=[
                 {
                     "id": "rule-days",
@@ -1323,7 +1323,7 @@ class Bucket(pulumi.CustomResource):
             bucket=bucket_lifecycle1.bucket,
             acl="public-read")
         bucket_lifecycle2 = alicloud.oss.Bucket("bucket-lifecycle2",
-            bucket=f"example-lifecycle2-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-lifecycle2-{result}"),
             lifecycle_rules=[{
                 "id": "rule-days-transition",
                 "prefix": "path3/",
@@ -1343,7 +1343,7 @@ class Bucket(pulumi.CustomResource):
             bucket=bucket_lifecycle2.bucket,
             acl="public-read")
         bucket_lifecycle3 = alicloud.oss.Bucket("bucket-lifecycle3",
-            bucket=f"example-lifecycle3-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-lifecycle3-{result}"),
             lifecycle_rules=[{
                 "id": "rule-days-transition",
                 "prefix": "path3/",
@@ -1363,7 +1363,7 @@ class Bucket(pulumi.CustomResource):
             bucket=bucket_lifecycle3.bucket,
             acl="public-read")
         bucket_lifecycle4 = alicloud.oss.Bucket("bucket-lifecycle4",
-            bucket=f"example-lifecycle4-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-lifecycle4-{result}"),
             lifecycle_rules=[{
                 "id": "rule-abort-multipart-upload",
                 "prefix": "path3/",
@@ -1376,7 +1376,7 @@ class Bucket(pulumi.CustomResource):
             bucket=bucket_lifecycle4.bucket,
             acl="public-read")
         bucket_versioning_lifecycle = alicloud.oss.Bucket("bucket-versioning-lifecycle",
-            bucket=f"example-lifecycle5-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-lifecycle5-{result}"),
             versioning={
                 "status": "Enabled",
             },
@@ -1406,7 +1406,7 @@ class Bucket(pulumi.CustomResource):
             acl="private")
         bucket_access_monitor_lifecycle = alicloud.oss.Bucket("bucket-access-monitor-lifecycle",
             bucket=std.format(input="example-lifecycle6-%s",
-                args=[default["result"]]).result,
+                args=[default.result]).result,
             access_monitor={
                 "status": "Enabled",
             },
@@ -1426,7 +1426,7 @@ class Bucket(pulumi.CustomResource):
             acl="private")
         bucket_tag_lifecycle = alicloud.oss.Bucket("bucket-tag-lifecycle",
             bucket=std.format(input="example-lifecycle7-%s",
-                args=[default["result"]]).result,
+                args=[default.result]).result,
             lifecycle_rules=[{
                 "id": "rule-days-transition",
                 "prefix": "path/",
@@ -1452,11 +1452,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_policy = alicloud.oss.Bucket("bucket-policy",
-            bucket=f"example-policy-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-policy-{result}"),
             policy=\"\"\"  {\\"Statement\\":
               [{\\"Action\\":
                   [\\"oss:PutObject\\", \\"oss:GetObject\\", \\"oss:DeleteBucket\\"],
@@ -1477,11 +1477,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_bucket = alicloud.oss.Bucket("default",
-            bucket=f"example-{default['result']}",
+            bucket=default.result.apply(lambda result: f"example-{result}"),
             storage_class="IA")
         ```
 
@@ -1492,11 +1492,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_sserule = alicloud.oss.Bucket("bucket-sserule",
-            bucket=f"terraform-example-{default['result']}",
+            bucket=default.result.apply(lambda result: f"terraform-example-{result}"),
             server_side_encryption_rule={
                 "sse_algorithm": "AES256",
             })
@@ -1508,7 +1508,7 @@ class Bucket(pulumi.CustomResource):
             pending_window_in_days=7,
             status="Enabled")
         bucket_kms = alicloud.oss.Bucket("bucket-kms",
-            bucket=f"terraform-example-kms-{default['result']}",
+            bucket=default.result.apply(lambda result: f"terraform-example-kms-{result}"),
             server_side_encryption_rule={
                 "sse_algorithm": "KMS",
                 "kms_master_key_id": kms.id,
@@ -1525,11 +1525,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_tags = alicloud.oss.Bucket("bucket-tags",
-            bucket=f"terraform-example-{default['result']}",
+            bucket=default.result.apply(lambda result: f"terraform-example-{result}"),
             tags={
                 "key1": "value1",
                 "key2": "value2",
@@ -1546,11 +1546,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_versioning = alicloud.oss.Bucket("bucket-versioning",
-            bucket=f"terraform-example-{default['result']}",
+            bucket=default.result.apply(lambda result: f"terraform-example-{result}"),
             versioning={
                 "status": "Enabled",
             })
@@ -1566,11 +1566,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_redundancytype = alicloud.oss.Bucket("bucket-redundancytype",
-            bucket=f"terraform-example-{default['result']}",
+            bucket=default.result.apply(lambda result: f"terraform-example-{result}"),
             redundancy_type="ZRS")
         ```
 
@@ -1581,11 +1581,11 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         bucket_accelerate = alicloud.oss.Bucket("bucket-accelerate",
-            bucket=f"terraform-example-{default['result']}",
+            bucket=default.result.apply(lambda result: f"terraform-example-{result}"),
             transfer_acceleration={
                 "enabled": False,
             })
@@ -1598,12 +1598,12 @@ class Bucket(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default = alicloud.resourcemanager.get_resource_groups(name_regex="default")
         bucket_accelerate = alicloud.oss.Bucket("bucket-accelerate",
-            bucket=f"terraform-example-{default_integer['result']}",
+            bucket=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             resource_group_id=default.groups[0].id)
         ```
 

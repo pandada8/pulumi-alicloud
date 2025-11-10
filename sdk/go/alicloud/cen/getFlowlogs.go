@@ -40,9 +40,9 @@ import (
 // if param := cfg.Get("name"); param != ""{
 // name = param
 // }
-// defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-// Min: 10000,
-// Max: 99999,
+// defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+// Min: pulumi.Int(10000),
+// Max: pulumi.Int(99999),
 // })
 // if err != nil {
 // return err
@@ -60,7 +60,9 @@ import (
 // return err
 // }
 // defaultProject, err := log.NewProject(ctx, "default", &log.ProjectArgs{
-// ProjectName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// ProjectName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // Description: pulumi.String("terraform-example"),
 // })
 // if err != nil {
@@ -68,7 +70,9 @@ import (
 // }
 // defaultStore, err := log.NewStore(ctx, "default", &log.StoreArgs{
 // ProjectName: defaultProject.ProjectName,
-// LogstoreName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// LogstoreName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // ShardCount: pulumi.Int(3),
 // AutoSplit: pulumi.Bool(true),
 // MaxSplitShardCount: pulumi.Int(60),
@@ -79,7 +83,9 @@ import (
 // }
 // defaultFlowLog, err := cen.NewFlowLog(ctx, "default", &cen.FlowLogArgs{
 // ProjectName: defaultStore.ProjectName,
-// FlowLogName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// FlowLogName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // LogFormatString: pulumi.String("${srcaddr}${dstaddr}${bytes}"),
 // CenId: defaultc5kxyC.ID(),
 // LogStoreName: defaultStore.LogstoreName,

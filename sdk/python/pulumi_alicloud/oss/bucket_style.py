@@ -206,12 +206,12 @@ class BucketStyle(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         create_bucket = alicloud.oss.Bucket("CreateBucket",
             storage_class="Standard",
-            bucket=f"{name}-{default['result']}")
+            bucket=default.result.apply(lambda result: f"{name}-{result}"))
         default_bucket_style = alicloud.oss.BucketStyle("default",
             bucket=create_bucket.id,
             style_name="style-933",
@@ -262,12 +262,12 @@ class BucketStyle(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         create_bucket = alicloud.oss.Bucket("CreateBucket",
             storage_class="Standard",
-            bucket=f"{name}-{default['result']}")
+            bucket=default.result.apply(lambda result: f"{name}-{result}"))
         default_bucket_style = alicloud.oss.BucketStyle("default",
             bucket=create_bucket.id,
             style_name="style-933",

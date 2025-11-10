@@ -350,10 +350,10 @@ class LayerVersion(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default.result.apply(lambda result: f"terraform-example-{result}"))
         # If you upload the function by OSS Bucket, you need to specify path can't upload by content.
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.id,
@@ -364,7 +364,7 @@ class LayerVersion(pulumi.CustomResource):
         logger.info('hello world') 
         return 'hello world'\"\"\")
         example = alicloud.fc.LayerVersion("example",
-            layer_name=f"terraform-example-{default['result']}",
+            layer_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             compatible_runtimes=["python2.7"],
             oss_bucket_name=default_bucket.bucket,
             oss_object_name=default_bucket_object.key)
@@ -406,10 +406,10 @@ class LayerVersion(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"terraform-example-{default['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default.result.apply(lambda result: f"terraform-example-{result}"))
         # If you upload the function by OSS Bucket, you need to specify path can't upload by content.
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.id,
@@ -420,7 +420,7 @@ class LayerVersion(pulumi.CustomResource):
         logger.info('hello world') 
         return 'hello world'\"\"\")
         example = alicloud.fc.LayerVersion("example",
-            layer_name=f"terraform-example-{default['result']}",
+            layer_name=default.result.apply(lambda result: f"terraform-example-{result}"),
             compatible_runtimes=["python2.7"],
             oss_bucket_name=default_bucket.bucket,
             oss_object_name=default_bucket_object.key)

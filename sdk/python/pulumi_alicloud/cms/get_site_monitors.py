@@ -128,12 +128,12 @@ def get_site_monitors(ids: Optional[Sequence[_builtins.str]] = None,
     name = config.get("name")
     if name is None:
         name = "tf_example"
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
     default_site_monitor = alicloud.cms.SiteMonitor("default",
         address="http://www.alibabacloud.com",
-        task_name=f"terraform-example-{default_integer['result']}",
+        task_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
         task_type="HTTP",
         interval="5",
         isp_cities=[{
@@ -203,12 +203,12 @@ def get_site_monitors_output(ids: Optional[pulumi.Input[Optional[Sequence[_built
     name = config.get("name")
     if name is None:
         name = "tf_example"
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
     default_site_monitor = alicloud.cms.SiteMonitor("default",
         address="http://www.alibabacloud.com",
-        task_name=f"terraform-example-{default_integer['result']}",
+        task_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
         task_type="HTTP",
         interval="5",
         isp_cities=[{

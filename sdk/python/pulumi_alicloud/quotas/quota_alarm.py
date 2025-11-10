@@ -346,7 +346,7 @@ class QuotaAlarm(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_quota_alarm = alicloud.quotas.QuotaAlarm("default",
@@ -357,7 +357,7 @@ class QuotaAlarm(pulumi.CustomResource):
             }],
             threshold_percent=80,
             product_code="gws",
-            quota_alarm_name=f"{name}-{default['result']}",
+            quota_alarm_name=default.result.apply(lambda result: f"{name}-{result}"),
             threshold_type="used")
         ```
 
@@ -408,7 +408,7 @@ class QuotaAlarm(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_quota_alarm = alicloud.quotas.QuotaAlarm("default",
@@ -419,7 +419,7 @@ class QuotaAlarm(pulumi.CustomResource):
             }],
             threshold_percent=80,
             product_code="gws",
-            quota_alarm_name=f"{name}-{default['result']}",
+            quota_alarm_name=default.result.apply(lambda result: f"{name}-{result}"),
             threshold_type="used")
         ```
 

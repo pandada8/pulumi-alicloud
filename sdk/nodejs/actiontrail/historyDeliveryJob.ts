@@ -28,7 +28,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -37,11 +37,11 @@ import * as utilities from "../utilities";
  * });
  * const exampleGetAccount = alicloud.getAccount({});
  * const exampleProject = new alicloud.log.Project("example", {
- *     projectName: `${name}-${_default.result}`,
+ *     projectName: pulumi.interpolate`${name}-${_default.result}`,
  *     description: "tf actiontrail example",
  * });
  * const exampleTrail = new alicloud.actiontrail.Trail("example", {
- *     trailName: `${name}-${_default.result}`,
+ *     trailName: pulumi.interpolate`${name}-${_default.result}`,
  *     slsProjectArn: pulumi.all([example, exampleGetAccount, exampleProject.name]).apply(([example, exampleGetAccount, name]) => `acs:log:${example.regions?.[0]?.id}:${exampleGetAccount.id}:project/${name}`),
  * });
  * const exampleHistoryDeliveryJob = new alicloud.actiontrail.HistoryDeliveryJob("example", {trailName: exampleTrail.id});

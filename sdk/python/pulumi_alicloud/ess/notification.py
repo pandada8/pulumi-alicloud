@@ -196,10 +196,10 @@ class Notification(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
-        my_name = f"{name}-{default_integer['result']}"
+        my_name = default_random_integer.result.apply(lambda result: f"{name}-{result}")
         default = alicloud.get_regions(current=True)
         default_get_account = alicloud.get_account()
         default_get_zones = alicloud.get_zones(available_disk_category="cloud_efficiency",
@@ -271,10 +271,10 @@ class Notification(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
-        my_name = f"{name}-{default_integer['result']}"
+        my_name = default_random_integer.result.apply(lambda result: f"{name}-{result}")
         default = alicloud.get_regions(current=True)
         default_get_account = alicloud.get_account()
         default_get_zones = alicloud.get_zones(available_disk_category="cloud_efficiency",

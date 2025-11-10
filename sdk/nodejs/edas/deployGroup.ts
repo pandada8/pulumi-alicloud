@@ -20,7 +20,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -28,24 +28,24 @@ import * as utilities from "../utilities";
  *     current: true,
  * });
  * const defaultNetwork = new alicloud.vpc.Network("default", {
- *     vpcName: `${name}-${defaultInteger.result}`,
+ *     vpcName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     cidrBlock: "10.4.0.0/16",
  * });
  * const defaultCluster = new alicloud.edas.Cluster("default", {
- *     clusterName: `${name}-${defaultInteger.result}`,
+ *     clusterName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     clusterType: 2,
  *     networkMode: 2,
  *     logicalRegionId: _default.then(_default => _default.regions?.[0]?.id),
  *     vpcId: defaultNetwork.id,
  * });
  * const defaultApplication = new alicloud.edas.Application("default", {
- *     applicationName: `${name}-${defaultInteger.result}`,
+ *     applicationName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     clusterId: defaultCluster.id,
  *     packageType: "JAR",
  * });
  * const defaultDeployGroup = new alicloud.edas.DeployGroup("default", {
  *     appId: defaultApplication.id,
- *     groupName: `${name}-${defaultInteger.result}`,
+ *     groupName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * ```
  *

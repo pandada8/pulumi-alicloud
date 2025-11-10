@@ -267,10 +267,10 @@ class AccessLog(pulumi.CustomResource):
         region = config.get("region")
         if region is None:
             region = "cn-hangzhou"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_project = alicloud.log.Project("default", name=f"terraform-example-{default['result']}")
+        default_project = alicloud.log.Project("default", name=default.result.apply(lambda result: f"terraform-example-{result}"))
         default_store = alicloud.log.Store("default",
             project=default_project.name,
             name="terraform-example")
@@ -362,10 +362,10 @@ class AccessLog(pulumi.CustomResource):
         region = config.get("region")
         if region is None:
             region = "cn-hangzhou"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
-        default_project = alicloud.log.Project("default", name=f"terraform-example-{default['result']}")
+        default_project = alicloud.log.Project("default", name=default.result.apply(lambda result: f"terraform-example-{result}"))
         default_store = alicloud.log.Store("default",
             project=default_project.name,
             name="terraform-example")

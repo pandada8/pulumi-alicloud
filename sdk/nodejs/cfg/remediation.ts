@@ -25,12 +25,12 @@ import * as utilities from "../utilities";
  * const _default = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultBucket = new alicloud.oss.Bucket("default", {
- *     bucket: `${name}-${defaultInteger.result}`,
+ *     bucket: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     tags: {
  *         For: "example",
  *     },

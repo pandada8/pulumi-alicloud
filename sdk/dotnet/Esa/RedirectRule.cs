@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Esa
     ///         PlanName = "high",
     ///     });
     /// 
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Esa
     /// 
     ///     var resourceSiteRedirectRuleExample = new AliCloud.Esa.Site("resource_Site_RedirectRule_example", new()
     ///     {
-    ///         SiteName = $"gositecdn-{@default.Result}.cn",
+    ///         SiteName = @default.Result.Apply(result =&gt; $"gositecdn-{result}.cn"),
     ///         InstanceId = resourceRedirectRuleExample.Id,
     ///         Coverage = "overseas",
     ///         AccessType = "NS",
@@ -119,6 +119,12 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> RuleName { get; private set; } = null!;
 
         /// <summary>
+        /// Order of rule execution. The smaller the value, the higher the priority for execution.
+        /// </summary>
+        [Output("sequence")]
+        public Output<int> Sequence { get; private set; } = null!;
+
+        /// <summary>
         /// The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
         /// </summary>
         [Output("siteId")]
@@ -149,9 +155,9 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> TargetUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The redirect type. Valid value:
-        /// 
-        /// - static
+        /// The redirection type. Value range:
+        /// - static: static mode.
+        /// - dynamic: dynamic mode.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -179,6 +185,7 @@ namespace Pulumi.AliCloud.Esa
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -232,6 +239,12 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? RuleName { get; set; }
 
         /// <summary>
+        /// Order of rule execution. The smaller the value, the higher the priority for execution.
+        /// </summary>
+        [Input("sequence")]
+        public Input<int>? Sequence { get; set; }
+
+        /// <summary>
         /// The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
         /// </summary>
         [Input("siteId", required: true)]
@@ -262,9 +275,9 @@ namespace Pulumi.AliCloud.Esa
         public Input<string> TargetUrl { get; set; } = null!;
 
         /// <summary>
-        /// The redirect type. Valid value:
-        /// 
-        /// - static
+        /// The redirection type. Value range:
+        /// - static: static mode.
+        /// - dynamic: dynamic mode.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -313,6 +326,12 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? RuleName { get; set; }
 
         /// <summary>
+        /// Order of rule execution. The smaller the value, the higher the priority for execution.
+        /// </summary>
+        [Input("sequence")]
+        public Input<int>? Sequence { get; set; }
+
+        /// <summary>
         /// The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
         /// </summary>
         [Input("siteId")]
@@ -343,9 +362,9 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? TargetUrl { get; set; }
 
         /// <summary>
-        /// The redirect type. Valid value:
-        /// 
-        /// - static
+        /// The redirection type. Value range:
+        /// - static: static mode.
+        /// - dynamic: dynamic mode.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

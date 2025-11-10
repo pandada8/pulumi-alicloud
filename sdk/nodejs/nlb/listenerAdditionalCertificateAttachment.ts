@@ -61,7 +61,7 @@ import * as utilities from "../utilities";
  *     protocol: "TCPSSL",
  *     serverGroupName: name,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -88,14 +88,14 @@ import * as utilities from "../utilities";
  * IX3OTy5aL4Ue8nBip3bVw+V/9L9xhmXbex6IMwwvrWI4OfMt6ECifQ==
  * -----END CERTIFICATE-----
  * `,
- *     certificateName: std.join({
+ *     certificateName: std.joinOutput({
  *         separator: "-",
  *         input: [
  *             name,
- *             defaultInteger.result,
+ *             defaultRandomInteger.result,
  *             "0",
  *         ],
- *     }).then(invoke => invoke.result),
+ *     }).apply(invoke => invoke.result),
  *     key: `-----BEGIN RSA PRIVATE KEY-----
  * MIIEogIBAAKCAQEArhS59fJ20ll5bqVf1VqFUiSJ9uVgJWQVwWh16sXYW0PkB4xk
  * n6/5yEdztGJX5Ts/ejQXOT5yDs4v11IRgGvAcrj3ILBT8y/4j8qxLwaOtEw4+Nut
@@ -155,14 +155,14 @@ import * as utilities from "../utilities";
  * DUBTxOAvSYfXTtI90EAxEG/bJJyOm5LqoiA=
  * -----END CERTIFICATE-----
  * `,
- *     certificateName: std.join({
+ *     certificateName: std.joinOutput({
  *         separator: "-",
  *         input: [
  *             name,
- *             defaultInteger.result,
+ *             defaultRandomInteger.result,
  *             "1",
  *         ],
- *     }).then(invoke => invoke.result),
+ *     }).apply(invoke => invoke.result),
  *     key: `-----BEGIN RSA PRIVATE KEY-----
  * MIICXAIBAAKBgQDO0kt3vfjY9BygLEbiAzUrEt1Cum/utmEG9rroSq6dRzKzsetV
  * kg0dqpAJwXKBtNFM9/BBPvQy2DVFUASu2koCz+TNQJOMK+BqhsgoI3o884dw7IVM

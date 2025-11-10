@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Arms
         ///     var name = config.Get("name") ?? "terraform-example";
         ///     var enhanced = AliCloud.Vpc.GetEnhancedNatAvailableZones.Invoke();
         /// 
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Max = 99999,
         ///         Min = 10000,
@@ -42,16 +42,16 @@ namespace Pulumi.AliCloud.Arms
         /// 
         ///     var vpc = new AliCloud.Vpc.Network("vpc", new()
         ///     {
-        ///         Description = $"{name}-{defaultInteger.Result}",
+        ///         Description = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         CidrBlock = "192.168.0.0/16",
-        ///         VpcName = $"{name}-{defaultInteger.Result}",
+        ///         VpcName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///     });
         /// 
         ///     var vswitch = new AliCloud.Vpc.Switch("vswitch", new()
         ///     {
-        ///         Description = $"{name}-{defaultInteger.Result}",
+        ///         Description = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         VpcId = vpc.Id,
-        ///         VswitchName = $"{name}-{defaultInteger.Result}",
+        ///         VswitchName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         ZoneId = enhanced.Apply(getEnhancedNatAvailableZonesResult =&gt; getEnhancedNatAvailableZonesResult.Zones[0]?.ZoneId),
         ///         CidrBlock = vpc.CidrBlock.Apply(cidrBlock =&gt; Std.Cidrsubnet.Invoke(new()
         ///         {
@@ -63,7 +63,7 @@ namespace Pulumi.AliCloud.Arms
         /// 
         ///     var defaultSnapshotPolicy = new AliCloud.Ecs.SnapshotPolicy("default", new()
         ///     {
-        ///         Name = $"{name}-{defaultInteger.Result}",
+        ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         RepeatWeekdays = new[]
         ///         {
         ///             "1",
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Arms
         /// 
         ///     var defaultManagedKubernetes = new AliCloud.CS.ManagedKubernetes("default", new()
         ///     {
-        ///         Name = $"terraform-example-{defaultInteger.Result}",
+        ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
         ///         ClusterSpec = "ack.pro.small",
         ///         Version = "1.24.6-aliyun.1",
         ///         NewNatGateway = true,
@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.Arms
         /// 
         ///     var defaultKeyPair = new AliCloud.Ecs.KeyPair("default", new()
         ///     {
-        ///         KeyPairName = $"terraform-example-{defaultInteger.Result}",
+        ///         KeyPairName = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
         ///     });
         /// 
         ///     var defaultNodePool = new AliCloud.CS.NodePool("default", new()
@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.Arms
         ///     var environment_cs = new AliCloud.Arms.Environment("environment-cs", new()
         ///     {
         ///         EnvironmentType = "CS",
-        ///         EnvironmentName = $"{name}-{defaultInteger.Result}",
+        ///         EnvironmentName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         BindResourceId = defaultNodePool.ClusterId,
         ///         EnvironmentSubType = "ManagedKubernetes",
         ///     });
@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.Arms
         ///     var name = config.Get("name") ?? "terraform-example";
         ///     var enhanced = AliCloud.Vpc.GetEnhancedNatAvailableZones.Invoke();
         /// 
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Max = 99999,
         ///         Min = 10000,
@@ -216,16 +216,16 @@ namespace Pulumi.AliCloud.Arms
         /// 
         ///     var vpc = new AliCloud.Vpc.Network("vpc", new()
         ///     {
-        ///         Description = $"{name}-{defaultInteger.Result}",
+        ///         Description = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         CidrBlock = "192.168.0.0/16",
-        ///         VpcName = $"{name}-{defaultInteger.Result}",
+        ///         VpcName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///     });
         /// 
         ///     var vswitch = new AliCloud.Vpc.Switch("vswitch", new()
         ///     {
-        ///         Description = $"{name}-{defaultInteger.Result}",
+        ///         Description = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         VpcId = vpc.Id,
-        ///         VswitchName = $"{name}-{defaultInteger.Result}",
+        ///         VswitchName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         ZoneId = enhanced.Apply(getEnhancedNatAvailableZonesResult =&gt; getEnhancedNatAvailableZonesResult.Zones[0]?.ZoneId),
         ///         CidrBlock = vpc.CidrBlock.Apply(cidrBlock =&gt; Std.Cidrsubnet.Invoke(new()
         ///         {
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.Arms
         /// 
         ///     var defaultSnapshotPolicy = new AliCloud.Ecs.SnapshotPolicy("default", new()
         ///     {
-        ///         Name = $"{name}-{defaultInteger.Result}",
+        ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         RepeatWeekdays = new[]
         ///         {
         ///             "1",
@@ -264,7 +264,7 @@ namespace Pulumi.AliCloud.Arms
         /// 
         ///     var defaultManagedKubernetes = new AliCloud.CS.ManagedKubernetes("default", new()
         ///     {
-        ///         Name = $"terraform-example-{defaultInteger.Result}",
+        ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
         ///         ClusterSpec = "ack.pro.small",
         ///         Version = "1.24.6-aliyun.1",
         ///         NewNatGateway = true,
@@ -280,7 +280,7 @@ namespace Pulumi.AliCloud.Arms
         /// 
         ///     var defaultKeyPair = new AliCloud.Ecs.KeyPair("default", new()
         ///     {
-        ///         KeyPairName = $"terraform-example-{defaultInteger.Result}",
+        ///         KeyPairName = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
         ///     });
         /// 
         ///     var defaultNodePool = new AliCloud.CS.NodePool("default", new()
@@ -304,7 +304,7 @@ namespace Pulumi.AliCloud.Arms
         ///     var environment_cs = new AliCloud.Arms.Environment("environment-cs", new()
         ///     {
         ///         EnvironmentType = "CS",
-        ///         EnvironmentName = $"{name}-{defaultInteger.Result}",
+        ///         EnvironmentName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         BindResourceId = defaultNodePool.ClusterId,
         ///         EnvironmentSubType = "ManagedKubernetes",
         ///     });
@@ -382,7 +382,7 @@ namespace Pulumi.AliCloud.Arms
         ///     var name = config.Get("name") ?? "terraform-example";
         ///     var enhanced = AliCloud.Vpc.GetEnhancedNatAvailableZones.Invoke();
         /// 
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Max = 99999,
         ///         Min = 10000,
@@ -390,16 +390,16 @@ namespace Pulumi.AliCloud.Arms
         /// 
         ///     var vpc = new AliCloud.Vpc.Network("vpc", new()
         ///     {
-        ///         Description = $"{name}-{defaultInteger.Result}",
+        ///         Description = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         CidrBlock = "192.168.0.0/16",
-        ///         VpcName = $"{name}-{defaultInteger.Result}",
+        ///         VpcName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///     });
         /// 
         ///     var vswitch = new AliCloud.Vpc.Switch("vswitch", new()
         ///     {
-        ///         Description = $"{name}-{defaultInteger.Result}",
+        ///         Description = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         VpcId = vpc.Id,
-        ///         VswitchName = $"{name}-{defaultInteger.Result}",
+        ///         VswitchName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         ZoneId = enhanced.Apply(getEnhancedNatAvailableZonesResult =&gt; getEnhancedNatAvailableZonesResult.Zones[0]?.ZoneId),
         ///         CidrBlock = vpc.CidrBlock.Apply(cidrBlock =&gt; Std.Cidrsubnet.Invoke(new()
         ///         {
@@ -411,7 +411,7 @@ namespace Pulumi.AliCloud.Arms
         /// 
         ///     var defaultSnapshotPolicy = new AliCloud.Ecs.SnapshotPolicy("default", new()
         ///     {
-        ///         Name = $"{name}-{defaultInteger.Result}",
+        ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         RepeatWeekdays = new[]
         ///         {
         ///             "1",
@@ -438,7 +438,7 @@ namespace Pulumi.AliCloud.Arms
         /// 
         ///     var defaultManagedKubernetes = new AliCloud.CS.ManagedKubernetes("default", new()
         ///     {
-        ///         Name = $"terraform-example-{defaultInteger.Result}",
+        ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
         ///         ClusterSpec = "ack.pro.small",
         ///         Version = "1.24.6-aliyun.1",
         ///         NewNatGateway = true,
@@ -454,7 +454,7 @@ namespace Pulumi.AliCloud.Arms
         /// 
         ///     var defaultKeyPair = new AliCloud.Ecs.KeyPair("default", new()
         ///     {
-        ///         KeyPairName = $"terraform-example-{defaultInteger.Result}",
+        ///         KeyPairName = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
         ///     });
         /// 
         ///     var defaultNodePool = new AliCloud.CS.NodePool("default", new()
@@ -478,7 +478,7 @@ namespace Pulumi.AliCloud.Arms
         ///     var environment_cs = new AliCloud.Arms.Environment("environment-cs", new()
         ///     {
         ///         EnvironmentType = "CS",
-        ///         EnvironmentName = $"{name}-{defaultInteger.Result}",
+        ///         EnvironmentName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         BindResourceId = defaultNodePool.ClusterId,
         ///         EnvironmentSubType = "ManagedKubernetes",
         ///     });

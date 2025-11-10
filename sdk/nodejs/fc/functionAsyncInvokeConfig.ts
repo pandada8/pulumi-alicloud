@@ -27,12 +27,12 @@ import * as utilities from "../utilities";
  * const defaultGetRegions = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const defaultRole = new alicloud.ram.Role("default", {
- *     name: `examplerole${defaultInteger.result}`,
+ *     name: pulumi.interpolate`examplerole${defaultRandomInteger.result}`,
  *     document: `\\t{
  * \\t\\t\\"Statement\\": [
  * \\t\\t  {
@@ -52,7 +52,7 @@ import * as utilities from "../utilities";
  *     force: true,
  * });
  * const defaultPolicy = new alicloud.ram.Policy("default", {
- *     policyName: `examplepolicy${defaultInteger.result}`,
+ *     policyName: pulumi.interpolate`examplepolicy${defaultRandomInteger.result}`,
  *     policyDocument: `\\t{
  * \\t\\t\\"Version\\": \\"1\\",
  * \\t\\t\\"Statement\\": [
@@ -71,12 +71,12 @@ import * as utilities from "../utilities";
  *     policyType: "Custom",
  * });
  * const defaultService = new alicloud.fc.Service("default", {
- *     name: `example-value-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`example-value-${defaultRandomInteger.result}`,
  *     description: "example-value",
  *     role: defaultRole.arn,
  *     internetAccess: false,
  * });
- * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: `terraform-example-${defaultInteger.result}`});
+ * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`});
  * // If you upload the function by OSS Bucket, you need to specify path can't upload by content.
  * const defaultBucketObject = new alicloud.oss.BucketObject("default", {
  *     bucket: defaultBucket.id,
@@ -89,7 +89,7 @@ import * as utilities from "../utilities";
  * });
  * const defaultFunction = new alicloud.fc.Function("default", {
  *     service: defaultService.name,
- *     name: `terraform-example-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     description: "example",
  *     ossBucket: defaultBucket.id,
  *     ossKey: defaultBucketObject.key,
@@ -97,8 +97,8 @@ import * as utilities from "../utilities";
  *     runtime: "python3.10",
  *     handler: "hello.handler",
  * });
- * const defaultQueue = new alicloud.mns.Queue("default", {name: `terraform-example-${defaultInteger.result}`});
- * const defaultTopic = new alicloud.mns.Topic("default", {name: `terraform-example-${defaultInteger.result}`});
+ * const defaultQueue = new alicloud.mns.Queue("default", {name: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`});
+ * const defaultTopic = new alicloud.mns.Topic("default", {name: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`});
  * const defaultFunctionAsyncInvokeConfig = new alicloud.fc.FunctionAsyncInvokeConfig("default", {
  *     serviceName: defaultService.name,
  *     functionName: defaultFunction.name,

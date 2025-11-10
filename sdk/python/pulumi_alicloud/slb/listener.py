@@ -1164,16 +1164,16 @@ class Listener(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         listener = alicloud.slb.ApplicationLoadBalancer("listener",
-            load_balancer_name=f"{name}-{default['result']}",
+            load_balancer_name=default.result.apply(lambda result: f"{name}-{result}"),
             internet_charge_type="PayByTraffic",
             address_type="internet",
             instance_charge_type="PayByCLCU")
         listener_acl = alicloud.slb.Acl("listener",
-            name=f"{name}-{default['result']}",
+            name=default.result.apply(lambda result: f"{name}-{result}"),
             ip_version="ipv4")
         listener_listener = alicloud.slb.Listener("listener",
             load_balancer_id=listener.id,
@@ -1262,16 +1262,16 @@ class Listener(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         listener = alicloud.slb.ApplicationLoadBalancer("listener",
-            load_balancer_name=f"{name}-{default['result']}",
+            load_balancer_name=default.result.apply(lambda result: f"{name}-{result}"),
             internet_charge_type="PayByTraffic",
             address_type="internet",
             instance_charge_type="PayByCLCU")
         listener_acl = alicloud.slb.Acl("listener",
-            name=f"{name}-{default['result']}",
+            name=default.result.apply(lambda result: f"{name}-{result}"),
             ip_version="ipv4")
         listener_listener = alicloud.slb.Listener("listener",
             load_balancer_id=listener.id,

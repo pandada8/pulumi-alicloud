@@ -32,8 +32,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.vpc.Network;
  * import com.pulumi.alicloud.vpc.NetworkArgs;
  * import com.pulumi.alicloud.arms.Environment;
@@ -54,7 +54,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
@@ -68,7 +68,7 @@ import javax.annotation.Nullable;
  * 
  *         var env_ecs = new Environment("env-ecs", EnvironmentArgs.builder()
  *             .environmentType("ECS")
- *             .environmentName(String.format("terraform-example-%s", default_.result()))
+ *             .environmentName(default_.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .bindResourceId(vpc.id())
  *             .environmentSubType("ECS")
  *             .build());
@@ -218,6 +218,7 @@ public class EnvCustomJob extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

@@ -21,17 +21,17 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
- * const defaultProject = new alicloud.log.Project("default", {name: `example-value-${_default.result}`});
+ * const defaultProject = new alicloud.log.Project("default", {name: pulumi.interpolate`example-value-${_default.result}`});
  * const defaultStore = new alicloud.log.Store("default", {
  *     project: defaultProject.name,
  *     name: "example-value",
  * });
  * const defaultRole = new alicloud.ram.Role("default", {
- *     name: `fcservicerole-${_default.result}`,
+ *     name: pulumi.interpolate`fcservicerole-${_default.result}`,
  *     document: `  {
  *       \\"Statement\\": [
  *         {
@@ -56,7 +56,7 @@ import * as utilities from "../utilities";
  *     policyType: "System",
  * });
  * const defaultService = new alicloud.fc.Service("default", {
- *     name: `example-value-${_default.result}`,
+ *     name: pulumi.interpolate`example-value-${_default.result}`,
  *     description: "example-value",
  *     role: defaultRole.arn,
  *     logConfig: {
@@ -66,7 +66,7 @@ import * as utilities from "../utilities";
  *         enableRequestMetrics: true,
  *     },
  * });
- * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: `terraform-example-${_default.result}`});
+ * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: pulumi.interpolate`terraform-example-${_default.result}`});
  * // If you upload the function by OSS Bucket, you need to specify path can't upload by content.
  * const defaultBucketObject = new alicloud.oss.BucketObject("default", {
  *     bucket: defaultBucket.id,

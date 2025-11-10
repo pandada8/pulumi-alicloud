@@ -28,7 +28,7 @@ import * as utilities from "../utilities";
  * const _default = alicloud.getZones({
  *     availableResourceCreation: "VSwitch",
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -43,7 +43,7 @@ import * as utilities from "../utilities";
  * });
  * const defaultBbc7ev = new alicloud.nas.AccessGroup("defaultBbc7ev", {
  *     accessGroupType: "Vpc",
- *     accessGroupName: `${name}-${defaultInteger.result}`,
+ *     accessGroupName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     fileSystemType: "standard",
  * });
  * const defaultVtUpDh = new alicloud.nas.FileSystem("defaultVtUpDh", {

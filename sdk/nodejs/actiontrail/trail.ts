@@ -28,12 +28,12 @@ import * as utilities from "../utilities";
  *     current: true,
  * });
  * const defaultGetAccount = alicloud.getAccount({});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultProject = new alicloud.log.Project("default", {
- *     projectName: `${name}-${defaultInteger.result}`,
+ *     projectName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     description: "tf actiontrail example",
  * });
  * const defaultGetRoles = alicloud.ram.getRoles({

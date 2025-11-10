@@ -27,7 +27,7 @@ namespace Pulumi.AliCloud.Oss
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var @default = new Random.Index.Integer("default", new()
+        ///     var @default = new Random.RandomInteger("default", new()
         ///     {
         ///         Max = 99999,
         ///         Min = 10000,
@@ -35,7 +35,7 @@ namespace Pulumi.AliCloud.Oss
         /// 
         ///     var bucket = new AliCloud.Oss.Bucket("bucket", new()
         ///     {
-        ///         BucketName = $"oss-tf-example-{@default.Result}",
+        ///         BucketName = @default.Result.Apply(result =&gt; $"oss-tf-example-{result}"),
         ///     });
         /// 
         ///     var ossBucketsDs = AliCloud.Oss.GetBuckets.Invoke(new()
@@ -69,7 +69,7 @@ namespace Pulumi.AliCloud.Oss
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var @default = new Random.Index.Integer("default", new()
+        ///     var @default = new Random.RandomInteger("default", new()
         ///     {
         ///         Max = 99999,
         ///         Min = 10000,
@@ -77,7 +77,7 @@ namespace Pulumi.AliCloud.Oss
         /// 
         ///     var bucket = new AliCloud.Oss.Bucket("bucket", new()
         ///     {
-        ///         BucketName = $"oss-tf-example-{@default.Result}",
+        ///         BucketName = @default.Result.Apply(result =&gt; $"oss-tf-example-{result}"),
         ///     });
         /// 
         ///     var ossBucketsDs = AliCloud.Oss.GetBuckets.Invoke(new()
@@ -111,7 +111,7 @@ namespace Pulumi.AliCloud.Oss
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var @default = new Random.Index.Integer("default", new()
+        ///     var @default = new Random.RandomInteger("default", new()
         ///     {
         ///         Max = 99999,
         ///         Min = 10000,
@@ -119,7 +119,7 @@ namespace Pulumi.AliCloud.Oss
         /// 
         ///     var bucket = new AliCloud.Oss.Bucket("bucket", new()
         ///     {
-        ///         BucketName = $"oss-tf-example-{@default.Result}",
+        ///         BucketName = @default.Result.Apply(result =&gt; $"oss-tf-example-{result}"),
         ///     });
         /// 
         ///     var ossBucketsDs = AliCloud.Oss.GetBuckets.Invoke(new()

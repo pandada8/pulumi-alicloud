@@ -308,10 +308,10 @@ class Group(pulumi.CustomResource):
         group_name = config.get("groupName")
         if group_name is None:
             group_name = "GID-tf-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_instance = alicloud.rocketmq.Instance("default", instance_name=f"{name}-{default['result']}")
+        default_instance = alicloud.rocketmq.Instance("default", instance_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_group = alicloud.rocketmq.Group("default",
             group_name=group_name,
             instance_id=default_instance.id,
@@ -367,10 +367,10 @@ class Group(pulumi.CustomResource):
         group_name = config.get("groupName")
         if group_name is None:
             group_name = "GID-tf-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_instance = alicloud.rocketmq.Instance("default", instance_name=f"{name}-{default['result']}")
+        default_instance = alicloud.rocketmq.Instance("default", instance_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_group = alicloud.rocketmq.Group("default",
             group_name=group_name,
             instance_id=default_instance.id,

@@ -14,11 +14,11 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
- * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: `terraform-example-${_default.result}`});
+ * const defaultBucket = new alicloud.oss.Bucket("default", {bucket: pulumi.interpolate`terraform-example-${_default.result}`});
  * // If you upload the function by OSS Bucket, you need to specify path can't upload by content.
  * const defaultBucketObject = new alicloud.oss.BucketObject("default", {
  *     bucket: defaultBucket.id,
@@ -30,7 +30,7 @@ import * as utilities from "../utilities";
  * return 'hello world'`,
  * });
  * const example = new alicloud.fc.LayerVersion("example", {
- *     layerName: `terraform-example-${_default.result}`,
+ *     layerName: pulumi.interpolate`terraform-example-${_default.result}`,
  *     compatibleRuntimes: ["python2.7"],
  *     ossBucketName: defaultBucket.bucket,
  *     ossObjectName: defaultBucketObject.key,

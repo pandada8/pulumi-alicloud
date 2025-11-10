@@ -47,16 +47,18 @@ import (
 //			if param := cfg.Get("topic"); param != "" {
 //				topic = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultInstance, err := rocketmq.NewInstance(ctx, "default", &rocketmq.InstanceArgs{
-//				InstanceName: pulumi.Sprintf("%v-%v", name, _default.Result),
-//				Remark:       pulumi.String("default_ons_instance_remark"),
+//				InstanceName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
+//				Remark: pulumi.String("default_ons_instance_remark"),
 //			})
 //			if err != nil {
 //				return err

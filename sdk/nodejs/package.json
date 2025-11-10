@@ -1,6 +1,6 @@
 {
     "name": "@pulumi/alicloud",
-    "version": "3.0.0-alpha.0+dev",
+    "version": "3.0.0-alpha.1762782345+9545e02",
     "description": "A Pulumi package for creating and managing AliCloud resources.",
     "keywords": [
         "pulumi",
@@ -22,6 +22,7 @@
     "pulumi": {
         "resource": true,
         "name": "alicloud",
-        "version": "3.0.0-alpha.0+dev"
+        "version": "3.0.0-alpha.1762782345+9545e02",
+        "server": "github://api.github.com/pandada8/pulumi-alicloud"
     }
 }

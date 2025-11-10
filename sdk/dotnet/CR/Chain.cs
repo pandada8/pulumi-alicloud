@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.CR
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf-example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 100000,
     ///         Max = 999999,
@@ -44,13 +44,13 @@ namespace Pulumi.AliCloud.CR
     ///         RenewPeriod = 0,
     ///         RenewalStatus = "ManualRenewal",
     ///         InstanceType = "Advanced",
-    ///         InstanceName = $"{name}-{@default.Result}",
+    ///         InstanceName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     ///     var defaultRegistryEnterpriseNamespace = new AliCloud.CS.RegistryEnterpriseNamespace("default", new()
     ///     {
     ///         InstanceId = defaultRegistryEnterpriseInstance.Id,
-    ///         Name = $"{name}-{@default.Result}",
+    ///         Name = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         AutoCreate = false,
     ///         DefaultVisibility = "PUBLIC",
     ///     });
@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.CR
     ///     {
     ///         InstanceId = defaultRegistryEnterpriseInstance.Id,
     ///         Namespace = defaultRegistryEnterpriseNamespace.Name,
-    ///         Name = $"{name}-{@default.Result}",
+    ///         Name = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Summary = "this is summary of my new repo",
     ///         RepoType = "PUBLIC",
     ///         Detail = "this is a public repo",
@@ -292,7 +292,7 @@ namespace Pulumi.AliCloud.CR
     ///                 },
     ///             },
     ///         },
-    ///         ChainName = $"{name}-{@default.Result}",
+    ///         ChainName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Description = name,
     ///         InstanceId = defaultRegistryEnterpriseNamespace.InstanceId,
     ///         RepoName = defaultRegistryEnterpriseRepo.Name,
@@ -378,6 +378,7 @@ namespace Pulumi.AliCloud.CR
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

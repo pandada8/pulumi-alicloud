@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Cdn
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -40,7 +40,7 @@ namespace Pulumi.AliCloud.Cdn
     ///     var defaultDomainNew = new AliCloud.Cdn.DomainNew("default", new()
     ///     {
     ///         Scope = "overseas",
-    ///         DomainName = $"mycdndomain-{defaultInteger.Result}.alicloud-provider.cn",
+    ///         DomainName = defaultRandomInteger.Result.Apply(result =&gt; $"mycdndomain-{result}.alicloud-provider.cn"),
     ///         CdnType = "web",
     ///         Sources = new[]
     ///         {
@@ -57,7 +57,7 @@ namespace Pulumi.AliCloud.Cdn
     /// 
     ///     var defaultProject = new AliCloud.Log.Project("default", new()
     ///     {
-    ///         ProjectName = $"terraform-example-{defaultInteger.Result}",
+    ///         ProjectName = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         Description = "terraform-example",
     ///     });
     /// 
@@ -157,6 +157,7 @@ namespace Pulumi.AliCloud.Cdn
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

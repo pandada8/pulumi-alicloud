@@ -155,15 +155,15 @@ class Kv(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_kv_namespace = alicloud.dcdn.KvNamespace("default",
             description=name,
-            namespace=f"{name}-{default['result']}")
+            namespace=default.result.apply(lambda result: f"{name}-{result}"))
         default_kv = alicloud.dcdn.Kv("default",
             value="example-value",
-            key=f"{name}-{default['result']}",
+            key=default.result.apply(lambda result: f"{name}-{result}"),
             namespace=default_kv_namespace.namespace)
         ```
 
@@ -207,15 +207,15 @@ class Kv(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_kv_namespace = alicloud.dcdn.KvNamespace("default",
             description=name,
-            namespace=f"{name}-{default['result']}")
+            namespace=default.result.apply(lambda result: f"{name}-{result}"))
         default_kv = alicloud.dcdn.Kv("default",
             value="example-value",
-            key=f"{name}-{default['result']}",
+            key=default.result.apply(lambda result: f"{name}-{result}"),
             namespace=default_kv_namespace.namespace)
         ```
 

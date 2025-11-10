@@ -44,9 +44,9 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
@@ -62,7 +62,7 @@ import (
 //			}
 //			invokeFormat1, err := std.Format(ctx, &std.FormatArgs{
 //				Input: "type-%s",
-//				Args: []interface{}{
+//				Args: pulumi.IntArray{
 //					_default.Result,
 //				},
 //			}, nil)

@@ -44,9 +44,9 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 100000,
-//				Max: 999999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(100000),
+//				Max: pulumi.Int(999999),
 //			})
 //			if err != nil {
 //				return err
@@ -57,14 +57,18 @@ import (
 //				RenewPeriod:   pulumi.Int(0),
 //				RenewalStatus: pulumi.String("ManualRenewal"),
 //				InstanceType:  pulumi.String("Advanced"),
-//				InstanceName:  pulumi.Sprintf("%v-%v", name, _default.Result),
+//				InstanceName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultRegistryEnterpriseNamespace, err := cs.NewRegistryEnterpriseNamespace(ctx, "default", &cs.RegistryEnterpriseNamespaceArgs{
-//				InstanceId:        defaultRegistryEnterpriseInstance.ID(),
-//				Name:              pulumi.Sprintf("%v-%v", name, _default.Result),
+//				InstanceId: defaultRegistryEnterpriseInstance.ID(),
+//				Name: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				AutoCreate:        pulumi.Bool(false),
 //				DefaultVisibility: pulumi.String("PUBLIC"),
 //			})
@@ -74,10 +78,12 @@ import (
 //			defaultRegistryEnterpriseRepo, err := cs.NewRegistryEnterpriseRepo(ctx, "default", &cs.RegistryEnterpriseRepoArgs{
 //				InstanceId: defaultRegistryEnterpriseInstance.ID(),
 //				Namespace:  defaultRegistryEnterpriseNamespace.Name,
-//				Name:       pulumi.Sprintf("%v-%v", name, _default.Result),
-//				Summary:    pulumi.String("this is summary of my new repo"),
-//				RepoType:   pulumi.String("PUBLIC"),
-//				Detail:     pulumi.String("this is a public repo"),
+//				Name: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
+//				Summary:  pulumi.String("this is summary of my new repo"),
+//				RepoType: pulumi.String("PUBLIC"),
+//				Detail:   pulumi.String("this is a public repo"),
 //			})
 //			if err != nil {
 //				return err
@@ -245,7 +251,9 @@ import (
 //						},
 //					},
 //				},
-//				ChainName:         pulumi.Sprintf("%v-%v", name, _default.Result),
+//				ChainName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				Description:       pulumi.String(name),
 //				InstanceId:        defaultRegistryEnterpriseNamespace.InstanceId,
 //				RepoName:          defaultRegistryEnterpriseRepo.Name,

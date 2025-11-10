@@ -277,11 +277,11 @@ class Remediation(pulumi.CustomResource):
         if name is None:
             name = "tf-example-oss"
         default = alicloud.get_regions(current=True)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_bucket = alicloud.oss.Bucket("default",
-            bucket=f"{name}-{default_integer['result']}",
+            bucket=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             tags={
                 "For": "example",
             })
@@ -354,11 +354,11 @@ class Remediation(pulumi.CustomResource):
         if name is None:
             name = "tf-example-oss"
         default = alicloud.get_regions(current=True)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_bucket = alicloud.oss.Bucket("default",
-            bucket=f"{name}-{default_integer['result']}",
+            bucket=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             tags={
                 "For": "example",
             })

@@ -840,11 +840,11 @@ class Site(pulumi.CustomResource):
             coverage="overseas",
             auto_pay=True,
             plan_name="basic")
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_site = alicloud.esa.Site("default",
-            site_name=f"bcd{default_integer['result']}.com",
+            site_name=default_random_integer.result.apply(lambda result: f"bcd{result}.com"),
             coverage="overseas",
             access_type="NS",
             instance_id=default_i_eo_df_u.id,
@@ -923,11 +923,11 @@ class Site(pulumi.CustomResource):
             coverage="overseas",
             auto_pay=True,
             plan_name="basic")
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_site = alicloud.esa.Site("default",
-            site_name=f"bcd{default_integer['result']}.com",
+            site_name=default_random_integer.result.apply(lambda result: f"bcd{result}.com"),
             coverage="overseas",
             access_type="NS",
             instance_id=default_i_eo_df_u.id,

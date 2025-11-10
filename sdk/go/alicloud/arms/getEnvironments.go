@@ -54,9 +54,9 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
@@ -65,8 +65,10 @@ import (
 //				BindResourceId:     pulumi.String(defaultGetNetworks.Ids[0]),
 //				EnvironmentSubType: pulumi.String("ECS"),
 //				EnvironmentType:    pulumi.String("ECS"),
-//				EnvironmentName:    pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
-//				ResourceGroupId:    pulumi.String(_default.Ids[1]),
+//				EnvironmentName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
+//				ResourceGroupId: pulumi.String(_default.Ids[1]),
 //				Tags: pulumi.StringMap{
 //					"Created": pulumi.String("TF"),
 //					"For":     pulumi.String("Environment"),

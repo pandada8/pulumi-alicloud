@@ -27,12 +27,12 @@ import * as utilities from "../utilities";
  * const _default = alicloud.esa.getSites({
  *     planSubscribeType: "enterpriseplan",
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const resourceSiteOriginPool = new alicloud.esa.Site("resource_Site_OriginPool", {
- *     siteName: `${name}${defaultInteger.result}.com`,
+ *     siteName: pulumi.interpolate`${name}${defaultRandomInteger.result}.com`,
  *     instanceId: _default.then(_default => _default.sites?.[0]?.instanceId),
  *     coverage: "overseas",
  *     accessType: "NS",

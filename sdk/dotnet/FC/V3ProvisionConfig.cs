@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.FC
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -42,14 +42,14 @@ namespace Pulumi.AliCloud.FC
     /// 
     ///     var defaultProject = new AliCloud.Log.Project("default", new()
     ///     {
-    ///         ProjectName = $"{name}-{@default.Result}",
+    ///         ProjectName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Description = name,
     ///     });
     /// 
     ///     var defaultStore = new AliCloud.Log.Store("default", new()
     ///     {
     ///         ProjectName = defaultProject.Name,
-    ///         LogstoreName = $"{name}-{@default.Result}",
+    ///         LogstoreName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         ShardCount = 3,
     ///         AutoSplit = true,
     ///         MaxSplitShardCount = 60,
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.FC
     ///         MemorySize = 512,
     ///         Cpu = 0.5,
     ///         Handler = "index.handler",
-    ///         FunctionName = $"{name}-{@default.Result}",
+    ///         FunctionName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Runtime = "python3.10",
     ///         DiskSize = 512,
     ///         Code = new AliCloud.FC.Inputs.V3FunctionCodeArgs
@@ -263,6 +263,7 @@ namespace Pulumi.AliCloud.FC
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

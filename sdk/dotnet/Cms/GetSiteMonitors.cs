@@ -29,7 +29,7 @@ namespace Pulumi.AliCloud.Cms
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "tf_example";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Cms
         ///     var defaultSiteMonitor = new AliCloud.Cms.SiteMonitor("default", new()
         ///     {
         ///         Address = "http://www.alibabacloud.com",
-        ///         TaskName = $"terraform-example-{defaultInteger.Result}",
+        ///         TaskName = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
         ///         TaskType = "HTTP",
         ///         Interval = "5",
         ///         IspCities = new[]
@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.Cms
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "tf_example";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -113,7 +113,7 @@ namespace Pulumi.AliCloud.Cms
         ///     var defaultSiteMonitor = new AliCloud.Cms.SiteMonitor("default", new()
         ///     {
         ///         Address = "http://www.alibabacloud.com",
-        ///         TaskName = $"terraform-example-{defaultInteger.Result}",
+        ///         TaskName = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
         ///         TaskType = "HTTP",
         ///         Interval = "5",
         ///         IspCities = new[]
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.Cms
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "tf_example";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -188,7 +188,7 @@ namespace Pulumi.AliCloud.Cms
         ///     var defaultSiteMonitor = new AliCloud.Cms.SiteMonitor("default", new()
         ///     {
         ///         Address = "http://www.alibabacloud.com",
-        ///         TaskName = $"terraform-example-{defaultInteger.Result}",
+        ///         TaskName = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
         ///         TaskType = "HTTP",
         ///         Interval = "5",
         ///         IspCities = new[]

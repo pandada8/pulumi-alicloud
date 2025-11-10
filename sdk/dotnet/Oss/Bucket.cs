@@ -29,7 +29,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -37,7 +37,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_acl = new AliCloud.Oss.Bucket("bucket-acl", new()
     ///     {
-    ///         BucketName = $"example-value-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-value-{result}"),
     ///     });
     /// 
     ///     var bucket_aclBucketAcl = new AliCloud.Oss.BucketAcl("bucket-acl", new()
@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -68,7 +68,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_website = new AliCloud.Oss.Bucket("bucket-website", new()
     ///     {
-    ///         BucketName = $"example-value-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-value-{result}"),
     ///         Website = new AliCloud.Oss.Inputs.BucketWebsiteArgs
     ///         {
     ///             IndexDocument = "index.html",
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_target = new AliCloud.Oss.Bucket("bucket-target", new()
     ///     {
-    ///         BucketName = $"example-value-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-value-{result}"),
     ///     });
     /// 
     ///     var bucket_targetBucketAcl = new AliCloud.Oss.BucketAcl("bucket-target", new()
@@ -109,7 +109,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_logging = new AliCloud.Oss.Bucket("bucket-logging", new()
     ///     {
-    ///         BucketName = $"example-logging-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-logging-{result}"),
     ///         Logging = new AliCloud.Oss.Inputs.BucketLoggingArgs
     ///         {
     ///             TargetBucket = bucket_target.Id,
@@ -131,7 +131,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -139,7 +139,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_referer = new AliCloud.Oss.Bucket("bucket-referer", new()
     ///     {
-    ///         BucketName = $"example-value-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-value-{result}"),
     ///         RefererConfig = new AliCloud.Oss.Inputs.BucketRefererConfigArgs
     ///         {
     ///             AllowEmpty = false,
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -180,7 +180,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_lifecycle1 = new AliCloud.Oss.Bucket("bucket-lifecycle1", new()
     ///     {
-    ///         BucketName = $"example-lifecycle1-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-lifecycle1-{result}"),
     ///         LifecycleRules = new[]
     ///         {
     ///             new AliCloud.Oss.Inputs.BucketLifecycleRuleArgs
@@ -220,7 +220,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_lifecycle2 = new AliCloud.Oss.Bucket("bucket-lifecycle2", new()
     ///     {
-    ///         BucketName = $"example-lifecycle2-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-lifecycle2-{result}"),
     ///         LifecycleRules = new[]
     ///         {
     ///             new AliCloud.Oss.Inputs.BucketLifecycleRuleArgs
@@ -253,7 +253,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_lifecycle3 = new AliCloud.Oss.Bucket("bucket-lifecycle3", new()
     ///     {
-    ///         BucketName = $"example-lifecycle3-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-lifecycle3-{result}"),
     ///         LifecycleRules = new[]
     ///         {
     ///             new AliCloud.Oss.Inputs.BucketLifecycleRuleArgs
@@ -286,7 +286,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_lifecycle4 = new AliCloud.Oss.Bucket("bucket-lifecycle4", new()
     ///     {
-    ///         BucketName = $"example-lifecycle4-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-lifecycle4-{result}"),
     ///         LifecycleRules = new[]
     ///         {
     ///             new AliCloud.Oss.Inputs.BucketLifecycleRuleArgs
@@ -313,7 +313,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_versioning_lifecycle = new AliCloud.Oss.Bucket("bucket-versioning-lifecycle", new()
     ///     {
-    ///         BucketName = $"example-lifecycle5-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-lifecycle5-{result}"),
     ///         Versioning = new AliCloud.Oss.Inputs.BucketVersioningArgs
     ///         {
     ///             Status = "Enabled",
@@ -457,7 +457,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -465,7 +465,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_policy = new AliCloud.Oss.Bucket("bucket-policy", new()
     ///     {
-    ///         BucketName = $"example-policy-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-policy-{result}"),
     ///         Policy = @"  {\""Statement\"":
     ///       [{\""Action\"":
     ///           [\""oss:PutObject\"", \""oss:GetObject\"", \""oss:DeleteBucket\""],
@@ -496,7 +496,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -504,7 +504,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var defaultBucket = new AliCloud.Oss.Bucket("default", new()
     ///     {
-    ///         BucketName = $"example-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"example-{result}"),
     ///         StorageClass = "IA",
     ///     });
     /// 
@@ -522,7 +522,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -530,7 +530,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_sserule = new AliCloud.Oss.Bucket("bucket-sserule", new()
     ///     {
-    ///         BucketName = $"terraform-example-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         ServerSideEncryptionRule = new AliCloud.Oss.Inputs.BucketServerSideEncryptionRuleArgs
     ///         {
     ///             SseAlgorithm = "AES256",
@@ -552,7 +552,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_kms = new AliCloud.Oss.Bucket("bucket-kms", new()
     ///     {
-    ///         BucketName = $"terraform-example-kms-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"terraform-example-kms-{result}"),
     ///         ServerSideEncryptionRule = new AliCloud.Oss.Inputs.BucketServerSideEncryptionRuleArgs
     ///         {
     ///             SseAlgorithm = "KMS",
@@ -580,7 +580,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -588,7 +588,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_tags = new AliCloud.Oss.Bucket("bucket-tags", new()
     ///     {
-    ///         BucketName = $"terraform-example-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         Tags = 
     ///         {
     ///             { "key1", "value1" },
@@ -616,7 +616,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -624,7 +624,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_versioning = new AliCloud.Oss.Bucket("bucket-versioning", new()
     ///     {
-    ///         BucketName = $"terraform-example-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         Versioning = new AliCloud.Oss.Inputs.BucketVersioningArgs
     ///         {
     ///             Status = "Enabled",
@@ -651,7 +651,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -659,7 +659,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_redundancytype = new AliCloud.Oss.Bucket("bucket-redundancytype", new()
     ///     {
-    ///         BucketName = $"terraform-example-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         RedundancyType = "ZRS",
     ///     });
     /// 
@@ -677,7 +677,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -685,7 +685,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_accelerate = new AliCloud.Oss.Bucket("bucket-accelerate", new()
     ///     {
-    ///         BucketName = $"terraform-example-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         TransferAcceleration = new AliCloud.Oss.Inputs.BucketTransferAccelerationArgs
     ///         {
     ///             Enabled = false,
@@ -706,7 +706,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -719,7 +719,7 @@ namespace Pulumi.AliCloud.Oss
     /// 
     ///     var bucket_accelerate = new AliCloud.Oss.Bucket("bucket-accelerate", new()
     ///     {
-    ///         BucketName = $"terraform-example-{defaultInteger.Result}",
+    ///         BucketName = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         ResourceGroupId = @default.Apply(@default =&gt; @default.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Groups[0]?.Id)),
     ///     });
     /// 
@@ -901,6 +901,7 @@ namespace Pulumi.AliCloud.Oss
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

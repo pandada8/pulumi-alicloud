@@ -25,7 +25,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 100000,
  *     max: 999999,
  * });
@@ -88,9 +88,9 @@ import * as utilities from "../utilities";
  *     ],
  * });
  * const defaultLoadBalancerAccessLogConfigAttachment = new alicloud.alb.LoadBalancerAccessLogConfigAttachment("default", {
- *     logStore: `${name}-${_default.result}`,
+ *     logStore: pulumi.interpolate`${name}-${_default.result}`,
  *     loadBalancerId: defaultDYswYo.id,
- *     logProject: `${name}-${_default.result}`,
+ *     logProject: pulumi.interpolate`${name}-${_default.result}`,
  * });
  * ```
  *

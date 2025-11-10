@@ -665,7 +665,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
         if name is None:
             name = "tf-example"
         example = alicloud.expressconnect.get_physical_connections(name_regex="^preserved-NODELETING")
-        vlan_id = random.index.Integer("vlan_id",
+        vlan_id = random.RandomInteger("vlan_id",
             max=2999,
             min=1)
         default = alicloud.get_account()
@@ -675,7 +675,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
             order_mode="PayByPhysicalConnectionOwner",
             parent_physical_connection_id=example.ids[0],
             spec="50M",
-            vlan_id=vlan_id["id"],
+            vlan_id=vlan_id.id,
             vpconn_ali_uid=default.id)
         ```
 
@@ -729,7 +729,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
         if name is None:
             name = "tf-example"
         example = alicloud.expressconnect.get_physical_connections(name_regex="^preserved-NODELETING")
-        vlan_id = random.index.Integer("vlan_id",
+        vlan_id = random.RandomInteger("vlan_id",
             max=2999,
             min=1)
         default = alicloud.get_account()
@@ -739,7 +739,7 @@ class VirtualPhysicalConnection(pulumi.CustomResource):
             order_mode="PayByPhysicalConnectionOwner",
             parent_physical_connection_id=example.ids[0],
             spec="50M",
-            vlan_id=vlan_id["id"],
+            vlan_id=vlan_id.id,
             vpconn_ali_uid=default.id)
         ```
 

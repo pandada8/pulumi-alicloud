@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Dms
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform_example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -42,13 +42,13 @@ namespace Pulumi.AliCloud.Dms
     ///         IsDefault = false,
     ///         Description = "example vpc",
     ///         CidrBlock = "192.168.0.0/16",
-    ///         VpcName = $"{name}-{@default.Result}",
+    ///         VpcName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     ///     var defaultEnterpriseWorkspace = new AliCloud.Dms.EnterpriseWorkspace("default", new()
     ///     {
     ///         Description = name,
-    ///         WorkspaceName = $"{name}-{@default.Result}",
+    ///         WorkspaceName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         VpcId = vpcCreate.Id,
     ///     });
     /// 
@@ -113,6 +113,7 @@ namespace Pulumi.AliCloud.Dms
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

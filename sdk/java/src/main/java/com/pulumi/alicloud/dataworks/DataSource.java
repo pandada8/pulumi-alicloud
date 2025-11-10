@@ -34,8 +34,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
  * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
  * import com.pulumi.alicloud.dataworks.Project;
@@ -58,7 +58,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("tf_example");
- *         var randint = new Integer("randint", IntegerArgs.builder()
+ *         var randint = new RandomInteger("randint", RandomIntegerArgs.builder()
  *             .max(999)
  *             .min(1)
  *             .build());
@@ -69,7 +69,7 @@ import javax.annotation.Nullable;
  *         var defaultkguw4R = new Project("defaultkguw4R", ProjectArgs.builder()
  *             .status("Available")
  *             .description("tf_desc")
- *             .projectName(String.format("%s%s", name,randint.id()))
+ *             .projectName(randint.id().applyValue(_id -> String.format("%s%s", name,_id)))
  *             .paiTaskEnabled(false)
  *             .displayName("tf_new_api_display")
  *             .devRoleDisabled(true)
@@ -326,6 +326,7 @@ public class DataSource extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .additionalSecretOutputs(List.of(
                 "connectionProperties"
             ))

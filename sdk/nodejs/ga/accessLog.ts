@@ -22,11 +22,11 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const region = config.get("region") || "cn-hangzhou";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
- * const defaultProject = new alicloud.log.Project("default", {name: `terraform-example-${_default.result}`});
+ * const defaultProject = new alicloud.log.Project("default", {name: pulumi.interpolate`terraform-example-${_default.result}`});
  * const defaultStore = new alicloud.log.Store("default", {
  *     project: defaultProject.name,
  *     name: "terraform-example",

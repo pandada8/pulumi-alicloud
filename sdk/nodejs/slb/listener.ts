@@ -31,18 +31,18 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const listener = new alicloud.slb.ApplicationLoadBalancer("listener", {
- *     loadBalancerName: `${name}-${_default.result}`,
+ *     loadBalancerName: pulumi.interpolate`${name}-${_default.result}`,
  *     internetChargeType: "PayByTraffic",
  *     addressType: "internet",
  *     instanceChargeType: "PayByCLCU",
  * });
  * const listenerAcl = new alicloud.slb.Acl("listener", {
- *     name: `${name}-${_default.result}`,
+ *     name: pulumi.interpolate`${name}-${_default.result}`,
  *     ipVersion: "ipv4",
  * });
  * const listenerListener = new alicloud.slb.Listener("listener", {

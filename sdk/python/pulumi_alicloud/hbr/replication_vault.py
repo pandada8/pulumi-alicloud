@@ -322,10 +322,10 @@ class ReplicationVault(pulumi.CustomResource):
         if source_region is None:
             source_region = "cn-hangzhou"
         default = alicloud.hbr.get_replication_vault_regions()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_vault = alicloud.hbr.Vault("default", vault_name=f"terraform-example-{default_integer['result']}")
+        default_vault = alicloud.hbr.Vault("default", vault_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
         default_replication_vault = alicloud.hbr.ReplicationVault("default",
             replication_source_region_id=source_region,
             replication_source_vault_id=default_vault.id,
@@ -381,10 +381,10 @@ class ReplicationVault(pulumi.CustomResource):
         if source_region is None:
             source_region = "cn-hangzhou"
         default = alicloud.hbr.get_replication_vault_regions()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_vault = alicloud.hbr.Vault("default", vault_name=f"terraform-example-{default_integer['result']}")
+        default_vault = alicloud.hbr.Vault("default", vault_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
         default_replication_vault = alicloud.hbr.ReplicationVault("default",
             replication_source_region_id=source_region,
             replication_source_vault_id=default_vault.id,

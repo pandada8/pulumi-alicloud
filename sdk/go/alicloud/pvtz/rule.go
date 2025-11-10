@@ -47,9 +47,9 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
@@ -103,7 +103,9 @@ import (
 //				return err
 //			}
 //			defaultEndpoint, err := pvtz.NewEndpoint(ctx, "default", &pvtz.EndpointArgs{
-//				EndpointName:    pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+//				EndpointName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				SecurityGroupId: defaultSecurityGroup.ID(),
 //				VpcId:           defaultNetwork.ID(),
 //				VpcRegionId:     pulumi.String(defaultGetRegions.Regions[0].Id),
@@ -125,9 +127,11 @@ import (
 //			}
 //			_, err = pvtz.NewRule(ctx, "default", &pvtz.RuleArgs{
 //				EndpointId: defaultEndpoint.ID(),
-//				RuleName:   pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
-//				Type:       pulumi.String("OUTBOUND"),
-//				ZoneName:   pulumi.String(name),
+//				RuleName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
+//				Type:     pulumi.String("OUTBOUND"),
+//				ZoneName: pulumi.String(name),
 //				ForwardIps: pvtz.RuleForwardIpArray{
 //					&pvtz.RuleForwardIpArgs{
 //						Ip:   pulumi.String("114.114.114.114"),

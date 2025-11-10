@@ -254,8 +254,8 @@ public final class OssFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.oss.Bucket;
      * import com.pulumi.alicloud.oss.BucketArgs;
      * import com.pulumi.alicloud.oss.OssFunctions;
@@ -273,13 +273,13 @@ public final class OssFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
      * 
      *         var bucket = new Bucket("bucket", BucketArgs.builder()
-     *             .bucket(String.format("oss-tf-example-%s", default_.result()))
+     *             .bucket(default_.result().applyValue(_result -> String.format("oss-tf-example-%s", _result)))
      *             .build());
      * 
      *         final var ossBucketsDs = OssFunctions.getBuckets(GetBucketsArgs.builder()
@@ -310,8 +310,8 @@ public final class OssFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.oss.Bucket;
      * import com.pulumi.alicloud.oss.BucketArgs;
      * import com.pulumi.alicloud.oss.OssFunctions;
@@ -329,13 +329,13 @@ public final class OssFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
      * 
      *         var bucket = new Bucket("bucket", BucketArgs.builder()
-     *             .bucket(String.format("oss-tf-example-%s", default_.result()))
+     *             .bucket(default_.result().applyValue(_result -> String.format("oss-tf-example-%s", _result)))
      *             .build());
      * 
      *         final var ossBucketsDs = OssFunctions.getBuckets(GetBucketsArgs.builder()
@@ -366,8 +366,8 @@ public final class OssFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.oss.Bucket;
      * import com.pulumi.alicloud.oss.BucketArgs;
      * import com.pulumi.alicloud.oss.OssFunctions;
@@ -385,13 +385,13 @@ public final class OssFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
      * 
      *         var bucket = new Bucket("bucket", BucketArgs.builder()
-     *             .bucket(String.format("oss-tf-example-%s", default_.result()))
+     *             .bucket(default_.result().applyValue(_result -> String.format("oss-tf-example-%s", _result)))
      *             .build());
      * 
      *         final var ossBucketsDs = OssFunctions.getBuckets(GetBucketsArgs.builder()
@@ -422,8 +422,8 @@ public final class OssFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.oss.Bucket;
      * import com.pulumi.alicloud.oss.BucketArgs;
      * import com.pulumi.alicloud.oss.OssFunctions;
@@ -441,13 +441,13 @@ public final class OssFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
      * 
      *         var bucket = new Bucket("bucket", BucketArgs.builder()
-     *             .bucket(String.format("oss-tf-example-%s", default_.result()))
+     *             .bucket(default_.result().applyValue(_result -> String.format("oss-tf-example-%s", _result)))
      *             .build());
      * 
      *         final var ossBucketsDs = OssFunctions.getBuckets(GetBucketsArgs.builder()
@@ -478,8 +478,8 @@ public final class OssFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.oss.Bucket;
      * import com.pulumi.alicloud.oss.BucketArgs;
      * import com.pulumi.alicloud.oss.OssFunctions;
@@ -497,13 +497,13 @@ public final class OssFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
      * 
      *         var bucket = new Bucket("bucket", BucketArgs.builder()
-     *             .bucket(String.format("oss-tf-example-%s", default_.result()))
+     *             .bucket(default_.result().applyValue(_result -> String.format("oss-tf-example-%s", _result)))
      *             .build());
      * 
      *         final var ossBucketsDs = OssFunctions.getBuckets(GetBucketsArgs.builder()
@@ -534,8 +534,8 @@ public final class OssFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.oss.Bucket;
      * import com.pulumi.alicloud.oss.BucketArgs;
      * import com.pulumi.alicloud.oss.OssFunctions;
@@ -553,13 +553,13 @@ public final class OssFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
      * 
      *         var bucket = new Bucket("bucket", BucketArgs.builder()
-     *             .bucket(String.format("oss-tf-example-%s", default_.result()))
+     *             .bucket(default_.result().applyValue(_result -> String.format("oss-tf-example-%s", _result)))
      *             .build());
      * 
      *         final var ossBucketsDs = OssFunctions.getBuckets(GetBucketsArgs.builder()
@@ -590,8 +590,8 @@ public final class OssFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.oss.Bucket;
      * import com.pulumi.alicloud.oss.BucketArgs;
      * import com.pulumi.alicloud.oss.OssFunctions;
@@ -609,13 +609,13 @@ public final class OssFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
      * 
      *         var bucket = new Bucket("bucket", BucketArgs.builder()
-     *             .bucket(String.format("oss-tf-example-%s", default_.result()))
+     *             .bucket(default_.result().applyValue(_result -> String.format("oss-tf-example-%s", _result)))
      *             .build());
      * 
      *         final var ossBucketsDs = OssFunctions.getBuckets(GetBucketsArgs.builder()

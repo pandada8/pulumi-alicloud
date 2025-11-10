@@ -22,11 +22,11 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
- * const bucket_acl = new alicloud.oss.Bucket("bucket-acl", {bucket: `example-value-${_default.result}`});
+ * const bucket_acl = new alicloud.oss.Bucket("bucket-acl", {bucket: pulumi.interpolate`example-value-${_default.result}`});
  * const bucket_aclBucketAcl = new alicloud.oss.BucketAcl("bucket-acl", {
  *     bucket: bucket_acl.bucket,
  *     acl: "private",
@@ -40,12 +40,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const bucket_website = new alicloud.oss.Bucket("bucket-website", {
- *     bucket: `example-value-${_default.result}`,
+ *     bucket: pulumi.interpolate`example-value-${_default.result}`,
  *     website: {
  *         indexDocument: "index.html",
  *         errorDocument: "error.html",
@@ -60,17 +60,17 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
- * const bucket_target = new alicloud.oss.Bucket("bucket-target", {bucket: `example-value-${_default.result}`});
+ * const bucket_target = new alicloud.oss.Bucket("bucket-target", {bucket: pulumi.interpolate`example-value-${_default.result}`});
  * const bucket_targetBucketAcl = new alicloud.oss.BucketAcl("bucket-target", {
  *     bucket: bucket_target.bucket,
  *     acl: "public-read",
  * });
  * const bucket_logging = new alicloud.oss.Bucket("bucket-logging", {
- *     bucket: `example-logging-${_default.result}`,
+ *     bucket: pulumi.interpolate`example-logging-${_default.result}`,
  *     logging: {
  *         targetBucket: bucket_target.id,
  *         targetPrefix: "log/",
@@ -85,12 +85,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const bucket_referer = new alicloud.oss.Bucket("bucket-referer", {
- *     bucket: `example-value-${_default.result}`,
+ *     bucket: pulumi.interpolate`example-value-${_default.result}`,
  *     refererConfig: {
  *         allowEmpty: false,
  *         referers: [
@@ -113,12 +113,12 @@ import * as utilities from "../utilities";
  * import * as random from "@pulumi/random";
  * import * as std from "@pulumi/std";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const bucket_lifecycle1 = new alicloud.oss.Bucket("bucket-lifecycle1", {
- *     bucket: `example-lifecycle1-${_default.result}`,
+ *     bucket: pulumi.interpolate`example-lifecycle1-${_default.result}`,
  *     lifecycleRules: [
  *         {
  *             id: "rule-days",
@@ -143,7 +143,7 @@ import * as utilities from "../utilities";
  *     acl: "public-read",
  * });
  * const bucket_lifecycle2 = new alicloud.oss.Bucket("bucket-lifecycle2", {
- *     bucket: `example-lifecycle2-${_default.result}`,
+ *     bucket: pulumi.interpolate`example-lifecycle2-${_default.result}`,
  *     lifecycleRules: [{
  *         id: "rule-days-transition",
  *         prefix: "path3/",
@@ -165,7 +165,7 @@ import * as utilities from "../utilities";
  *     acl: "public-read",
  * });
  * const bucket_lifecycle3 = new alicloud.oss.Bucket("bucket-lifecycle3", {
- *     bucket: `example-lifecycle3-${_default.result}`,
+ *     bucket: pulumi.interpolate`example-lifecycle3-${_default.result}`,
  *     lifecycleRules: [{
  *         id: "rule-days-transition",
  *         prefix: "path3/",
@@ -187,7 +187,7 @@ import * as utilities from "../utilities";
  *     acl: "public-read",
  * });
  * const bucket_lifecycle4 = new alicloud.oss.Bucket("bucket-lifecycle4", {
- *     bucket: `example-lifecycle4-${_default.result}`,
+ *     bucket: pulumi.interpolate`example-lifecycle4-${_default.result}`,
  *     lifecycleRules: [{
  *         id: "rule-abort-multipart-upload",
  *         prefix: "path3/",
@@ -202,7 +202,7 @@ import * as utilities from "../utilities";
  *     acl: "public-read",
  * });
  * const bucket_versioning_lifecycle = new alicloud.oss.Bucket("bucket-versioning-lifecycle", {
- *     bucket: `example-lifecycle5-${_default.result}`,
+ *     bucket: pulumi.interpolate`example-lifecycle5-${_default.result}`,
  *     versioning: {
  *         status: "Enabled",
  *     },
@@ -288,12 +288,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const bucket_policy = new alicloud.oss.Bucket("bucket-policy", {
- *     bucket: `example-policy-${_default.result}`,
+ *     bucket: pulumi.interpolate`example-policy-${_default.result}`,
  *     policy: `  {\\"Statement\\":
  *       [{\\"Action\\":
  *           [\\"oss:PutObject\\", \\"oss:GetObject\\", \\"oss:DeleteBucket\\"],
@@ -316,12 +316,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const defaultBucket = new alicloud.oss.Bucket("default", {
- *     bucket: `example-${_default.result}`,
+ *     bucket: pulumi.interpolate`example-${_default.result}`,
  *     storageClass: "IA",
  * });
  * ```
@@ -333,12 +333,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const bucket_sserule = new alicloud.oss.Bucket("bucket-sserule", {
- *     bucket: `terraform-example-${_default.result}`,
+ *     bucket: pulumi.interpolate`terraform-example-${_default.result}`,
  *     serverSideEncryptionRule: {
  *         sseAlgorithm: "AES256",
  *     },
@@ -353,7 +353,7 @@ import * as utilities from "../utilities";
  *     status: "Enabled",
  * });
  * const bucket_kms = new alicloud.oss.Bucket("bucket-kms", {
- *     bucket: `terraform-example-kms-${_default.result}`,
+ *     bucket: pulumi.interpolate`terraform-example-kms-${_default.result}`,
  *     serverSideEncryptionRule: {
  *         sseAlgorithm: "KMS",
  *         kmsMasterKeyId: kms.id,
@@ -372,12 +372,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const bucket_tags = new alicloud.oss.Bucket("bucket-tags", {
- *     bucket: `terraform-example-${_default.result}`,
+ *     bucket: pulumi.interpolate`terraform-example-${_default.result}`,
  *     tags: {
  *         key1: "value1",
  *         key2: "value2",
@@ -396,12 +396,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const bucket_versioning = new alicloud.oss.Bucket("bucket-versioning", {
- *     bucket: `terraform-example-${_default.result}`,
+ *     bucket: pulumi.interpolate`terraform-example-${_default.result}`,
  *     versioning: {
  *         status: "Enabled",
  *     },
@@ -419,12 +419,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const bucket_redundancytype = new alicloud.oss.Bucket("bucket-redundancytype", {
- *     bucket: `terraform-example-${_default.result}`,
+ *     bucket: pulumi.interpolate`terraform-example-${_default.result}`,
  *     redundancyType: "ZRS",
  * });
  * ```
@@ -436,12 +436,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const bucket_accelerate = new alicloud.oss.Bucket("bucket-accelerate", {
- *     bucket: `terraform-example-${_default.result}`,
+ *     bucket: pulumi.interpolate`terraform-example-${_default.result}`,
  *     transferAcceleration: {
  *         enabled: false,
  *     },
@@ -455,7 +455,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -463,7 +463,7 @@ import * as utilities from "../utilities";
  *     nameRegex: "default",
  * });
  * const bucket_accelerate = new alicloud.oss.Bucket("bucket-accelerate", {
- *     bucket: `terraform-example-${defaultInteger.result}`,
+ *     bucket: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     resourceGroupId: _default.then(_default => _default.groups?.[0]?.id),
  * });
  * ```

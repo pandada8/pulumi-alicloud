@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000000,
  *     max: 99999999,
  * });
@@ -31,7 +31,7 @@ import * as utilities from "../utilities";
  *     period: 1,
  *     renewalStatus: "ManualRenewal",
  *     instanceType: "Advanced",
- *     instanceName: `${name}-${defaultInteger.result}`,
+ *     instanceName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * const _default = alicloud.cr.getEndpointAclServiceOutput({
  *     endpointType: "internet",

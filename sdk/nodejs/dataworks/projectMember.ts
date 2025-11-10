@@ -25,19 +25,19 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const adminCode = config.get("adminCode") || "role_project_admin";
  * const name = config.get("name") || "tf_example";
- * const randint = new random.index.Integer("randint", {
+ * const randint = new random.RandomInteger("randint", {
  *     max: 999,
  *     min: 1,
  * });
  * const defaultKCTrB2 = new alicloud.ram.User("defaultKCTrB2", {
- *     displayName: `${name}${randint.id}`,
- *     name: `${name}${randint.id}`,
+ *     displayName: pulumi.interpolate`${name}${randint.id}`,
+ *     name: pulumi.interpolate`${name}${randint.id}`,
  * });
  * const _default = alicloud.resourcemanager.getResourceGroups({});
  * const defaultQeRfvU = new alicloud.dataworks.Project("defaultQeRfvU", {
  *     status: "Available",
  *     description: "tf_desc",
- *     projectName: `${name}${randint.id}`,
+ *     projectName: pulumi.interpolate`${name}${randint.id}`,
  *     paiTaskEnabled: false,
  *     displayName: "tf_new_api_display",
  *     devRoleDisabled: true,

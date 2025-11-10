@@ -641,11 +641,11 @@ class Store(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            name=f"terraform-example-{default['result']}",
+            name=default.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
         example_store = alicloud.log.Store("example",
             project=example.name,
@@ -669,7 +669,7 @@ class Store(pulumi.CustomResource):
         if region is None:
             region = "cn-hangzhou"
         example = alicloud.get_account()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
@@ -694,7 +694,7 @@ class Store(pulumi.CustomResource):
             status="Enabled",
             dkms_instance_id=default_instance.id)
         example_project = alicloud.log.Project("example",
-            project_name=f"terraform-example-{default_integer['result']}",
+            project_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
         example_store = alicloud.log.Store("example",
             project_name=example_project.project_name,
@@ -769,11 +769,11 @@ class Store(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             max=99999,
             min=10000)
         example = alicloud.log.Project("example",
-            name=f"terraform-example-{default['result']}",
+            name=default.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
         example_store = alicloud.log.Store("example",
             project=example.name,
@@ -797,7 +797,7 @@ class Store(pulumi.CustomResource):
         if region is None:
             region = "cn-hangzhou"
         example = alicloud.get_account()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default = alicloud.vpc.get_networks(name_regex="^default-NODELETING$")
@@ -822,7 +822,7 @@ class Store(pulumi.CustomResource):
             status="Enabled",
             dkms_instance_id=default_instance.id)
         example_project = alicloud.log.Project("example",
-            project_name=f"terraform-example-{default_integer['result']}",
+            project_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
         example_store = alicloud.log.Store("example",
             project_name=example_project.project_name,
