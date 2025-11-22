@@ -63,7 +63,7 @@ export class ServiceEnterprisePublic extends pulumi.CustomResource {
     /**
      * The creation time of the resource.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
 
     /**
      * Create a ServiceEnterprisePublic resource with the given unique name, arguments, and options.
@@ -78,7 +78,7 @@ export class ServiceEnterprisePublic extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ServiceEnterprisePublicState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
         } else {
             const args = argsOrState as ServiceEnterprisePublicArgs | undefined;
             resourceInputs["createTime"] = undefined /*out*/;

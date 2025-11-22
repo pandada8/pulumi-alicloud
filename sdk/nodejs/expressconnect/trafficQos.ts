@@ -69,24 +69,24 @@ export class TrafficQos extends pulumi.CustomResource {
      * The description of the QoS policy.
      * The length is `0` to `256` characters and cannot start with 'http:// 'or 'https.
      */
-    declare public readonly qosDescription: pulumi.Output<string | undefined>;
+    public readonly qosDescription!: pulumi.Output<string | undefined>;
     /**
      * The name of the QoS policy.
      * The length is `0` to `128` characters and cannot start with 'http:// 'or 'https.
      */
-    declare public readonly qosName: pulumi.Output<string | undefined>;
+    public readonly qosName!: pulumi.Output<string | undefined>;
     /**
      * The ID of the resource group.
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * The status of the QoS policy.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The tag of the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a TrafficQos resource with the given unique name, arguments, and options.
@@ -101,17 +101,17 @@ export class TrafficQos extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as TrafficQosState | undefined;
-            resourceInputs["qosDescription"] = state?.qosDescription;
-            resourceInputs["qosName"] = state?.qosName;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["qosDescription"] = state ? state.qosDescription : undefined;
+            resourceInputs["qosName"] = state ? state.qosName : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as TrafficQosArgs | undefined;
-            resourceInputs["qosDescription"] = args?.qosDescription;
-            resourceInputs["qosName"] = args?.qosName;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["qosDescription"] = args ? args.qosDescription : undefined;
+            resourceInputs["qosName"] = args ? args.qosName : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

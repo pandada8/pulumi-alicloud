@@ -147,59 +147,59 @@ export class Cluster extends pulumi.CustomResource {
     /**
      * cluster description
      */
-    declare public readonly clusterDescription: pulumi.Output<string | undefined>;
+    public readonly clusterDescription!: pulumi.Output<string | undefined>;
     /**
      * ClusterName
      */
-    declare public readonly clusterName: pulumi.Output<string | undefined>;
+    public readonly clusterName!: pulumi.Output<string | undefined>;
     /**
      * cluster type
      */
-    declare public readonly clusterType: pulumi.Output<string | undefined>;
+    public readonly clusterType!: pulumi.Output<string | undefined>;
     /**
      * Component (software instance) See `components` below.
      */
-    declare public readonly components: pulumi.Output<outputs.eflo.ClusterComponent[] | undefined>;
+    public readonly components!: pulumi.Output<outputs.eflo.ClusterComponent[] | undefined>;
     /**
      * The creation time of the resource
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Cluster Number
      */
-    declare public readonly hpnZone: pulumi.Output<string | undefined>;
+    public readonly hpnZone!: pulumi.Output<string | undefined>;
     /**
      * Whether to allow skipping failed nodes. Default value: False
      */
-    declare public readonly ignoreFailedNodeTasks: pulumi.Output<boolean | undefined>;
+    public readonly ignoreFailedNodeTasks!: pulumi.Output<boolean | undefined>;
     /**
      * Network Information See `networks` below.
      */
-    declare public readonly networks: pulumi.Output<outputs.eflo.ClusterNetworks | undefined>;
+    public readonly networks!: pulumi.Output<outputs.eflo.ClusterNetworks | undefined>;
     /**
      * Node virtual switch
      */
-    declare public readonly nimizVswitches: pulumi.Output<string[] | undefined>;
+    public readonly nimizVswitches!: pulumi.Output<string[] | undefined>;
     /**
      * Node Group List See `nodeGroups` below.
      */
-    declare public readonly nodeGroups: pulumi.Output<outputs.eflo.ClusterNodeGroup[] | undefined>;
+    public readonly nodeGroups!: pulumi.Output<outputs.eflo.ClusterNodeGroup[] | undefined>;
     /**
      * Whether the network interface supports jumbo frames
      */
-    declare public readonly openEniJumboFrame: pulumi.Output<boolean | undefined>;
+    public readonly openEniJumboFrame!: pulumi.Output<boolean | undefined>;
     /**
      * The ID of the resource group
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * The status of the resource
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * tag
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a Cluster resource with the given unique name, arguments, and options.
@@ -214,34 +214,34 @@ export class Cluster extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ClusterState | undefined;
-            resourceInputs["clusterDescription"] = state?.clusterDescription;
-            resourceInputs["clusterName"] = state?.clusterName;
-            resourceInputs["clusterType"] = state?.clusterType;
-            resourceInputs["components"] = state?.components;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["hpnZone"] = state?.hpnZone;
-            resourceInputs["ignoreFailedNodeTasks"] = state?.ignoreFailedNodeTasks;
-            resourceInputs["networks"] = state?.networks;
-            resourceInputs["nimizVswitches"] = state?.nimizVswitches;
-            resourceInputs["nodeGroups"] = state?.nodeGroups;
-            resourceInputs["openEniJumboFrame"] = state?.openEniJumboFrame;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["clusterDescription"] = state ? state.clusterDescription : undefined;
+            resourceInputs["clusterName"] = state ? state.clusterName : undefined;
+            resourceInputs["clusterType"] = state ? state.clusterType : undefined;
+            resourceInputs["components"] = state ? state.components : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["hpnZone"] = state ? state.hpnZone : undefined;
+            resourceInputs["ignoreFailedNodeTasks"] = state ? state.ignoreFailedNodeTasks : undefined;
+            resourceInputs["networks"] = state ? state.networks : undefined;
+            resourceInputs["nimizVswitches"] = state ? state.nimizVswitches : undefined;
+            resourceInputs["nodeGroups"] = state ? state.nodeGroups : undefined;
+            resourceInputs["openEniJumboFrame"] = state ? state.openEniJumboFrame : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as ClusterArgs | undefined;
-            resourceInputs["clusterDescription"] = args?.clusterDescription;
-            resourceInputs["clusterName"] = args?.clusterName;
-            resourceInputs["clusterType"] = args?.clusterType;
-            resourceInputs["components"] = args?.components;
-            resourceInputs["hpnZone"] = args?.hpnZone;
-            resourceInputs["ignoreFailedNodeTasks"] = args?.ignoreFailedNodeTasks;
-            resourceInputs["networks"] = args?.networks;
-            resourceInputs["nimizVswitches"] = args?.nimizVswitches;
-            resourceInputs["nodeGroups"] = args?.nodeGroups;
-            resourceInputs["openEniJumboFrame"] = args?.openEniJumboFrame;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["clusterDescription"] = args ? args.clusterDescription : undefined;
+            resourceInputs["clusterName"] = args ? args.clusterName : undefined;
+            resourceInputs["clusterType"] = args ? args.clusterType : undefined;
+            resourceInputs["components"] = args ? args.components : undefined;
+            resourceInputs["hpnZone"] = args ? args.hpnZone : undefined;
+            resourceInputs["ignoreFailedNodeTasks"] = args ? args.ignoreFailedNodeTasks : undefined;
+            resourceInputs["networks"] = args ? args.networks : undefined;
+            resourceInputs["nimizVswitches"] = args ? args.nimizVswitches : undefined;
+            resourceInputs["nodeGroups"] = args ? args.nodeGroups : undefined;
+            resourceInputs["openEniJumboFrame"] = args ? args.openEniJumboFrame : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

@@ -98,11 +98,11 @@ export class EcsAutoSnapshotPolicyAttachment extends pulumi.CustomResource {
     /**
      * The auto snapshot policy id.
      */
-    declare public readonly autoSnapshotPolicyId: pulumi.Output<string>;
+    public readonly autoSnapshotPolicyId!: pulumi.Output<string>;
     /**
      * The disk id.
      */
-    declare public readonly diskId: pulumi.Output<string>;
+    public readonly diskId!: pulumi.Output<string>;
 
     /**
      * Create a EcsAutoSnapshotPolicyAttachment resource with the given unique name, arguments, and options.
@@ -117,18 +117,18 @@ export class EcsAutoSnapshotPolicyAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as EcsAutoSnapshotPolicyAttachmentState | undefined;
-            resourceInputs["autoSnapshotPolicyId"] = state?.autoSnapshotPolicyId;
-            resourceInputs["diskId"] = state?.diskId;
+            resourceInputs["autoSnapshotPolicyId"] = state ? state.autoSnapshotPolicyId : undefined;
+            resourceInputs["diskId"] = state ? state.diskId : undefined;
         } else {
             const args = argsOrState as EcsAutoSnapshotPolicyAttachmentArgs | undefined;
-            if (args?.autoSnapshotPolicyId === undefined && !opts.urn) {
+            if ((!args || args.autoSnapshotPolicyId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'autoSnapshotPolicyId'");
             }
-            if (args?.diskId === undefined && !opts.urn) {
+            if ((!args || args.diskId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'diskId'");
             }
-            resourceInputs["autoSnapshotPolicyId"] = args?.autoSnapshotPolicyId;
-            resourceInputs["diskId"] = args?.diskId;
+            resourceInputs["autoSnapshotPolicyId"] = args ? args.autoSnapshotPolicyId : undefined;
+            resourceInputs["diskId"] = args ? args.diskId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(EcsAutoSnapshotPolicyAttachment.__pulumiType, name, resourceInputs, opts);

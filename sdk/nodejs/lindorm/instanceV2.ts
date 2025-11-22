@@ -107,11 +107,11 @@ export class InstanceV2 extends pulumi.CustomResource {
     /**
      * Coordination Zone VswitchId
      */
-    declare public readonly arbiterVswitchId: pulumi.Output<string | undefined>;
+    public readonly arbiterVswitchId!: pulumi.Output<string | undefined>;
     /**
      * Coordination Zone ZoneId
      */
-    declare public readonly arbiterZoneId: pulumi.Output<string | undefined>;
+    public readonly arbiterZoneId!: pulumi.Output<string | undefined>;
     /**
      * Deployment Scenario
      *
@@ -126,7 +126,7 @@ export class InstanceV2 extends pulumi.CustomResource {
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
-    declare public readonly archVersion: pulumi.Output<string>;
+    public readonly archVersion!: pulumi.Output<string>;
     /**
      * Automatic renewal duration. Unit: Month.
      *
@@ -137,15 +137,15 @@ export class InstanceV2 extends pulumi.CustomResource {
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
-    declare public readonly autoRenewDuration: pulumi.Output<string | undefined>;
+    public readonly autoRenewDuration!: pulumi.Output<string | undefined>;
     /**
      * Whether the instance is automatically renewed. Enumerated values:
      */
-    declare public readonly autoRenewal: pulumi.Output<boolean | undefined>;
+    public readonly autoRenewal!: pulumi.Output<boolean | undefined>;
     /**
      * > **NOTE:**  Cloud storage capacity in GB
      */
-    declare public readonly cloudStorageSize: pulumi.Output<number | undefined>;
+    public readonly cloudStorageSize!: pulumi.Output<number | undefined>;
     /**
      * > **NOTE:** >
      *
@@ -155,67 +155,67 @@ export class InstanceV2 extends pulumi.CustomResource {
      *
      * > **NOTE:** - capacity storage: Capacity-based cloud storage
      */
-    declare public readonly cloudStorageType: pulumi.Output<string | undefined>;
+    public readonly cloudStorageType!: pulumi.Output<string | undefined>;
     /**
      * Whether to enable deletion protection
      */
-    declare public readonly deletionProtection: pulumi.Output<string>;
+    public readonly deletionProtection!: pulumi.Output<string>;
     /**
      * The specified duration when the resource is purchased. Only the subscription instances are valid.
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
-    declare public readonly duration: pulumi.Output<number | undefined>;
+    public readonly duration!: pulumi.Output<number | undefined>;
     /**
      * Engine List See `engineList` below.
      */
-    declare public readonly engineLists: pulumi.Output<outputs.lindorm.InstanceV2EngineList[]>;
+    public readonly engineLists!: pulumi.Output<outputs.lindorm.InstanceV2EngineList[]>;
     /**
      * Instance name
      */
-    declare public readonly instanceAlias: pulumi.Output<string>;
+    public readonly instanceAlias!: pulumi.Output<string>;
     /**
      * The payment type of the resource
      */
-    declare public readonly paymentType: pulumi.Output<string>;
+    public readonly paymentType!: pulumi.Output<string>;
     /**
      * Purchase duration unit: Month, Year
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
-    declare public readonly pricingCycle: pulumi.Output<string | undefined>;
+    public readonly pricingCycle!: pulumi.Output<string | undefined>;
     /**
      * Primary zone VswitchId
      */
-    declare public readonly primaryVswitchId: pulumi.Output<string | undefined>;
+    public readonly primaryVswitchId!: pulumi.Output<string | undefined>;
     /**
      * Primary zone ZoneID
      */
-    declare public readonly primaryZoneId: pulumi.Output<string | undefined>;
+    public readonly primaryZoneId!: pulumi.Output<string | undefined>;
     /**
      * The region ID of the resource
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * Standby zone VswitchId
      */
-    declare public readonly standbyVswitchId: pulumi.Output<string | undefined>;
+    public readonly standbyVswitchId!: pulumi.Output<string | undefined>;
     /**
      * Standby zone ZoneID
      */
-    declare public readonly standbyZoneId: pulumi.Output<string | undefined>;
+    public readonly standbyZoneId!: pulumi.Output<string | undefined>;
     /**
      * VpcId
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
     /**
      * VswitchId
      */
-    declare public readonly vswitchId: pulumi.Output<string>;
+    public readonly vswitchId!: pulumi.Output<string>;
     /**
      * The zone ID  of the resource
      */
-    declare public readonly zoneId: pulumi.Output<string>;
+    public readonly zoneId!: pulumi.Output<string>;
 
     /**
      * Create a InstanceV2 resource with the given unique name, arguments, and options.
@@ -230,70 +230,70 @@ export class InstanceV2 extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as InstanceV2State | undefined;
-            resourceInputs["arbiterVswitchId"] = state?.arbiterVswitchId;
-            resourceInputs["arbiterZoneId"] = state?.arbiterZoneId;
-            resourceInputs["archVersion"] = state?.archVersion;
-            resourceInputs["autoRenewDuration"] = state?.autoRenewDuration;
-            resourceInputs["autoRenewal"] = state?.autoRenewal;
-            resourceInputs["cloudStorageSize"] = state?.cloudStorageSize;
-            resourceInputs["cloudStorageType"] = state?.cloudStorageType;
-            resourceInputs["deletionProtection"] = state?.deletionProtection;
-            resourceInputs["duration"] = state?.duration;
-            resourceInputs["engineLists"] = state?.engineLists;
-            resourceInputs["instanceAlias"] = state?.instanceAlias;
-            resourceInputs["paymentType"] = state?.paymentType;
-            resourceInputs["pricingCycle"] = state?.pricingCycle;
-            resourceInputs["primaryVswitchId"] = state?.primaryVswitchId;
-            resourceInputs["primaryZoneId"] = state?.primaryZoneId;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["standbyVswitchId"] = state?.standbyVswitchId;
-            resourceInputs["standbyZoneId"] = state?.standbyZoneId;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["vswitchId"] = state?.vswitchId;
-            resourceInputs["zoneId"] = state?.zoneId;
+            resourceInputs["arbiterVswitchId"] = state ? state.arbiterVswitchId : undefined;
+            resourceInputs["arbiterZoneId"] = state ? state.arbiterZoneId : undefined;
+            resourceInputs["archVersion"] = state ? state.archVersion : undefined;
+            resourceInputs["autoRenewDuration"] = state ? state.autoRenewDuration : undefined;
+            resourceInputs["autoRenewal"] = state ? state.autoRenewal : undefined;
+            resourceInputs["cloudStorageSize"] = state ? state.cloudStorageSize : undefined;
+            resourceInputs["cloudStorageType"] = state ? state.cloudStorageType : undefined;
+            resourceInputs["deletionProtection"] = state ? state.deletionProtection : undefined;
+            resourceInputs["duration"] = state ? state.duration : undefined;
+            resourceInputs["engineLists"] = state ? state.engineLists : undefined;
+            resourceInputs["instanceAlias"] = state ? state.instanceAlias : undefined;
+            resourceInputs["paymentType"] = state ? state.paymentType : undefined;
+            resourceInputs["pricingCycle"] = state ? state.pricingCycle : undefined;
+            resourceInputs["primaryVswitchId"] = state ? state.primaryVswitchId : undefined;
+            resourceInputs["primaryZoneId"] = state ? state.primaryZoneId : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["standbyVswitchId"] = state ? state.standbyVswitchId : undefined;
+            resourceInputs["standbyZoneId"] = state ? state.standbyZoneId : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["vswitchId"] = state ? state.vswitchId : undefined;
+            resourceInputs["zoneId"] = state ? state.zoneId : undefined;
         } else {
             const args = argsOrState as InstanceV2Args | undefined;
-            if (args?.archVersion === undefined && !opts.urn) {
+            if ((!args || args.archVersion === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'archVersion'");
             }
-            if (args?.engineLists === undefined && !opts.urn) {
+            if ((!args || args.engineLists === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'engineLists'");
             }
-            if (args?.instanceAlias === undefined && !opts.urn) {
+            if ((!args || args.instanceAlias === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceAlias'");
             }
-            if (args?.paymentType === undefined && !opts.urn) {
+            if ((!args || args.paymentType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'paymentType'");
             }
-            if (args?.vpcId === undefined && !opts.urn) {
+            if ((!args || args.vpcId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vpcId'");
             }
-            if (args?.vswitchId === undefined && !opts.urn) {
+            if ((!args || args.vswitchId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vswitchId'");
             }
-            if (args?.zoneId === undefined && !opts.urn) {
+            if ((!args || args.zoneId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'zoneId'");
             }
-            resourceInputs["arbiterVswitchId"] = args?.arbiterVswitchId;
-            resourceInputs["arbiterZoneId"] = args?.arbiterZoneId;
-            resourceInputs["archVersion"] = args?.archVersion;
-            resourceInputs["autoRenewDuration"] = args?.autoRenewDuration;
-            resourceInputs["autoRenewal"] = args?.autoRenewal;
-            resourceInputs["cloudStorageSize"] = args?.cloudStorageSize;
-            resourceInputs["cloudStorageType"] = args?.cloudStorageType;
-            resourceInputs["deletionProtection"] = args?.deletionProtection;
-            resourceInputs["duration"] = args?.duration;
-            resourceInputs["engineLists"] = args?.engineLists;
-            resourceInputs["instanceAlias"] = args?.instanceAlias;
-            resourceInputs["paymentType"] = args?.paymentType;
-            resourceInputs["pricingCycle"] = args?.pricingCycle;
-            resourceInputs["primaryVswitchId"] = args?.primaryVswitchId;
-            resourceInputs["primaryZoneId"] = args?.primaryZoneId;
-            resourceInputs["standbyVswitchId"] = args?.standbyVswitchId;
-            resourceInputs["standbyZoneId"] = args?.standbyZoneId;
-            resourceInputs["vpcId"] = args?.vpcId;
-            resourceInputs["vswitchId"] = args?.vswitchId;
-            resourceInputs["zoneId"] = args?.zoneId;
+            resourceInputs["arbiterVswitchId"] = args ? args.arbiterVswitchId : undefined;
+            resourceInputs["arbiterZoneId"] = args ? args.arbiterZoneId : undefined;
+            resourceInputs["archVersion"] = args ? args.archVersion : undefined;
+            resourceInputs["autoRenewDuration"] = args ? args.autoRenewDuration : undefined;
+            resourceInputs["autoRenewal"] = args ? args.autoRenewal : undefined;
+            resourceInputs["cloudStorageSize"] = args ? args.cloudStorageSize : undefined;
+            resourceInputs["cloudStorageType"] = args ? args.cloudStorageType : undefined;
+            resourceInputs["deletionProtection"] = args ? args.deletionProtection : undefined;
+            resourceInputs["duration"] = args ? args.duration : undefined;
+            resourceInputs["engineLists"] = args ? args.engineLists : undefined;
+            resourceInputs["instanceAlias"] = args ? args.instanceAlias : undefined;
+            resourceInputs["paymentType"] = args ? args.paymentType : undefined;
+            resourceInputs["pricingCycle"] = args ? args.pricingCycle : undefined;
+            resourceInputs["primaryVswitchId"] = args ? args.primaryVswitchId : undefined;
+            resourceInputs["primaryZoneId"] = args ? args.primaryZoneId : undefined;
+            resourceInputs["standbyVswitchId"] = args ? args.standbyVswitchId : undefined;
+            resourceInputs["standbyZoneId"] = args ? args.standbyZoneId : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
+            resourceInputs["vswitchId"] = args ? args.vswitchId : undefined;
+            resourceInputs["zoneId"] = args ? args.zoneId : undefined;
             resourceInputs["regionId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

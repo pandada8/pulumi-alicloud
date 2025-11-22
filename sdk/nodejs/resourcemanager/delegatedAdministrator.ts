@@ -67,11 +67,11 @@ export class DelegatedAdministrator extends pulumi.CustomResource {
     /**
      * The Alibaba Cloud account ID of the member in the resource directory.
      */
-    declare public readonly accountId: pulumi.Output<string>;
+    public readonly accountId!: pulumi.Output<string>;
     /**
      * The identifier of the trusted service.
      */
-    declare public readonly servicePrincipal: pulumi.Output<string>;
+    public readonly servicePrincipal!: pulumi.Output<string>;
 
     /**
      * Create a DelegatedAdministrator resource with the given unique name, arguments, and options.
@@ -86,18 +86,18 @@ export class DelegatedAdministrator extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DelegatedAdministratorState | undefined;
-            resourceInputs["accountId"] = state?.accountId;
-            resourceInputs["servicePrincipal"] = state?.servicePrincipal;
+            resourceInputs["accountId"] = state ? state.accountId : undefined;
+            resourceInputs["servicePrincipal"] = state ? state.servicePrincipal : undefined;
         } else {
             const args = argsOrState as DelegatedAdministratorArgs | undefined;
-            if (args?.accountId === undefined && !opts.urn) {
+            if ((!args || args.accountId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'accountId'");
             }
-            if (args?.servicePrincipal === undefined && !opts.urn) {
+            if ((!args || args.servicePrincipal === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'servicePrincipal'");
             }
-            resourceInputs["accountId"] = args?.accountId;
-            resourceInputs["servicePrincipal"] = args?.servicePrincipal;
+            resourceInputs["accountId"] = args ? args.accountId : undefined;
+            resourceInputs["servicePrincipal"] = args ? args.servicePrincipal : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(DelegatedAdministrator.__pulumiType, name, resourceInputs, opts);

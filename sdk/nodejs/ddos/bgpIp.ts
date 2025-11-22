@@ -78,25 +78,25 @@ export class BgpIp extends pulumi.CustomResource {
     /**
      * The ID of the Anti-DDoS Origin instance.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * The IP address that you want to add.
      */
-    declare public readonly ip: pulumi.Output<string>;
+    public readonly ip!: pulumi.Output<string>;
     /**
      * The member to which the asset belongs.
      */
-    declare public readonly memberUid: pulumi.Output<string>;
+    public readonly memberUid!: pulumi.Output<string>;
     /**
      * Field `resourceGroupId` has been deprecated from provider version 1.259.0.
      *
      * @deprecated Field `resourceGroupId` has been deprecated from provider version 1.259.0.
      */
-    declare public readonly resourceGroupId: pulumi.Output<string | undefined>;
+    public readonly resourceGroupId!: pulumi.Output<string | undefined>;
     /**
      * The status of the IP address.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a BgpIp resource with the given unique name, arguments, and options.
@@ -111,23 +111,23 @@ export class BgpIp extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BgpIpState | undefined;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["ip"] = state?.ip;
-            resourceInputs["memberUid"] = state?.memberUid;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["ip"] = state ? state.ip : undefined;
+            resourceInputs["memberUid"] = state ? state.memberUid : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as BgpIpArgs | undefined;
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if (args?.ip === undefined && !opts.urn) {
+            if ((!args || args.ip === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ip'");
             }
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["ip"] = args?.ip;
-            resourceInputs["memberUid"] = args?.memberUid;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["ip"] = args ? args.ip : undefined;
+            resourceInputs["memberUid"] = args ? args.memberUid : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

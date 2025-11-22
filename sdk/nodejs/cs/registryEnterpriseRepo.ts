@@ -91,33 +91,33 @@ export class RegistryEnterpriseRepo extends pulumi.CustomResource {
     /**
      * The description of the repository.
      */
-    declare public readonly detail: pulumi.Output<string | undefined>;
+    public readonly detail!: pulumi.Output<string | undefined>;
     /**
      * The ID of the Container Registry Enterprise Edition instance.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * The name of the image repository.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
     /**
      * The name of the namespace to which the image repository belongs.
      */
-    declare public readonly namespace: pulumi.Output<string>;
+    public readonly namespace!: pulumi.Output<string>;
     /**
      * The ID of the repository.
      */
-    declare public /*out*/ readonly repoId: pulumi.Output<string>;
+    public /*out*/ readonly repoId!: pulumi.Output<string>;
     /**
      * The type of the repository. Valid values:
      * - `PUBLIC`: The repository is a public repository.
      * - `PRIVATE`: The repository is a private repository.
      */
-    declare public readonly repoType: pulumi.Output<string>;
+    public readonly repoType!: pulumi.Output<string>;
     /**
      * The summary about the repository.
      */
-    declare public readonly summary: pulumi.Output<string>;
+    public readonly summary!: pulumi.Output<string>;
 
     /**
      * Create a RegistryEnterpriseRepo resource with the given unique name, arguments, and options.
@@ -132,33 +132,33 @@ export class RegistryEnterpriseRepo extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as RegistryEnterpriseRepoState | undefined;
-            resourceInputs["detail"] = state?.detail;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["namespace"] = state?.namespace;
-            resourceInputs["repoId"] = state?.repoId;
-            resourceInputs["repoType"] = state?.repoType;
-            resourceInputs["summary"] = state?.summary;
+            resourceInputs["detail"] = state ? state.detail : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["namespace"] = state ? state.namespace : undefined;
+            resourceInputs["repoId"] = state ? state.repoId : undefined;
+            resourceInputs["repoType"] = state ? state.repoType : undefined;
+            resourceInputs["summary"] = state ? state.summary : undefined;
         } else {
             const args = argsOrState as RegistryEnterpriseRepoArgs | undefined;
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if (args?.namespace === undefined && !opts.urn) {
+            if ((!args || args.namespace === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'namespace'");
             }
-            if (args?.repoType === undefined && !opts.urn) {
+            if ((!args || args.repoType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'repoType'");
             }
-            if (args?.summary === undefined && !opts.urn) {
+            if ((!args || args.summary === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'summary'");
             }
-            resourceInputs["detail"] = args?.detail;
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["name"] = args?.name;
-            resourceInputs["namespace"] = args?.namespace;
-            resourceInputs["repoType"] = args?.repoType;
-            resourceInputs["summary"] = args?.summary;
+            resourceInputs["detail"] = args ? args.detail : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["namespace"] = args ? args.namespace : undefined;
+            resourceInputs["repoType"] = args ? args.repoType : undefined;
+            resourceInputs["summary"] = args ? args.summary : undefined;
             resourceInputs["repoId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

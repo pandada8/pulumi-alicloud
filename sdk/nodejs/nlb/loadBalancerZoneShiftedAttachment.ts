@@ -102,19 +102,19 @@ export class LoadBalancerZoneShiftedAttachment extends pulumi.CustomResource {
     /**
      * Network load balancer id
      */
-    declare public readonly loadBalancerId: pulumi.Output<string>;
+    public readonly loadBalancerId!: pulumi.Output<string>;
     /**
      * Status
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The list of zones and vSwitch mappings
      */
-    declare public readonly vswitchId: pulumi.Output<string>;
+    public readonly vswitchId!: pulumi.Output<string>;
     /**
      * ZoneId
      */
-    declare public readonly zoneId: pulumi.Output<string>;
+    public readonly zoneId!: pulumi.Output<string>;
 
     /**
      * Create a LoadBalancerZoneShiftedAttachment resource with the given unique name, arguments, and options.
@@ -129,24 +129,24 @@ export class LoadBalancerZoneShiftedAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as LoadBalancerZoneShiftedAttachmentState | undefined;
-            resourceInputs["loadBalancerId"] = state?.loadBalancerId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["vswitchId"] = state?.vswitchId;
-            resourceInputs["zoneId"] = state?.zoneId;
+            resourceInputs["loadBalancerId"] = state ? state.loadBalancerId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["vswitchId"] = state ? state.vswitchId : undefined;
+            resourceInputs["zoneId"] = state ? state.zoneId : undefined;
         } else {
             const args = argsOrState as LoadBalancerZoneShiftedAttachmentArgs | undefined;
-            if (args?.loadBalancerId === undefined && !opts.urn) {
+            if ((!args || args.loadBalancerId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'loadBalancerId'");
             }
-            if (args?.vswitchId === undefined && !opts.urn) {
+            if ((!args || args.vswitchId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vswitchId'");
             }
-            if (args?.zoneId === undefined && !opts.urn) {
+            if ((!args || args.zoneId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'zoneId'");
             }
-            resourceInputs["loadBalancerId"] = args?.loadBalancerId;
-            resourceInputs["vswitchId"] = args?.vswitchId;
-            resourceInputs["zoneId"] = args?.zoneId;
+            resourceInputs["loadBalancerId"] = args ? args.loadBalancerId : undefined;
+            resourceInputs["vswitchId"] = args ? args.vswitchId : undefined;
+            resourceInputs["zoneId"] = args ? args.zoneId : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

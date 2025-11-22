@@ -87,11 +87,11 @@ export class EnterpriseSnapshotPolicyAttachment extends pulumi.CustomResource {
     /**
      * Cloud Disk ID.
      */
-    declare public readonly diskId: pulumi.Output<string>;
+    public readonly diskId!: pulumi.Output<string>;
     /**
      * the enterprise snapshot policy id.
      */
-    declare public readonly policyId: pulumi.Output<string>;
+    public readonly policyId!: pulumi.Output<string>;
 
     /**
      * Create a EnterpriseSnapshotPolicyAttachment resource with the given unique name, arguments, and options.
@@ -106,15 +106,15 @@ export class EnterpriseSnapshotPolicyAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as EnterpriseSnapshotPolicyAttachmentState | undefined;
-            resourceInputs["diskId"] = state?.diskId;
-            resourceInputs["policyId"] = state?.policyId;
+            resourceInputs["diskId"] = state ? state.diskId : undefined;
+            resourceInputs["policyId"] = state ? state.policyId : undefined;
         } else {
             const args = argsOrState as EnterpriseSnapshotPolicyAttachmentArgs | undefined;
-            if (args?.policyId === undefined && !opts.urn) {
+            if ((!args || args.policyId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'policyId'");
             }
-            resourceInputs["diskId"] = args?.diskId;
-            resourceInputs["policyId"] = args?.policyId;
+            resourceInputs["diskId"] = args ? args.diskId : undefined;
+            resourceInputs["policyId"] = args ? args.policyId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(EnterpriseSnapshotPolicyAttachment.__pulumiType, name, resourceInputs, opts);

@@ -108,23 +108,23 @@ export class Snapshot extends pulumi.CustomResource {
     /**
      * The description of the Snapshot.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The ID of the Desktop.
      */
-    declare public readonly desktopId: pulumi.Output<string>;
+    public readonly desktopId!: pulumi.Output<string>;
     /**
      * The name of the Snapshot.
      */
-    declare public readonly snapshotName: pulumi.Output<string>;
+    public readonly snapshotName!: pulumi.Output<string>;
     /**
      * The type of the disk for which to create a snapshot. Valid values: `SYSTEM`, `DATA`.
      */
-    declare public readonly sourceDiskType: pulumi.Output<string>;
+    public readonly sourceDiskType!: pulumi.Output<string>;
     /**
      * The status of the snapshot.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a Snapshot resource with the given unique name, arguments, and options.
@@ -139,26 +139,26 @@ export class Snapshot extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SnapshotState | undefined;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["desktopId"] = state?.desktopId;
-            resourceInputs["snapshotName"] = state?.snapshotName;
-            resourceInputs["sourceDiskType"] = state?.sourceDiskType;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["desktopId"] = state ? state.desktopId : undefined;
+            resourceInputs["snapshotName"] = state ? state.snapshotName : undefined;
+            resourceInputs["sourceDiskType"] = state ? state.sourceDiskType : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as SnapshotArgs | undefined;
-            if (args?.desktopId === undefined && !opts.urn) {
+            if ((!args || args.desktopId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'desktopId'");
             }
-            if (args?.snapshotName === undefined && !opts.urn) {
+            if ((!args || args.snapshotName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'snapshotName'");
             }
-            if (args?.sourceDiskType === undefined && !opts.urn) {
+            if ((!args || args.sourceDiskType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'sourceDiskType'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["desktopId"] = args?.desktopId;
-            resourceInputs["snapshotName"] = args?.snapshotName;
-            resourceInputs["sourceDiskType"] = args?.sourceDiskType;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["desktopId"] = args ? args.desktopId : undefined;
+            resourceInputs["snapshotName"] = args ? args.snapshotName : undefined;
+            resourceInputs["sourceDiskType"] = args ? args.sourceDiskType : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

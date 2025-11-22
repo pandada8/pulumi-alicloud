@@ -116,19 +116,19 @@ export class HostGroupAccountUserAttachment extends pulumi.CustomResource {
     /**
      * A list names of the host account.
      */
-    declare public readonly hostAccountNames: pulumi.Output<string[]>;
+    public readonly hostAccountNames!: pulumi.Output<string[]>;
     /**
      * The ID of the host group.
      */
-    declare public readonly hostGroupId: pulumi.Output<string>;
+    public readonly hostGroupId!: pulumi.Output<string>;
     /**
      * The ID of the Bastionhost instance where you want to authorize the user to manage the specified hosts and host accounts.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * The ID of the user that you want to authorize to manage the specified hosts and host accounts.
      */
-    declare public readonly userId: pulumi.Output<string>;
+    public readonly userId!: pulumi.Output<string>;
 
     /**
      * Create a HostGroupAccountUserAttachment resource with the given unique name, arguments, and options.
@@ -143,28 +143,28 @@ export class HostGroupAccountUserAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as HostGroupAccountUserAttachmentState | undefined;
-            resourceInputs["hostAccountNames"] = state?.hostAccountNames;
-            resourceInputs["hostGroupId"] = state?.hostGroupId;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["userId"] = state?.userId;
+            resourceInputs["hostAccountNames"] = state ? state.hostAccountNames : undefined;
+            resourceInputs["hostGroupId"] = state ? state.hostGroupId : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["userId"] = state ? state.userId : undefined;
         } else {
             const args = argsOrState as HostGroupAccountUserAttachmentArgs | undefined;
-            if (args?.hostAccountNames === undefined && !opts.urn) {
+            if ((!args || args.hostAccountNames === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'hostAccountNames'");
             }
-            if (args?.hostGroupId === undefined && !opts.urn) {
+            if ((!args || args.hostGroupId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'hostGroupId'");
             }
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if (args?.userId === undefined && !opts.urn) {
+            if ((!args || args.userId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'userId'");
             }
-            resourceInputs["hostAccountNames"] = args?.hostAccountNames;
-            resourceInputs["hostGroupId"] = args?.hostGroupId;
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["userId"] = args?.userId;
+            resourceInputs["hostAccountNames"] = args ? args.hostAccountNames : undefined;
+            resourceInputs["hostGroupId"] = args ? args.hostGroupId : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["userId"] = args ? args.userId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(HostGroupAccountUserAttachment.__pulumiType, name, resourceInputs, opts);

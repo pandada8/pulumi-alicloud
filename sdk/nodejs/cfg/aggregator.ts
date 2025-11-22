@@ -79,34 +79,34 @@ export class Aggregator extends pulumi.CustomResource {
      * The member accounts of the account group. See `aggregatorAccounts` below.
      * > **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
      */
-    declare public readonly aggregatorAccounts: pulumi.Output<outputs.cfg.AggregatorAggregatorAccount[]>;
+    public readonly aggregatorAccounts!: pulumi.Output<outputs.cfg.AggregatorAggregatorAccount[]>;
     /**
      * The name of the account group.
      */
-    declare public readonly aggregatorName: pulumi.Output<string>;
+    public readonly aggregatorName!: pulumi.Output<string>;
     /**
      * The type of the account group. Default value: `CUSTOM`. Valid values:
      * - `RD`: Global account group.
      * - `FOLDER`: Folder account group.
      * - `CUSTOM`: Custom account group.
      */
-    declare public readonly aggregatorType: pulumi.Output<string>;
+    public readonly aggregatorType!: pulumi.Output<string>;
     /**
      * (Available since v1.262.0) The timestamp when the account group was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<number>;
+    public /*out*/ readonly createTime!: pulumi.Output<number>;
     /**
      * The description of the account group.
      */
-    declare public readonly description: pulumi.Output<string>;
+    public readonly description!: pulumi.Output<string>;
     /**
      * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
      */
-    declare public readonly folderId: pulumi.Output<string | undefined>;
+    public readonly folderId!: pulumi.Output<string | undefined>;
     /**
      * The status of the account group.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a Aggregator resource with the given unique name, arguments, and options.
@@ -121,26 +121,26 @@ export class Aggregator extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AggregatorState | undefined;
-            resourceInputs["aggregatorAccounts"] = state?.aggregatorAccounts;
-            resourceInputs["aggregatorName"] = state?.aggregatorName;
-            resourceInputs["aggregatorType"] = state?.aggregatorType;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["folderId"] = state?.folderId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["aggregatorAccounts"] = state ? state.aggregatorAccounts : undefined;
+            resourceInputs["aggregatorName"] = state ? state.aggregatorName : undefined;
+            resourceInputs["aggregatorType"] = state ? state.aggregatorType : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["folderId"] = state ? state.folderId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as AggregatorArgs | undefined;
-            if (args?.aggregatorName === undefined && !opts.urn) {
+            if ((!args || args.aggregatorName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'aggregatorName'");
             }
-            if (args?.description === undefined && !opts.urn) {
+            if ((!args || args.description === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'description'");
             }
-            resourceInputs["aggregatorAccounts"] = args?.aggregatorAccounts;
-            resourceInputs["aggregatorName"] = args?.aggregatorName;
-            resourceInputs["aggregatorType"] = args?.aggregatorType;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["folderId"] = args?.folderId;
+            resourceInputs["aggregatorAccounts"] = args ? args.aggregatorAccounts : undefined;
+            resourceInputs["aggregatorName"] = args ? args.aggregatorName : undefined;
+            resourceInputs["aggregatorType"] = args ? args.aggregatorType : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["folderId"] = args ? args.folderId : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

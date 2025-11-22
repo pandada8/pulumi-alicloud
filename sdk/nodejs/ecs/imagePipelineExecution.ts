@@ -44,16 +44,16 @@ export class ImagePipelineExecution extends pulumi.CustomResource {
     /**
      * The time when the image build task was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The ID of the image template.
      */
-    declare public readonly imagePipelineId: pulumi.Output<string>;
+    public readonly imagePipelineId!: pulumi.Output<string>;
     /**
      * The status of the image build task. Valid values:
      * - CANCELLED: canceled. The build process has been canceled.
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
 
     /**
      * Create a ImagePipelineExecution resource with the given unique name, arguments, and options.
@@ -68,16 +68,16 @@ export class ImagePipelineExecution extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ImagePipelineExecutionState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["imagePipelineId"] = state?.imagePipelineId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["imagePipelineId"] = state ? state.imagePipelineId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as ImagePipelineExecutionArgs | undefined;
-            if (args?.imagePipelineId === undefined && !opts.urn) {
+            if ((!args || args.imagePipelineId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'imagePipelineId'");
             }
-            resourceInputs["imagePipelineId"] = args?.imagePipelineId;
-            resourceInputs["status"] = args?.status;
+            resourceInputs["imagePipelineId"] = args ? args.imagePipelineId : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

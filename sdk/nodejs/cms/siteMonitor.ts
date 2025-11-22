@@ -110,69 +110,69 @@ export class SiteMonitor extends pulumi.CustomResource {
     /**
      * The URL or IP address monitored by the site monitoring task.
      */
-    declare public readonly address: pulumi.Output<string>;
+    public readonly address!: pulumi.Output<string>;
     /**
      * The type of the detection point. Default value: `PC`. Valid values: `PC`, `MOBILE`.
      */
-    declare public readonly agentGroup: pulumi.Output<string>;
+    public readonly agentGroup!: pulumi.Output<string>;
     /**
      * Field `alertIds` has been deprecated from provider version 1.262.0.
      *
      * @deprecated Field `alertIds` has been deprecated from provider version 1.262.0.
      */
-    declare public readonly alertIds: pulumi.Output<string[] | undefined>;
+    public readonly alertIds!: pulumi.Output<string[] | undefined>;
     /**
      * (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
      *
      * @deprecated Field `createTime` has been deprecated from provider version 1.262.0.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Custom probing period. Only a certain period of time from Monday to Sunday can be selected for detection. See `customSchedule` below.
      */
-    declare public readonly customSchedule: pulumi.Output<outputs.cms.SiteMonitorCustomSchedule | undefined>;
+    public readonly customSchedule!: pulumi.Output<outputs.cms.SiteMonitorCustomSchedule | undefined>;
     /**
      * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
      */
-    declare public readonly interval: pulumi.Output<string>;
+    public readonly interval!: pulumi.Output<string>;
     /**
      * The detection points in a JSON array. For example, `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]` indicates the detection points in Beijing, Hangzhou, and Qingdao respectively. You can call the [DescribeSiteMonitorISPCityList](https://www.alibabacloud.com/help/en/doc-detail/115045.htm) operation to query detection point information. If this parameter is not specified, three detection points will be chosen randomly for monitoring. See `ispCities` below.
      */
-    declare public readonly ispCities: pulumi.Output<outputs.cms.SiteMonitorIspCity[]>;
+    public readonly ispCities!: pulumi.Output<outputs.cms.SiteMonitorIspCity[]>;
     /**
      * The extended options of the protocol that is used by the site monitoring task. See `optionJson` below.
      */
-    declare public readonly optionJson: pulumi.Output<outputs.cms.SiteMonitorOptionJson>;
+    public readonly optionJson!: pulumi.Output<outputs.cms.SiteMonitorOptionJson>;
     /**
      * Field `optionsJson` has been deprecated from provider version 1.262.0. New field `optionJson` instead.
      *
      * @deprecated Field `optionsJson` has been deprecated from provider version 1.262.0. New field `optionJson` instead
      */
-    declare public readonly optionsJson: pulumi.Output<string>;
+    public readonly optionsJson!: pulumi.Output<string>;
     /**
      * The status of the site monitoring task. Valid values:
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
     /**
      * The name of the site monitoring task. The name must be 4 to 100 characters in length. The name can contain the following types of characters: letters, digits, and underscores.
      */
-    declare public readonly taskName: pulumi.Output<string>;
+    public readonly taskName!: pulumi.Output<string>;
     /**
      * (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      *
      * @deprecated Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      */
-    declare public /*out*/ readonly taskState: pulumi.Output<string>;
+    public /*out*/ readonly taskState!: pulumi.Output<string>;
     /**
      * The protocol of the site monitoring task. Currently, site monitoring supports the following protocols: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, and FTP.
      */
-    declare public readonly taskType: pulumi.Output<string>;
+    public readonly taskType!: pulumi.Output<string>;
     /**
      * (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
      *
      * @deprecated Field `updateTime` has been deprecated from provider version 1.262.0.
      */
-    declare public /*out*/ readonly updateTime: pulumi.Output<string>;
+    public /*out*/ readonly updateTime!: pulumi.Output<string>;
 
     /**
      * Create a SiteMonitor resource with the given unique name, arguments, and options.
@@ -187,42 +187,42 @@ export class SiteMonitor extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SiteMonitorState | undefined;
-            resourceInputs["address"] = state?.address;
-            resourceInputs["agentGroup"] = state?.agentGroup;
-            resourceInputs["alertIds"] = state?.alertIds;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["customSchedule"] = state?.customSchedule;
-            resourceInputs["interval"] = state?.interval;
-            resourceInputs["ispCities"] = state?.ispCities;
-            resourceInputs["optionJson"] = state?.optionJson;
-            resourceInputs["optionsJson"] = state?.optionsJson;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["taskName"] = state?.taskName;
-            resourceInputs["taskState"] = state?.taskState;
-            resourceInputs["taskType"] = state?.taskType;
-            resourceInputs["updateTime"] = state?.updateTime;
+            resourceInputs["address"] = state ? state.address : undefined;
+            resourceInputs["agentGroup"] = state ? state.agentGroup : undefined;
+            resourceInputs["alertIds"] = state ? state.alertIds : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["customSchedule"] = state ? state.customSchedule : undefined;
+            resourceInputs["interval"] = state ? state.interval : undefined;
+            resourceInputs["ispCities"] = state ? state.ispCities : undefined;
+            resourceInputs["optionJson"] = state ? state.optionJson : undefined;
+            resourceInputs["optionsJson"] = state ? state.optionsJson : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["taskName"] = state ? state.taskName : undefined;
+            resourceInputs["taskState"] = state ? state.taskState : undefined;
+            resourceInputs["taskType"] = state ? state.taskType : undefined;
+            resourceInputs["updateTime"] = state ? state.updateTime : undefined;
         } else {
             const args = argsOrState as SiteMonitorArgs | undefined;
-            if (args?.address === undefined && !opts.urn) {
+            if ((!args || args.address === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'address'");
             }
-            if (args?.taskName === undefined && !opts.urn) {
+            if ((!args || args.taskName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'taskName'");
             }
-            if (args?.taskType === undefined && !opts.urn) {
+            if ((!args || args.taskType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'taskType'");
             }
-            resourceInputs["address"] = args?.address;
-            resourceInputs["agentGroup"] = args?.agentGroup;
-            resourceInputs["alertIds"] = args?.alertIds;
-            resourceInputs["customSchedule"] = args?.customSchedule;
-            resourceInputs["interval"] = args?.interval;
-            resourceInputs["ispCities"] = args?.ispCities;
-            resourceInputs["optionJson"] = args?.optionJson;
-            resourceInputs["optionsJson"] = args?.optionsJson;
-            resourceInputs["status"] = args?.status;
-            resourceInputs["taskName"] = args?.taskName;
-            resourceInputs["taskType"] = args?.taskType;
+            resourceInputs["address"] = args ? args.address : undefined;
+            resourceInputs["agentGroup"] = args ? args.agentGroup : undefined;
+            resourceInputs["alertIds"] = args ? args.alertIds : undefined;
+            resourceInputs["customSchedule"] = args ? args.customSchedule : undefined;
+            resourceInputs["interval"] = args ? args.interval : undefined;
+            resourceInputs["ispCities"] = args ? args.ispCities : undefined;
+            resourceInputs["optionJson"] = args ? args.optionJson : undefined;
+            resourceInputs["optionsJson"] = args ? args.optionsJson : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
+            resourceInputs["taskName"] = args ? args.taskName : undefined;
+            resourceInputs["taskType"] = args ? args.taskType : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["taskState"] = undefined /*out*/;
             resourceInputs["updateTime"] = undefined /*out*/;

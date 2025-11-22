@@ -73,19 +73,19 @@ export class SharedTarget extends pulumi.CustomResource {
     /**
      * (Available since v1.259.0) The time when the association of the entity was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The ID of the resource share.
      */
-    declare public readonly resourceShareId: pulumi.Output<string>;
+    public readonly resourceShareId!: pulumi.Output<string>;
     /**
      * The status of shared target.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The ID of the principal.
      */
-    declare public readonly targetId: pulumi.Output<string>;
+    public readonly targetId!: pulumi.Output<string>;
 
     /**
      * Create a SharedTarget resource with the given unique name, arguments, and options.
@@ -100,20 +100,20 @@ export class SharedTarget extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SharedTargetState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["resourceShareId"] = state?.resourceShareId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["targetId"] = state?.targetId;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["resourceShareId"] = state ? state.resourceShareId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["targetId"] = state ? state.targetId : undefined;
         } else {
             const args = argsOrState as SharedTargetArgs | undefined;
-            if (args?.resourceShareId === undefined && !opts.urn) {
+            if ((!args || args.resourceShareId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'resourceShareId'");
             }
-            if (args?.targetId === undefined && !opts.urn) {
+            if ((!args || args.targetId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetId'");
             }
-            resourceInputs["resourceShareId"] = args?.resourceShareId;
-            resourceInputs["targetId"] = args?.targetId;
+            resourceInputs["resourceShareId"] = args ? args.resourceShareId : undefined;
+            resourceInputs["targetId"] = args ? args.targetId : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

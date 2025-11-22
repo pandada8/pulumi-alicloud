@@ -71,29 +71,29 @@ export class AppTemplate extends pulumi.CustomResource {
     /**
      * The name of the resource.
      */
-    declare public readonly appTemplateName: pulumi.Output<string>;
+    public readonly appTemplateName!: pulumi.Output<string>;
     /**
      * List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
      */
-    declare public readonly componentLists: pulumi.Output<string[]>;
+    public readonly componentLists!: pulumi.Output<string[]>;
     /**
      * Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
      */
-    declare public readonly configLists: pulumi.Output<outputs.imp.AppTemplateConfigList[]>;
+    public readonly configLists!: pulumi.Output<outputs.imp.AppTemplateConfigList[]>;
     /**
      * Integration mode. Valid values:
      * * paasSDK: Integrated SDK.
      * * standardRoom: Model Room.
      */
-    declare public readonly integrationMode: pulumi.Output<string | undefined>;
+    public readonly integrationMode!: pulumi.Output<string | undefined>;
     /**
      * Application Template scenario. Valid values: ["business", "classroom"].
      */
-    declare public readonly scene: pulumi.Output<string | undefined>;
+    public readonly scene!: pulumi.Output<string | undefined>;
     /**
      * Application template usage status.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a AppTemplate resource with the given unique name, arguments, and options.
@@ -108,25 +108,25 @@ export class AppTemplate extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AppTemplateState | undefined;
-            resourceInputs["appTemplateName"] = state?.appTemplateName;
-            resourceInputs["componentLists"] = state?.componentLists;
-            resourceInputs["configLists"] = state?.configLists;
-            resourceInputs["integrationMode"] = state?.integrationMode;
-            resourceInputs["scene"] = state?.scene;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["appTemplateName"] = state ? state.appTemplateName : undefined;
+            resourceInputs["componentLists"] = state ? state.componentLists : undefined;
+            resourceInputs["configLists"] = state ? state.configLists : undefined;
+            resourceInputs["integrationMode"] = state ? state.integrationMode : undefined;
+            resourceInputs["scene"] = state ? state.scene : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as AppTemplateArgs | undefined;
-            if (args?.appTemplateName === undefined && !opts.urn) {
+            if ((!args || args.appTemplateName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'appTemplateName'");
             }
-            if (args?.componentLists === undefined && !opts.urn) {
+            if ((!args || args.componentLists === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'componentLists'");
             }
-            resourceInputs["appTemplateName"] = args?.appTemplateName;
-            resourceInputs["componentLists"] = args?.componentLists;
-            resourceInputs["configLists"] = args?.configLists;
-            resourceInputs["integrationMode"] = args?.integrationMode;
-            resourceInputs["scene"] = args?.scene;
+            resourceInputs["appTemplateName"] = args ? args.appTemplateName : undefined;
+            resourceInputs["componentLists"] = args ? args.componentLists : undefined;
+            resourceInputs["configLists"] = args ? args.configLists : undefined;
+            resourceInputs["integrationMode"] = args ? args.integrationMode : undefined;
+            resourceInputs["scene"] = args ? args.scene : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

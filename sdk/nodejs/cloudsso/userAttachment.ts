@@ -97,15 +97,15 @@ export class UserAttachment extends pulumi.CustomResource {
     /**
      * The ID of the directory.
      */
-    declare public readonly directoryId: pulumi.Output<string>;
+    public readonly directoryId!: pulumi.Output<string>;
     /**
      * The ID of the group.
      */
-    declare public readonly groupId: pulumi.Output<string>;
+    public readonly groupId!: pulumi.Output<string>;
     /**
      * The ID of the user.
      */
-    declare public readonly userId: pulumi.Output<string>;
+    public readonly userId!: pulumi.Output<string>;
 
     /**
      * Create a UserAttachment resource with the given unique name, arguments, and options.
@@ -120,23 +120,23 @@ export class UserAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as UserAttachmentState | undefined;
-            resourceInputs["directoryId"] = state?.directoryId;
-            resourceInputs["groupId"] = state?.groupId;
-            resourceInputs["userId"] = state?.userId;
+            resourceInputs["directoryId"] = state ? state.directoryId : undefined;
+            resourceInputs["groupId"] = state ? state.groupId : undefined;
+            resourceInputs["userId"] = state ? state.userId : undefined;
         } else {
             const args = argsOrState as UserAttachmentArgs | undefined;
-            if (args?.directoryId === undefined && !opts.urn) {
+            if ((!args || args.directoryId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'directoryId'");
             }
-            if (args?.groupId === undefined && !opts.urn) {
+            if ((!args || args.groupId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'groupId'");
             }
-            if (args?.userId === undefined && !opts.urn) {
+            if ((!args || args.userId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'userId'");
             }
-            resourceInputs["directoryId"] = args?.directoryId;
-            resourceInputs["groupId"] = args?.groupId;
-            resourceInputs["userId"] = args?.userId;
+            resourceInputs["directoryId"] = args ? args.directoryId : undefined;
+            resourceInputs["groupId"] = args ? args.groupId : undefined;
+            resourceInputs["userId"] = args ? args.userId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(UserAttachment.__pulumiType, name, resourceInputs, opts);

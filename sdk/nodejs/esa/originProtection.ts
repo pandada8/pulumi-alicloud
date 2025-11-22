@@ -78,11 +78,11 @@ export class OriginProtection extends pulumi.CustomResource {
      * - on
      * - off
      */
-    declare public readonly originConverge: pulumi.Output<string | undefined>;
+    public readonly originConverge!: pulumi.Output<string | undefined>;
     /**
      * Site Id
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
 
     /**
      * Create a OriginProtection resource with the given unique name, arguments, and options.
@@ -97,15 +97,15 @@ export class OriginProtection extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as OriginProtectionState | undefined;
-            resourceInputs["originConverge"] = state?.originConverge;
-            resourceInputs["siteId"] = state?.siteId;
+            resourceInputs["originConverge"] = state ? state.originConverge : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
         } else {
             const args = argsOrState as OriginProtectionArgs | undefined;
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            resourceInputs["originConverge"] = args?.originConverge;
-            resourceInputs["siteId"] = args?.siteId;
+            resourceInputs["originConverge"] = args ? args.originConverge : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(OriginProtection.__pulumiType, name, resourceInputs, opts);

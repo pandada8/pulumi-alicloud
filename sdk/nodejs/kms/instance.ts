@@ -249,99 +249,99 @@ export class Instance extends pulumi.CustomResource {
     /**
      * Aucillary VPCs used to access this KMS instance See `bindVpcs` below.
      */
-    declare public readonly bindVpcs: pulumi.Output<outputs.kms.InstanceBindVpc[] | undefined>;
+    public readonly bindVpcs!: pulumi.Output<outputs.kms.InstanceBindVpc[] | undefined>;
     /**
      * KMS instance certificate chain in PEM format.
      */
-    declare public /*out*/ readonly caCertificateChainPem: pulumi.Output<string>;
+    public /*out*/ readonly caCertificateChainPem!: pulumi.Output<string>;
     /**
      * The creation time of the resource.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * (Available since v1.233.1) Instance expiration time.
      */
-    declare public /*out*/ readonly endDate: pulumi.Output<string>;
+    public /*out*/ readonly endDate!: pulumi.Output<string>;
     /**
      * Whether to force deletion even without backup.
      */
-    declare public readonly forceDeleteWithoutBackup: pulumi.Output<string | undefined>;
+    public readonly forceDeleteWithoutBackup!: pulumi.Output<string | undefined>;
     /**
      * The name of the resource
      */
-    declare public readonly instanceName: pulumi.Output<string>;
+    public readonly instanceName!: pulumi.Output<string>;
     /**
      * Maximum number of stored keys. The attribute is valid when the attribute `paymentType` is `Subscription`.
      */
-    declare public readonly keyNum: pulumi.Output<number | undefined>;
+    public readonly keyNum!: pulumi.Output<number | undefined>;
     /**
      * Instance Audit Log Switch. The attribute is valid when the attribute `paymentType` is `Subscription`.
      */
-    declare public readonly log: pulumi.Output<string>;
+    public readonly log!: pulumi.Output<string>;
     /**
      * Instance log capacity. The attribute is valid when the attribute `paymentType` is `Subscription`.
      */
-    declare public readonly logStorage: pulumi.Output<number>;
+    public readonly logStorage!: pulumi.Output<number>;
     /**
      * Payment type, valid values:
      * - `Subscription`: Prepaid.
      * - `PayAsYouGo`: Postpaid.
      */
-    declare public readonly paymentType: pulumi.Output<string>;
+    public readonly paymentType!: pulumi.Output<string>;
     /**
      * Purchase cycle, in months. The attribute is valid when the attribute `paymentType` is `Subscription`.
      */
-    declare public readonly period: pulumi.Output<number | undefined>;
+    public readonly period!: pulumi.Output<number | undefined>;
     /**
      * KMS Instance commodity type (software/hardware)
      */
-    declare public readonly productVersion: pulumi.Output<string>;
+    public readonly productVersion!: pulumi.Output<string>;
     /**
      * Automatic renewal period, in months. The attribute is valid when the attribute `paymentType` is `Subscription`.
      */
-    declare public readonly renewPeriod: pulumi.Output<number | undefined>;
+    public readonly renewPeriod!: pulumi.Output<number | undefined>;
     /**
      * Renewal options. Valid values: `AutoRenewal`, `ManualRenewal`. The attribute is valid when the attribute `paymentType` is `Subscription`.
      */
-    declare public readonly renewStatus: pulumi.Output<string>;
+    public readonly renewStatus!: pulumi.Output<string>;
     /**
      * Automatic renewal period unit, valid value:
      * - `M`: Month.
      * - `Y`: Year.
      */
-    declare public readonly renewalPeriodUnit: pulumi.Output<string | undefined>;
+    public readonly renewalPeriodUnit!: pulumi.Output<string | undefined>;
     /**
      * Maximum number of Secrets. The attribute is valid when the attribute `paymentType` is `Subscription`.
      */
-    declare public readonly secretNum: pulumi.Output<number | undefined>;
+    public readonly secretNum!: pulumi.Output<number | undefined>;
     /**
      * The computation performance level of the KMS instance. The attribute is valid when the attribute `paymentType` is `Subscription`.
      */
-    declare public readonly spec: pulumi.Output<number | undefined>;
+    public readonly spec!: pulumi.Output<number | undefined>;
     /**
      * Instance status.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * A mapping of tags to assign to the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The ID of the virtual private cloud (VPC) that is associated with the KMS instance.
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
     /**
      * The number of managed accesses. The maximum number of VPCs that can access this KMS instance. The attribute is valid when the attribute `paymentType` is `Subscription`.
      */
-    declare public readonly vpcNum: pulumi.Output<number | undefined>;
+    public readonly vpcNum!: pulumi.Output<number | undefined>;
     /**
      * Instance bind vswitches
      */
-    declare public readonly vswitchIds: pulumi.Output<string[]>;
+    public readonly vswitchIds!: pulumi.Output<string[]>;
     /**
      * zone id
      */
-    declare public readonly zoneIds: pulumi.Output<string[]>;
+    public readonly zoneIds!: pulumi.Output<string[]>;
 
     /**
      * Create a Instance resource with the given unique name, arguments, and options.
@@ -356,59 +356,59 @@ export class Instance extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as InstanceState | undefined;
-            resourceInputs["bindVpcs"] = state?.bindVpcs;
-            resourceInputs["caCertificateChainPem"] = state?.caCertificateChainPem;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["endDate"] = state?.endDate;
-            resourceInputs["forceDeleteWithoutBackup"] = state?.forceDeleteWithoutBackup;
-            resourceInputs["instanceName"] = state?.instanceName;
-            resourceInputs["keyNum"] = state?.keyNum;
-            resourceInputs["log"] = state?.log;
-            resourceInputs["logStorage"] = state?.logStorage;
-            resourceInputs["paymentType"] = state?.paymentType;
-            resourceInputs["period"] = state?.period;
-            resourceInputs["productVersion"] = state?.productVersion;
-            resourceInputs["renewPeriod"] = state?.renewPeriod;
-            resourceInputs["renewStatus"] = state?.renewStatus;
-            resourceInputs["renewalPeriodUnit"] = state?.renewalPeriodUnit;
-            resourceInputs["secretNum"] = state?.secretNum;
-            resourceInputs["spec"] = state?.spec;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["vpcNum"] = state?.vpcNum;
-            resourceInputs["vswitchIds"] = state?.vswitchIds;
-            resourceInputs["zoneIds"] = state?.zoneIds;
+            resourceInputs["bindVpcs"] = state ? state.bindVpcs : undefined;
+            resourceInputs["caCertificateChainPem"] = state ? state.caCertificateChainPem : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["endDate"] = state ? state.endDate : undefined;
+            resourceInputs["forceDeleteWithoutBackup"] = state ? state.forceDeleteWithoutBackup : undefined;
+            resourceInputs["instanceName"] = state ? state.instanceName : undefined;
+            resourceInputs["keyNum"] = state ? state.keyNum : undefined;
+            resourceInputs["log"] = state ? state.log : undefined;
+            resourceInputs["logStorage"] = state ? state.logStorage : undefined;
+            resourceInputs["paymentType"] = state ? state.paymentType : undefined;
+            resourceInputs["period"] = state ? state.period : undefined;
+            resourceInputs["productVersion"] = state ? state.productVersion : undefined;
+            resourceInputs["renewPeriod"] = state ? state.renewPeriod : undefined;
+            resourceInputs["renewStatus"] = state ? state.renewStatus : undefined;
+            resourceInputs["renewalPeriodUnit"] = state ? state.renewalPeriodUnit : undefined;
+            resourceInputs["secretNum"] = state ? state.secretNum : undefined;
+            resourceInputs["spec"] = state ? state.spec : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["vpcNum"] = state ? state.vpcNum : undefined;
+            resourceInputs["vswitchIds"] = state ? state.vswitchIds : undefined;
+            resourceInputs["zoneIds"] = state ? state.zoneIds : undefined;
         } else {
             const args = argsOrState as InstanceArgs | undefined;
-            if (args?.vpcId === undefined && !opts.urn) {
+            if ((!args || args.vpcId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vpcId'");
             }
-            if (args?.vswitchIds === undefined && !opts.urn) {
+            if ((!args || args.vswitchIds === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vswitchIds'");
             }
-            if (args?.zoneIds === undefined && !opts.urn) {
+            if ((!args || args.zoneIds === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'zoneIds'");
             }
-            resourceInputs["bindVpcs"] = args?.bindVpcs;
-            resourceInputs["forceDeleteWithoutBackup"] = args?.forceDeleteWithoutBackup;
-            resourceInputs["instanceName"] = args?.instanceName;
-            resourceInputs["keyNum"] = args?.keyNum;
-            resourceInputs["log"] = args?.log;
-            resourceInputs["logStorage"] = args?.logStorage;
-            resourceInputs["paymentType"] = args?.paymentType;
-            resourceInputs["period"] = args?.period;
-            resourceInputs["productVersion"] = args?.productVersion;
-            resourceInputs["renewPeriod"] = args?.renewPeriod;
-            resourceInputs["renewStatus"] = args?.renewStatus;
-            resourceInputs["renewalPeriodUnit"] = args?.renewalPeriodUnit;
-            resourceInputs["secretNum"] = args?.secretNum;
-            resourceInputs["spec"] = args?.spec;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["vpcId"] = args?.vpcId;
-            resourceInputs["vpcNum"] = args?.vpcNum;
-            resourceInputs["vswitchIds"] = args?.vswitchIds;
-            resourceInputs["zoneIds"] = args?.zoneIds;
+            resourceInputs["bindVpcs"] = args ? args.bindVpcs : undefined;
+            resourceInputs["forceDeleteWithoutBackup"] = args ? args.forceDeleteWithoutBackup : undefined;
+            resourceInputs["instanceName"] = args ? args.instanceName : undefined;
+            resourceInputs["keyNum"] = args ? args.keyNum : undefined;
+            resourceInputs["log"] = args ? args.log : undefined;
+            resourceInputs["logStorage"] = args ? args.logStorage : undefined;
+            resourceInputs["paymentType"] = args ? args.paymentType : undefined;
+            resourceInputs["period"] = args ? args.period : undefined;
+            resourceInputs["productVersion"] = args ? args.productVersion : undefined;
+            resourceInputs["renewPeriod"] = args ? args.renewPeriod : undefined;
+            resourceInputs["renewStatus"] = args ? args.renewStatus : undefined;
+            resourceInputs["renewalPeriodUnit"] = args ? args.renewalPeriodUnit : undefined;
+            resourceInputs["secretNum"] = args ? args.secretNum : undefined;
+            resourceInputs["spec"] = args ? args.spec : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
+            resourceInputs["vpcNum"] = args ? args.vpcNum : undefined;
+            resourceInputs["vswitchIds"] = args ? args.vswitchIds : undefined;
+            resourceInputs["zoneIds"] = args ? args.zoneIds : undefined;
             resourceInputs["caCertificateChainPem"] = undefined /*out*/;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["endDate"] = undefined /*out*/;

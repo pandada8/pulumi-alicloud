@@ -100,33 +100,33 @@ export class Remediation extends pulumi.CustomResource {
     /**
      * Rule ID.
      */
-    declare public readonly configRuleId: pulumi.Output<string>;
+    public readonly configRuleId!: pulumi.Output<string>;
     /**
      * Execution type, valid values: `Manual`, `Automatic`.
      */
-    declare public readonly invokeType: pulumi.Output<string>;
+    public readonly invokeType!: pulumi.Output<string>;
     /**
      * Remediation parameter.
      */
-    declare public readonly params: pulumi.Output<string>;
+    public readonly params!: pulumi.Output<string>;
     /**
      * Remediation ID.
      */
-    declare public /*out*/ readonly remediationId: pulumi.Output<string>;
+    public /*out*/ readonly remediationId!: pulumi.Output<string>;
     /**
      * Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
      */
-    declare public readonly remediationSourceType: pulumi.Output<string>;
+    public readonly remediationSourceType!: pulumi.Output<string>;
     /**
      * Remediation template ID.
      */
-    declare public readonly remediationTemplateId: pulumi.Output<string>;
+    public readonly remediationTemplateId!: pulumi.Output<string>;
     /**
      * Remediation type, valid values: `OOS`, `FC`.
      *
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */
-    declare public readonly remediationType: pulumi.Output<string>;
+    public readonly remediationType!: pulumi.Output<string>;
 
     /**
      * Create a Remediation resource with the given unique name, arguments, and options.
@@ -141,36 +141,36 @@ export class Remediation extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as RemediationState | undefined;
-            resourceInputs["configRuleId"] = state?.configRuleId;
-            resourceInputs["invokeType"] = state?.invokeType;
-            resourceInputs["params"] = state?.params;
-            resourceInputs["remediationId"] = state?.remediationId;
-            resourceInputs["remediationSourceType"] = state?.remediationSourceType;
-            resourceInputs["remediationTemplateId"] = state?.remediationTemplateId;
-            resourceInputs["remediationType"] = state?.remediationType;
+            resourceInputs["configRuleId"] = state ? state.configRuleId : undefined;
+            resourceInputs["invokeType"] = state ? state.invokeType : undefined;
+            resourceInputs["params"] = state ? state.params : undefined;
+            resourceInputs["remediationId"] = state ? state.remediationId : undefined;
+            resourceInputs["remediationSourceType"] = state ? state.remediationSourceType : undefined;
+            resourceInputs["remediationTemplateId"] = state ? state.remediationTemplateId : undefined;
+            resourceInputs["remediationType"] = state ? state.remediationType : undefined;
         } else {
             const args = argsOrState as RemediationArgs | undefined;
-            if (args?.configRuleId === undefined && !opts.urn) {
+            if ((!args || args.configRuleId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'configRuleId'");
             }
-            if (args?.invokeType === undefined && !opts.urn) {
+            if ((!args || args.invokeType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'invokeType'");
             }
-            if (args?.params === undefined && !opts.urn) {
+            if ((!args || args.params === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'params'");
             }
-            if (args?.remediationTemplateId === undefined && !opts.urn) {
+            if ((!args || args.remediationTemplateId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'remediationTemplateId'");
             }
-            if (args?.remediationType === undefined && !opts.urn) {
+            if ((!args || args.remediationType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'remediationType'");
             }
-            resourceInputs["configRuleId"] = args?.configRuleId;
-            resourceInputs["invokeType"] = args?.invokeType;
-            resourceInputs["params"] = args?.params;
-            resourceInputs["remediationSourceType"] = args?.remediationSourceType;
-            resourceInputs["remediationTemplateId"] = args?.remediationTemplateId;
-            resourceInputs["remediationType"] = args?.remediationType;
+            resourceInputs["configRuleId"] = args ? args.configRuleId : undefined;
+            resourceInputs["invokeType"] = args ? args.invokeType : undefined;
+            resourceInputs["params"] = args ? args.params : undefined;
+            resourceInputs["remediationSourceType"] = args ? args.remediationSourceType : undefined;
+            resourceInputs["remediationTemplateId"] = args ? args.remediationTemplateId : undefined;
+            resourceInputs["remediationType"] = args ? args.remediationType : undefined;
             resourceInputs["remediationId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

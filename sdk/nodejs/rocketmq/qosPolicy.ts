@@ -96,47 +96,47 @@ export class QosPolicy extends pulumi.CustomResource {
     /**
      * The description of the QoS policy.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The destination CIDR block.
      */
-    declare public readonly destCidr: pulumi.Output<string>;
+    public readonly destCidr!: pulumi.Output<string>;
     /**
      * The destination port range.
      */
-    declare public readonly destPortRange: pulumi.Output<string>;
+    public readonly destPortRange!: pulumi.Output<string>;
     /**
      * The expiration time of the quintuple rule.
      */
-    declare public readonly endTime: pulumi.Output<string | undefined>;
+    public readonly endTime!: pulumi.Output<string | undefined>;
     /**
      * The transport layer protocol.
      */
-    declare public readonly ipProtocol: pulumi.Output<string>;
+    public readonly ipProtocol!: pulumi.Output<string>;
     /**
      * The name of the QoS policy.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
     /**
      * The priority of the quintuple rule. A smaller value indicates a higher priority. If the priorities of two quintuple rules are the same, the rule created earlier is applied first.Value range: 1 to 7.
      */
-    declare public readonly priority: pulumi.Output<number>;
+    public readonly priority!: pulumi.Output<number>;
     /**
      * The instance ID of the QoS policy to which the quintuple rule is created.
      */
-    declare public readonly qosId: pulumi.Output<string>;
+    public readonly qosId!: pulumi.Output<string>;
     /**
      * The source CIDR block.
      */
-    declare public readonly sourceCidr: pulumi.Output<string>;
+    public readonly sourceCidr!: pulumi.Output<string>;
     /**
      * The source port range of the transport layer.
      */
-    declare public readonly sourcePortRange: pulumi.Output<string>;
+    public readonly sourcePortRange!: pulumi.Output<string>;
     /**
      * The time when the quintuple rule takes effect.
      */
-    declare public readonly startTime: pulumi.Output<string | undefined>;
+    public readonly startTime!: pulumi.Output<string | undefined>;
 
     /**
      * Create a QosPolicy resource with the given unique name, arguments, and options.
@@ -154,51 +154,51 @@ export class QosPolicy extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as QosPolicyState | undefined;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["destCidr"] = state?.destCidr;
-            resourceInputs["destPortRange"] = state?.destPortRange;
-            resourceInputs["endTime"] = state?.endTime;
-            resourceInputs["ipProtocol"] = state?.ipProtocol;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["priority"] = state?.priority;
-            resourceInputs["qosId"] = state?.qosId;
-            resourceInputs["sourceCidr"] = state?.sourceCidr;
-            resourceInputs["sourcePortRange"] = state?.sourcePortRange;
-            resourceInputs["startTime"] = state?.startTime;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["destCidr"] = state ? state.destCidr : undefined;
+            resourceInputs["destPortRange"] = state ? state.destPortRange : undefined;
+            resourceInputs["endTime"] = state ? state.endTime : undefined;
+            resourceInputs["ipProtocol"] = state ? state.ipProtocol : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["priority"] = state ? state.priority : undefined;
+            resourceInputs["qosId"] = state ? state.qosId : undefined;
+            resourceInputs["sourceCidr"] = state ? state.sourceCidr : undefined;
+            resourceInputs["sourcePortRange"] = state ? state.sourcePortRange : undefined;
+            resourceInputs["startTime"] = state ? state.startTime : undefined;
         } else {
             const args = argsOrState as QosPolicyArgs | undefined;
-            if (args?.destCidr === undefined && !opts.urn) {
+            if ((!args || args.destCidr === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'destCidr'");
             }
-            if (args?.destPortRange === undefined && !opts.urn) {
+            if ((!args || args.destPortRange === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'destPortRange'");
             }
-            if (args?.ipProtocol === undefined && !opts.urn) {
+            if ((!args || args.ipProtocol === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ipProtocol'");
             }
-            if (args?.priority === undefined && !opts.urn) {
+            if ((!args || args.priority === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'priority'");
             }
-            if (args?.qosId === undefined && !opts.urn) {
+            if ((!args || args.qosId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'qosId'");
             }
-            if (args?.sourceCidr === undefined && !opts.urn) {
+            if ((!args || args.sourceCidr === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'sourceCidr'");
             }
-            if (args?.sourcePortRange === undefined && !opts.urn) {
+            if ((!args || args.sourcePortRange === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'sourcePortRange'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["destCidr"] = args?.destCidr;
-            resourceInputs["destPortRange"] = args?.destPortRange;
-            resourceInputs["endTime"] = args?.endTime;
-            resourceInputs["ipProtocol"] = args?.ipProtocol;
-            resourceInputs["name"] = args?.name;
-            resourceInputs["priority"] = args?.priority;
-            resourceInputs["qosId"] = args?.qosId;
-            resourceInputs["sourceCidr"] = args?.sourceCidr;
-            resourceInputs["sourcePortRange"] = args?.sourcePortRange;
-            resourceInputs["startTime"] = args?.startTime;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["destCidr"] = args ? args.destCidr : undefined;
+            resourceInputs["destPortRange"] = args ? args.destPortRange : undefined;
+            resourceInputs["endTime"] = args ? args.endTime : undefined;
+            resourceInputs["ipProtocol"] = args ? args.ipProtocol : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["priority"] = args ? args.priority : undefined;
+            resourceInputs["qosId"] = args ? args.qosId : undefined;
+            resourceInputs["sourceCidr"] = args ? args.sourceCidr : undefined;
+            resourceInputs["sourcePortRange"] = args ? args.sourcePortRange : undefined;
+            resourceInputs["startTime"] = args ? args.startTime : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(QosPolicy.__pulumiType, name, resourceInputs, opts);

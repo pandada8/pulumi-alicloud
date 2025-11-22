@@ -85,55 +85,55 @@ export class User extends pulumi.CustomResource {
     /**
      * (Available since v1.262.1) The time when the user was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The description of the user. The description can be up to 1,024 characters in length.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The ID of the directory.
      */
-    declare public readonly directoryId: pulumi.Output<string>;
+    public readonly directoryId!: pulumi.Output<string>;
     /**
      * The display name of the user. The display name can be up to 256 characters in length.
      */
-    declare public readonly displayName: pulumi.Output<string | undefined>;
+    public readonly displayName!: pulumi.Output<string | undefined>;
     /**
      * The email address of the user. The email address must be unique within the directory. The email address can be up to 128 characters in length.
      */
-    declare public readonly email: pulumi.Output<string | undefined>;
+    public readonly email!: pulumi.Output<string | undefined>;
     /**
      * The first name of the user. The first name can be up to 64 characters in length.
      */
-    declare public readonly firstName: pulumi.Output<string | undefined>;
+    public readonly firstName!: pulumi.Output<string | undefined>;
     /**
      * The last name of the user. The last name can be up to 64 characters in length.
      */
-    declare public readonly lastName: pulumi.Output<string | undefined>;
+    public readonly lastName!: pulumi.Output<string | undefined>;
     /**
      * Specifies whether to enable MFA for the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
      */
-    declare public readonly mfaAuthenticationSettings: pulumi.Output<string>;
+    public readonly mfaAuthenticationSettings!: pulumi.Output<string>;
     /**
      * The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
      */
-    declare public readonly password: pulumi.Output<string | undefined>;
+    public readonly password!: pulumi.Output<string | undefined>;
     /**
      * The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
     /**
      * The tag of the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The ID of the user.
      */
-    declare public /*out*/ readonly userId: pulumi.Output<string>;
+    public /*out*/ readonly userId!: pulumi.Output<string>;
     /**
      * The username of the user. The username can contain digits, letters, and the following special characters: @_-. The username can be up to 64 characters in length.
      */
-    declare public readonly userName: pulumi.Output<string>;
+    public readonly userName!: pulumi.Output<string>;
 
     /**
      * Create a User resource with the given unique name, arguments, and options.
@@ -148,38 +148,38 @@ export class User extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as UserState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["directoryId"] = state?.directoryId;
-            resourceInputs["displayName"] = state?.displayName;
-            resourceInputs["email"] = state?.email;
-            resourceInputs["firstName"] = state?.firstName;
-            resourceInputs["lastName"] = state?.lastName;
-            resourceInputs["mfaAuthenticationSettings"] = state?.mfaAuthenticationSettings;
-            resourceInputs["password"] = state?.password;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["userId"] = state?.userId;
-            resourceInputs["userName"] = state?.userName;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["directoryId"] = state ? state.directoryId : undefined;
+            resourceInputs["displayName"] = state ? state.displayName : undefined;
+            resourceInputs["email"] = state ? state.email : undefined;
+            resourceInputs["firstName"] = state ? state.firstName : undefined;
+            resourceInputs["lastName"] = state ? state.lastName : undefined;
+            resourceInputs["mfaAuthenticationSettings"] = state ? state.mfaAuthenticationSettings : undefined;
+            resourceInputs["password"] = state ? state.password : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["userId"] = state ? state.userId : undefined;
+            resourceInputs["userName"] = state ? state.userName : undefined;
         } else {
             const args = argsOrState as UserArgs | undefined;
-            if (args?.directoryId === undefined && !opts.urn) {
+            if ((!args || args.directoryId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'directoryId'");
             }
-            if (args?.userName === undefined && !opts.urn) {
+            if ((!args || args.userName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'userName'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["directoryId"] = args?.directoryId;
-            resourceInputs["displayName"] = args?.displayName;
-            resourceInputs["email"] = args?.email;
-            resourceInputs["firstName"] = args?.firstName;
-            resourceInputs["lastName"] = args?.lastName;
-            resourceInputs["mfaAuthenticationSettings"] = args?.mfaAuthenticationSettings;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["directoryId"] = args ? args.directoryId : undefined;
+            resourceInputs["displayName"] = args ? args.displayName : undefined;
+            resourceInputs["email"] = args ? args.email : undefined;
+            resourceInputs["firstName"] = args ? args.firstName : undefined;
+            resourceInputs["lastName"] = args ? args.lastName : undefined;
+            resourceInputs["mfaAuthenticationSettings"] = args ? args.mfaAuthenticationSettings : undefined;
             resourceInputs["password"] = args?.password ? pulumi.secret(args.password) : undefined;
-            resourceInputs["status"] = args?.status;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["userName"] = args?.userName;
+            resourceInputs["status"] = args ? args.status : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["userName"] = args ? args.userName : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["userId"] = undefined /*out*/;
         }

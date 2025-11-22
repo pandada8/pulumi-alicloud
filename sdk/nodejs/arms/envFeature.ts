@@ -139,23 +139,23 @@ export class EnvFeature extends pulumi.CustomResource {
     /**
      * The name of the resource.
      */
-    declare public readonly envFeatureName: pulumi.Output<string>;
+    public readonly envFeatureName!: pulumi.Output<string>;
     /**
      * The first ID of the resource.
      */
-    declare public readonly environmentId: pulumi.Output<string>;
+    public readonly environmentId!: pulumi.Output<string>;
     /**
      * Version information of the Feature. You can query Feature information by using ListEnvironmentFeatures.
      */
-    declare public readonly featureVersion: pulumi.Output<string>;
+    public readonly featureVersion!: pulumi.Output<string>;
     /**
      * Namespace.
      */
-    declare public /*out*/ readonly namespace: pulumi.Output<string>;
+    public /*out*/ readonly namespace!: pulumi.Output<string>;
     /**
      * Status.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a EnvFeature resource with the given unique name, arguments, and options.
@@ -170,25 +170,25 @@ export class EnvFeature extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as EnvFeatureState | undefined;
-            resourceInputs["envFeatureName"] = state?.envFeatureName;
-            resourceInputs["environmentId"] = state?.environmentId;
-            resourceInputs["featureVersion"] = state?.featureVersion;
-            resourceInputs["namespace"] = state?.namespace;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["envFeatureName"] = state ? state.envFeatureName : undefined;
+            resourceInputs["environmentId"] = state ? state.environmentId : undefined;
+            resourceInputs["featureVersion"] = state ? state.featureVersion : undefined;
+            resourceInputs["namespace"] = state ? state.namespace : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as EnvFeatureArgs | undefined;
-            if (args?.envFeatureName === undefined && !opts.urn) {
+            if ((!args || args.envFeatureName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'envFeatureName'");
             }
-            if (args?.environmentId === undefined && !opts.urn) {
+            if ((!args || args.environmentId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'environmentId'");
             }
-            if (args?.featureVersion === undefined && !opts.urn) {
+            if ((!args || args.featureVersion === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'featureVersion'");
             }
-            resourceInputs["envFeatureName"] = args?.envFeatureName;
-            resourceInputs["environmentId"] = args?.environmentId;
-            resourceInputs["featureVersion"] = args?.featureVersion;
+            resourceInputs["envFeatureName"] = args ? args.envFeatureName : undefined;
+            resourceInputs["environmentId"] = args ? args.environmentId : undefined;
+            resourceInputs["featureVersion"] = args ? args.featureVersion : undefined;
             resourceInputs["namespace"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

@@ -61,11 +61,11 @@ export class IndustrialPidOrganization extends pulumi.CustomResource {
     /**
      * The ID of parent pid organization.
      */
-    declare public readonly parentPidOrganizationId: pulumi.Output<string | undefined>;
+    public readonly parentPidOrganizationId!: pulumi.Output<string | undefined>;
     /**
      * The name of pid organization.
      */
-    declare public readonly pidOrganizationName: pulumi.Output<string>;
+    public readonly pidOrganizationName!: pulumi.Output<string>;
 
     /**
      * Create a IndustrialPidOrganization resource with the given unique name, arguments, and options.
@@ -80,15 +80,15 @@ export class IndustrialPidOrganization extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as IndustrialPidOrganizationState | undefined;
-            resourceInputs["parentPidOrganizationId"] = state?.parentPidOrganizationId;
-            resourceInputs["pidOrganizationName"] = state?.pidOrganizationName;
+            resourceInputs["parentPidOrganizationId"] = state ? state.parentPidOrganizationId : undefined;
+            resourceInputs["pidOrganizationName"] = state ? state.pidOrganizationName : undefined;
         } else {
             const args = argsOrState as IndustrialPidOrganizationArgs | undefined;
-            if (args?.pidOrganizationName === undefined && !opts.urn) {
+            if ((!args || args.pidOrganizationName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'pidOrganizationName'");
             }
-            resourceInputs["parentPidOrganizationId"] = args?.parentPidOrganizationId;
-            resourceInputs["pidOrganizationName"] = args?.pidOrganizationName;
+            resourceInputs["parentPidOrganizationId"] = args ? args.parentPidOrganizationId : undefined;
+            resourceInputs["pidOrganizationName"] = args ? args.pidOrganizationName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(IndustrialPidOrganization.__pulumiType, name, resourceInputs, opts);

@@ -72,15 +72,15 @@ export class BucketMetaQuery extends pulumi.CustomResource {
     /**
      * The name of the bucket.
      */
-    declare public readonly bucket: pulumi.Output<string>;
+    public readonly bucket!: pulumi.Output<string>;
     /**
      * The creation time of the metadata index database. The format is mm:ss + TIMEZONE in the YYYY-MM-DDTHH format of RFC 3339. Where YYYY-MM-DD indicates the year, month and day, T indicates the beginning of the time element, HH:mm:ss indicates the hour, minute and second, and TIMEZONE indicates the time zone.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The status of the resource.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a BucketMetaQuery resource with the given unique name, arguments, and options.
@@ -95,15 +95,15 @@ export class BucketMetaQuery extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BucketMetaQueryState | undefined;
-            resourceInputs["bucket"] = state?.bucket;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["bucket"] = state ? state.bucket : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as BucketMetaQueryArgs | undefined;
-            if (args?.bucket === undefined && !opts.urn) {
+            if ((!args || args.bucket === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucket'");
             }
-            resourceInputs["bucket"] = args?.bucket;
+            resourceInputs["bucket"] = args ? args.bucket : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

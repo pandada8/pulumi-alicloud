@@ -98,23 +98,23 @@ export class AclAttachment extends pulumi.CustomResource {
     /**
      * The ID of an ACL.
      */
-    declare public readonly aclId: pulumi.Output<string>;
+    public readonly aclId!: pulumi.Output<string>;
     /**
      * The type of the ACL. Valid values:
      */
-    declare public readonly aclType: pulumi.Output<string>;
+    public readonly aclType!: pulumi.Output<string>;
     /**
      * The dry run.
      */
-    declare public readonly dryRun: pulumi.Output<boolean | undefined>;
+    public readonly dryRun!: pulumi.Output<boolean | undefined>;
     /**
      * The ID of the listener.
      */
-    declare public readonly listenerId: pulumi.Output<string>;
+    public readonly listenerId!: pulumi.Output<string>;
     /**
      * The status of the Acl Attachment.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a AclAttachment resource with the given unique name, arguments, and options.
@@ -129,26 +129,26 @@ export class AclAttachment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AclAttachmentState | undefined;
-            resourceInputs["aclId"] = state?.aclId;
-            resourceInputs["aclType"] = state?.aclType;
-            resourceInputs["dryRun"] = state?.dryRun;
-            resourceInputs["listenerId"] = state?.listenerId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["aclId"] = state ? state.aclId : undefined;
+            resourceInputs["aclType"] = state ? state.aclType : undefined;
+            resourceInputs["dryRun"] = state ? state.dryRun : undefined;
+            resourceInputs["listenerId"] = state ? state.listenerId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as AclAttachmentArgs | undefined;
-            if (args?.aclId === undefined && !opts.urn) {
+            if ((!args || args.aclId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'aclId'");
             }
-            if (args?.aclType === undefined && !opts.urn) {
+            if ((!args || args.aclType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'aclType'");
             }
-            if (args?.listenerId === undefined && !opts.urn) {
+            if ((!args || args.listenerId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'listenerId'");
             }
-            resourceInputs["aclId"] = args?.aclId;
-            resourceInputs["aclType"] = args?.aclType;
-            resourceInputs["dryRun"] = args?.dryRun;
-            resourceInputs["listenerId"] = args?.listenerId;
+            resourceInputs["aclId"] = args ? args.aclId : undefined;
+            resourceInputs["aclType"] = args ? args.aclType : undefined;
+            resourceInputs["dryRun"] = args ? args.dryRun : undefined;
+            resourceInputs["listenerId"] = args ? args.listenerId : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

@@ -70,27 +70,27 @@ export class ClientCaCertificate extends pulumi.CustomResource {
     /**
      * Certificate content.
      */
-    declare public readonly certificate: pulumi.Output<string>;
+    public readonly certificate!: pulumi.Output<string>;
     /**
      * ClientCaCertificate Id
      */
-    declare public /*out*/ readonly clientCaCertId: pulumi.Output<string>;
+    public /*out*/ readonly clientCaCertId!: pulumi.Output<string>;
     /**
      * The certificate name.
      */
-    declare public readonly clientCaCertName: pulumi.Output<string | undefined>;
+    public readonly clientCaCertName!: pulumi.Output<string | undefined>;
     /**
      * Creation time.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Site Id
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
     /**
      * Certificate status.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a ClientCaCertificate resource with the given unique name, arguments, and options.
@@ -105,23 +105,23 @@ export class ClientCaCertificate extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ClientCaCertificateState | undefined;
-            resourceInputs["certificate"] = state?.certificate;
-            resourceInputs["clientCaCertId"] = state?.clientCaCertId;
-            resourceInputs["clientCaCertName"] = state?.clientCaCertName;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["siteId"] = state?.siteId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["certificate"] = state ? state.certificate : undefined;
+            resourceInputs["clientCaCertId"] = state ? state.clientCaCertId : undefined;
+            resourceInputs["clientCaCertName"] = state ? state.clientCaCertName : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as ClientCaCertificateArgs | undefined;
-            if (args?.certificate === undefined && !opts.urn) {
+            if ((!args || args.certificate === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'certificate'");
             }
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            resourceInputs["certificate"] = args?.certificate;
-            resourceInputs["clientCaCertName"] = args?.clientCaCertName;
-            resourceInputs["siteId"] = args?.siteId;
+            resourceInputs["certificate"] = args ? args.certificate : undefined;
+            resourceInputs["clientCaCertName"] = args ? args.clientCaCertName : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
             resourceInputs["clientCaCertId"] = undefined /*out*/;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

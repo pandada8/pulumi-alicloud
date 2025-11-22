@@ -97,15 +97,15 @@ export class Baseline extends pulumi.CustomResource {
      *
      * You can invoke [ListAccountFactoryBaselineItems](https://next.api.aliyun.com/document/governance/2021-01-20/ListAccountFactoryBaselineItems) to get a list of account factory baseline items supported by the Cloud Governance Center. See `baselineItems` below.
      */
-    declare public readonly baselineItems: pulumi.Output<outputs.governance.BaselineBaselineItem[] | undefined>;
+    public readonly baselineItems!: pulumi.Output<outputs.governance.BaselineBaselineItem[] | undefined>;
     /**
      * Baseline Name.
      */
-    declare public readonly baselineName: pulumi.Output<string | undefined>;
+    public readonly baselineName!: pulumi.Output<string | undefined>;
     /**
      * Baseline Description.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
 
     /**
      * Create a Baseline resource with the given unique name, arguments, and options.
@@ -120,14 +120,14 @@ export class Baseline extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as BaselineState | undefined;
-            resourceInputs["baselineItems"] = state?.baselineItems;
-            resourceInputs["baselineName"] = state?.baselineName;
-            resourceInputs["description"] = state?.description;
+            resourceInputs["baselineItems"] = state ? state.baselineItems : undefined;
+            resourceInputs["baselineName"] = state ? state.baselineName : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
         } else {
             const args = argsOrState as BaselineArgs | undefined;
-            resourceInputs["baselineItems"] = args?.baselineItems;
-            resourceInputs["baselineName"] = args?.baselineName;
-            resourceInputs["description"] = args?.description;
+            resourceInputs["baselineItems"] = args ? args.baselineItems : undefined;
+            resourceInputs["baselineName"] = args ? args.baselineName : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Baseline.__pulumiType, name, resourceInputs, opts);

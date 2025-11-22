@@ -79,31 +79,31 @@ export class MachineGroup extends pulumi.CustomResource {
     /**
      * Properties of machine groups. For details, please refer to the groupAttribute parameter description in the following table. See `groupAttribute` below.
      */
-    declare public readonly groupAttribute: pulumi.Output<outputs.sls.MachineGroupGroupAttribute | undefined>;
+    public readonly groupAttribute!: pulumi.Output<outputs.sls.MachineGroupGroupAttribute | undefined>;
     /**
      * Machine Group name
      */
-    declare public readonly groupName: pulumi.Output<string>;
+    public readonly groupName!: pulumi.Output<string>;
     /**
      * Machine group type, optional value is empty.
      */
-    declare public readonly groupType: pulumi.Output<string | undefined>;
+    public readonly groupType!: pulumi.Output<string | undefined>;
     /**
      * Machine identification type.
      * - ip: ip address Machine Group.
      * - userdefined: user-defined identity Machine Group.
      */
-    declare public readonly machineIdentifyType: pulumi.Output<string>;
+    public readonly machineIdentifyType!: pulumi.Output<string>;
     /**
      * The identification information of the machine group.
      * - If machineidentifiytype is configured to ip, enter the ip address of the server.
      * - If machineidentifiytype is configured to userdefined, enter a custom identifier here.
      */
-    declare public readonly machineLists: pulumi.Output<string[]>;
+    public readonly machineLists!: pulumi.Output<string[]>;
     /**
      * Project name
      */
-    declare public readonly projectName: pulumi.Output<string>;
+    public readonly projectName!: pulumi.Output<string>;
 
     /**
      * Create a MachineGroup resource with the given unique name, arguments, and options.
@@ -118,32 +118,32 @@ export class MachineGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as MachineGroupState | undefined;
-            resourceInputs["groupAttribute"] = state?.groupAttribute;
-            resourceInputs["groupName"] = state?.groupName;
-            resourceInputs["groupType"] = state?.groupType;
-            resourceInputs["machineIdentifyType"] = state?.machineIdentifyType;
-            resourceInputs["machineLists"] = state?.machineLists;
-            resourceInputs["projectName"] = state?.projectName;
+            resourceInputs["groupAttribute"] = state ? state.groupAttribute : undefined;
+            resourceInputs["groupName"] = state ? state.groupName : undefined;
+            resourceInputs["groupType"] = state ? state.groupType : undefined;
+            resourceInputs["machineIdentifyType"] = state ? state.machineIdentifyType : undefined;
+            resourceInputs["machineLists"] = state ? state.machineLists : undefined;
+            resourceInputs["projectName"] = state ? state.projectName : undefined;
         } else {
             const args = argsOrState as MachineGroupArgs | undefined;
-            if (args?.groupName === undefined && !opts.urn) {
+            if ((!args || args.groupName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'groupName'");
             }
-            if (args?.machineIdentifyType === undefined && !opts.urn) {
+            if ((!args || args.machineIdentifyType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'machineIdentifyType'");
             }
-            if (args?.machineLists === undefined && !opts.urn) {
+            if ((!args || args.machineLists === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'machineLists'");
             }
-            if (args?.projectName === undefined && !opts.urn) {
+            if ((!args || args.projectName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'projectName'");
             }
-            resourceInputs["groupAttribute"] = args?.groupAttribute;
-            resourceInputs["groupName"] = args?.groupName;
-            resourceInputs["groupType"] = args?.groupType;
-            resourceInputs["machineIdentifyType"] = args?.machineIdentifyType;
-            resourceInputs["machineLists"] = args?.machineLists;
-            resourceInputs["projectName"] = args?.projectName;
+            resourceInputs["groupAttribute"] = args ? args.groupAttribute : undefined;
+            resourceInputs["groupName"] = args ? args.groupName : undefined;
+            resourceInputs["groupType"] = args ? args.groupType : undefined;
+            resourceInputs["machineIdentifyType"] = args ? args.machineIdentifyType : undefined;
+            resourceInputs["machineLists"] = args ? args.machineLists : undefined;
+            resourceInputs["projectName"] = args ? args.projectName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(MachineGroup.__pulumiType, name, resourceInputs, opts);

@@ -69,43 +69,43 @@ export class ResourceShare extends pulumi.CustomResource {
      * - false (default): Only sharing within the resource directory is allowed.
      * - true: Allow sharing to any account.
      */
-    declare public readonly allowExternalTargets: pulumi.Output<boolean | undefined>;
+    public readonly allowExternalTargets!: pulumi.Output<boolean | undefined>;
     /**
      * The create time of resource share.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Share permission name. When it is empty, the system automatically binds the default permissions associated with the resource type. For more information, see [Permission Library](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/user-guide/permissions-for-resource-sharing).
      */
-    declare public readonly permissionNames: pulumi.Output<string[] | undefined>;
+    public readonly permissionNames!: pulumi.Output<string[] | undefined>;
     /**
      * The ID of the resource group
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * The name of resource share.
      */
-    declare public readonly resourceShareName: pulumi.Output<string>;
+    public readonly resourceShareName!: pulumi.Output<string>;
     /**
      * The owner of resource share,  `Self` and `OtherAccounts`.
      */
-    declare public /*out*/ readonly resourceShareOwner: pulumi.Output<string>;
+    public /*out*/ readonly resourceShareOwner!: pulumi.Output<string>;
     /**
      * List of shared resources. **Note: The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.** See `resources` below.
      */
-    declare public readonly resources: pulumi.Output<outputs.resourcemanager.ResourceShareResource[] | undefined>;
+    public readonly resources!: pulumi.Output<outputs.resourcemanager.ResourceShareResource[] | undefined>;
     /**
      * The status of resource share.  `Active`,`Deleted` and `Deleting`.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The tag of the resource
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * Resource user.
      */
-    declare public readonly targets: pulumi.Output<string[] | undefined>;
+    public readonly targets!: pulumi.Output<string[] | undefined>;
 
     /**
      * Create a ResourceShare resource with the given unique name, arguments, and options.
@@ -120,28 +120,28 @@ export class ResourceShare extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ResourceShareState | undefined;
-            resourceInputs["allowExternalTargets"] = state?.allowExternalTargets;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["permissionNames"] = state?.permissionNames;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["resourceShareName"] = state?.resourceShareName;
-            resourceInputs["resourceShareOwner"] = state?.resourceShareOwner;
-            resourceInputs["resources"] = state?.resources;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["targets"] = state?.targets;
+            resourceInputs["allowExternalTargets"] = state ? state.allowExternalTargets : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["permissionNames"] = state ? state.permissionNames : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["resourceShareName"] = state ? state.resourceShareName : undefined;
+            resourceInputs["resourceShareOwner"] = state ? state.resourceShareOwner : undefined;
+            resourceInputs["resources"] = state ? state.resources : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["targets"] = state ? state.targets : undefined;
         } else {
             const args = argsOrState as ResourceShareArgs | undefined;
-            if (args?.resourceShareName === undefined && !opts.urn) {
+            if ((!args || args.resourceShareName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'resourceShareName'");
             }
-            resourceInputs["allowExternalTargets"] = args?.allowExternalTargets;
-            resourceInputs["permissionNames"] = args?.permissionNames;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["resourceShareName"] = args?.resourceShareName;
-            resourceInputs["resources"] = args?.resources;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["targets"] = args?.targets;
+            resourceInputs["allowExternalTargets"] = args ? args.allowExternalTargets : undefined;
+            resourceInputs["permissionNames"] = args ? args.permissionNames : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["resourceShareName"] = args ? args.resourceShareName : undefined;
+            resourceInputs["resources"] = args ? args.resources : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["targets"] = args ? args.targets : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["resourceShareOwner"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

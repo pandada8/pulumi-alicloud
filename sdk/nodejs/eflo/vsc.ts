@@ -69,27 +69,27 @@ export class Vsc extends pulumi.CustomResource {
     /**
      * The ID of the Node.
      */
-    declare public readonly nodeId: pulumi.Output<string>;
+    public readonly nodeId!: pulumi.Output<string>;
     /**
      * The ID of the resource group.
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * The status of the Vsc.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The tag of the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The name of the Vsc.
      */
-    declare public readonly vscName: pulumi.Output<string | undefined>;
+    public readonly vscName!: pulumi.Output<string | undefined>;
     /**
      * The type of the Vsc. Default value: `primary`. Valid values: `primary`.
      */
-    declare public readonly vscType: pulumi.Output<string>;
+    public readonly vscType!: pulumi.Output<string>;
 
     /**
      * Create a Vsc resource with the given unique name, arguments, and options.
@@ -104,22 +104,22 @@ export class Vsc extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as VscState | undefined;
-            resourceInputs["nodeId"] = state?.nodeId;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["vscName"] = state?.vscName;
-            resourceInputs["vscType"] = state?.vscType;
+            resourceInputs["nodeId"] = state ? state.nodeId : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["vscName"] = state ? state.vscName : undefined;
+            resourceInputs["vscType"] = state ? state.vscType : undefined;
         } else {
             const args = argsOrState as VscArgs | undefined;
-            if (args?.nodeId === undefined && !opts.urn) {
+            if ((!args || args.nodeId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'nodeId'");
             }
-            resourceInputs["nodeId"] = args?.nodeId;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["vscName"] = args?.vscName;
-            resourceInputs["vscType"] = args?.vscType;
+            resourceInputs["nodeId"] = args ? args.nodeId : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["vscName"] = args ? args.vscName : undefined;
+            resourceInputs["vscType"] = args ? args.vscType : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

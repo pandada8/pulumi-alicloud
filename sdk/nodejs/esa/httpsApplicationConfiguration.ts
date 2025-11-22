@@ -86,85 +86,85 @@ export class HttpsApplicationConfiguration extends pulumi.CustomResource {
     /**
      * Function switch, default off. Value range:
      */
-    declare public readonly altSvc: pulumi.Output<string | undefined>;
+    public readonly altSvc!: pulumi.Output<string | undefined>;
     /**
      * Alt-Svc whether The header contains the clear parameter. This parameter is disabled by default. Value range:
      */
-    declare public readonly altSvcClear: pulumi.Output<string | undefined>;
+    public readonly altSvcClear!: pulumi.Output<string | undefined>;
     /**
      * The effective time of the Alt-Svc, in seconds. The default value is 86400 seconds.
      */
-    declare public readonly altSvcMa: pulumi.Output<string | undefined>;
+    public readonly altSvcMa!: pulumi.Output<string | undefined>;
     /**
      * Alt-Svc whether The header contains the persist parameter. This parameter is disabled by default. Value range:
      */
-    declare public readonly altSvcPersist: pulumi.Output<string | undefined>;
+    public readonly altSvcPersist!: pulumi.Output<string | undefined>;
     /**
      * Config Id
      */
-    declare public /*out*/ readonly configId: pulumi.Output<number>;
+    public /*out*/ readonly configId!: pulumi.Output<number>;
     /**
      * Whether to enable HSTS. It is disabled by default. Value range:
      */
-    declare public readonly hsts: pulumi.Output<string | undefined>;
+    public readonly hsts!: pulumi.Output<string | undefined>;
     /**
      * Whether to include subdomains in HSTS is disabled by default. Value range:
      */
-    declare public readonly hstsIncludeSubdomains: pulumi.Output<string | undefined>;
+    public readonly hstsIncludeSubdomains!: pulumi.Output<string | undefined>;
     /**
      * The expiration time of HSTS, in seconds.
      */
-    declare public readonly hstsMaxAge: pulumi.Output<string | undefined>;
+    public readonly hstsMaxAge!: pulumi.Output<string | undefined>;
     /**
      * Whether to enable HSTS preloading. It is disabled by default. Value range:
      */
-    declare public readonly hstsPreload: pulumi.Output<string | undefined>;
+    public readonly hstsPreload!: pulumi.Output<string | undefined>;
     /**
      * Whether to enable forced HTTPS. It is disabled by default. Value range:
      */
-    declare public readonly httpsForce: pulumi.Output<string | undefined>;
+    public readonly httpsForce!: pulumi.Output<string | undefined>;
     /**
      * Forced HTTPS jump status code, value range:
      */
-    declare public readonly httpsForceCode: pulumi.Output<string | undefined>;
+    public readonly httpsForceCode!: pulumi.Output<string | undefined>;
     /**
      * Whether to enable to reject TLS handshake requests without SNI. This parameter is disabled by default. Value range:
      */
-    declare public readonly httpsNoSniDeny: pulumi.Output<string | undefined>;
+    public readonly httpsNoSniDeny!: pulumi.Output<string | undefined>;
     /**
      * Whether to enable SNI verification. It is disabled by default. Value range:
      */
-    declare public readonly httpsSniVerify: pulumi.Output<string | undefined>;
+    public readonly httpsSniVerify!: pulumi.Output<string | undefined>;
     /**
      * Specifies the list of allowed SNI whitelists, separated by spaces.
      */
-    declare public readonly httpsSniWhitelist: pulumi.Output<string | undefined>;
+    public readonly httpsSniWhitelist!: pulumi.Output<string | undefined>;
     /**
      * Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
      * - Match all incoming requests: value set to true
      * - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
      */
-    declare public readonly rule: pulumi.Output<string | undefined>;
+    public readonly rule!: pulumi.Output<string | undefined>;
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
      */
-    declare public readonly ruleEnable: pulumi.Output<string | undefined>;
+    public readonly ruleEnable!: pulumi.Output<string | undefined>;
     /**
      * Rule name. When adding global configuration, this parameter does not need to be set.
      */
-    declare public readonly ruleName: pulumi.Output<string | undefined>;
+    public readonly ruleName!: pulumi.Output<string | undefined>;
     /**
      * The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
      */
-    declare public readonly sequence: pulumi.Output<number>;
+    public readonly sequence!: pulumi.Output<number>;
     /**
      * The site ID, which can be obtained by calling the ListSites API.
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
     /**
      * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
      */
-    declare public readonly siteVersion: pulumi.Output<number | undefined>;
+    public readonly siteVersion!: pulumi.Output<number | undefined>;
 
     /**
      * Create a HttpsApplicationConfiguration resource with the given unique name, arguments, and options.
@@ -179,50 +179,50 @@ export class HttpsApplicationConfiguration extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as HttpsApplicationConfigurationState | undefined;
-            resourceInputs["altSvc"] = state?.altSvc;
-            resourceInputs["altSvcClear"] = state?.altSvcClear;
-            resourceInputs["altSvcMa"] = state?.altSvcMa;
-            resourceInputs["altSvcPersist"] = state?.altSvcPersist;
-            resourceInputs["configId"] = state?.configId;
-            resourceInputs["hsts"] = state?.hsts;
-            resourceInputs["hstsIncludeSubdomains"] = state?.hstsIncludeSubdomains;
-            resourceInputs["hstsMaxAge"] = state?.hstsMaxAge;
-            resourceInputs["hstsPreload"] = state?.hstsPreload;
-            resourceInputs["httpsForce"] = state?.httpsForce;
-            resourceInputs["httpsForceCode"] = state?.httpsForceCode;
-            resourceInputs["httpsNoSniDeny"] = state?.httpsNoSniDeny;
-            resourceInputs["httpsSniVerify"] = state?.httpsSniVerify;
-            resourceInputs["httpsSniWhitelist"] = state?.httpsSniWhitelist;
-            resourceInputs["rule"] = state?.rule;
-            resourceInputs["ruleEnable"] = state?.ruleEnable;
-            resourceInputs["ruleName"] = state?.ruleName;
-            resourceInputs["sequence"] = state?.sequence;
-            resourceInputs["siteId"] = state?.siteId;
-            resourceInputs["siteVersion"] = state?.siteVersion;
+            resourceInputs["altSvc"] = state ? state.altSvc : undefined;
+            resourceInputs["altSvcClear"] = state ? state.altSvcClear : undefined;
+            resourceInputs["altSvcMa"] = state ? state.altSvcMa : undefined;
+            resourceInputs["altSvcPersist"] = state ? state.altSvcPersist : undefined;
+            resourceInputs["configId"] = state ? state.configId : undefined;
+            resourceInputs["hsts"] = state ? state.hsts : undefined;
+            resourceInputs["hstsIncludeSubdomains"] = state ? state.hstsIncludeSubdomains : undefined;
+            resourceInputs["hstsMaxAge"] = state ? state.hstsMaxAge : undefined;
+            resourceInputs["hstsPreload"] = state ? state.hstsPreload : undefined;
+            resourceInputs["httpsForce"] = state ? state.httpsForce : undefined;
+            resourceInputs["httpsForceCode"] = state ? state.httpsForceCode : undefined;
+            resourceInputs["httpsNoSniDeny"] = state ? state.httpsNoSniDeny : undefined;
+            resourceInputs["httpsSniVerify"] = state ? state.httpsSniVerify : undefined;
+            resourceInputs["httpsSniWhitelist"] = state ? state.httpsSniWhitelist : undefined;
+            resourceInputs["rule"] = state ? state.rule : undefined;
+            resourceInputs["ruleEnable"] = state ? state.ruleEnable : undefined;
+            resourceInputs["ruleName"] = state ? state.ruleName : undefined;
+            resourceInputs["sequence"] = state ? state.sequence : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
+            resourceInputs["siteVersion"] = state ? state.siteVersion : undefined;
         } else {
             const args = argsOrState as HttpsApplicationConfigurationArgs | undefined;
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            resourceInputs["altSvc"] = args?.altSvc;
-            resourceInputs["altSvcClear"] = args?.altSvcClear;
-            resourceInputs["altSvcMa"] = args?.altSvcMa;
-            resourceInputs["altSvcPersist"] = args?.altSvcPersist;
-            resourceInputs["hsts"] = args?.hsts;
-            resourceInputs["hstsIncludeSubdomains"] = args?.hstsIncludeSubdomains;
-            resourceInputs["hstsMaxAge"] = args?.hstsMaxAge;
-            resourceInputs["hstsPreload"] = args?.hstsPreload;
-            resourceInputs["httpsForce"] = args?.httpsForce;
-            resourceInputs["httpsForceCode"] = args?.httpsForceCode;
-            resourceInputs["httpsNoSniDeny"] = args?.httpsNoSniDeny;
-            resourceInputs["httpsSniVerify"] = args?.httpsSniVerify;
-            resourceInputs["httpsSniWhitelist"] = args?.httpsSniWhitelist;
-            resourceInputs["rule"] = args?.rule;
-            resourceInputs["ruleEnable"] = args?.ruleEnable;
-            resourceInputs["ruleName"] = args?.ruleName;
-            resourceInputs["sequence"] = args?.sequence;
-            resourceInputs["siteId"] = args?.siteId;
-            resourceInputs["siteVersion"] = args?.siteVersion;
+            resourceInputs["altSvc"] = args ? args.altSvc : undefined;
+            resourceInputs["altSvcClear"] = args ? args.altSvcClear : undefined;
+            resourceInputs["altSvcMa"] = args ? args.altSvcMa : undefined;
+            resourceInputs["altSvcPersist"] = args ? args.altSvcPersist : undefined;
+            resourceInputs["hsts"] = args ? args.hsts : undefined;
+            resourceInputs["hstsIncludeSubdomains"] = args ? args.hstsIncludeSubdomains : undefined;
+            resourceInputs["hstsMaxAge"] = args ? args.hstsMaxAge : undefined;
+            resourceInputs["hstsPreload"] = args ? args.hstsPreload : undefined;
+            resourceInputs["httpsForce"] = args ? args.httpsForce : undefined;
+            resourceInputs["httpsForceCode"] = args ? args.httpsForceCode : undefined;
+            resourceInputs["httpsNoSniDeny"] = args ? args.httpsNoSniDeny : undefined;
+            resourceInputs["httpsSniVerify"] = args ? args.httpsSniVerify : undefined;
+            resourceInputs["httpsSniWhitelist"] = args ? args.httpsSniWhitelist : undefined;
+            resourceInputs["rule"] = args ? args.rule : undefined;
+            resourceInputs["ruleEnable"] = args ? args.ruleEnable : undefined;
+            resourceInputs["ruleName"] = args ? args.ruleName : undefined;
+            resourceInputs["sequence"] = args ? args.sequence : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
+            resourceInputs["siteVersion"] = args ? args.siteVersion : undefined;
             resourceInputs["configId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

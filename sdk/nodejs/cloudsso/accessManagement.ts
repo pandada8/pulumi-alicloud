@@ -103,35 +103,35 @@ export class AccessManagement extends pulumi.CustomResource {
     /**
      * The ID of the access configuration.
      */
-    declare public readonly accessConfigurationId: pulumi.Output<string>;
+    public readonly accessConfigurationId!: pulumi.Output<string>;
     /**
      * (Available since v1.254.0) The time when the access permissions were assigned.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovisionStrategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
      */
-    declare public readonly deprovisionStrategy: pulumi.Output<string | undefined>;
+    public readonly deprovisionStrategy!: pulumi.Output<string | undefined>;
     /**
      * The ID of the Directory.
      */
-    declare public readonly directoryId: pulumi.Output<string>;
+    public readonly directoryId!: pulumi.Output<string>;
     /**
      * The ID of the CloudSSO identity.
      */
-    declare public readonly principalId: pulumi.Output<string>;
+    public readonly principalId!: pulumi.Output<string>;
     /**
      * The type of the CloudSSO identity. Valid values: `User`, `Group`.
      */
-    declare public readonly principalType: pulumi.Output<string>;
+    public readonly principalType!: pulumi.Output<string>;
     /**
      * The ID of the task object.
      */
-    declare public readonly targetId: pulumi.Output<string>;
+    public readonly targetId!: pulumi.Output<string>;
     /**
      * The type of the task object. Valid values: `RD-Account`.
      */
-    declare public readonly targetType: pulumi.Output<string>;
+    public readonly targetType!: pulumi.Output<string>;
 
     /**
      * Create a AccessManagement resource with the given unique name, arguments, and options.
@@ -146,41 +146,41 @@ export class AccessManagement extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AccessManagementState | undefined;
-            resourceInputs["accessConfigurationId"] = state?.accessConfigurationId;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["deprovisionStrategy"] = state?.deprovisionStrategy;
-            resourceInputs["directoryId"] = state?.directoryId;
-            resourceInputs["principalId"] = state?.principalId;
-            resourceInputs["principalType"] = state?.principalType;
-            resourceInputs["targetId"] = state?.targetId;
-            resourceInputs["targetType"] = state?.targetType;
+            resourceInputs["accessConfigurationId"] = state ? state.accessConfigurationId : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["deprovisionStrategy"] = state ? state.deprovisionStrategy : undefined;
+            resourceInputs["directoryId"] = state ? state.directoryId : undefined;
+            resourceInputs["principalId"] = state ? state.principalId : undefined;
+            resourceInputs["principalType"] = state ? state.principalType : undefined;
+            resourceInputs["targetId"] = state ? state.targetId : undefined;
+            resourceInputs["targetType"] = state ? state.targetType : undefined;
         } else {
             const args = argsOrState as AccessManagementArgs | undefined;
-            if (args?.accessConfigurationId === undefined && !opts.urn) {
+            if ((!args || args.accessConfigurationId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'accessConfigurationId'");
             }
-            if (args?.directoryId === undefined && !opts.urn) {
+            if ((!args || args.directoryId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'directoryId'");
             }
-            if (args?.principalId === undefined && !opts.urn) {
+            if ((!args || args.principalId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'principalId'");
             }
-            if (args?.principalType === undefined && !opts.urn) {
+            if ((!args || args.principalType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'principalType'");
             }
-            if (args?.targetId === undefined && !opts.urn) {
+            if ((!args || args.targetId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetId'");
             }
-            if (args?.targetType === undefined && !opts.urn) {
+            if ((!args || args.targetType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetType'");
             }
-            resourceInputs["accessConfigurationId"] = args?.accessConfigurationId;
-            resourceInputs["deprovisionStrategy"] = args?.deprovisionStrategy;
-            resourceInputs["directoryId"] = args?.directoryId;
-            resourceInputs["principalId"] = args?.principalId;
-            resourceInputs["principalType"] = args?.principalType;
-            resourceInputs["targetId"] = args?.targetId;
-            resourceInputs["targetType"] = args?.targetType;
+            resourceInputs["accessConfigurationId"] = args ? args.accessConfigurationId : undefined;
+            resourceInputs["deprovisionStrategy"] = args ? args.deprovisionStrategy : undefined;
+            resourceInputs["directoryId"] = args ? args.directoryId : undefined;
+            resourceInputs["principalId"] = args ? args.principalId : undefined;
+            resourceInputs["principalType"] = args ? args.principalType : undefined;
+            resourceInputs["targetId"] = args ? args.targetId : undefined;
+            resourceInputs["targetType"] = args ? args.targetType : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

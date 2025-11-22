@@ -225,19 +225,19 @@ export class ListenerAdditionalCertificateAttachment extends pulumi.CustomResour
     /**
      * The ID of additional certificates.
      */
-    declare public readonly certificateId: pulumi.Output<string>;
+    public readonly certificateId!: pulumi.Output<string>;
     /**
      * Specifies whether to perform a dry run, without performing the actual request. Valid values:
      */
-    declare public readonly dryRun: pulumi.Output<boolean | undefined>;
+    public readonly dryRun!: pulumi.Output<boolean | undefined>;
     /**
      * The listener ID. You must specify the ID of a listener that uses SSL over TCP.
      */
-    declare public readonly listenerId: pulumi.Output<string>;
+    public readonly listenerId!: pulumi.Output<string>;
     /**
      * The status of the resource
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a ListenerAdditionalCertificateAttachment resource with the given unique name, arguments, and options.
@@ -252,21 +252,21 @@ export class ListenerAdditionalCertificateAttachment extends pulumi.CustomResour
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ListenerAdditionalCertificateAttachmentState | undefined;
-            resourceInputs["certificateId"] = state?.certificateId;
-            resourceInputs["dryRun"] = state?.dryRun;
-            resourceInputs["listenerId"] = state?.listenerId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["certificateId"] = state ? state.certificateId : undefined;
+            resourceInputs["dryRun"] = state ? state.dryRun : undefined;
+            resourceInputs["listenerId"] = state ? state.listenerId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as ListenerAdditionalCertificateAttachmentArgs | undefined;
-            if (args?.certificateId === undefined && !opts.urn) {
+            if ((!args || args.certificateId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'certificateId'");
             }
-            if (args?.listenerId === undefined && !opts.urn) {
+            if ((!args || args.listenerId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'listenerId'");
             }
-            resourceInputs["certificateId"] = args?.certificateId;
-            resourceInputs["dryRun"] = args?.dryRun;
-            resourceInputs["listenerId"] = args?.listenerId;
+            resourceInputs["certificateId"] = args ? args.certificateId : undefined;
+            resourceInputs["dryRun"] = args ? args.dryRun : undefined;
+            resourceInputs["listenerId"] = args ? args.listenerId : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

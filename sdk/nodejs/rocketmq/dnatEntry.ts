@@ -76,31 +76,31 @@ export class DnatEntry extends pulumi.CustomResource {
     /**
      * The external public IP address.when "type" is "Internet",automatically identify the external ip.
      */
-    declare public readonly externalIp: pulumi.Output<string | undefined>;
+    public readonly externalIp!: pulumi.Output<string | undefined>;
     /**
      * The public port.Value range: 1 to 65535 or "any".
      */
-    declare public readonly externalPort: pulumi.Output<string>;
+    public readonly externalPort!: pulumi.Output<string>;
     /**
      * The destination private IP address.
      */
-    declare public readonly internalIp: pulumi.Output<string>;
+    public readonly internalIp!: pulumi.Output<string>;
     /**
      * The destination private port.Value range: 1 to 65535 or "any".
      */
-    declare public readonly internalPort: pulumi.Output<string>;
+    public readonly internalPort!: pulumi.Output<string>;
     /**
      * The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
      */
-    declare public readonly ipProtocol: pulumi.Output<string>;
+    public readonly ipProtocol!: pulumi.Output<string>;
     /**
      * The ID of the SAG instance.
      */
-    declare public readonly sagId: pulumi.Output<string>;
+    public readonly sagId!: pulumi.Output<string>;
     /**
      * The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
      */
-    declare public readonly type: pulumi.Output<string>;
+    public readonly type!: pulumi.Output<string>;
 
     /**
      * Create a DnatEntry resource with the given unique name, arguments, and options.
@@ -118,40 +118,40 @@ export class DnatEntry extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DnatEntryState | undefined;
-            resourceInputs["externalIp"] = state?.externalIp;
-            resourceInputs["externalPort"] = state?.externalPort;
-            resourceInputs["internalIp"] = state?.internalIp;
-            resourceInputs["internalPort"] = state?.internalPort;
-            resourceInputs["ipProtocol"] = state?.ipProtocol;
-            resourceInputs["sagId"] = state?.sagId;
-            resourceInputs["type"] = state?.type;
+            resourceInputs["externalIp"] = state ? state.externalIp : undefined;
+            resourceInputs["externalPort"] = state ? state.externalPort : undefined;
+            resourceInputs["internalIp"] = state ? state.internalIp : undefined;
+            resourceInputs["internalPort"] = state ? state.internalPort : undefined;
+            resourceInputs["ipProtocol"] = state ? state.ipProtocol : undefined;
+            resourceInputs["sagId"] = state ? state.sagId : undefined;
+            resourceInputs["type"] = state ? state.type : undefined;
         } else {
             const args = argsOrState as DnatEntryArgs | undefined;
-            if (args?.externalPort === undefined && !opts.urn) {
+            if ((!args || args.externalPort === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'externalPort'");
             }
-            if (args?.internalIp === undefined && !opts.urn) {
+            if ((!args || args.internalIp === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'internalIp'");
             }
-            if (args?.internalPort === undefined && !opts.urn) {
+            if ((!args || args.internalPort === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'internalPort'");
             }
-            if (args?.ipProtocol === undefined && !opts.urn) {
+            if ((!args || args.ipProtocol === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ipProtocol'");
             }
-            if (args?.sagId === undefined && !opts.urn) {
+            if ((!args || args.sagId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'sagId'");
             }
-            if (args?.type === undefined && !opts.urn) {
+            if ((!args || args.type === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'type'");
             }
-            resourceInputs["externalIp"] = args?.externalIp;
-            resourceInputs["externalPort"] = args?.externalPort;
-            resourceInputs["internalIp"] = args?.internalIp;
-            resourceInputs["internalPort"] = args?.internalPort;
-            resourceInputs["ipProtocol"] = args?.ipProtocol;
-            resourceInputs["sagId"] = args?.sagId;
-            resourceInputs["type"] = args?.type;
+            resourceInputs["externalIp"] = args ? args.externalIp : undefined;
+            resourceInputs["externalPort"] = args ? args.externalPort : undefined;
+            resourceInputs["internalIp"] = args ? args.internalIp : undefined;
+            resourceInputs["internalPort"] = args ? args.internalPort : undefined;
+            resourceInputs["ipProtocol"] = args ? args.ipProtocol : undefined;
+            resourceInputs["sagId"] = args ? args.sagId : undefined;
+            resourceInputs["type"] = args ? args.type : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(DnatEntry.__pulumiType, name, resourceInputs, opts);

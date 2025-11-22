@@ -125,109 +125,109 @@ export class Instance extends pulumi.CustomResource {
     /**
      * Password of admin user.
      */
-    declare public readonly adminPassword: pulumi.Output<string>;
+    public readonly adminPassword!: pulumi.Output<string>;
     /**
      * Whether to enable automatic renewal. This is only meaningful when payType is set to PrePaid. Disabled by default.
      */
-    declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
+    public readonly autoRenew!: pulumi.Output<boolean | undefined>;
     /**
      * BackendNodeGroups See `backendNodeGroups` below.
      */
-    declare public readonly backendNodeGroups: pulumi.Output<outputs.starrocks.InstanceBackendNodeGroup[] | undefined>;
+    public readonly backendNodeGroups!: pulumi.Output<outputs.starrocks.InstanceBackendNodeGroup[] | undefined>;
     /**
      * ZoneId of instance.
      */
-    declare public readonly clusterZoneId: pulumi.Output<string>;
+    public readonly clusterZoneId!: pulumi.Output<string>;
     /**
      * The creation time of the instance.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Duration of purchase. It is only meaningful when payType is set to PrePaid.
      */
-    declare public readonly duration: pulumi.Output<number | undefined>;
+    public readonly duration!: pulumi.Output<number | undefined>;
     /**
      * Whether encrypted
      */
-    declare public readonly encrypted: pulumi.Output<boolean | undefined>;
+    public readonly encrypted!: pulumi.Output<boolean | undefined>;
     /**
      * FrontendNodeGroups See `frontendNodeGroups` below.
      */
-    declare public readonly frontendNodeGroups: pulumi.Output<outputs.starrocks.InstanceFrontendNodeGroup[] | undefined>;
+    public readonly frontendNodeGroups!: pulumi.Output<outputs.starrocks.InstanceFrontendNodeGroup[] | undefined>;
     /**
      * The name of the instance.
      */
-    declare public readonly instanceName: pulumi.Output<string>;
+    public readonly instanceName!: pulumi.Output<string>;
     /**
      * KmsKeyId
      */
-    declare public readonly kmsKeyId: pulumi.Output<string | undefined>;
+    public readonly kmsKeyId!: pulumi.Output<string | undefined>;
     /**
      * ObserverNodeGroups See `observerNodeGroups` below.
      */
-    declare public readonly observerNodeGroups: pulumi.Output<outputs.starrocks.InstanceObserverNodeGroup[] | undefined>;
+    public readonly observerNodeGroups!: pulumi.Output<outputs.starrocks.InstanceObserverNodeGroup[] | undefined>;
     /**
      * Role name used for password-free access to OSS.
      */
-    declare public readonly ossAccessingRoleName: pulumi.Output<string | undefined>;
+    public readonly ossAccessingRoleName!: pulumi.Output<string | undefined>;
     /**
      * The package type of the instance:
      * - trial
      * - official
      */
-    declare public readonly packageType: pulumi.Output<string>;
+    public readonly packageType!: pulumi.Output<string>;
     /**
      * The pay type of the instance:
      * - prePaid
      * - postPaid
      */
-    declare public readonly payType: pulumi.Output<string>;
+    public readonly payType!: pulumi.Output<string>;
     /**
      * The duration unit for purchasing:
      * - Month
      * - Year
      * This is only meaningful when PayType is set to PrePaid.
      */
-    declare public readonly pricingCycle: pulumi.Output<string | undefined>;
+    public readonly pricingCycle!: pulumi.Output<string | undefined>;
     /**
      * Promotion
      */
-    declare public readonly promotionOptionNo: pulumi.Output<string | undefined>;
+    public readonly promotionOptionNo!: pulumi.Output<string | undefined>;
     /**
      * The region ID of the instance.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * ResourceGroupId
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * The run mode of the instance:
      * - sharedNothing
      * - sharedData
      * - lakehouse
      */
-    declare public readonly runMode: pulumi.Output<string>;
+    public readonly runMode!: pulumi.Output<string>;
     /**
      * The status of the instance.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * Tag list of the instance.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The version of the instance.
      */
-    declare public readonly version: pulumi.Output<string>;
+    public readonly version!: pulumi.Output<string>;
     /**
      * The VPC ID of the instance.
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
     /**
      * The VSwitches info of the instance. See `vswitches` below.
      */
-    declare public readonly vswitches: pulumi.Output<outputs.starrocks.InstanceVswitch[] | undefined>;
+    public readonly vswitches!: pulumi.Output<outputs.starrocks.InstanceVswitch[] | undefined>;
 
     /**
      * Create a Instance resource with the given unique name, arguments, and options.
@@ -242,77 +242,77 @@ export class Instance extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as InstanceState | undefined;
-            resourceInputs["adminPassword"] = state?.adminPassword;
-            resourceInputs["autoRenew"] = state?.autoRenew;
-            resourceInputs["backendNodeGroups"] = state?.backendNodeGroups;
-            resourceInputs["clusterZoneId"] = state?.clusterZoneId;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["duration"] = state?.duration;
-            resourceInputs["encrypted"] = state?.encrypted;
-            resourceInputs["frontendNodeGroups"] = state?.frontendNodeGroups;
-            resourceInputs["instanceName"] = state?.instanceName;
-            resourceInputs["kmsKeyId"] = state?.kmsKeyId;
-            resourceInputs["observerNodeGroups"] = state?.observerNodeGroups;
-            resourceInputs["ossAccessingRoleName"] = state?.ossAccessingRoleName;
-            resourceInputs["packageType"] = state?.packageType;
-            resourceInputs["payType"] = state?.payType;
-            resourceInputs["pricingCycle"] = state?.pricingCycle;
-            resourceInputs["promotionOptionNo"] = state?.promotionOptionNo;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["runMode"] = state?.runMode;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["version"] = state?.version;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["vswitches"] = state?.vswitches;
+            resourceInputs["adminPassword"] = state ? state.adminPassword : undefined;
+            resourceInputs["autoRenew"] = state ? state.autoRenew : undefined;
+            resourceInputs["backendNodeGroups"] = state ? state.backendNodeGroups : undefined;
+            resourceInputs["clusterZoneId"] = state ? state.clusterZoneId : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["duration"] = state ? state.duration : undefined;
+            resourceInputs["encrypted"] = state ? state.encrypted : undefined;
+            resourceInputs["frontendNodeGroups"] = state ? state.frontendNodeGroups : undefined;
+            resourceInputs["instanceName"] = state ? state.instanceName : undefined;
+            resourceInputs["kmsKeyId"] = state ? state.kmsKeyId : undefined;
+            resourceInputs["observerNodeGroups"] = state ? state.observerNodeGroups : undefined;
+            resourceInputs["ossAccessingRoleName"] = state ? state.ossAccessingRoleName : undefined;
+            resourceInputs["packageType"] = state ? state.packageType : undefined;
+            resourceInputs["payType"] = state ? state.payType : undefined;
+            resourceInputs["pricingCycle"] = state ? state.pricingCycle : undefined;
+            resourceInputs["promotionOptionNo"] = state ? state.promotionOptionNo : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["runMode"] = state ? state.runMode : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["version"] = state ? state.version : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["vswitches"] = state ? state.vswitches : undefined;
         } else {
             const args = argsOrState as InstanceArgs | undefined;
-            if (args?.adminPassword === undefined && !opts.urn) {
+            if ((!args || args.adminPassword === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'adminPassword'");
             }
-            if (args?.clusterZoneId === undefined && !opts.urn) {
+            if ((!args || args.clusterZoneId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'clusterZoneId'");
             }
-            if (args?.instanceName === undefined && !opts.urn) {
+            if ((!args || args.instanceName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceName'");
             }
-            if (args?.packageType === undefined && !opts.urn) {
+            if ((!args || args.packageType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'packageType'");
             }
-            if (args?.payType === undefined && !opts.urn) {
+            if ((!args || args.payType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'payType'");
             }
-            if (args?.runMode === undefined && !opts.urn) {
+            if ((!args || args.runMode === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'runMode'");
             }
-            if (args?.version === undefined && !opts.urn) {
+            if ((!args || args.version === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'version'");
             }
-            if (args?.vpcId === undefined && !opts.urn) {
+            if ((!args || args.vpcId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vpcId'");
             }
-            resourceInputs["adminPassword"] = args?.adminPassword;
-            resourceInputs["autoRenew"] = args?.autoRenew;
-            resourceInputs["backendNodeGroups"] = args?.backendNodeGroups;
-            resourceInputs["clusterZoneId"] = args?.clusterZoneId;
-            resourceInputs["duration"] = args?.duration;
-            resourceInputs["encrypted"] = args?.encrypted;
-            resourceInputs["frontendNodeGroups"] = args?.frontendNodeGroups;
-            resourceInputs["instanceName"] = args?.instanceName;
-            resourceInputs["kmsKeyId"] = args?.kmsKeyId;
-            resourceInputs["observerNodeGroups"] = args?.observerNodeGroups;
-            resourceInputs["ossAccessingRoleName"] = args?.ossAccessingRoleName;
-            resourceInputs["packageType"] = args?.packageType;
-            resourceInputs["payType"] = args?.payType;
-            resourceInputs["pricingCycle"] = args?.pricingCycle;
-            resourceInputs["promotionOptionNo"] = args?.promotionOptionNo;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["runMode"] = args?.runMode;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["version"] = args?.version;
-            resourceInputs["vpcId"] = args?.vpcId;
-            resourceInputs["vswitches"] = args?.vswitches;
+            resourceInputs["adminPassword"] = args ? args.adminPassword : undefined;
+            resourceInputs["autoRenew"] = args ? args.autoRenew : undefined;
+            resourceInputs["backendNodeGroups"] = args ? args.backendNodeGroups : undefined;
+            resourceInputs["clusterZoneId"] = args ? args.clusterZoneId : undefined;
+            resourceInputs["duration"] = args ? args.duration : undefined;
+            resourceInputs["encrypted"] = args ? args.encrypted : undefined;
+            resourceInputs["frontendNodeGroups"] = args ? args.frontendNodeGroups : undefined;
+            resourceInputs["instanceName"] = args ? args.instanceName : undefined;
+            resourceInputs["kmsKeyId"] = args ? args.kmsKeyId : undefined;
+            resourceInputs["observerNodeGroups"] = args ? args.observerNodeGroups : undefined;
+            resourceInputs["ossAccessingRoleName"] = args ? args.ossAccessingRoleName : undefined;
+            resourceInputs["packageType"] = args ? args.packageType : undefined;
+            resourceInputs["payType"] = args ? args.payType : undefined;
+            resourceInputs["pricingCycle"] = args ? args.pricingCycle : undefined;
+            resourceInputs["promotionOptionNo"] = args ? args.promotionOptionNo : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["runMode"] = args ? args.runMode : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["version"] = args ? args.version : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
+            resourceInputs["vswitches"] = args ? args.vswitches : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

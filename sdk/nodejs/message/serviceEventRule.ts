@@ -109,23 +109,23 @@ export class ServiceEventRule extends pulumi.CustomResource {
      * DIRECT: directly delivers to a single queue (1:1) without creating a Topic;
      * - BROADCAST: BROADCAST to all subscription queues (1:N). You need to create a Topic;
      */
-    declare public readonly deliveryMode: pulumi.Output<string>;
+    public readonly deliveryMode!: pulumi.Output<string>;
     /**
      * Message Receiving Terminal Endpoint Object. See `endpoint` below.
      */
-    declare public readonly endpoint: pulumi.Output<outputs.message.ServiceEventRuleEndpoint | undefined>;
+    public readonly endpoint!: pulumi.Output<outputs.message.ServiceEventRuleEndpoint | undefined>;
     /**
      * Event Type List
      */
-    declare public readonly eventTypes: pulumi.Output<string[]>;
+    public readonly eventTypes!: pulumi.Output<string[]>;
     /**
      * Matching rules, or relationships between multiple rules. See `matchRules` below.
      */
-    declare public readonly matchRules: pulumi.Output<outputs.message.ServiceEventRuleMatchRule[][] | undefined>;
+    public readonly matchRules!: pulumi.Output<outputs.message.ServiceEventRuleMatchRule[][] | undefined>;
     /**
      * The event notification rule name.
      */
-    declare public readonly ruleName: pulumi.Output<string>;
+    public readonly ruleName!: pulumi.Output<string>;
 
     /**
      * Create a ServiceEventRule resource with the given unique name, arguments, and options.
@@ -140,24 +140,24 @@ export class ServiceEventRule extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ServiceEventRuleState | undefined;
-            resourceInputs["deliveryMode"] = state?.deliveryMode;
-            resourceInputs["endpoint"] = state?.endpoint;
-            resourceInputs["eventTypes"] = state?.eventTypes;
-            resourceInputs["matchRules"] = state?.matchRules;
-            resourceInputs["ruleName"] = state?.ruleName;
+            resourceInputs["deliveryMode"] = state ? state.deliveryMode : undefined;
+            resourceInputs["endpoint"] = state ? state.endpoint : undefined;
+            resourceInputs["eventTypes"] = state ? state.eventTypes : undefined;
+            resourceInputs["matchRules"] = state ? state.matchRules : undefined;
+            resourceInputs["ruleName"] = state ? state.ruleName : undefined;
         } else {
             const args = argsOrState as ServiceEventRuleArgs | undefined;
-            if (args?.eventTypes === undefined && !opts.urn) {
+            if ((!args || args.eventTypes === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'eventTypes'");
             }
-            if (args?.ruleName === undefined && !opts.urn) {
+            if ((!args || args.ruleName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ruleName'");
             }
-            resourceInputs["deliveryMode"] = args?.deliveryMode;
-            resourceInputs["endpoint"] = args?.endpoint;
-            resourceInputs["eventTypes"] = args?.eventTypes;
-            resourceInputs["matchRules"] = args?.matchRules;
-            resourceInputs["ruleName"] = args?.ruleName;
+            resourceInputs["deliveryMode"] = args ? args.deliveryMode : undefined;
+            resourceInputs["endpoint"] = args ? args.endpoint : undefined;
+            resourceInputs["eventTypes"] = args ? args.eventTypes : undefined;
+            resourceInputs["matchRules"] = args ? args.matchRules : undefined;
+            resourceInputs["ruleName"] = args ? args.ruleName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ServiceEventRule.__pulumiType, name, resourceInputs, opts);

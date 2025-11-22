@@ -67,19 +67,19 @@ export class WorkspaceUserConfig extends pulumi.CustomResource {
     /**
      * The category. Valid values: `DataPrivacyConfig`.
      */
-    declare public readonly categoryName: pulumi.Output<string>;
+    public readonly categoryName!: pulumi.Output<string>;
     /**
      * The key of the configuration.
      */
-    declare public readonly configKey: pulumi.Output<string>;
+    public readonly configKey!: pulumi.Output<string>;
     /**
      * The value of the configuration.
      */
-    declare public readonly configValue: pulumi.Output<string>;
+    public readonly configValue!: pulumi.Output<string>;
     /**
      * The scope. Default value: `owner`. Valid values: `owner`, `subUser`.
      */
-    declare public readonly scope: pulumi.Output<string>;
+    public readonly scope!: pulumi.Output<string>;
 
     /**
      * Create a WorkspaceUserConfig resource with the given unique name, arguments, and options.
@@ -94,25 +94,25 @@ export class WorkspaceUserConfig extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as WorkspaceUserConfigState | undefined;
-            resourceInputs["categoryName"] = state?.categoryName;
-            resourceInputs["configKey"] = state?.configKey;
-            resourceInputs["configValue"] = state?.configValue;
-            resourceInputs["scope"] = state?.scope;
+            resourceInputs["categoryName"] = state ? state.categoryName : undefined;
+            resourceInputs["configKey"] = state ? state.configKey : undefined;
+            resourceInputs["configValue"] = state ? state.configValue : undefined;
+            resourceInputs["scope"] = state ? state.scope : undefined;
         } else {
             const args = argsOrState as WorkspaceUserConfigArgs | undefined;
-            if (args?.categoryName === undefined && !opts.urn) {
+            if ((!args || args.categoryName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'categoryName'");
             }
-            if (args?.configKey === undefined && !opts.urn) {
+            if ((!args || args.configKey === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'configKey'");
             }
-            if (args?.configValue === undefined && !opts.urn) {
+            if ((!args || args.configValue === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'configValue'");
             }
-            resourceInputs["categoryName"] = args?.categoryName;
-            resourceInputs["configKey"] = args?.configKey;
-            resourceInputs["configValue"] = args?.configValue;
-            resourceInputs["scope"] = args?.scope;
+            resourceInputs["categoryName"] = args ? args.categoryName : undefined;
+            resourceInputs["configKey"] = args ? args.configKey : undefined;
+            resourceInputs["configValue"] = args ? args.configValue : undefined;
+            resourceInputs["scope"] = args ? args.scope : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(WorkspaceUserConfig.__pulumiType, name, resourceInputs, opts);

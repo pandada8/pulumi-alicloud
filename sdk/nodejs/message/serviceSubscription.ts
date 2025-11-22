@@ -78,11 +78,11 @@ export class ServiceSubscription extends pulumi.CustomResource {
     /**
      * (Available since v1.244.0) The time when the subscription was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<number>;
+    public /*out*/ readonly createTime!: pulumi.Output<number>;
     /**
      * The dead-letter queue policy. See `dlqPolicy` below.
      */
-    declare public readonly dlqPolicy: pulumi.Output<outputs.message.ServiceSubscriptionDlqPolicy>;
+    public readonly dlqPolicy!: pulumi.Output<outputs.message.ServiceSubscriptionDlqPolicy>;
     /**
      * The endpoint has three format. Available values format:
      * - `HTTP Format`: An HTTP URL that starts with http:// or https://.
@@ -91,37 +91,37 @@ export class ServiceSubscription extends pulumi.CustomResource {
      * - `Sms Format`: A mobile number
      * - `Email Format`: An email address.
      */
-    declare public readonly endpoint: pulumi.Output<string>;
+    public readonly endpoint!: pulumi.Output<string>;
     /**
      * The tag that is used to filter messages. Only the messages that have the same tag can be pushed. A tag is a string that can be up to 16 characters in length. By default, no tag is specified to filter messages.
      */
-    declare public readonly filterTag: pulumi.Output<string | undefined>;
+    public readonly filterTag!: pulumi.Output<string | undefined>;
     /**
      * The NotifyContentFormat attribute of Subscription. This attribute specifies the content format of the messages pushed to users. Valid values: `XML`, `JSON` and `SIMPLIFIED`. Default value: `XML`.
      */
-    declare public readonly notifyContentFormat: pulumi.Output<string>;
+    public readonly notifyContentFormat!: pulumi.Output<string>;
     /**
      * The NotifyStrategy attribute of Subscription. This attribute specifies the retry strategy when message sending fails. Default value: `BACKOFF_RETRY`. Valid values:
      * - `BACKOFF_RETRY`: retries with a fixed backoff interval.
      * - `EXPONENTIAL_DECAY_RETRY`: retries with exponential backoff.
      */
-    declare public readonly notifyStrategy: pulumi.Output<string>;
+    public readonly notifyStrategy!: pulumi.Output<string>;
     /**
      * The Push type of Subscription. The Valid values: `http`, `queue`, `mpush`, `alisms` and `email`.
      */
-    declare public readonly pushType: pulumi.Output<string>;
+    public readonly pushType!: pulumi.Output<string>;
     /**
      * The STS RoleArn.
      */
-    declare public readonly stsRoleArn: pulumi.Output<string | undefined>;
+    public readonly stsRoleArn!: pulumi.Output<string | undefined>;
     /**
      * Two topics subscription on a single account in the same topic cannot have the same name. A topic subscription name must start with an English letter or a digit, and can contain English letters, digits, and hyphens, with the length not exceeding 255 characters.
      */
-    declare public readonly subscriptionName: pulumi.Output<string>;
+    public readonly subscriptionName!: pulumi.Output<string>;
     /**
      * The topic which The subscription belongs to was named with the name. A topic name must start with an English letter or a digit, and can contain English letters, digits, and hyphens, with the length not exceeding 255 characters.
      */
-    declare public readonly topicName: pulumi.Output<string>;
+    public readonly topicName!: pulumi.Output<string>;
 
     /**
      * Create a ServiceSubscription resource with the given unique name, arguments, and options.
@@ -136,39 +136,39 @@ export class ServiceSubscription extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ServiceSubscriptionState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["dlqPolicy"] = state?.dlqPolicy;
-            resourceInputs["endpoint"] = state?.endpoint;
-            resourceInputs["filterTag"] = state?.filterTag;
-            resourceInputs["notifyContentFormat"] = state?.notifyContentFormat;
-            resourceInputs["notifyStrategy"] = state?.notifyStrategy;
-            resourceInputs["pushType"] = state?.pushType;
-            resourceInputs["stsRoleArn"] = state?.stsRoleArn;
-            resourceInputs["subscriptionName"] = state?.subscriptionName;
-            resourceInputs["topicName"] = state?.topicName;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["dlqPolicy"] = state ? state.dlqPolicy : undefined;
+            resourceInputs["endpoint"] = state ? state.endpoint : undefined;
+            resourceInputs["filterTag"] = state ? state.filterTag : undefined;
+            resourceInputs["notifyContentFormat"] = state ? state.notifyContentFormat : undefined;
+            resourceInputs["notifyStrategy"] = state ? state.notifyStrategy : undefined;
+            resourceInputs["pushType"] = state ? state.pushType : undefined;
+            resourceInputs["stsRoleArn"] = state ? state.stsRoleArn : undefined;
+            resourceInputs["subscriptionName"] = state ? state.subscriptionName : undefined;
+            resourceInputs["topicName"] = state ? state.topicName : undefined;
         } else {
             const args = argsOrState as ServiceSubscriptionArgs | undefined;
-            if (args?.endpoint === undefined && !opts.urn) {
+            if ((!args || args.endpoint === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'endpoint'");
             }
-            if (args?.pushType === undefined && !opts.urn) {
+            if ((!args || args.pushType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'pushType'");
             }
-            if (args?.subscriptionName === undefined && !opts.urn) {
+            if ((!args || args.subscriptionName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'subscriptionName'");
             }
-            if (args?.topicName === undefined && !opts.urn) {
+            if ((!args || args.topicName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'topicName'");
             }
-            resourceInputs["dlqPolicy"] = args?.dlqPolicy;
-            resourceInputs["endpoint"] = args?.endpoint;
-            resourceInputs["filterTag"] = args?.filterTag;
-            resourceInputs["notifyContentFormat"] = args?.notifyContentFormat;
-            resourceInputs["notifyStrategy"] = args?.notifyStrategy;
-            resourceInputs["pushType"] = args?.pushType;
-            resourceInputs["stsRoleArn"] = args?.stsRoleArn;
-            resourceInputs["subscriptionName"] = args?.subscriptionName;
-            resourceInputs["topicName"] = args?.topicName;
+            resourceInputs["dlqPolicy"] = args ? args.dlqPolicy : undefined;
+            resourceInputs["endpoint"] = args ? args.endpoint : undefined;
+            resourceInputs["filterTag"] = args ? args.filterTag : undefined;
+            resourceInputs["notifyContentFormat"] = args ? args.notifyContentFormat : undefined;
+            resourceInputs["notifyStrategy"] = args ? args.notifyStrategy : undefined;
+            resourceInputs["pushType"] = args ? args.pushType : undefined;
+            resourceInputs["stsRoleArn"] = args ? args.stsRoleArn : undefined;
+            resourceInputs["subscriptionName"] = args ? args.subscriptionName : undefined;
+            resourceInputs["topicName"] = args ? args.topicName : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

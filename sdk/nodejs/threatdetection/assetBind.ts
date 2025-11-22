@@ -44,11 +44,11 @@ export class AssetBind extends pulumi.CustomResource {
     /**
      * Bind version.
      */
-    declare public readonly authVersion: pulumi.Output<number | undefined>;
+    public readonly authVersion!: pulumi.Output<number | undefined>;
     /**
      * The first ID of the resource
      */
-    declare public readonly uuid: pulumi.Output<string>;
+    public readonly uuid!: pulumi.Output<string>;
 
     /**
      * Create a AssetBind resource with the given unique name, arguments, and options.
@@ -63,12 +63,12 @@ export class AssetBind extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AssetBindState | undefined;
-            resourceInputs["authVersion"] = state?.authVersion;
-            resourceInputs["uuid"] = state?.uuid;
+            resourceInputs["authVersion"] = state ? state.authVersion : undefined;
+            resourceInputs["uuid"] = state ? state.uuid : undefined;
         } else {
             const args = argsOrState as AssetBindArgs | undefined;
-            resourceInputs["authVersion"] = args?.authVersion;
-            resourceInputs["uuid"] = args?.uuid;
+            resourceInputs["authVersion"] = args ? args.authVersion : undefined;
+            resourceInputs["uuid"] = args ? args.uuid : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(AssetBind.__pulumiType, name, resourceInputs, opts);

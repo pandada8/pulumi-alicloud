@@ -67,27 +67,27 @@ export class HoneypotNode extends pulumi.CustomResource {
     /**
      * Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
      */
-    declare public readonly allowHoneypotAccessInternet: pulumi.Output<boolean | undefined>;
+    public readonly allowHoneypotAccessInternet!: pulumi.Output<boolean | undefined>;
     /**
      * Number of probes available.
      */
-    declare public readonly availableProbeNum: pulumi.Output<number>;
+    public readonly availableProbeNum!: pulumi.Output<number>;
     /**
      * The creation time of the resource
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * Management node name.
      */
-    declare public readonly nodeName: pulumi.Output<string>;
+    public readonly nodeName!: pulumi.Output<string>;
     /**
      * Release the collection of network segments.
      */
-    declare public readonly securityGroupProbeIpLists: pulumi.Output<string[] | undefined>;
+    public readonly securityGroupProbeIpLists!: pulumi.Output<string[] | undefined>;
     /**
      * The status of the resource
      */
-    declare public /*out*/ readonly status: pulumi.Output<number>;
+    public /*out*/ readonly status!: pulumi.Output<number>;
 
     /**
      * Create a HoneypotNode resource with the given unique name, arguments, and options.
@@ -102,24 +102,24 @@ export class HoneypotNode extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as HoneypotNodeState | undefined;
-            resourceInputs["allowHoneypotAccessInternet"] = state?.allowHoneypotAccessInternet;
-            resourceInputs["availableProbeNum"] = state?.availableProbeNum;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["nodeName"] = state?.nodeName;
-            resourceInputs["securityGroupProbeIpLists"] = state?.securityGroupProbeIpLists;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["allowHoneypotAccessInternet"] = state ? state.allowHoneypotAccessInternet : undefined;
+            resourceInputs["availableProbeNum"] = state ? state.availableProbeNum : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["nodeName"] = state ? state.nodeName : undefined;
+            resourceInputs["securityGroupProbeIpLists"] = state ? state.securityGroupProbeIpLists : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as HoneypotNodeArgs | undefined;
-            if (args?.availableProbeNum === undefined && !opts.urn) {
+            if ((!args || args.availableProbeNum === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'availableProbeNum'");
             }
-            if (args?.nodeName === undefined && !opts.urn) {
+            if ((!args || args.nodeName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'nodeName'");
             }
-            resourceInputs["allowHoneypotAccessInternet"] = args?.allowHoneypotAccessInternet;
-            resourceInputs["availableProbeNum"] = args?.availableProbeNum;
-            resourceInputs["nodeName"] = args?.nodeName;
-            resourceInputs["securityGroupProbeIpLists"] = args?.securityGroupProbeIpLists;
+            resourceInputs["allowHoneypotAccessInternet"] = args ? args.allowHoneypotAccessInternet : undefined;
+            resourceInputs["availableProbeNum"] = args ? args.availableProbeNum : undefined;
+            resourceInputs["nodeName"] = args ? args.nodeName : undefined;
+            resourceInputs["securityGroupProbeIpLists"] = args ? args.securityGroupProbeIpLists : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

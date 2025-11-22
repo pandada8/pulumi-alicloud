@@ -64,15 +64,15 @@ export class KvNamespace extends pulumi.CustomResource {
     /**
      * The description of the namespace.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The name of the namespace.
      */
-    declare public readonly kvNamespace: pulumi.Output<string>;
+    public readonly kvNamespace!: pulumi.Output<string>;
     /**
      * The status of the namespace.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a KvNamespace resource with the given unique name, arguments, and options.
@@ -87,16 +87,16 @@ export class KvNamespace extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as KvNamespaceState | undefined;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["kvNamespace"] = state?.kvNamespace;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["kvNamespace"] = state ? state.kvNamespace : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as KvNamespaceArgs | undefined;
-            if (args?.kvNamespace === undefined && !opts.urn) {
+            if ((!args || args.kvNamespace === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'kvNamespace'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["kvNamespace"] = args?.kvNamespace;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["kvNamespace"] = args ? args.kvNamespace : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

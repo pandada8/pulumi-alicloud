@@ -86,15 +86,15 @@ export class SharedResource extends pulumi.CustomResource {
     /**
      * (Available since v1.259.0) The time when the shared resource was associated with the resource share.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The ID of the shared resource.
      */
-    declare public readonly resourceId: pulumi.Output<string>;
+    public readonly resourceId!: pulumi.Output<string>;
     /**
      * The ID of the resource share.
      */
-    declare public readonly resourceShareId: pulumi.Output<string>;
+    public readonly resourceShareId!: pulumi.Output<string>;
     /**
      * The type of the shared resource. Valid values:
      * - `VSwitch`.
@@ -105,11 +105,11 @@ export class SharedResource extends pulumi.CustomResource {
      * - The following types are added after v1.240.0: `Snapshot`.
      * - For more information about the types of resources that can be shared, see [Services that work with Resource Sharing](https://help.aliyun.com/zh/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing?spm=api-workbench.API%20Document.0.0.32fff3cdFveEud)
      */
-    declare public readonly resourceType: pulumi.Output<string>;
+    public readonly resourceType!: pulumi.Output<string>;
     /**
      * The status of the Shared Resource.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a SharedResource resource with the given unique name, arguments, and options.
@@ -124,25 +124,25 @@ export class SharedResource extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SharedResourceState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["resourceId"] = state?.resourceId;
-            resourceInputs["resourceShareId"] = state?.resourceShareId;
-            resourceInputs["resourceType"] = state?.resourceType;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["resourceId"] = state ? state.resourceId : undefined;
+            resourceInputs["resourceShareId"] = state ? state.resourceShareId : undefined;
+            resourceInputs["resourceType"] = state ? state.resourceType : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as SharedResourceArgs | undefined;
-            if (args?.resourceId === undefined && !opts.urn) {
+            if ((!args || args.resourceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'resourceId'");
             }
-            if (args?.resourceShareId === undefined && !opts.urn) {
+            if ((!args || args.resourceShareId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'resourceShareId'");
             }
-            if (args?.resourceType === undefined && !opts.urn) {
+            if ((!args || args.resourceType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'resourceType'");
             }
-            resourceInputs["resourceId"] = args?.resourceId;
-            resourceInputs["resourceShareId"] = args?.resourceShareId;
-            resourceInputs["resourceType"] = args?.resourceType;
+            resourceInputs["resourceId"] = args ? args.resourceId : undefined;
+            resourceInputs["resourceShareId"] = args ? args.resourceShareId : undefined;
+            resourceInputs["resourceType"] = args ? args.resourceType : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

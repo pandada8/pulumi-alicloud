@@ -75,58 +75,58 @@ export class DhcpOptionsSet extends pulumi.CustomResource {
      *
      * @deprecated Field 'associate_vpcs' has been deprecated from provider version 1.153.0. Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc.
      */
-    declare public readonly associateVpcs: pulumi.Output<outputs.vpc.DhcpOptionsSetAssociateVpc[]>;
+    public readonly associateVpcs!: pulumi.Output<outputs.vpc.DhcpOptionsSetAssociateVpc[]>;
     /**
      * The description can be blank or contain 1 to 256 characters. It must start with a letter or Chinese character but cannot start with http:// or https://.
      */
-    declare public readonly dhcpOptionsSetDescription: pulumi.Output<string | undefined>;
+    public readonly dhcpOptionsSetDescription!: pulumi.Output<string | undefined>;
     /**
      * The name of the DHCP options set.
      * The name must be 1 to 128 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
      */
-    declare public readonly dhcpOptionsSetName: pulumi.Output<string | undefined>;
+    public readonly dhcpOptionsSetName!: pulumi.Output<string | undefined>;
     /**
      * The root domain. For example, you can set the value to example.com.
      * After a DHCP options set is associated with a virtual private cloud (VPC), the root domain in the DHCP options set is automatically synchronized with the ECS instances in the VPC.
      */
-    declare public readonly domainName: pulumi.Output<string | undefined>;
+    public readonly domainName!: pulumi.Output<string | undefined>;
     /**
      * The IP address of the DNS server. You can enter at most four DNS server IP addresses. Separate IP addresses with commas (,).
      * If no IP address is specified, the Elastic Compute Service (ECS) instance uses the IP addresses 100.100.2.136 and 100.100.2.138, which are provided by Alibaba Cloud by default.
      */
-    declare public readonly domainNameServers: pulumi.Output<string | undefined>;
+    public readonly domainNameServers!: pulumi.Output<string | undefined>;
     /**
      * Whether to PreCheck only this request, value:
      */
-    declare public readonly dryRun: pulumi.Output<boolean | undefined>;
+    public readonly dryRun!: pulumi.Output<boolean | undefined>;
     /**
      * The lease time of the IPv6 DHCP option set.
      * When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
      * When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
      */
-    declare public readonly ipv6LeaseTime: pulumi.Output<string>;
+    public readonly ipv6LeaseTime!: pulumi.Output<string>;
     /**
      * The lease time of the IPv4 addresses for the DHCP options set.
      * If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
      * If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
      */
-    declare public readonly leaseTime: pulumi.Output<string>;
+    public readonly leaseTime!: pulumi.Output<string>;
     /**
      * The ID of the account to which the DHCP options set belongs.
      */
-    declare public /*out*/ readonly ownerId: pulumi.Output<number>;
+    public /*out*/ readonly ownerId!: pulumi.Output<number>;
     /**
      * The ID of the resource group to which the DHCP options set belongs.
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * The status of the resource.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * Tags of the current resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a DhcpOptionsSet resource with the given unique name, arguments, and options.
@@ -141,30 +141,30 @@ export class DhcpOptionsSet extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DhcpOptionsSetState | undefined;
-            resourceInputs["associateVpcs"] = state?.associateVpcs;
-            resourceInputs["dhcpOptionsSetDescription"] = state?.dhcpOptionsSetDescription;
-            resourceInputs["dhcpOptionsSetName"] = state?.dhcpOptionsSetName;
-            resourceInputs["domainName"] = state?.domainName;
-            resourceInputs["domainNameServers"] = state?.domainNameServers;
-            resourceInputs["dryRun"] = state?.dryRun;
-            resourceInputs["ipv6LeaseTime"] = state?.ipv6LeaseTime;
-            resourceInputs["leaseTime"] = state?.leaseTime;
-            resourceInputs["ownerId"] = state?.ownerId;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["associateVpcs"] = state ? state.associateVpcs : undefined;
+            resourceInputs["dhcpOptionsSetDescription"] = state ? state.dhcpOptionsSetDescription : undefined;
+            resourceInputs["dhcpOptionsSetName"] = state ? state.dhcpOptionsSetName : undefined;
+            resourceInputs["domainName"] = state ? state.domainName : undefined;
+            resourceInputs["domainNameServers"] = state ? state.domainNameServers : undefined;
+            resourceInputs["dryRun"] = state ? state.dryRun : undefined;
+            resourceInputs["ipv6LeaseTime"] = state ? state.ipv6LeaseTime : undefined;
+            resourceInputs["leaseTime"] = state ? state.leaseTime : undefined;
+            resourceInputs["ownerId"] = state ? state.ownerId : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as DhcpOptionsSetArgs | undefined;
-            resourceInputs["associateVpcs"] = args?.associateVpcs;
-            resourceInputs["dhcpOptionsSetDescription"] = args?.dhcpOptionsSetDescription;
-            resourceInputs["dhcpOptionsSetName"] = args?.dhcpOptionsSetName;
-            resourceInputs["domainName"] = args?.domainName;
-            resourceInputs["domainNameServers"] = args?.domainNameServers;
-            resourceInputs["dryRun"] = args?.dryRun;
-            resourceInputs["ipv6LeaseTime"] = args?.ipv6LeaseTime;
-            resourceInputs["leaseTime"] = args?.leaseTime;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["associateVpcs"] = args ? args.associateVpcs : undefined;
+            resourceInputs["dhcpOptionsSetDescription"] = args ? args.dhcpOptionsSetDescription : undefined;
+            resourceInputs["dhcpOptionsSetName"] = args ? args.dhcpOptionsSetName : undefined;
+            resourceInputs["domainName"] = args ? args.domainName : undefined;
+            resourceInputs["domainNameServers"] = args ? args.domainNameServers : undefined;
+            resourceInputs["dryRun"] = args ? args.dryRun : undefined;
+            resourceInputs["ipv6LeaseTime"] = args ? args.ipv6LeaseTime : undefined;
+            resourceInputs["leaseTime"] = args ? args.leaseTime : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
             resourceInputs["ownerId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

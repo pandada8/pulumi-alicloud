@@ -82,15 +82,15 @@ export class VirtualHost extends pulumi.CustomResource {
         return obj['__pulumiType'] === VirtualHost.__pulumiType;
     }
 
-    declare public readonly forceDelete: pulumi.Output<boolean | undefined>;
+    public readonly forceDelete!: pulumi.Output<boolean | undefined>;
     /**
      * InstanceId.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * VirtualHostName.
      */
-    declare public readonly virtualHostName: pulumi.Output<string>;
+    public readonly virtualHostName!: pulumi.Output<string>;
 
     /**
      * Create a VirtualHost resource with the given unique name, arguments, and options.
@@ -105,20 +105,20 @@ export class VirtualHost extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as VirtualHostState | undefined;
-            resourceInputs["forceDelete"] = state?.forceDelete;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["virtualHostName"] = state?.virtualHostName;
+            resourceInputs["forceDelete"] = state ? state.forceDelete : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["virtualHostName"] = state ? state.virtualHostName : undefined;
         } else {
             const args = argsOrState as VirtualHostArgs | undefined;
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if (args?.virtualHostName === undefined && !opts.urn) {
+            if ((!args || args.virtualHostName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'virtualHostName'");
             }
-            resourceInputs["forceDelete"] = args?.forceDelete;
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["virtualHostName"] = args?.virtualHostName;
+            resourceInputs["forceDelete"] = args ? args.forceDelete : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["virtualHostName"] = args ? args.virtualHostName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(VirtualHost.__pulumiType, name, resourceInputs, opts);

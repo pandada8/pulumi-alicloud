@@ -72,7 +72,7 @@ export class DelegateAccount extends pulumi.CustomResource {
     /**
      * Delegate administrator account Id
      */
-    declare public readonly accountId: pulumi.Output<string>;
+    public readonly accountId!: pulumi.Output<string>;
 
     /**
      * Create a DelegateAccount resource with the given unique name, arguments, and options.
@@ -87,13 +87,13 @@ export class DelegateAccount extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DelegateAccountState | undefined;
-            resourceInputs["accountId"] = state?.accountId;
+            resourceInputs["accountId"] = state ? state.accountId : undefined;
         } else {
             const args = argsOrState as DelegateAccountArgs | undefined;
-            if (args?.accountId === undefined && !opts.urn) {
+            if ((!args || args.accountId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'accountId'");
             }
-            resourceInputs["accountId"] = args?.accountId;
+            resourceInputs["accountId"] = args ? args.accountId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(DelegateAccount.__pulumiType, name, resourceInputs, opts);

@@ -112,201 +112,201 @@ export class ShardingInstance extends pulumi.CustomResource {
     /**
      * Password of the root account. It is a string of 6 to 32 characters and is composed of letters, numbers, and underlines.
      */
-    declare public readonly accountPassword: pulumi.Output<string | undefined>;
+    public readonly accountPassword!: pulumi.Output<string | undefined>;
     /**
      * Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
      */
-    declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
+    public readonly autoRenew!: pulumi.Output<boolean | undefined>;
     /**
      * The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
      */
-    declare public readonly backupInterval: pulumi.Output<string>;
+    public readonly backupInterval!: pulumi.Output<string>;
     /**
      * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
      */
-    declare public readonly backupPeriods: pulumi.Output<string[]>;
+    public readonly backupPeriods!: pulumi.Output<string[]>;
     /**
      * The retention period of full backups.
      */
-    declare public readonly backupRetentionPeriod: pulumi.Output<number>;
+    public readonly backupRetentionPeriod!: pulumi.Output<number>;
     /**
      * The backup retention policy configured for the instance. Valid values:
      */
-    declare public readonly backupRetentionPolicyOnClusterDeletion: pulumi.Output<number | undefined>;
+    public readonly backupRetentionPolicyOnClusterDeletion!: pulumi.Output<number | undefined>;
     /**
      * Sharding Instance backup time. It is required when `backupPeriod` was existed. In the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. If not set, the system will return a default, like "23:00Z-24:00Z".
      */
-    declare public readonly backupTime: pulumi.Output<string>;
+    public readonly backupTime!: pulumi.Output<string>;
     /**
      * The ID of the encryption key.
      */
-    declare public readonly cloudDiskEncryptionKey: pulumi.Output<string | undefined>;
+    public readonly cloudDiskEncryptionKey!: pulumi.Output<string | undefined>;
     /**
      * The ConfigServer nodes of the instance. See `configServerList` below.
      */
-    declare public readonly configServerLists: pulumi.Output<outputs.mongodb.ShardingInstanceConfigServerList[]>;
+    public readonly configServerLists!: pulumi.Output<outputs.mongodb.ShardingInstanceConfigServerList[]>;
     /**
      * Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
      */
-    declare public readonly dbInstanceReleaseProtection: pulumi.Output<boolean | undefined>;
+    public readonly dbInstanceReleaseProtection!: pulumi.Output<boolean | undefined>;
     /**
      * Specifies whether to enable the log backup feature. Valid values:
      * - `1 `: The log backup feature is enabled.
      */
-    declare public readonly enableBackupLog: pulumi.Output<number>;
+    public readonly enableBackupLog!: pulumi.Output<number>;
     /**
      * Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
      */
-    declare public readonly encrypted: pulumi.Output<boolean | undefined>;
+    public readonly encrypted!: pulumi.Output<boolean | undefined>;
     /**
      * The ID of the custom key.
      */
-    declare public readonly encryptionKey: pulumi.Output<string>;
+    public readonly encryptionKey!: pulumi.Output<string>;
     /**
      * The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
      */
-    declare public readonly encryptorName: pulumi.Output<string>;
+    public readonly encryptorName!: pulumi.Output<string>;
     /**
      * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
      */
-    declare public readonly engineVersion: pulumi.Output<string>;
+    public readonly engineVersion!: pulumi.Output<string>;
     /**
      * The list of Global Security Group Ids.
      */
-    declare public readonly globalSecurityGroupLists: pulumi.Output<string[] | undefined>;
+    public readonly globalSecurityGroupLists!: pulumi.Output<string[] | undefined>;
     /**
      * Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
      */
-    declare public readonly hiddenZoneId: pulumi.Output<string | undefined>;
+    public readonly hiddenZoneId!: pulumi.Output<string | undefined>;
     /**
      * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
      */
-    declare public readonly instanceChargeType: pulumi.Output<string>;
+    public readonly instanceChargeType!: pulumi.Output<string>;
     /**
      * An KMS encrypts password used to a instance. If the `accountPassword` is filled in, this field will be ignored.
      */
-    declare public readonly kmsEncryptedPassword: pulumi.Output<string | undefined>;
+    public readonly kmsEncryptedPassword!: pulumi.Output<string | undefined>;
     /**
      * An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating instance with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
      */
-    declare public readonly kmsEncryptionContext: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly kmsEncryptionContext!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
      */
-    declare public readonly logBackupRetentionPeriod: pulumi.Output<number>;
+    public readonly logBackupRetentionPeriod!: pulumi.Output<number>;
     /**
      * The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
      */
-    declare public readonly maintainEndTime: pulumi.Output<string>;
+    public readonly maintainEndTime!: pulumi.Output<string>;
     /**
      * The start time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
      */
-    declare public readonly maintainStartTime: pulumi.Output<string>;
+    public readonly maintainStartTime!: pulumi.Output<string>;
     /**
      * The Mongo nodes of the instance. The mongo-node count can be purchased is in range of [2, 32]. See `mongoList` below.
      */
-    declare public readonly mongoLists: pulumi.Output<outputs.mongodb.ShardingInstanceMongoList[]>;
+    public readonly mongoLists!: pulumi.Output<outputs.mongodb.ShardingInstanceMongoList[]>;
     /**
      * The name of DB instance. It must be 2 to 256 characters in length.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
     /**
      * The network type of the instance. Valid values:`Classic` or `VPC`.
      */
-    declare public readonly networkType: pulumi.Output<string>;
+    public readonly networkType!: pulumi.Output<string>;
     /**
      * The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
      * - `UPGRADE`: The specifications are upgraded.
      * - `DOWNGRADE`: The specifications are downgraded.
      * **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
      */
-    declare public readonly orderType: pulumi.Output<string | undefined>;
+    public readonly orderType!: pulumi.Output<string | undefined>;
     /**
      * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
      */
-    declare public readonly period: pulumi.Output<number>;
+    public readonly period!: pulumi.Output<number>;
     /**
      * The type of the access protocol. Valid values: `mongodb` or `dynamodb`.
      */
-    declare public readonly protocolType: pulumi.Output<string>;
+    public readonly protocolType!: pulumi.Output<string>;
     /**
      * The provisioned IOPS. Valid values: `0` to `50000`.
      */
-    declare public readonly provisionedIops: pulumi.Output<number | undefined>;
+    public readonly provisionedIops!: pulumi.Output<number | undefined>;
     /**
      * The ID of the Resource Group.
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * (Available since v1.42.0) Instance data backup retention days.
      */
-    declare public /*out*/ readonly retentionPeriod: pulumi.Output<number>;
+    public /*out*/ readonly retentionPeriod!: pulumi.Output<number>;
     /**
      * The Alibaba Cloud Resource Name (ARN) of the specified Resource Access Management (RAM) role.
      */
-    declare public readonly roleArn: pulumi.Output<string>;
+    public readonly roleArn!: pulumi.Output<string>;
     /**
      * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
      */
-    declare public readonly secondaryZoneId: pulumi.Output<string | undefined>;
+    public readonly secondaryZoneId!: pulumi.Output<string | undefined>;
     /**
      * The Security Group ID of ECS.
      */
-    declare public readonly securityGroupId: pulumi.Output<string>;
+    public readonly securityGroupId!: pulumi.Output<string>;
     /**
      * List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
      */
-    declare public readonly securityIpLists: pulumi.Output<string[]>;
+    public readonly securityIpLists!: pulumi.Output<string[]>;
     /**
      * The Shard nodes of the instance. The shard-node count can be purchased is in range of [2, 32]. See `shardList` below.
      */
-    declare public readonly shardLists: pulumi.Output<outputs.mongodb.ShardingInstanceShardList[]>;
+    public readonly shardLists!: pulumi.Output<outputs.mongodb.ShardingInstanceShardList[]>;
     /**
      * The snapshot backup type. Default value: `Standard`. Valid values:
      * - `Standard`: Standard backup.
      * - `Flash `: Single-digit second backup.
      */
-    declare public readonly snapshotBackupType: pulumi.Output<string>;
+    public readonly snapshotBackupType!: pulumi.Output<string>;
     /**
      * Actions performed on SSL functions. Valid values:
      * - `Open`: turn on SSL encryption.
      * - `Close`: turn off SSL encryption.
      * - `Update`: update SSL certificate.
      */
-    declare public readonly sslAction: pulumi.Output<string | undefined>;
+    public readonly sslAction!: pulumi.Output<string | undefined>;
     /**
      * (Available since v1.259.0) The status of the SSL feature.
      */
-    declare public /*out*/ readonly sslStatus: pulumi.Output<string>;
+    public /*out*/ readonly sslStatus!: pulumi.Output<string>;
     /**
      * The storage engine of the instance. Default value: `WiredTiger`. Valid values: `WiredTiger`, `RocksDB`.
      */
-    declare public readonly storageEngine: pulumi.Output<string>;
+    public readonly storageEngine!: pulumi.Output<string>;
     /**
      * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
      */
-    declare public readonly storageType: pulumi.Output<string>;
+    public readonly storageType!: pulumi.Output<string>;
     /**
      * A mapping of tags to assign to the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
      */
-    declare public readonly tdeStatus: pulumi.Output<string>;
+    public readonly tdeStatus!: pulumi.Output<string>;
     /**
      * The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
     /**
      * The virtual switch ID to launch DB instances in one VPC.
      */
-    declare public readonly vswitchId: pulumi.Output<string>;
+    public readonly vswitchId!: pulumi.Output<string>;
     /**
      * The Zone to launch the DB instance. MongoDB Sharding Instance does not support multiple-zone.
      * If it is a multi-zone and `vswitchId` is specified, the vswitch must in one of them.
      */
-    declare public readonly zoneId: pulumi.Output<string>;
+    public readonly zoneId!: pulumi.Output<string>;
 
     /**
      * Create a ShardingInstance resource with the given unique name, arguments, and options.
@@ -321,109 +321,109 @@ export class ShardingInstance extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ShardingInstanceState | undefined;
-            resourceInputs["accountPassword"] = state?.accountPassword;
-            resourceInputs["autoRenew"] = state?.autoRenew;
-            resourceInputs["backupInterval"] = state?.backupInterval;
-            resourceInputs["backupPeriods"] = state?.backupPeriods;
-            resourceInputs["backupRetentionPeriod"] = state?.backupRetentionPeriod;
-            resourceInputs["backupRetentionPolicyOnClusterDeletion"] = state?.backupRetentionPolicyOnClusterDeletion;
-            resourceInputs["backupTime"] = state?.backupTime;
-            resourceInputs["cloudDiskEncryptionKey"] = state?.cloudDiskEncryptionKey;
-            resourceInputs["configServerLists"] = state?.configServerLists;
-            resourceInputs["dbInstanceReleaseProtection"] = state?.dbInstanceReleaseProtection;
-            resourceInputs["enableBackupLog"] = state?.enableBackupLog;
-            resourceInputs["encrypted"] = state?.encrypted;
-            resourceInputs["encryptionKey"] = state?.encryptionKey;
-            resourceInputs["encryptorName"] = state?.encryptorName;
-            resourceInputs["engineVersion"] = state?.engineVersion;
-            resourceInputs["globalSecurityGroupLists"] = state?.globalSecurityGroupLists;
-            resourceInputs["hiddenZoneId"] = state?.hiddenZoneId;
-            resourceInputs["instanceChargeType"] = state?.instanceChargeType;
-            resourceInputs["kmsEncryptedPassword"] = state?.kmsEncryptedPassword;
-            resourceInputs["kmsEncryptionContext"] = state?.kmsEncryptionContext;
-            resourceInputs["logBackupRetentionPeriod"] = state?.logBackupRetentionPeriod;
-            resourceInputs["maintainEndTime"] = state?.maintainEndTime;
-            resourceInputs["maintainStartTime"] = state?.maintainStartTime;
-            resourceInputs["mongoLists"] = state?.mongoLists;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["networkType"] = state?.networkType;
-            resourceInputs["orderType"] = state?.orderType;
-            resourceInputs["period"] = state?.period;
-            resourceInputs["protocolType"] = state?.protocolType;
-            resourceInputs["provisionedIops"] = state?.provisionedIops;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["retentionPeriod"] = state?.retentionPeriod;
-            resourceInputs["roleArn"] = state?.roleArn;
-            resourceInputs["secondaryZoneId"] = state?.secondaryZoneId;
-            resourceInputs["securityGroupId"] = state?.securityGroupId;
-            resourceInputs["securityIpLists"] = state?.securityIpLists;
-            resourceInputs["shardLists"] = state?.shardLists;
-            resourceInputs["snapshotBackupType"] = state?.snapshotBackupType;
-            resourceInputs["sslAction"] = state?.sslAction;
-            resourceInputs["sslStatus"] = state?.sslStatus;
-            resourceInputs["storageEngine"] = state?.storageEngine;
-            resourceInputs["storageType"] = state?.storageType;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["tdeStatus"] = state?.tdeStatus;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["vswitchId"] = state?.vswitchId;
-            resourceInputs["zoneId"] = state?.zoneId;
+            resourceInputs["accountPassword"] = state ? state.accountPassword : undefined;
+            resourceInputs["autoRenew"] = state ? state.autoRenew : undefined;
+            resourceInputs["backupInterval"] = state ? state.backupInterval : undefined;
+            resourceInputs["backupPeriods"] = state ? state.backupPeriods : undefined;
+            resourceInputs["backupRetentionPeriod"] = state ? state.backupRetentionPeriod : undefined;
+            resourceInputs["backupRetentionPolicyOnClusterDeletion"] = state ? state.backupRetentionPolicyOnClusterDeletion : undefined;
+            resourceInputs["backupTime"] = state ? state.backupTime : undefined;
+            resourceInputs["cloudDiskEncryptionKey"] = state ? state.cloudDiskEncryptionKey : undefined;
+            resourceInputs["configServerLists"] = state ? state.configServerLists : undefined;
+            resourceInputs["dbInstanceReleaseProtection"] = state ? state.dbInstanceReleaseProtection : undefined;
+            resourceInputs["enableBackupLog"] = state ? state.enableBackupLog : undefined;
+            resourceInputs["encrypted"] = state ? state.encrypted : undefined;
+            resourceInputs["encryptionKey"] = state ? state.encryptionKey : undefined;
+            resourceInputs["encryptorName"] = state ? state.encryptorName : undefined;
+            resourceInputs["engineVersion"] = state ? state.engineVersion : undefined;
+            resourceInputs["globalSecurityGroupLists"] = state ? state.globalSecurityGroupLists : undefined;
+            resourceInputs["hiddenZoneId"] = state ? state.hiddenZoneId : undefined;
+            resourceInputs["instanceChargeType"] = state ? state.instanceChargeType : undefined;
+            resourceInputs["kmsEncryptedPassword"] = state ? state.kmsEncryptedPassword : undefined;
+            resourceInputs["kmsEncryptionContext"] = state ? state.kmsEncryptionContext : undefined;
+            resourceInputs["logBackupRetentionPeriod"] = state ? state.logBackupRetentionPeriod : undefined;
+            resourceInputs["maintainEndTime"] = state ? state.maintainEndTime : undefined;
+            resourceInputs["maintainStartTime"] = state ? state.maintainStartTime : undefined;
+            resourceInputs["mongoLists"] = state ? state.mongoLists : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["networkType"] = state ? state.networkType : undefined;
+            resourceInputs["orderType"] = state ? state.orderType : undefined;
+            resourceInputs["period"] = state ? state.period : undefined;
+            resourceInputs["protocolType"] = state ? state.protocolType : undefined;
+            resourceInputs["provisionedIops"] = state ? state.provisionedIops : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["retentionPeriod"] = state ? state.retentionPeriod : undefined;
+            resourceInputs["roleArn"] = state ? state.roleArn : undefined;
+            resourceInputs["secondaryZoneId"] = state ? state.secondaryZoneId : undefined;
+            resourceInputs["securityGroupId"] = state ? state.securityGroupId : undefined;
+            resourceInputs["securityIpLists"] = state ? state.securityIpLists : undefined;
+            resourceInputs["shardLists"] = state ? state.shardLists : undefined;
+            resourceInputs["snapshotBackupType"] = state ? state.snapshotBackupType : undefined;
+            resourceInputs["sslAction"] = state ? state.sslAction : undefined;
+            resourceInputs["sslStatus"] = state ? state.sslStatus : undefined;
+            resourceInputs["storageEngine"] = state ? state.storageEngine : undefined;
+            resourceInputs["storageType"] = state ? state.storageType : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["tdeStatus"] = state ? state.tdeStatus : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["vswitchId"] = state ? state.vswitchId : undefined;
+            resourceInputs["zoneId"] = state ? state.zoneId : undefined;
         } else {
             const args = argsOrState as ShardingInstanceArgs | undefined;
-            if (args?.engineVersion === undefined && !opts.urn) {
+            if ((!args || args.engineVersion === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'engineVersion'");
             }
-            if (args?.mongoLists === undefined && !opts.urn) {
+            if ((!args || args.mongoLists === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'mongoLists'");
             }
-            if (args?.shardLists === undefined && !opts.urn) {
+            if ((!args || args.shardLists === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'shardLists'");
             }
             resourceInputs["accountPassword"] = args?.accountPassword ? pulumi.secret(args.accountPassword) : undefined;
-            resourceInputs["autoRenew"] = args?.autoRenew;
-            resourceInputs["backupInterval"] = args?.backupInterval;
-            resourceInputs["backupPeriods"] = args?.backupPeriods;
-            resourceInputs["backupRetentionPeriod"] = args?.backupRetentionPeriod;
-            resourceInputs["backupRetentionPolicyOnClusterDeletion"] = args?.backupRetentionPolicyOnClusterDeletion;
-            resourceInputs["backupTime"] = args?.backupTime;
-            resourceInputs["cloudDiskEncryptionKey"] = args?.cloudDiskEncryptionKey;
-            resourceInputs["configServerLists"] = args?.configServerLists;
-            resourceInputs["dbInstanceReleaseProtection"] = args?.dbInstanceReleaseProtection;
-            resourceInputs["enableBackupLog"] = args?.enableBackupLog;
-            resourceInputs["encrypted"] = args?.encrypted;
-            resourceInputs["encryptionKey"] = args?.encryptionKey;
-            resourceInputs["encryptorName"] = args?.encryptorName;
-            resourceInputs["engineVersion"] = args?.engineVersion;
-            resourceInputs["globalSecurityGroupLists"] = args?.globalSecurityGroupLists;
-            resourceInputs["hiddenZoneId"] = args?.hiddenZoneId;
-            resourceInputs["instanceChargeType"] = args?.instanceChargeType;
-            resourceInputs["kmsEncryptedPassword"] = args?.kmsEncryptedPassword;
-            resourceInputs["kmsEncryptionContext"] = args?.kmsEncryptionContext;
-            resourceInputs["logBackupRetentionPeriod"] = args?.logBackupRetentionPeriod;
-            resourceInputs["maintainEndTime"] = args?.maintainEndTime;
-            resourceInputs["maintainStartTime"] = args?.maintainStartTime;
-            resourceInputs["mongoLists"] = args?.mongoLists;
-            resourceInputs["name"] = args?.name;
-            resourceInputs["networkType"] = args?.networkType;
-            resourceInputs["orderType"] = args?.orderType;
-            resourceInputs["period"] = args?.period;
-            resourceInputs["protocolType"] = args?.protocolType;
-            resourceInputs["provisionedIops"] = args?.provisionedIops;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["roleArn"] = args?.roleArn;
-            resourceInputs["secondaryZoneId"] = args?.secondaryZoneId;
-            resourceInputs["securityGroupId"] = args?.securityGroupId;
-            resourceInputs["securityIpLists"] = args?.securityIpLists;
-            resourceInputs["shardLists"] = args?.shardLists;
-            resourceInputs["snapshotBackupType"] = args?.snapshotBackupType;
-            resourceInputs["sslAction"] = args?.sslAction;
-            resourceInputs["storageEngine"] = args?.storageEngine;
-            resourceInputs["storageType"] = args?.storageType;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["tdeStatus"] = args?.tdeStatus;
-            resourceInputs["vpcId"] = args?.vpcId;
-            resourceInputs["vswitchId"] = args?.vswitchId;
-            resourceInputs["zoneId"] = args?.zoneId;
+            resourceInputs["autoRenew"] = args ? args.autoRenew : undefined;
+            resourceInputs["backupInterval"] = args ? args.backupInterval : undefined;
+            resourceInputs["backupPeriods"] = args ? args.backupPeriods : undefined;
+            resourceInputs["backupRetentionPeriod"] = args ? args.backupRetentionPeriod : undefined;
+            resourceInputs["backupRetentionPolicyOnClusterDeletion"] = args ? args.backupRetentionPolicyOnClusterDeletion : undefined;
+            resourceInputs["backupTime"] = args ? args.backupTime : undefined;
+            resourceInputs["cloudDiskEncryptionKey"] = args ? args.cloudDiskEncryptionKey : undefined;
+            resourceInputs["configServerLists"] = args ? args.configServerLists : undefined;
+            resourceInputs["dbInstanceReleaseProtection"] = args ? args.dbInstanceReleaseProtection : undefined;
+            resourceInputs["enableBackupLog"] = args ? args.enableBackupLog : undefined;
+            resourceInputs["encrypted"] = args ? args.encrypted : undefined;
+            resourceInputs["encryptionKey"] = args ? args.encryptionKey : undefined;
+            resourceInputs["encryptorName"] = args ? args.encryptorName : undefined;
+            resourceInputs["engineVersion"] = args ? args.engineVersion : undefined;
+            resourceInputs["globalSecurityGroupLists"] = args ? args.globalSecurityGroupLists : undefined;
+            resourceInputs["hiddenZoneId"] = args ? args.hiddenZoneId : undefined;
+            resourceInputs["instanceChargeType"] = args ? args.instanceChargeType : undefined;
+            resourceInputs["kmsEncryptedPassword"] = args ? args.kmsEncryptedPassword : undefined;
+            resourceInputs["kmsEncryptionContext"] = args ? args.kmsEncryptionContext : undefined;
+            resourceInputs["logBackupRetentionPeriod"] = args ? args.logBackupRetentionPeriod : undefined;
+            resourceInputs["maintainEndTime"] = args ? args.maintainEndTime : undefined;
+            resourceInputs["maintainStartTime"] = args ? args.maintainStartTime : undefined;
+            resourceInputs["mongoLists"] = args ? args.mongoLists : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["networkType"] = args ? args.networkType : undefined;
+            resourceInputs["orderType"] = args ? args.orderType : undefined;
+            resourceInputs["period"] = args ? args.period : undefined;
+            resourceInputs["protocolType"] = args ? args.protocolType : undefined;
+            resourceInputs["provisionedIops"] = args ? args.provisionedIops : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["roleArn"] = args ? args.roleArn : undefined;
+            resourceInputs["secondaryZoneId"] = args ? args.secondaryZoneId : undefined;
+            resourceInputs["securityGroupId"] = args ? args.securityGroupId : undefined;
+            resourceInputs["securityIpLists"] = args ? args.securityIpLists : undefined;
+            resourceInputs["shardLists"] = args ? args.shardLists : undefined;
+            resourceInputs["snapshotBackupType"] = args ? args.snapshotBackupType : undefined;
+            resourceInputs["sslAction"] = args ? args.sslAction : undefined;
+            resourceInputs["storageEngine"] = args ? args.storageEngine : undefined;
+            resourceInputs["storageType"] = args ? args.storageType : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["tdeStatus"] = args ? args.tdeStatus : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
+            resourceInputs["vswitchId"] = args ? args.vswitchId : undefined;
+            resourceInputs["zoneId"] = args ? args.zoneId : undefined;
             resourceInputs["retentionPeriod"] = undefined /*out*/;
             resourceInputs["sslStatus"] = undefined /*out*/;
         }

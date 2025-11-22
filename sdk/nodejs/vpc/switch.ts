@@ -130,61 +130,61 @@ export class Switch extends pulumi.CustomResource {
      *
      * @deprecated Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.
      */
-    declare public readonly availabilityZone: pulumi.Output<string>;
+    public readonly availabilityZone!: pulumi.Output<string>;
     /**
      * The IPv4 CIDR block of the VSwitch. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
      */
-    declare public readonly cidrBlock: pulumi.Output<string>;
+    public readonly cidrBlock!: pulumi.Output<string>;
     /**
      * The creation time of the VSwitch.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The description of VSwitch.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * Whether the IPv6 function is enabled in the switch. Value:
      */
-    declare public readonly enableIpv6: pulumi.Output<boolean | undefined>;
+    public readonly enableIpv6!: pulumi.Output<boolean | undefined>;
     /**
      * The IPv6 CIDR block of the VSwitch.
      */
-    declare public /*out*/ readonly ipv6CidrBlock: pulumi.Output<string>;
+    public /*out*/ readonly ipv6CidrBlock!: pulumi.Output<string>;
     /**
      * The IPv6 CIDR block of the VSwitch.
      */
-    declare public readonly ipv6CidrBlockMask: pulumi.Output<number>;
+    public readonly ipv6CidrBlockMask!: pulumi.Output<number>;
     /**
      * Specifies whether to create the default VSwitch. Default value: `false`. Valid values:
      */
-    declare public readonly isDefault: pulumi.Output<boolean | undefined>;
+    public readonly isDefault!: pulumi.Output<boolean | undefined>;
     /**
      * Field `name` has been deprecated from provider version 1.119.0. New field `vswitchName` instead.
      *
      * @deprecated Field 'name' has been deprecated from provider version 1.119.0. New field 'vswitch_name' instead.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
     /**
      * The status of the resource.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The tags of VSwitch.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
     /**
      * The name of the VSwitch.
      */
-    declare public readonly vswitchName: pulumi.Output<string>;
+    public readonly vswitchName!: pulumi.Output<string>;
     /**
      * The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
      */
-    declare public readonly zoneId: pulumi.Output<string>;
+    public readonly zoneId!: pulumi.Output<string>;
 
     /**
      * Create a Switch resource with the given unique name, arguments, and options.
@@ -199,33 +199,33 @@ export class Switch extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SwitchState | undefined;
-            resourceInputs["availabilityZone"] = state?.availabilityZone;
-            resourceInputs["cidrBlock"] = state?.cidrBlock;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["enableIpv6"] = state?.enableIpv6;
-            resourceInputs["ipv6CidrBlock"] = state?.ipv6CidrBlock;
-            resourceInputs["ipv6CidrBlockMask"] = state?.ipv6CidrBlockMask;
-            resourceInputs["isDefault"] = state?.isDefault;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["vswitchName"] = state?.vswitchName;
-            resourceInputs["zoneId"] = state?.zoneId;
+            resourceInputs["availabilityZone"] = state ? state.availabilityZone : undefined;
+            resourceInputs["cidrBlock"] = state ? state.cidrBlock : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["enableIpv6"] = state ? state.enableIpv6 : undefined;
+            resourceInputs["ipv6CidrBlock"] = state ? state.ipv6CidrBlock : undefined;
+            resourceInputs["ipv6CidrBlockMask"] = state ? state.ipv6CidrBlockMask : undefined;
+            resourceInputs["isDefault"] = state ? state.isDefault : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["vswitchName"] = state ? state.vswitchName : undefined;
+            resourceInputs["zoneId"] = state ? state.zoneId : undefined;
         } else {
             const args = argsOrState as SwitchArgs | undefined;
-            resourceInputs["availabilityZone"] = args?.availabilityZone;
-            resourceInputs["cidrBlock"] = args?.cidrBlock;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["enableIpv6"] = args?.enableIpv6;
-            resourceInputs["ipv6CidrBlockMask"] = args?.ipv6CidrBlockMask;
-            resourceInputs["isDefault"] = args?.isDefault;
-            resourceInputs["name"] = args?.name;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["vpcId"] = args?.vpcId;
-            resourceInputs["vswitchName"] = args?.vswitchName;
-            resourceInputs["zoneId"] = args?.zoneId;
+            resourceInputs["availabilityZone"] = args ? args.availabilityZone : undefined;
+            resourceInputs["cidrBlock"] = args ? args.cidrBlock : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["enableIpv6"] = args ? args.enableIpv6 : undefined;
+            resourceInputs["ipv6CidrBlockMask"] = args ? args.ipv6CidrBlockMask : undefined;
+            resourceInputs["isDefault"] = args ? args.isDefault : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
+            resourceInputs["vswitchName"] = args ? args.vswitchName : undefined;
+            resourceInputs["zoneId"] = args ? args.zoneId : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["ipv6CidrBlock"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

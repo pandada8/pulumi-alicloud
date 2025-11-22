@@ -114,49 +114,49 @@ export class Topic extends pulumi.CustomResource {
      * - false: The delete cleanup policy is used.
      * - true: The compact cleanup policy is used.
      */
-    declare public readonly compactTopic: pulumi.Output<boolean | undefined>;
+    public readonly compactTopic!: pulumi.Output<boolean | undefined>;
     /**
      * The advanced configurations.
      */
-    declare public readonly configs: pulumi.Output<string>;
+    public readonly configs!: pulumi.Output<string>;
     /**
      * (Available since v1.262.1) The time when the topic was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<number>;
+    public /*out*/ readonly createTime!: pulumi.Output<number>;
     /**
      * The ID of the instance.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * The storage engine of the topic. Valid values:
      * - false: Cloud storage.
      * - true: Local storage.
      */
-    declare public readonly localTopic: pulumi.Output<boolean | undefined>;
+    public readonly localTopic!: pulumi.Output<boolean | undefined>;
     /**
      * The number of partitions in the topic.
      */
-    declare public readonly partitionNum: pulumi.Output<number>;
+    public readonly partitionNum!: pulumi.Output<number>;
     /**
      * (Available since v1.262.1) The ID of the region where the instance resides.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * The description of the topic.
      */
-    declare public readonly remark: pulumi.Output<string>;
+    public readonly remark!: pulumi.Output<string>;
     /**
      * (Available since v1.262.1) The status of the service.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * A mapping of tags to assign to the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The topic name.
      */
-    declare public readonly topic: pulumi.Output<string>;
+    public readonly topic!: pulumi.Output<string>;
 
     /**
      * Create a Topic resource with the given unique name, arguments, and options.
@@ -171,36 +171,36 @@ export class Topic extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as TopicState | undefined;
-            resourceInputs["compactTopic"] = state?.compactTopic;
-            resourceInputs["configs"] = state?.configs;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["localTopic"] = state?.localTopic;
-            resourceInputs["partitionNum"] = state?.partitionNum;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["remark"] = state?.remark;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["topic"] = state?.topic;
+            resourceInputs["compactTopic"] = state ? state.compactTopic : undefined;
+            resourceInputs["configs"] = state ? state.configs : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["localTopic"] = state ? state.localTopic : undefined;
+            resourceInputs["partitionNum"] = state ? state.partitionNum : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["remark"] = state ? state.remark : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["topic"] = state ? state.topic : undefined;
         } else {
             const args = argsOrState as TopicArgs | undefined;
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if (args?.remark === undefined && !opts.urn) {
+            if ((!args || args.remark === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'remark'");
             }
-            if (args?.topic === undefined && !opts.urn) {
+            if ((!args || args.topic === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'topic'");
             }
-            resourceInputs["compactTopic"] = args?.compactTopic;
-            resourceInputs["configs"] = args?.configs;
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["localTopic"] = args?.localTopic;
-            resourceInputs["partitionNum"] = args?.partitionNum;
-            resourceInputs["remark"] = args?.remark;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["topic"] = args?.topic;
+            resourceInputs["compactTopic"] = args ? args.compactTopic : undefined;
+            resourceInputs["configs"] = args ? args.configs : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["localTopic"] = args ? args.localTopic : undefined;
+            resourceInputs["partitionNum"] = args ? args.partitionNum : undefined;
+            resourceInputs["remark"] = args ? args.remark : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["topic"] = args ? args.topic : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

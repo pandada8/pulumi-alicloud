@@ -70,40 +70,40 @@ export class IpamIpam extends pulumi.CustomResource {
     /**
      * The creation time of the resource.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The description of IPAM.
      * It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
      */
-    declare public readonly ipamDescription: pulumi.Output<string | undefined>;
+    public readonly ipamDescription!: pulumi.Output<string | undefined>;
     /**
      * The name of the resource.
      */
-    declare public readonly ipamName: pulumi.Output<string | undefined>;
+    public readonly ipamName!: pulumi.Output<string | undefined>;
     /**
      * List of IPAM effective regions.
      */
-    declare public readonly operatingRegionLists: pulumi.Output<string[]>;
+    public readonly operatingRegionLists!: pulumi.Output<string[]>;
     /**
      * After an IPAM is created, the scope of the private network IPAM created by the system by default.
      */
-    declare public /*out*/ readonly privateDefaultScopeId: pulumi.Output<string>;
+    public /*out*/ readonly privateDefaultScopeId!: pulumi.Output<string>;
     /**
      * The region ID of the resource.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * The ID of the resource group.
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * The status of the resource.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The tag of the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a IpamIpam resource with the given unique name, arguments, and options.
@@ -118,25 +118,25 @@ export class IpamIpam extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as IpamIpamState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["ipamDescription"] = state?.ipamDescription;
-            resourceInputs["ipamName"] = state?.ipamName;
-            resourceInputs["operatingRegionLists"] = state?.operatingRegionLists;
-            resourceInputs["privateDefaultScopeId"] = state?.privateDefaultScopeId;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["ipamDescription"] = state ? state.ipamDescription : undefined;
+            resourceInputs["ipamName"] = state ? state.ipamName : undefined;
+            resourceInputs["operatingRegionLists"] = state ? state.operatingRegionLists : undefined;
+            resourceInputs["privateDefaultScopeId"] = state ? state.privateDefaultScopeId : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as IpamIpamArgs | undefined;
-            if (args?.operatingRegionLists === undefined && !opts.urn) {
+            if ((!args || args.operatingRegionLists === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'operatingRegionLists'");
             }
-            resourceInputs["ipamDescription"] = args?.ipamDescription;
-            resourceInputs["ipamName"] = args?.ipamName;
-            resourceInputs["operatingRegionLists"] = args?.operatingRegionLists;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["ipamDescription"] = args ? args.ipamDescription : undefined;
+            resourceInputs["ipamName"] = args ? args.ipamName : undefined;
+            resourceInputs["operatingRegionLists"] = args ? args.operatingRegionLists : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["privateDefaultScopeId"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;

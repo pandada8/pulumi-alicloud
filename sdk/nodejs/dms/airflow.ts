@@ -100,71 +100,71 @@ export class Airflow extends pulumi.CustomResource {
     /**
      * AirflowId
      */
-    declare public /*out*/ readonly airflowId: pulumi.Output<string>;
+    public /*out*/ readonly airflowId!: pulumi.Output<string>;
     /**
      * Name of the Airflow instance
      */
-    declare public readonly airflowName: pulumi.Output<string>;
+    public readonly airflowName!: pulumi.Output<string>;
     /**
      * Airflow instance specifications
      */
-    declare public readonly appSpec: pulumi.Output<string>;
+    public readonly appSpec!: pulumi.Output<string>;
     /**
      * Dag scan path
      */
-    declare public readonly dagsDir: pulumi.Output<string | undefined>;
+    public readonly dagsDir!: pulumi.Output<string | undefined>;
     /**
      * Description of the airflow instance
      */
-    declare public readonly description: pulumi.Output<string>;
+    public readonly description!: pulumi.Output<string>;
     /**
      * OSS bucket name
      */
-    declare public readonly ossBucketName: pulumi.Output<string>;
+    public readonly ossBucketName!: pulumi.Output<string>;
     /**
      * OSS path
      */
-    declare public readonly ossPath: pulumi.Output<string>;
+    public readonly ossPath!: pulumi.Output<string>;
     /**
      * The path of the plugin scanned by the airflow instance.
      */
-    declare public readonly pluginsDir: pulumi.Output<string | undefined>;
+    public readonly pluginsDir!: pulumi.Output<string | undefined>;
     /**
      * The region ID of the resource
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * Path to installable package
      */
-    declare public readonly requirementFile: pulumi.Output<string | undefined>;
+    public readonly requirementFile!: pulumi.Output<string | undefined>;
     /**
      * Security group ID
      */
-    declare public readonly securityGroupId: pulumi.Output<string>;
+    public readonly securityGroupId!: pulumi.Output<string>;
     /**
      * Launch script for the airflow container
      */
-    declare public readonly startupFile: pulumi.Output<string | undefined>;
+    public readonly startupFile!: pulumi.Output<string | undefined>;
     /**
      * Vpc id
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
     /**
      * Switch ID
      */
-    declare public readonly vswitchId: pulumi.Output<string>;
+    public readonly vswitchId!: pulumi.Output<string>;
     /**
      * Worker Node extension
      */
-    declare public readonly workerServerlessReplicas: pulumi.Output<number>;
+    public readonly workerServerlessReplicas!: pulumi.Output<number>;
     /**
      * DMS workspace ID
      */
-    declare public readonly workspaceId: pulumi.Output<string>;
+    public readonly workspaceId!: pulumi.Output<string>;
     /**
      * Zone ID in the region
      */
-    declare public readonly zoneId: pulumi.Output<string>;
+    public readonly zoneId!: pulumi.Output<string>;
 
     /**
      * Create a Airflow resource with the given unique name, arguments, and options.
@@ -179,73 +179,73 @@ export class Airflow extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AirflowState | undefined;
-            resourceInputs["airflowId"] = state?.airflowId;
-            resourceInputs["airflowName"] = state?.airflowName;
-            resourceInputs["appSpec"] = state?.appSpec;
-            resourceInputs["dagsDir"] = state?.dagsDir;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["ossBucketName"] = state?.ossBucketName;
-            resourceInputs["ossPath"] = state?.ossPath;
-            resourceInputs["pluginsDir"] = state?.pluginsDir;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["requirementFile"] = state?.requirementFile;
-            resourceInputs["securityGroupId"] = state?.securityGroupId;
-            resourceInputs["startupFile"] = state?.startupFile;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["vswitchId"] = state?.vswitchId;
-            resourceInputs["workerServerlessReplicas"] = state?.workerServerlessReplicas;
-            resourceInputs["workspaceId"] = state?.workspaceId;
-            resourceInputs["zoneId"] = state?.zoneId;
+            resourceInputs["airflowId"] = state ? state.airflowId : undefined;
+            resourceInputs["airflowName"] = state ? state.airflowName : undefined;
+            resourceInputs["appSpec"] = state ? state.appSpec : undefined;
+            resourceInputs["dagsDir"] = state ? state.dagsDir : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["ossBucketName"] = state ? state.ossBucketName : undefined;
+            resourceInputs["ossPath"] = state ? state.ossPath : undefined;
+            resourceInputs["pluginsDir"] = state ? state.pluginsDir : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["requirementFile"] = state ? state.requirementFile : undefined;
+            resourceInputs["securityGroupId"] = state ? state.securityGroupId : undefined;
+            resourceInputs["startupFile"] = state ? state.startupFile : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["vswitchId"] = state ? state.vswitchId : undefined;
+            resourceInputs["workerServerlessReplicas"] = state ? state.workerServerlessReplicas : undefined;
+            resourceInputs["workspaceId"] = state ? state.workspaceId : undefined;
+            resourceInputs["zoneId"] = state ? state.zoneId : undefined;
         } else {
             const args = argsOrState as AirflowArgs | undefined;
-            if (args?.airflowName === undefined && !opts.urn) {
+            if ((!args || args.airflowName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'airflowName'");
             }
-            if (args?.appSpec === undefined && !opts.urn) {
+            if ((!args || args.appSpec === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'appSpec'");
             }
-            if (args?.description === undefined && !opts.urn) {
+            if ((!args || args.description === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'description'");
             }
-            if (args?.ossBucketName === undefined && !opts.urn) {
+            if ((!args || args.ossBucketName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ossBucketName'");
             }
-            if (args?.ossPath === undefined && !opts.urn) {
+            if ((!args || args.ossPath === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ossPath'");
             }
-            if (args?.securityGroupId === undefined && !opts.urn) {
+            if ((!args || args.securityGroupId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'securityGroupId'");
             }
-            if (args?.vpcId === undefined && !opts.urn) {
+            if ((!args || args.vpcId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vpcId'");
             }
-            if (args?.vswitchId === undefined && !opts.urn) {
+            if ((!args || args.vswitchId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vswitchId'");
             }
-            if (args?.workerServerlessReplicas === undefined && !opts.urn) {
+            if ((!args || args.workerServerlessReplicas === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'workerServerlessReplicas'");
             }
-            if (args?.workspaceId === undefined && !opts.urn) {
+            if ((!args || args.workspaceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'workspaceId'");
             }
-            if (args?.zoneId === undefined && !opts.urn) {
+            if ((!args || args.zoneId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'zoneId'");
             }
-            resourceInputs["airflowName"] = args?.airflowName;
-            resourceInputs["appSpec"] = args?.appSpec;
-            resourceInputs["dagsDir"] = args?.dagsDir;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["ossBucketName"] = args?.ossBucketName;
-            resourceInputs["ossPath"] = args?.ossPath;
-            resourceInputs["pluginsDir"] = args?.pluginsDir;
-            resourceInputs["requirementFile"] = args?.requirementFile;
-            resourceInputs["securityGroupId"] = args?.securityGroupId;
-            resourceInputs["startupFile"] = args?.startupFile;
-            resourceInputs["vpcId"] = args?.vpcId;
-            resourceInputs["vswitchId"] = args?.vswitchId;
-            resourceInputs["workerServerlessReplicas"] = args?.workerServerlessReplicas;
-            resourceInputs["workspaceId"] = args?.workspaceId;
-            resourceInputs["zoneId"] = args?.zoneId;
+            resourceInputs["airflowName"] = args ? args.airflowName : undefined;
+            resourceInputs["appSpec"] = args ? args.appSpec : undefined;
+            resourceInputs["dagsDir"] = args ? args.dagsDir : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["ossBucketName"] = args ? args.ossBucketName : undefined;
+            resourceInputs["ossPath"] = args ? args.ossPath : undefined;
+            resourceInputs["pluginsDir"] = args ? args.pluginsDir : undefined;
+            resourceInputs["requirementFile"] = args ? args.requirementFile : undefined;
+            resourceInputs["securityGroupId"] = args ? args.securityGroupId : undefined;
+            resourceInputs["startupFile"] = args ? args.startupFile : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
+            resourceInputs["vswitchId"] = args ? args.vswitchId : undefined;
+            resourceInputs["workerServerlessReplicas"] = args ? args.workerServerlessReplicas : undefined;
+            resourceInputs["workspaceId"] = args ? args.workspaceId : undefined;
+            resourceInputs["zoneId"] = args ? args.zoneId : undefined;
             resourceInputs["airflowId"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
         }

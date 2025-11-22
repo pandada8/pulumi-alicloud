@@ -66,47 +66,47 @@ export class Handshake extends pulumi.CustomResource {
     /**
      * The time when the invitation was created. The time is displayed in UTC.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The time when the invitation expires. The time is displayed in UTC.
      */
-    declare public /*out*/ readonly expireTime: pulumi.Output<string>;
+    public /*out*/ readonly expireTime!: pulumi.Output<string>;
     /**
      * The ID of the management account of the resource directory.
      */
-    declare public /*out*/ readonly masterAccountId: pulumi.Output<string>;
+    public /*out*/ readonly masterAccountId!: pulumi.Output<string>;
     /**
      * The name of the management account of the resource directory.
      */
-    declare public /*out*/ readonly masterAccountName: pulumi.Output<string>;
+    public /*out*/ readonly masterAccountName!: pulumi.Output<string>;
     /**
      * The time when the invitation was modified. The time is displayed in UTC.
      */
-    declare public /*out*/ readonly modifyTime: pulumi.Output<string>;
+    public /*out*/ readonly modifyTime!: pulumi.Output<string>;
     /**
      * The description of the invitation.
      * The description can be up to 1,024 characters in length.
      */
-    declare public readonly note: pulumi.Output<string | undefined>;
+    public readonly note!: pulumi.Output<string | undefined>;
     /**
      * The ID of the resource directory.
      */
-    declare public /*out*/ readonly resourceDirectoryId: pulumi.Output<string>;
+    public /*out*/ readonly resourceDirectoryId!: pulumi.Output<string>;
     /**
      * The status of the invitation.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The ID or logon email address of the account that you want to invite.
      */
-    declare public readonly targetEntity: pulumi.Output<string>;
+    public readonly targetEntity!: pulumi.Output<string>;
     /**
      * The type of the invited account. Valid values:
      *
      * - Account: indicates the ID of the account.
      * - Email: indicates the logon email address of the account.
      */
-    declare public readonly targetType: pulumi.Output<string>;
+    public readonly targetType!: pulumi.Output<string>;
 
     /**
      * Create a Handshake resource with the given unique name, arguments, and options.
@@ -121,27 +121,27 @@ export class Handshake extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as HandshakeState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["expireTime"] = state?.expireTime;
-            resourceInputs["masterAccountId"] = state?.masterAccountId;
-            resourceInputs["masterAccountName"] = state?.masterAccountName;
-            resourceInputs["modifyTime"] = state?.modifyTime;
-            resourceInputs["note"] = state?.note;
-            resourceInputs["resourceDirectoryId"] = state?.resourceDirectoryId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["targetEntity"] = state?.targetEntity;
-            resourceInputs["targetType"] = state?.targetType;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["expireTime"] = state ? state.expireTime : undefined;
+            resourceInputs["masterAccountId"] = state ? state.masterAccountId : undefined;
+            resourceInputs["masterAccountName"] = state ? state.masterAccountName : undefined;
+            resourceInputs["modifyTime"] = state ? state.modifyTime : undefined;
+            resourceInputs["note"] = state ? state.note : undefined;
+            resourceInputs["resourceDirectoryId"] = state ? state.resourceDirectoryId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["targetEntity"] = state ? state.targetEntity : undefined;
+            resourceInputs["targetType"] = state ? state.targetType : undefined;
         } else {
             const args = argsOrState as HandshakeArgs | undefined;
-            if (args?.targetEntity === undefined && !opts.urn) {
+            if ((!args || args.targetEntity === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetEntity'");
             }
-            if (args?.targetType === undefined && !opts.urn) {
+            if ((!args || args.targetType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetType'");
             }
-            resourceInputs["note"] = args?.note;
-            resourceInputs["targetEntity"] = args?.targetEntity;
-            resourceInputs["targetType"] = args?.targetType;
+            resourceInputs["note"] = args ? args.note : undefined;
+            resourceInputs["targetEntity"] = args ? args.targetEntity : undefined;
+            resourceInputs["targetType"] = args ? args.targetType : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["expireTime"] = undefined /*out*/;
             resourceInputs["masterAccountId"] = undefined /*out*/;

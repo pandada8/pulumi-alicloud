@@ -96,23 +96,23 @@ export class AccessConfigurationProvisioning extends pulumi.CustomResource {
     /**
      * The Access configuration ID.
      */
-    declare public readonly accessConfigurationId: pulumi.Output<string>;
+    public readonly accessConfigurationId!: pulumi.Output<string>;
     /**
      * The ID of the Directory.
      */
-    declare public readonly directoryId: pulumi.Output<string>;
+    public readonly directoryId!: pulumi.Output<string>;
     /**
      * The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
     /**
      * The ID of the target to create the resource range.
      */
-    declare public readonly targetId: pulumi.Output<string>;
+    public readonly targetId!: pulumi.Output<string>;
     /**
      * The type of the resource range target to be accessed. Valid values: `RD-Account`.
      */
-    declare public readonly targetType: pulumi.Output<string>;
+    public readonly targetType!: pulumi.Output<string>;
 
     /**
      * Create a AccessConfigurationProvisioning resource with the given unique name, arguments, and options.
@@ -127,30 +127,30 @@ export class AccessConfigurationProvisioning extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AccessConfigurationProvisioningState | undefined;
-            resourceInputs["accessConfigurationId"] = state?.accessConfigurationId;
-            resourceInputs["directoryId"] = state?.directoryId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["targetId"] = state?.targetId;
-            resourceInputs["targetType"] = state?.targetType;
+            resourceInputs["accessConfigurationId"] = state ? state.accessConfigurationId : undefined;
+            resourceInputs["directoryId"] = state ? state.directoryId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["targetId"] = state ? state.targetId : undefined;
+            resourceInputs["targetType"] = state ? state.targetType : undefined;
         } else {
             const args = argsOrState as AccessConfigurationProvisioningArgs | undefined;
-            if (args?.accessConfigurationId === undefined && !opts.urn) {
+            if ((!args || args.accessConfigurationId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'accessConfigurationId'");
             }
-            if (args?.directoryId === undefined && !opts.urn) {
+            if ((!args || args.directoryId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'directoryId'");
             }
-            if (args?.targetId === undefined && !opts.urn) {
+            if ((!args || args.targetId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetId'");
             }
-            if (args?.targetType === undefined && !opts.urn) {
+            if ((!args || args.targetType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetType'");
             }
-            resourceInputs["accessConfigurationId"] = args?.accessConfigurationId;
-            resourceInputs["directoryId"] = args?.directoryId;
-            resourceInputs["status"] = args?.status;
-            resourceInputs["targetId"] = args?.targetId;
-            resourceInputs["targetType"] = args?.targetType;
+            resourceInputs["accessConfigurationId"] = args ? args.accessConfigurationId : undefined;
+            resourceInputs["directoryId"] = args ? args.directoryId : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
+            resourceInputs["targetId"] = args ? args.targetId : undefined;
+            resourceInputs["targetType"] = args ? args.targetType : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(AccessConfigurationProvisioning.__pulumiType, name, resourceInputs, opts);

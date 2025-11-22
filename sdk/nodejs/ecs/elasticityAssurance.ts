@@ -80,7 +80,7 @@ export class ElasticityAssurance extends pulumi.CustomResource {
     /**
      * The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
      */
-    declare public readonly assuranceTimes: pulumi.Output<string>;
+    public readonly assuranceTimes!: pulumi.Output<string>;
     /**
      * Specifies whether to enable auto-renewal for the elasticity assurance. Valid values:
      * - true
@@ -88,7 +88,7 @@ export class ElasticityAssurance extends pulumi.CustomResource {
      *
      * Default value: `false`.
      */
-    declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
+    public readonly autoRenew!: pulumi.Output<boolean | undefined>;
     /**
      * The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
      * - Default value when `PeriodUnit` is set to Month: 1.
@@ -96,7 +96,7 @@ export class ElasticityAssurance extends pulumi.CustomResource {
      *
      * > **NOTE:**  If you set `AutoRenew` to true, you must specify this parameter.
      */
-    declare public readonly autoRenewPeriod: pulumi.Output<number | undefined>;
+    public readonly autoRenewPeriod!: pulumi.Output<number | undefined>;
     /**
      * Unit of duration. Value range:
      * - Month: Month
@@ -104,81 +104,81 @@ export class ElasticityAssurance extends pulumi.CustomResource {
      *
      * Default value: Year
      */
-    declare public readonly autoRenewPeriodUnit: pulumi.Output<string>;
+    public readonly autoRenewPeriodUnit!: pulumi.Output<string>;
     /**
      * Description of flexible guarantee service.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The first ID of the resource
      */
-    declare public /*out*/ readonly elasticityAssuranceId: pulumi.Output<string>;
+    public /*out*/ readonly elasticityAssuranceId!: pulumi.Output<string>;
     /**
      * Flexible guarantee service failure time.
      */
-    declare public /*out*/ readonly endTime: pulumi.Output<string>;
+    public /*out*/ readonly endTime!: pulumi.Output<string>;
     /**
      * The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
      */
-    declare public readonly instanceAmount: pulumi.Output<number>;
+    public readonly instanceAmount!: pulumi.Output<number>;
     /**
      * The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
      */
-    declare public /*out*/ readonly instanceChargeType: pulumi.Output<string>;
+    public /*out*/ readonly instanceChargeType!: pulumi.Output<string>;
     /**
      * Instance type. Currently, only one instance type is supported.
      */
-    declare public readonly instanceType: pulumi.Output<string>;
+    public readonly instanceType!: pulumi.Output<string>;
     /**
      * Length of purchase. The unit of duration is determined by the 'period_unit' parameter. Default value: 1.
      * - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
      * - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
      */
-    declare public readonly period: pulumi.Output<number | undefined>;
+    public readonly period!: pulumi.Output<number | undefined>;
     /**
      * Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
      */
-    declare public readonly periodUnit: pulumi.Output<string | undefined>;
+    public readonly periodUnit!: pulumi.Output<string | undefined>;
     /**
      * The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
      */
-    declare public readonly privatePoolOptionsMatchCriteria: pulumi.Output<string>;
+    public readonly privatePoolOptionsMatchCriteria!: pulumi.Output<string>;
     /**
      * The name of the flexible protection service.
      */
-    declare public readonly privatePoolOptionsName: pulumi.Output<string>;
+    public readonly privatePoolOptionsName!: pulumi.Output<string>;
     /**
      * (Available since v1.261.0) The region ID of the elasticity assurance.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * The ID of the resource group.
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * Flexible guarantee service effective time.
      */
-    declare public readonly startTime: pulumi.Output<string>;
+    public readonly startTime!: pulumi.Output<string>;
     /**
      * Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
      */
-    declare public /*out*/ readonly startTimeType: pulumi.Output<string>;
+    public /*out*/ readonly startTimeType!: pulumi.Output<string>;
     /**
      * The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The tag key-value pair information bound by the elastic guarantee service.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * This parameter is not yet available.
      */
-    declare public /*out*/ readonly usedAssuranceTimes: pulumi.Output<number>;
+    public /*out*/ readonly usedAssuranceTimes!: pulumi.Output<number>;
     /**
      * The zone ID of the region to which the elastic Protection Service belongs. Currently, only the creation of flexible protection services in one available area is supported.
      */
-    declare public readonly zoneIds: pulumi.Output<string[]>;
+    public readonly zoneIds!: pulumi.Output<string[]>;
 
     /**
      * Create a ElasticityAssurance resource with the given unique name, arguments, and options.
@@ -193,54 +193,54 @@ export class ElasticityAssurance extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ElasticityAssuranceState | undefined;
-            resourceInputs["assuranceTimes"] = state?.assuranceTimes;
-            resourceInputs["autoRenew"] = state?.autoRenew;
-            resourceInputs["autoRenewPeriod"] = state?.autoRenewPeriod;
-            resourceInputs["autoRenewPeriodUnit"] = state?.autoRenewPeriodUnit;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["elasticityAssuranceId"] = state?.elasticityAssuranceId;
-            resourceInputs["endTime"] = state?.endTime;
-            resourceInputs["instanceAmount"] = state?.instanceAmount;
-            resourceInputs["instanceChargeType"] = state?.instanceChargeType;
-            resourceInputs["instanceType"] = state?.instanceType;
-            resourceInputs["period"] = state?.period;
-            resourceInputs["periodUnit"] = state?.periodUnit;
-            resourceInputs["privatePoolOptionsMatchCriteria"] = state?.privatePoolOptionsMatchCriteria;
-            resourceInputs["privatePoolOptionsName"] = state?.privatePoolOptionsName;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["startTime"] = state?.startTime;
-            resourceInputs["startTimeType"] = state?.startTimeType;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["usedAssuranceTimes"] = state?.usedAssuranceTimes;
-            resourceInputs["zoneIds"] = state?.zoneIds;
+            resourceInputs["assuranceTimes"] = state ? state.assuranceTimes : undefined;
+            resourceInputs["autoRenew"] = state ? state.autoRenew : undefined;
+            resourceInputs["autoRenewPeriod"] = state ? state.autoRenewPeriod : undefined;
+            resourceInputs["autoRenewPeriodUnit"] = state ? state.autoRenewPeriodUnit : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["elasticityAssuranceId"] = state ? state.elasticityAssuranceId : undefined;
+            resourceInputs["endTime"] = state ? state.endTime : undefined;
+            resourceInputs["instanceAmount"] = state ? state.instanceAmount : undefined;
+            resourceInputs["instanceChargeType"] = state ? state.instanceChargeType : undefined;
+            resourceInputs["instanceType"] = state ? state.instanceType : undefined;
+            resourceInputs["period"] = state ? state.period : undefined;
+            resourceInputs["periodUnit"] = state ? state.periodUnit : undefined;
+            resourceInputs["privatePoolOptionsMatchCriteria"] = state ? state.privatePoolOptionsMatchCriteria : undefined;
+            resourceInputs["privatePoolOptionsName"] = state ? state.privatePoolOptionsName : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["startTime"] = state ? state.startTime : undefined;
+            resourceInputs["startTimeType"] = state ? state.startTimeType : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["usedAssuranceTimes"] = state ? state.usedAssuranceTimes : undefined;
+            resourceInputs["zoneIds"] = state ? state.zoneIds : undefined;
         } else {
             const args = argsOrState as ElasticityAssuranceArgs | undefined;
-            if (args?.instanceAmount === undefined && !opts.urn) {
+            if ((!args || args.instanceAmount === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceAmount'");
             }
-            if (args?.instanceType === undefined && !opts.urn) {
+            if ((!args || args.instanceType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceType'");
             }
-            if (args?.zoneIds === undefined && !opts.urn) {
+            if ((!args || args.zoneIds === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'zoneIds'");
             }
-            resourceInputs["assuranceTimes"] = args?.assuranceTimes;
-            resourceInputs["autoRenew"] = args?.autoRenew;
-            resourceInputs["autoRenewPeriod"] = args?.autoRenewPeriod;
-            resourceInputs["autoRenewPeriodUnit"] = args?.autoRenewPeriodUnit;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["instanceAmount"] = args?.instanceAmount;
-            resourceInputs["instanceType"] = args?.instanceType;
-            resourceInputs["period"] = args?.period;
-            resourceInputs["periodUnit"] = args?.periodUnit;
-            resourceInputs["privatePoolOptionsMatchCriteria"] = args?.privatePoolOptionsMatchCriteria;
-            resourceInputs["privatePoolOptionsName"] = args?.privatePoolOptionsName;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["startTime"] = args?.startTime;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["zoneIds"] = args?.zoneIds;
+            resourceInputs["assuranceTimes"] = args ? args.assuranceTimes : undefined;
+            resourceInputs["autoRenew"] = args ? args.autoRenew : undefined;
+            resourceInputs["autoRenewPeriod"] = args ? args.autoRenewPeriod : undefined;
+            resourceInputs["autoRenewPeriodUnit"] = args ? args.autoRenewPeriodUnit : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["instanceAmount"] = args ? args.instanceAmount : undefined;
+            resourceInputs["instanceType"] = args ? args.instanceType : undefined;
+            resourceInputs["period"] = args ? args.period : undefined;
+            resourceInputs["periodUnit"] = args ? args.periodUnit : undefined;
+            resourceInputs["privatePoolOptionsMatchCriteria"] = args ? args.privatePoolOptionsMatchCriteria : undefined;
+            resourceInputs["privatePoolOptionsName"] = args ? args.privatePoolOptionsName : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["startTime"] = args ? args.startTime : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["zoneIds"] = args ? args.zoneIds : undefined;
             resourceInputs["elasticityAssuranceId"] = undefined /*out*/;
             resourceInputs["endTime"] = undefined /*out*/;
             resourceInputs["instanceChargeType"] = undefined /*out*/;

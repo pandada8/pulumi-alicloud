@@ -107,37 +107,37 @@ export class HttpResponseHeaderModificationRule extends pulumi.CustomResource {
     /**
      * Config Id
      */
-    declare public /*out*/ readonly configId: pulumi.Output<number>;
+    public /*out*/ readonly configId!: pulumi.Output<number>;
     /**
      * Modify response headers, supporting add, delete, and modify operations. See `responseHeaderModification` below.
      */
-    declare public readonly responseHeaderModifications: pulumi.Output<outputs.esa.HttpResponseHeaderModificationRuleResponseHeaderModification[]>;
+    public readonly responseHeaderModifications!: pulumi.Output<outputs.esa.HttpResponseHeaderModificationRuleResponseHeaderModification[]>;
     /**
      * Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
      * - Match all incoming requests: value set to true
      * - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
      */
-    declare public readonly rule: pulumi.Output<string | undefined>;
+    public readonly rule!: pulumi.Output<string | undefined>;
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
      */
-    declare public readonly ruleEnable: pulumi.Output<string | undefined>;
+    public readonly ruleEnable!: pulumi.Output<string | undefined>;
     /**
      * Rule name. When adding global configuration, this parameter does not need to be set.
      */
-    declare public readonly ruleName: pulumi.Output<string | undefined>;
+    public readonly ruleName!: pulumi.Output<string | undefined>;
     /**
      * The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
      */
-    declare public readonly sequence: pulumi.Output<number>;
+    public readonly sequence!: pulumi.Output<number>;
     /**
      * The site ID.
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
     /**
      * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
      */
-    declare public readonly siteVersion: pulumi.Output<number | undefined>;
+    public readonly siteVersion!: pulumi.Output<number | undefined>;
 
     /**
      * Create a HttpResponseHeaderModificationRule resource with the given unique name, arguments, and options.
@@ -152,29 +152,29 @@ export class HttpResponseHeaderModificationRule extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as HttpResponseHeaderModificationRuleState | undefined;
-            resourceInputs["configId"] = state?.configId;
-            resourceInputs["responseHeaderModifications"] = state?.responseHeaderModifications;
-            resourceInputs["rule"] = state?.rule;
-            resourceInputs["ruleEnable"] = state?.ruleEnable;
-            resourceInputs["ruleName"] = state?.ruleName;
-            resourceInputs["sequence"] = state?.sequence;
-            resourceInputs["siteId"] = state?.siteId;
-            resourceInputs["siteVersion"] = state?.siteVersion;
+            resourceInputs["configId"] = state ? state.configId : undefined;
+            resourceInputs["responseHeaderModifications"] = state ? state.responseHeaderModifications : undefined;
+            resourceInputs["rule"] = state ? state.rule : undefined;
+            resourceInputs["ruleEnable"] = state ? state.ruleEnable : undefined;
+            resourceInputs["ruleName"] = state ? state.ruleName : undefined;
+            resourceInputs["sequence"] = state ? state.sequence : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
+            resourceInputs["siteVersion"] = state ? state.siteVersion : undefined;
         } else {
             const args = argsOrState as HttpResponseHeaderModificationRuleArgs | undefined;
-            if (args?.responseHeaderModifications === undefined && !opts.urn) {
+            if ((!args || args.responseHeaderModifications === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'responseHeaderModifications'");
             }
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            resourceInputs["responseHeaderModifications"] = args?.responseHeaderModifications;
-            resourceInputs["rule"] = args?.rule;
-            resourceInputs["ruleEnable"] = args?.ruleEnable;
-            resourceInputs["ruleName"] = args?.ruleName;
-            resourceInputs["sequence"] = args?.sequence;
-            resourceInputs["siteId"] = args?.siteId;
-            resourceInputs["siteVersion"] = args?.siteVersion;
+            resourceInputs["responseHeaderModifications"] = args ? args.responseHeaderModifications : undefined;
+            resourceInputs["rule"] = args ? args.rule : undefined;
+            resourceInputs["ruleEnable"] = args ? args.ruleEnable : undefined;
+            resourceInputs["ruleName"] = args ? args.ruleName : undefined;
+            resourceInputs["sequence"] = args ? args.sequence : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
+            resourceInputs["siteVersion"] = args ? args.siteVersion : undefined;
             resourceInputs["configId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

@@ -46,35 +46,35 @@ export class TransportLayerApplication extends pulumi.CustomResource {
     /**
      * Layer 4 application ID.
      */
-    declare public /*out*/ readonly applicationId: pulumi.Output<number>;
+    public /*out*/ readonly applicationId!: pulumi.Output<number>;
     /**
      * Whether to enable China mainland network access optimization, default is disabled. Value range:
      */
-    declare public readonly crossBorderOptimization: pulumi.Output<string | undefined>;
+    public readonly crossBorderOptimization!: pulumi.Output<string | undefined>;
     /**
      * IP access rule switch. When enabled, the WAF's IP access rules apply to the transport layer application.
      */
-    declare public readonly ipAccessRule: pulumi.Output<string | undefined>;
+    public readonly ipAccessRule!: pulumi.Output<string | undefined>;
     /**
      * IPv6 switch.
      */
-    declare public readonly ipv6: pulumi.Output<string | undefined>;
+    public readonly ipv6!: pulumi.Output<string | undefined>;
     /**
      * Domain name of the transport layer application
      */
-    declare public readonly recordName: pulumi.Output<string>;
+    public readonly recordName!: pulumi.Output<string>;
     /**
      * The list of forwarding rules. Rule details. For each rule, other parameters are required except comments. See `rules` below.
      */
-    declare public readonly rules: pulumi.Output<outputs.esa.TransportLayerApplicationRule[]>;
+    public readonly rules!: pulumi.Output<outputs.esa.TransportLayerApplicationRule[]>;
     /**
      * Site ID.
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
     /**
      * Status of the transport layer application, modification and deletion are not allowed.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a TransportLayerApplication resource with the given unique name, arguments, and options.
@@ -89,31 +89,31 @@ export class TransportLayerApplication extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as TransportLayerApplicationState | undefined;
-            resourceInputs["applicationId"] = state?.applicationId;
-            resourceInputs["crossBorderOptimization"] = state?.crossBorderOptimization;
-            resourceInputs["ipAccessRule"] = state?.ipAccessRule;
-            resourceInputs["ipv6"] = state?.ipv6;
-            resourceInputs["recordName"] = state?.recordName;
-            resourceInputs["rules"] = state?.rules;
-            resourceInputs["siteId"] = state?.siteId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["applicationId"] = state ? state.applicationId : undefined;
+            resourceInputs["crossBorderOptimization"] = state ? state.crossBorderOptimization : undefined;
+            resourceInputs["ipAccessRule"] = state ? state.ipAccessRule : undefined;
+            resourceInputs["ipv6"] = state ? state.ipv6 : undefined;
+            resourceInputs["recordName"] = state ? state.recordName : undefined;
+            resourceInputs["rules"] = state ? state.rules : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as TransportLayerApplicationArgs | undefined;
-            if (args?.recordName === undefined && !opts.urn) {
+            if ((!args || args.recordName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'recordName'");
             }
-            if (args?.rules === undefined && !opts.urn) {
+            if ((!args || args.rules === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'rules'");
             }
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            resourceInputs["crossBorderOptimization"] = args?.crossBorderOptimization;
-            resourceInputs["ipAccessRule"] = args?.ipAccessRule;
-            resourceInputs["ipv6"] = args?.ipv6;
-            resourceInputs["recordName"] = args?.recordName;
-            resourceInputs["rules"] = args?.rules;
-            resourceInputs["siteId"] = args?.siteId;
+            resourceInputs["crossBorderOptimization"] = args ? args.crossBorderOptimization : undefined;
+            resourceInputs["ipAccessRule"] = args ? args.ipAccessRule : undefined;
+            resourceInputs["ipv6"] = args ? args.ipv6 : undefined;
+            resourceInputs["recordName"] = args ? args.recordName : undefined;
+            resourceInputs["rules"] = args ? args.rules : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
             resourceInputs["applicationId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

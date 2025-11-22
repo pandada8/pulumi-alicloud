@@ -78,41 +78,41 @@ export class PcaCertificate extends pulumi.CustomResource {
      * - `SM2_256`: The corresponding signature algorithm is SM3WithSM2.
      * The encryption algorithm of the root CA certificate must be the same as the **certificate algorithm** of the private Root CA you purchased. Example: If the **certificate algorithm** selected when you purchase a private Root CA is `RSA`, the key algorithm of the root CA certificate must be **RSA\_1024**, **RSA\_2048**, or **RSA\_4096**.
      */
-    declare public readonly algorithm: pulumi.Output<string>;
+    public readonly algorithm!: pulumi.Output<string>;
     /**
      * The common name or abbreviation of the organization. Support the use of Chinese, English characters.
      */
-    declare public readonly commonName: pulumi.Output<string>;
+    public readonly commonName!: pulumi.Output<string>;
     /**
      * The code of the country or region in which the organization is located, using a two-digit capital abbreviation. For example, `CN` represents China and `US` represents the United States.
      */
-    declare public readonly countryCode: pulumi.Output<string | undefined>;
+    public readonly countryCode!: pulumi.Output<string | undefined>;
     /**
      * Name of the city where the organization is located. Support the use of Chinese, English characters.
      */
-    declare public readonly locality: pulumi.Output<string>;
+    public readonly locality!: pulumi.Output<string>;
     /**
      * The name of the organization (corresponding to your enterprise or company) associated with the root CA certificate. Support the use of Chinese, English characters.
      */
-    declare public readonly organization: pulumi.Output<string>;
+    public readonly organization!: pulumi.Output<string>;
     /**
      * The name of the department or branch under the organization. Support the use of Chinese, English characters.
      */
-    declare public readonly organizationUnit: pulumi.Output<string>;
+    public readonly organizationUnit!: pulumi.Output<string>;
     /**
      * The name of the province, municipality, or autonomous region in which the organization is located. Support the use of Chinese, English characters. 
      * Name of the province or state where the organization is located. Support the use of Chinese, English characters.
      */
-    declare public readonly state: pulumi.Output<string>;
+    public readonly state!: pulumi.Output<string>;
     /**
      * The status of the CA certificate.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The validity period of the root CA certificate, in years.
      * > **NOTE:**  It is recommended to set to `5` to `10` years.
      */
-    declare public readonly years: pulumi.Output<number>;
+    public readonly years!: pulumi.Output<number>;
 
     /**
      * Create a PcaCertificate resource with the given unique name, arguments, and options.
@@ -127,43 +127,43 @@ export class PcaCertificate extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as PcaCertificateState | undefined;
-            resourceInputs["algorithm"] = state?.algorithm;
-            resourceInputs["commonName"] = state?.commonName;
-            resourceInputs["countryCode"] = state?.countryCode;
-            resourceInputs["locality"] = state?.locality;
-            resourceInputs["organization"] = state?.organization;
-            resourceInputs["organizationUnit"] = state?.organizationUnit;
-            resourceInputs["state"] = state?.state;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["years"] = state?.years;
+            resourceInputs["algorithm"] = state ? state.algorithm : undefined;
+            resourceInputs["commonName"] = state ? state.commonName : undefined;
+            resourceInputs["countryCode"] = state ? state.countryCode : undefined;
+            resourceInputs["locality"] = state ? state.locality : undefined;
+            resourceInputs["organization"] = state ? state.organization : undefined;
+            resourceInputs["organizationUnit"] = state ? state.organizationUnit : undefined;
+            resourceInputs["state"] = state ? state.state : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["years"] = state ? state.years : undefined;
         } else {
             const args = argsOrState as PcaCertificateArgs | undefined;
-            if (args?.commonName === undefined && !opts.urn) {
+            if ((!args || args.commonName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'commonName'");
             }
-            if (args?.locality === undefined && !opts.urn) {
+            if ((!args || args.locality === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'locality'");
             }
-            if (args?.organization === undefined && !opts.urn) {
+            if ((!args || args.organization === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'organization'");
             }
-            if (args?.organizationUnit === undefined && !opts.urn) {
+            if ((!args || args.organizationUnit === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'organizationUnit'");
             }
-            if (args?.state === undefined && !opts.urn) {
+            if ((!args || args.state === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'state'");
             }
-            if (args?.years === undefined && !opts.urn) {
+            if ((!args || args.years === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'years'");
             }
-            resourceInputs["algorithm"] = args?.algorithm;
-            resourceInputs["commonName"] = args?.commonName;
-            resourceInputs["countryCode"] = args?.countryCode;
-            resourceInputs["locality"] = args?.locality;
-            resourceInputs["organization"] = args?.organization;
-            resourceInputs["organizationUnit"] = args?.organizationUnit;
-            resourceInputs["state"] = args?.state;
-            resourceInputs["years"] = args?.years;
+            resourceInputs["algorithm"] = args ? args.algorithm : undefined;
+            resourceInputs["commonName"] = args ? args.commonName : undefined;
+            resourceInputs["countryCode"] = args ? args.countryCode : undefined;
+            resourceInputs["locality"] = args ? args.locality : undefined;
+            resourceInputs["organization"] = args ? args.organization : undefined;
+            resourceInputs["organizationUnit"] = args ? args.organizationUnit : undefined;
+            resourceInputs["state"] = args ? args.state : undefined;
+            resourceInputs["years"] = args ? args.years : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

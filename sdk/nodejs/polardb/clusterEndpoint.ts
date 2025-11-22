@@ -83,69 +83,69 @@ export class ClusterEndpoint extends pulumi.CustomResource {
     /**
      * Whether the new node automatically joins the default cluster address. Valid values are `Enable`, `Disable`. When creating a new custom endpoint, default to `Disable`.
      */
-    declare public readonly autoAddNewNodes: pulumi.Output<string>;
+    public readonly autoAddNewNodes!: pulumi.Output<string>;
     /**
      * Prefix of the specified endpoint. The prefix must be 6 to 30 characters in length, and can contain lowercase letters, digits, and hyphens (-), must start with a letter and end with a digit or letter.
      */
-    declare public readonly connectionPrefix: pulumi.Output<string>;
+    public readonly connectionPrefix!: pulumi.Output<string>;
     /**
      * The Id of cluster that can run database.
      */
-    declare public readonly dbClusterId: pulumi.Output<string>;
+    public readonly dbClusterId!: pulumi.Output<string>;
     /**
      * The name of the endpoint.
      */
-    declare public readonly dbEndpointDescription: pulumi.Output<string | undefined>;
+    public readonly dbEndpointDescription!: pulumi.Output<string | undefined>;
     /**
      * The ID of the cluster endpoint.
      */
-    declare public /*out*/ readonly dbEndpointId: pulumi.Output<string>;
+    public /*out*/ readonly dbEndpointId!: pulumi.Output<string>;
     /**
      * The advanced settings of the endpoint of Apsara PolarDB clusters are in JSON format. Including the settings of consistency level, transaction splitting, connection pool, and offload reads from primary node. For more details, see the [description of EndpointConfig in the Request parameters table for details](https://www.alibabacloud.com/help/doc-detail/116593.htm).
      */
-    declare public readonly endpointConfig: pulumi.Output<{[key: string]: string}>;
+    public readonly endpointConfig!: pulumi.Output<{[key: string]: string}>;
     /**
      * Type of endpoint.
      */
-    declare public /*out*/ readonly endpointType: pulumi.Output<string>;
+    public /*out*/ readonly endpointType!: pulumi.Output<string>;
     /**
      * The network type of the endpoint address.
      */
-    declare public readonly netType: pulumi.Output<string | undefined>;
+    public readonly netType!: pulumi.Output<string | undefined>;
     /**
      * Node id list for endpoint configuration. At least 2 nodes if specified, or if the cluster has more than 3 nodes, read-only endpoint is allowed to mount only one node. Default is all nodes.
      */
-    declare public readonly nodes: pulumi.Output<string[]>;
+    public readonly nodes!: pulumi.Output<string[]>;
     /**
      * Port of the specified endpoint. Valid values: 3000 to 5999.
      */
-    declare public readonly port: pulumi.Output<string>;
+    public readonly port!: pulumi.Output<string>;
     /**
      * Read or write mode. Valid values are `ReadWrite`, `ReadOnly`. When creating a new custom endpoint, default to `ReadOnly`.
      */
-    declare public readonly readWriteMode: pulumi.Output<string>;
+    public readonly readWriteMode!: pulumi.Output<string>;
     /**
      * Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
      * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
      * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
      */
-    declare public readonly sslAutoRotate: pulumi.Output<string | undefined>;
+    public readonly sslAutoRotate!: pulumi.Output<string | undefined>;
     /**
      * The specifies SSL certificate download link.
      */
-    declare public /*out*/ readonly sslCertificateUrl: pulumi.Output<string>;
+    public /*out*/ readonly sslCertificateUrl!: pulumi.Output<string>;
     /**
      * The SSL connection string.
      */
-    declare public /*out*/ readonly sslConnectionString: pulumi.Output<string>;
+    public /*out*/ readonly sslConnectionString!: pulumi.Output<string>;
     /**
      * Specifies how to modify the SSL encryption status. Valid values: `Disable`, `Enable`, `Update`.
      */
-    declare public readonly sslEnabled: pulumi.Output<string | undefined>;
+    public readonly sslEnabled!: pulumi.Output<string | undefined>;
     /**
      * The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      */
-    declare public /*out*/ readonly sslExpireTime: pulumi.Output<string>;
+    public /*out*/ readonly sslExpireTime!: pulumi.Output<string>;
 
     /**
      * Create a ClusterEndpoint resource with the given unique name, arguments, and options.
@@ -160,38 +160,38 @@ export class ClusterEndpoint extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ClusterEndpointState | undefined;
-            resourceInputs["autoAddNewNodes"] = state?.autoAddNewNodes;
-            resourceInputs["connectionPrefix"] = state?.connectionPrefix;
-            resourceInputs["dbClusterId"] = state?.dbClusterId;
-            resourceInputs["dbEndpointDescription"] = state?.dbEndpointDescription;
-            resourceInputs["dbEndpointId"] = state?.dbEndpointId;
-            resourceInputs["endpointConfig"] = state?.endpointConfig;
-            resourceInputs["endpointType"] = state?.endpointType;
-            resourceInputs["netType"] = state?.netType;
-            resourceInputs["nodes"] = state?.nodes;
-            resourceInputs["port"] = state?.port;
-            resourceInputs["readWriteMode"] = state?.readWriteMode;
-            resourceInputs["sslAutoRotate"] = state?.sslAutoRotate;
-            resourceInputs["sslCertificateUrl"] = state?.sslCertificateUrl;
-            resourceInputs["sslConnectionString"] = state?.sslConnectionString;
-            resourceInputs["sslEnabled"] = state?.sslEnabled;
-            resourceInputs["sslExpireTime"] = state?.sslExpireTime;
+            resourceInputs["autoAddNewNodes"] = state ? state.autoAddNewNodes : undefined;
+            resourceInputs["connectionPrefix"] = state ? state.connectionPrefix : undefined;
+            resourceInputs["dbClusterId"] = state ? state.dbClusterId : undefined;
+            resourceInputs["dbEndpointDescription"] = state ? state.dbEndpointDescription : undefined;
+            resourceInputs["dbEndpointId"] = state ? state.dbEndpointId : undefined;
+            resourceInputs["endpointConfig"] = state ? state.endpointConfig : undefined;
+            resourceInputs["endpointType"] = state ? state.endpointType : undefined;
+            resourceInputs["netType"] = state ? state.netType : undefined;
+            resourceInputs["nodes"] = state ? state.nodes : undefined;
+            resourceInputs["port"] = state ? state.port : undefined;
+            resourceInputs["readWriteMode"] = state ? state.readWriteMode : undefined;
+            resourceInputs["sslAutoRotate"] = state ? state.sslAutoRotate : undefined;
+            resourceInputs["sslCertificateUrl"] = state ? state.sslCertificateUrl : undefined;
+            resourceInputs["sslConnectionString"] = state ? state.sslConnectionString : undefined;
+            resourceInputs["sslEnabled"] = state ? state.sslEnabled : undefined;
+            resourceInputs["sslExpireTime"] = state ? state.sslExpireTime : undefined;
         } else {
             const args = argsOrState as ClusterEndpointArgs | undefined;
-            if (args?.dbClusterId === undefined && !opts.urn) {
+            if ((!args || args.dbClusterId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'dbClusterId'");
             }
-            resourceInputs["autoAddNewNodes"] = args?.autoAddNewNodes;
-            resourceInputs["connectionPrefix"] = args?.connectionPrefix;
-            resourceInputs["dbClusterId"] = args?.dbClusterId;
-            resourceInputs["dbEndpointDescription"] = args?.dbEndpointDescription;
-            resourceInputs["endpointConfig"] = args?.endpointConfig;
-            resourceInputs["netType"] = args?.netType;
-            resourceInputs["nodes"] = args?.nodes;
-            resourceInputs["port"] = args?.port;
-            resourceInputs["readWriteMode"] = args?.readWriteMode;
-            resourceInputs["sslAutoRotate"] = args?.sslAutoRotate;
-            resourceInputs["sslEnabled"] = args?.sslEnabled;
+            resourceInputs["autoAddNewNodes"] = args ? args.autoAddNewNodes : undefined;
+            resourceInputs["connectionPrefix"] = args ? args.connectionPrefix : undefined;
+            resourceInputs["dbClusterId"] = args ? args.dbClusterId : undefined;
+            resourceInputs["dbEndpointDescription"] = args ? args.dbEndpointDescription : undefined;
+            resourceInputs["endpointConfig"] = args ? args.endpointConfig : undefined;
+            resourceInputs["netType"] = args ? args.netType : undefined;
+            resourceInputs["nodes"] = args ? args.nodes : undefined;
+            resourceInputs["port"] = args ? args.port : undefined;
+            resourceInputs["readWriteMode"] = args ? args.readWriteMode : undefined;
+            resourceInputs["sslAutoRotate"] = args ? args.sslAutoRotate : undefined;
+            resourceInputs["sslEnabled"] = args ? args.sslEnabled : undefined;
             resourceInputs["dbEndpointId"] = undefined /*out*/;
             resourceInputs["endpointType"] = undefined /*out*/;
             resourceInputs["sslCertificateUrl"] = undefined /*out*/;

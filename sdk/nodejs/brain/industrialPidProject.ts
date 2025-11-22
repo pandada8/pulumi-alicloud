@@ -64,15 +64,15 @@ export class IndustrialPidProject extends pulumi.CustomResource {
     /**
      * The ID of Pid Organization.
      */
-    declare public readonly pidOrganizationId: pulumi.Output<string>;
+    public readonly pidOrganizationId!: pulumi.Output<string>;
     /**
      * The description of Pid Project.
      */
-    declare public readonly pidProjectDesc: pulumi.Output<string | undefined>;
+    public readonly pidProjectDesc!: pulumi.Output<string | undefined>;
     /**
      * The name of Pid Project.
      */
-    declare public readonly pidProjectName: pulumi.Output<string>;
+    public readonly pidProjectName!: pulumi.Output<string>;
 
     /**
      * Create a IndustrialPidProject resource with the given unique name, arguments, and options.
@@ -87,20 +87,20 @@ export class IndustrialPidProject extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as IndustrialPidProjectState | undefined;
-            resourceInputs["pidOrganizationId"] = state?.pidOrganizationId;
-            resourceInputs["pidProjectDesc"] = state?.pidProjectDesc;
-            resourceInputs["pidProjectName"] = state?.pidProjectName;
+            resourceInputs["pidOrganizationId"] = state ? state.pidOrganizationId : undefined;
+            resourceInputs["pidProjectDesc"] = state ? state.pidProjectDesc : undefined;
+            resourceInputs["pidProjectName"] = state ? state.pidProjectName : undefined;
         } else {
             const args = argsOrState as IndustrialPidProjectArgs | undefined;
-            if (args?.pidOrganizationId === undefined && !opts.urn) {
+            if ((!args || args.pidOrganizationId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'pidOrganizationId'");
             }
-            if (args?.pidProjectName === undefined && !opts.urn) {
+            if ((!args || args.pidProjectName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'pidProjectName'");
             }
-            resourceInputs["pidOrganizationId"] = args?.pidOrganizationId;
-            resourceInputs["pidProjectDesc"] = args?.pidProjectDesc;
-            resourceInputs["pidProjectName"] = args?.pidProjectName;
+            resourceInputs["pidOrganizationId"] = args ? args.pidOrganizationId : undefined;
+            resourceInputs["pidProjectDesc"] = args ? args.pidProjectDesc : undefined;
+            resourceInputs["pidProjectName"] = args ? args.pidProjectName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(IndustrialPidProject.__pulumiType, name, resourceInputs, opts);

@@ -99,19 +99,19 @@ export class Environment extends pulumi.CustomResource {
     /**
      * Description
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The name of the resource
      */
-    declare public readonly environmentName: pulumi.Output<string>;
+    public readonly environmentName!: pulumi.Output<string>;
     /**
      * Gateway id
      */
-    declare public readonly gatewayId: pulumi.Output<string>;
+    public readonly gatewayId!: pulumi.Output<string>;
     /**
      * The ID of the resource group
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
 
     /**
      * Create a Environment resource with the given unique name, arguments, and options.
@@ -126,22 +126,22 @@ export class Environment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as EnvironmentState | undefined;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["environmentName"] = state?.environmentName;
-            resourceInputs["gatewayId"] = state?.gatewayId;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["environmentName"] = state ? state.environmentName : undefined;
+            resourceInputs["gatewayId"] = state ? state.gatewayId : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
         } else {
             const args = argsOrState as EnvironmentArgs | undefined;
-            if (args?.environmentName === undefined && !opts.urn) {
+            if ((!args || args.environmentName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'environmentName'");
             }
-            if (args?.gatewayId === undefined && !opts.urn) {
+            if ((!args || args.gatewayId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'gatewayId'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["environmentName"] = args?.environmentName;
-            resourceInputs["gatewayId"] = args?.gatewayId;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["environmentName"] = args ? args.environmentName : undefined;
+            resourceInputs["gatewayId"] = args ? args.gatewayId : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Environment.__pulumiType, name, resourceInputs, opts);

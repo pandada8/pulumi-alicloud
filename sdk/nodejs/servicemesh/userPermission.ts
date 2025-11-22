@@ -56,11 +56,11 @@ export class UserPermission extends pulumi.CustomResource {
     /**
      * List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
      */
-    declare public readonly permissions: pulumi.Output<outputs.servicemesh.UserPermissionPermission[]>;
+    public readonly permissions!: pulumi.Output<outputs.servicemesh.UserPermissionPermission[]>;
     /**
      * The configuration of the Load Balancer. See the following `Block loadBalancer`.
      */
-    declare public readonly subAccountUserId: pulumi.Output<string>;
+    public readonly subAccountUserId!: pulumi.Output<string>;
 
     /**
      * Create a UserPermission resource with the given unique name, arguments, and options.
@@ -75,15 +75,15 @@ export class UserPermission extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as UserPermissionState | undefined;
-            resourceInputs["permissions"] = state?.permissions;
-            resourceInputs["subAccountUserId"] = state?.subAccountUserId;
+            resourceInputs["permissions"] = state ? state.permissions : undefined;
+            resourceInputs["subAccountUserId"] = state ? state.subAccountUserId : undefined;
         } else {
             const args = argsOrState as UserPermissionArgs | undefined;
-            if (args?.subAccountUserId === undefined && !opts.urn) {
+            if ((!args || args.subAccountUserId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'subAccountUserId'");
             }
-            resourceInputs["permissions"] = args?.permissions;
-            resourceInputs["subAccountUserId"] = args?.subAccountUserId;
+            resourceInputs["permissions"] = args ? args.permissions : undefined;
+            resourceInputs["subAccountUserId"] = args ? args.subAccountUserId : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(UserPermission.__pulumiType, name, resourceInputs, opts);

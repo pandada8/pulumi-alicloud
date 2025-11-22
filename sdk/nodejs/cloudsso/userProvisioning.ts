@@ -105,51 +105,51 @@ export class UserProvisioning extends pulumi.CustomResource {
     /**
      * The creation time of the synchronization
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The processing policy for users who have been synchronized when deleting synchronization
      */
-    declare public readonly deletionStrategy: pulumi.Output<string>;
+    public readonly deletionStrategy!: pulumi.Output<string>;
     /**
      * Description of User Synchronization
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The ID of the directory to which the synchronization belongs
      */
-    declare public readonly directoryId: pulumi.Output<string>;
+    public readonly directoryId!: pulumi.Output<string>;
     /**
      * Processing Policy for Synchronization Conflicts
      */
-    declare public readonly duplicationStrategy: pulumi.Output<string>;
+    public readonly duplicationStrategy!: pulumi.Output<string>;
     /**
      * The ID of the CloudSSO user/group associated with the synchronization.
      */
-    declare public readonly principalId: pulumi.Output<string>;
+    public readonly principalId!: pulumi.Output<string>;
     /**
      * The ID of the CloudSSO user/group associated with the synchronization.
      */
-    declare public readonly principalType: pulumi.Output<string>;
+    public readonly principalType!: pulumi.Output<string>;
     /**
      * The status of the resource
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The ID of the destination associated with the synchronization.
      */
-    declare public readonly targetId: pulumi.Output<string>;
+    public readonly targetId!: pulumi.Output<string>;
     /**
      * The target type associated with the synchronization
      */
-    declare public readonly targetType: pulumi.Output<string>;
+    public readonly targetType!: pulumi.Output<string>;
     /**
      * The first ID of the resource
      */
-    declare public /*out*/ readonly userProvisioningId: pulumi.Output<string>;
+    public /*out*/ readonly userProvisioningId!: pulumi.Output<string>;
     /**
      * User Provisioning statistics
      */
-    declare public /*out*/ readonly userProvisioningStatistics: pulumi.Output<outputs.cloudsso.UserProvisioningUserProvisioningStatistic[]>;
+    public /*out*/ readonly userProvisioningStatistics!: pulumi.Output<outputs.cloudsso.UserProvisioningUserProvisioningStatistic[]>;
 
     /**
      * Create a UserProvisioning resource with the given unique name, arguments, and options.
@@ -164,49 +164,49 @@ export class UserProvisioning extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as UserProvisioningState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["deletionStrategy"] = state?.deletionStrategy;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["directoryId"] = state?.directoryId;
-            resourceInputs["duplicationStrategy"] = state?.duplicationStrategy;
-            resourceInputs["principalId"] = state?.principalId;
-            resourceInputs["principalType"] = state?.principalType;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["targetId"] = state?.targetId;
-            resourceInputs["targetType"] = state?.targetType;
-            resourceInputs["userProvisioningId"] = state?.userProvisioningId;
-            resourceInputs["userProvisioningStatistics"] = state?.userProvisioningStatistics;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["deletionStrategy"] = state ? state.deletionStrategy : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["directoryId"] = state ? state.directoryId : undefined;
+            resourceInputs["duplicationStrategy"] = state ? state.duplicationStrategy : undefined;
+            resourceInputs["principalId"] = state ? state.principalId : undefined;
+            resourceInputs["principalType"] = state ? state.principalType : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["targetId"] = state ? state.targetId : undefined;
+            resourceInputs["targetType"] = state ? state.targetType : undefined;
+            resourceInputs["userProvisioningId"] = state ? state.userProvisioningId : undefined;
+            resourceInputs["userProvisioningStatistics"] = state ? state.userProvisioningStatistics : undefined;
         } else {
             const args = argsOrState as UserProvisioningArgs | undefined;
-            if (args?.deletionStrategy === undefined && !opts.urn) {
+            if ((!args || args.deletionStrategy === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'deletionStrategy'");
             }
-            if (args?.directoryId === undefined && !opts.urn) {
+            if ((!args || args.directoryId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'directoryId'");
             }
-            if (args?.duplicationStrategy === undefined && !opts.urn) {
+            if ((!args || args.duplicationStrategy === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'duplicationStrategy'");
             }
-            if (args?.principalId === undefined && !opts.urn) {
+            if ((!args || args.principalId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'principalId'");
             }
-            if (args?.principalType === undefined && !opts.urn) {
+            if ((!args || args.principalType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'principalType'");
             }
-            if (args?.targetId === undefined && !opts.urn) {
+            if ((!args || args.targetId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetId'");
             }
-            if (args?.targetType === undefined && !opts.urn) {
+            if ((!args || args.targetType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'targetType'");
             }
-            resourceInputs["deletionStrategy"] = args?.deletionStrategy;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["directoryId"] = args?.directoryId;
-            resourceInputs["duplicationStrategy"] = args?.duplicationStrategy;
-            resourceInputs["principalId"] = args?.principalId;
-            resourceInputs["principalType"] = args?.principalType;
-            resourceInputs["targetId"] = args?.targetId;
-            resourceInputs["targetType"] = args?.targetType;
+            resourceInputs["deletionStrategy"] = args ? args.deletionStrategy : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["directoryId"] = args ? args.directoryId : undefined;
+            resourceInputs["duplicationStrategy"] = args ? args.duplicationStrategy : undefined;
+            resourceInputs["principalId"] = args ? args.principalId : undefined;
+            resourceInputs["principalType"] = args ? args.principalType : undefined;
+            resourceInputs["targetId"] = args ? args.targetId : undefined;
+            resourceInputs["targetType"] = args ? args.targetType : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["userProvisioningId"] = undefined /*out*/;

@@ -109,27 +109,27 @@ export class Endpoint extends pulumi.CustomResource {
     /**
      * The name of the resource.
      */
-    declare public readonly endpointName: pulumi.Output<string>;
+    public readonly endpointName!: pulumi.Output<string>;
     /**
      * The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
      */
-    declare public readonly ipConfigs: pulumi.Output<outputs.pvtz.EndpointIpConfig[]>;
+    public readonly ipConfigs!: pulumi.Output<outputs.pvtz.EndpointIpConfig[]>;
     /**
      * The ID of the Security Group.
      */
-    declare public readonly securityGroupId: pulumi.Output<string>;
+    public readonly securityGroupId!: pulumi.Output<string>;
     /**
      * The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The VPC ID.
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
     /**
      * The Region of the VPC.
      */
-    declare public readonly vpcRegionId: pulumi.Output<string>;
+    public readonly vpcRegionId!: pulumi.Output<string>;
 
     /**
      * Create a Endpoint resource with the given unique name, arguments, and options.
@@ -144,34 +144,34 @@ export class Endpoint extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as EndpointState | undefined;
-            resourceInputs["endpointName"] = state?.endpointName;
-            resourceInputs["ipConfigs"] = state?.ipConfigs;
-            resourceInputs["securityGroupId"] = state?.securityGroupId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["vpcRegionId"] = state?.vpcRegionId;
+            resourceInputs["endpointName"] = state ? state.endpointName : undefined;
+            resourceInputs["ipConfigs"] = state ? state.ipConfigs : undefined;
+            resourceInputs["securityGroupId"] = state ? state.securityGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["vpcRegionId"] = state ? state.vpcRegionId : undefined;
         } else {
             const args = argsOrState as EndpointArgs | undefined;
-            if (args?.endpointName === undefined && !opts.urn) {
+            if ((!args || args.endpointName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'endpointName'");
             }
-            if (args?.ipConfigs === undefined && !opts.urn) {
+            if ((!args || args.ipConfigs === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ipConfigs'");
             }
-            if (args?.securityGroupId === undefined && !opts.urn) {
+            if ((!args || args.securityGroupId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'securityGroupId'");
             }
-            if (args?.vpcId === undefined && !opts.urn) {
+            if ((!args || args.vpcId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vpcId'");
             }
-            if (args?.vpcRegionId === undefined && !opts.urn) {
+            if ((!args || args.vpcRegionId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vpcRegionId'");
             }
-            resourceInputs["endpointName"] = args?.endpointName;
-            resourceInputs["ipConfigs"] = args?.ipConfigs;
-            resourceInputs["securityGroupId"] = args?.securityGroupId;
-            resourceInputs["vpcId"] = args?.vpcId;
-            resourceInputs["vpcRegionId"] = args?.vpcRegionId;
+            resourceInputs["endpointName"] = args ? args.endpointName : undefined;
+            resourceInputs["ipConfigs"] = args ? args.ipConfigs : undefined;
+            resourceInputs["securityGroupId"] = args ? args.securityGroupId : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
+            resourceInputs["vpcRegionId"] = args ? args.vpcRegionId : undefined;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

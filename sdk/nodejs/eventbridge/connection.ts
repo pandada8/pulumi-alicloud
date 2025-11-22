@@ -126,23 +126,23 @@ export class Connection extends pulumi.CustomResource {
     /**
      * The parameters that are configured for authentication. See `authParameters` below.
      */
-    declare public readonly authParameters: pulumi.Output<outputs.eventbridge.ConnectionAuthParameters | undefined>;
+    public readonly authParameters!: pulumi.Output<outputs.eventbridge.ConnectionAuthParameters | undefined>;
     /**
      * The name of the connection.
      */
-    declare public readonly connectionName: pulumi.Output<string>;
+    public readonly connectionName!: pulumi.Output<string>;
     /**
      * The creation time of the Connection.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The description of the connection.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The parameters that are configured for the network. See `networkParameters` below.
      */
-    declare public readonly networkParameters: pulumi.Output<outputs.eventbridge.ConnectionNetworkParameters>;
+    public readonly networkParameters!: pulumi.Output<outputs.eventbridge.ConnectionNetworkParameters>;
 
     /**
      * Create a Connection resource with the given unique name, arguments, and options.
@@ -157,23 +157,23 @@ export class Connection extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ConnectionState | undefined;
-            resourceInputs["authParameters"] = state?.authParameters;
-            resourceInputs["connectionName"] = state?.connectionName;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["networkParameters"] = state?.networkParameters;
+            resourceInputs["authParameters"] = state ? state.authParameters : undefined;
+            resourceInputs["connectionName"] = state ? state.connectionName : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["networkParameters"] = state ? state.networkParameters : undefined;
         } else {
             const args = argsOrState as ConnectionArgs | undefined;
-            if (args?.connectionName === undefined && !opts.urn) {
+            if ((!args || args.connectionName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'connectionName'");
             }
-            if (args?.networkParameters === undefined && !opts.urn) {
+            if ((!args || args.networkParameters === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'networkParameters'");
             }
-            resourceInputs["authParameters"] = args?.authParameters;
-            resourceInputs["connectionName"] = args?.connectionName;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["networkParameters"] = args?.networkParameters;
+            resourceInputs["authParameters"] = args ? args.authParameters : undefined;
+            resourceInputs["connectionName"] = args ? args.connectionName : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["networkParameters"] = args ? args.networkParameters : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

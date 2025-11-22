@@ -64,11 +64,11 @@ export class KeyPair extends pulumi.CustomResource {
     /**
      * The Key Name.
      */
-    declare public readonly keyPairName: pulumi.Output<string>;
+    public readonly keyPairName!: pulumi.Output<string>;
     /**
      * The public key body.
      */
-    declare public readonly publicKeyBody: pulumi.Output<string>;
+    public readonly publicKeyBody!: pulumi.Output<string>;
 
     /**
      * Create a KeyPair resource with the given unique name, arguments, and options.
@@ -83,18 +83,18 @@ export class KeyPair extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as KeyPairState | undefined;
-            resourceInputs["keyPairName"] = state?.keyPairName;
-            resourceInputs["publicKeyBody"] = state?.publicKeyBody;
+            resourceInputs["keyPairName"] = state ? state.keyPairName : undefined;
+            resourceInputs["publicKeyBody"] = state ? state.publicKeyBody : undefined;
         } else {
             const args = argsOrState as KeyPairArgs | undefined;
-            if (args?.keyPairName === undefined && !opts.urn) {
+            if ((!args || args.keyPairName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'keyPairName'");
             }
-            if (args?.publicKeyBody === undefined && !opts.urn) {
+            if ((!args || args.publicKeyBody === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'publicKeyBody'");
             }
-            resourceInputs["keyPairName"] = args?.keyPairName;
-            resourceInputs["publicKeyBody"] = args?.publicKeyBody;
+            resourceInputs["keyPairName"] = args ? args.keyPairName : undefined;
+            resourceInputs["publicKeyBody"] = args ? args.publicKeyBody : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(KeyPair.__pulumiType, name, resourceInputs, opts);

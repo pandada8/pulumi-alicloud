@@ -111,89 +111,89 @@ export class LoadBalancer extends pulumi.CustomResource {
     /**
      * The configuration of the access log. See `accessLogConfig` below.
      */
-    declare public readonly accessLogConfig: pulumi.Output<outputs.alb.LoadBalancerAccessLogConfig | undefined>;
+    public readonly accessLogConfig!: pulumi.Output<outputs.alb.LoadBalancerAccessLogConfig | undefined>;
     /**
      * The method in which IP addresses are assigned. Valid values:  Fixed: The ALB instance uses a fixed IP address. Dynamic (default): An IP address is dynamically assigned to each zone of the ALB instance.
      */
-    declare public readonly addressAllocatedMode: pulumi.Output<string | undefined>;
+    public readonly addressAllocatedMode!: pulumi.Output<string | undefined>;
     /**
      * The protocol version. Value:
      * - `IPv4`:IPv4 type.
      * - `DualStack`: the dual-stack type.
      */
-    declare public readonly addressIpVersion: pulumi.Output<string>;
+    public readonly addressIpVersion!: pulumi.Output<string>;
     /**
      * The type of IP address that the SLB instance uses to provide services.
      */
-    declare public readonly addressType: pulumi.Output<string>;
+    public readonly addressType!: pulumi.Output<string>;
     /**
      * The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a public IP address.
      */
-    declare public readonly bandwidthPackageId: pulumi.Output<string | undefined>;
+    public readonly bandwidthPackageId!: pulumi.Output<string | undefined>;
     /**
      * The creation time of the resource
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The Protection Configuration See `deletionProtectionConfig` below.
      */
-    declare public readonly deletionProtectionConfig: pulumi.Output<outputs.alb.LoadBalancerDeletionProtectionConfig>;
+    public readonly deletionProtectionConfig!: pulumi.Output<outputs.alb.LoadBalancerDeletionProtectionConfig>;
     /**
      * Specifies whether to enable deletion protection. Default value: `false`. Valid values:
      */
-    declare public readonly deletionProtectionEnabled: pulumi.Output<boolean>;
+    public readonly deletionProtectionEnabled!: pulumi.Output<boolean>;
     /**
      * DNS Domain Name
      */
-    declare public /*out*/ readonly dnsName: pulumi.Output<string>;
+    public /*out*/ readonly dnsName!: pulumi.Output<string>;
     /**
      * Whether to PreCheck only this request, value:
      */
-    declare public readonly dryRun: pulumi.Output<boolean | undefined>;
+    public readonly dryRun!: pulumi.Output<boolean | undefined>;
     /**
      * The address type of Ipv6
      */
-    declare public readonly ipv6AddressType: pulumi.Output<string>;
+    public readonly ipv6AddressType!: pulumi.Output<string>;
     /**
      * The configuration of the billing method. See `loadBalancerBillingConfig` below.
      */
-    declare public readonly loadBalancerBillingConfig: pulumi.Output<outputs.alb.LoadBalancerLoadBalancerBillingConfig>;
+    public readonly loadBalancerBillingConfig!: pulumi.Output<outputs.alb.LoadBalancerLoadBalancerBillingConfig>;
     /**
      * The edition of the ALB instance.
      */
-    declare public readonly loadBalancerEdition: pulumi.Output<string>;
+    public readonly loadBalancerEdition!: pulumi.Output<string>;
     /**
      * The name of the resource
      */
-    declare public readonly loadBalancerName: pulumi.Output<string | undefined>;
+    public readonly loadBalancerName!: pulumi.Output<string | undefined>;
     /**
      * Modify the Protection Configuration See `modificationProtectionConfig` below.
      */
-    declare public readonly modificationProtectionConfig: pulumi.Output<outputs.alb.LoadBalancerModificationProtectionConfig>;
+    public readonly modificationProtectionConfig!: pulumi.Output<outputs.alb.LoadBalancerModificationProtectionConfig>;
     /**
      * The region ID of the resource
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * The ID of the resource group
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * Server Load Balancer Instance Status:, indicating that the instance listener will no longer forward traffic.(default).
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The tag of the resource
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
     /**
      * The ID of the virtual private cloud (VPC) where the SLB instance is deployed.
      */
-    declare public readonly vpcId: pulumi.Output<string>;
+    public readonly vpcId!: pulumi.Output<string>;
     /**
      * The zones and vSwitches. You must specify at least two zones. See `zoneMappings` below.
      */
-    declare public readonly zoneMappings: pulumi.Output<outputs.alb.LoadBalancerZoneMapping[]>;
+    public readonly zoneMappings!: pulumi.Output<outputs.alb.LoadBalancerZoneMapping[]>;
 
     /**
      * Create a LoadBalancer resource with the given unique name, arguments, and options.
@@ -208,61 +208,61 @@ export class LoadBalancer extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as LoadBalancerState | undefined;
-            resourceInputs["accessLogConfig"] = state?.accessLogConfig;
-            resourceInputs["addressAllocatedMode"] = state?.addressAllocatedMode;
-            resourceInputs["addressIpVersion"] = state?.addressIpVersion;
-            resourceInputs["addressType"] = state?.addressType;
-            resourceInputs["bandwidthPackageId"] = state?.bandwidthPackageId;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["deletionProtectionConfig"] = state?.deletionProtectionConfig;
-            resourceInputs["deletionProtectionEnabled"] = state?.deletionProtectionEnabled;
-            resourceInputs["dnsName"] = state?.dnsName;
-            resourceInputs["dryRun"] = state?.dryRun;
-            resourceInputs["ipv6AddressType"] = state?.ipv6AddressType;
-            resourceInputs["loadBalancerBillingConfig"] = state?.loadBalancerBillingConfig;
-            resourceInputs["loadBalancerEdition"] = state?.loadBalancerEdition;
-            resourceInputs["loadBalancerName"] = state?.loadBalancerName;
-            resourceInputs["modificationProtectionConfig"] = state?.modificationProtectionConfig;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
-            resourceInputs["vpcId"] = state?.vpcId;
-            resourceInputs["zoneMappings"] = state?.zoneMappings;
+            resourceInputs["accessLogConfig"] = state ? state.accessLogConfig : undefined;
+            resourceInputs["addressAllocatedMode"] = state ? state.addressAllocatedMode : undefined;
+            resourceInputs["addressIpVersion"] = state ? state.addressIpVersion : undefined;
+            resourceInputs["addressType"] = state ? state.addressType : undefined;
+            resourceInputs["bandwidthPackageId"] = state ? state.bandwidthPackageId : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["deletionProtectionConfig"] = state ? state.deletionProtectionConfig : undefined;
+            resourceInputs["deletionProtectionEnabled"] = state ? state.deletionProtectionEnabled : undefined;
+            resourceInputs["dnsName"] = state ? state.dnsName : undefined;
+            resourceInputs["dryRun"] = state ? state.dryRun : undefined;
+            resourceInputs["ipv6AddressType"] = state ? state.ipv6AddressType : undefined;
+            resourceInputs["loadBalancerBillingConfig"] = state ? state.loadBalancerBillingConfig : undefined;
+            resourceInputs["loadBalancerEdition"] = state ? state.loadBalancerEdition : undefined;
+            resourceInputs["loadBalancerName"] = state ? state.loadBalancerName : undefined;
+            resourceInputs["modificationProtectionConfig"] = state ? state.modificationProtectionConfig : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
+            resourceInputs["vpcId"] = state ? state.vpcId : undefined;
+            resourceInputs["zoneMappings"] = state ? state.zoneMappings : undefined;
         } else {
             const args = argsOrState as LoadBalancerArgs | undefined;
-            if (args?.addressType === undefined && !opts.urn) {
+            if ((!args || args.addressType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'addressType'");
             }
-            if (args?.loadBalancerBillingConfig === undefined && !opts.urn) {
+            if ((!args || args.loadBalancerBillingConfig === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'loadBalancerBillingConfig'");
             }
-            if (args?.loadBalancerEdition === undefined && !opts.urn) {
+            if ((!args || args.loadBalancerEdition === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'loadBalancerEdition'");
             }
-            if (args?.vpcId === undefined && !opts.urn) {
+            if ((!args || args.vpcId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vpcId'");
             }
-            if (args?.zoneMappings === undefined && !opts.urn) {
+            if ((!args || args.zoneMappings === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'zoneMappings'");
             }
-            resourceInputs["accessLogConfig"] = args?.accessLogConfig;
-            resourceInputs["addressAllocatedMode"] = args?.addressAllocatedMode;
-            resourceInputs["addressIpVersion"] = args?.addressIpVersion;
-            resourceInputs["addressType"] = args?.addressType;
-            resourceInputs["bandwidthPackageId"] = args?.bandwidthPackageId;
-            resourceInputs["deletionProtectionConfig"] = args?.deletionProtectionConfig;
-            resourceInputs["deletionProtectionEnabled"] = args?.deletionProtectionEnabled;
-            resourceInputs["dryRun"] = args?.dryRun;
-            resourceInputs["ipv6AddressType"] = args?.ipv6AddressType;
-            resourceInputs["loadBalancerBillingConfig"] = args?.loadBalancerBillingConfig;
-            resourceInputs["loadBalancerEdition"] = args?.loadBalancerEdition;
-            resourceInputs["loadBalancerName"] = args?.loadBalancerName;
-            resourceInputs["modificationProtectionConfig"] = args?.modificationProtectionConfig;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["tags"] = args?.tags;
-            resourceInputs["vpcId"] = args?.vpcId;
-            resourceInputs["zoneMappings"] = args?.zoneMappings;
+            resourceInputs["accessLogConfig"] = args ? args.accessLogConfig : undefined;
+            resourceInputs["addressAllocatedMode"] = args ? args.addressAllocatedMode : undefined;
+            resourceInputs["addressIpVersion"] = args ? args.addressIpVersion : undefined;
+            resourceInputs["addressType"] = args ? args.addressType : undefined;
+            resourceInputs["bandwidthPackageId"] = args ? args.bandwidthPackageId : undefined;
+            resourceInputs["deletionProtectionConfig"] = args ? args.deletionProtectionConfig : undefined;
+            resourceInputs["deletionProtectionEnabled"] = args ? args.deletionProtectionEnabled : undefined;
+            resourceInputs["dryRun"] = args ? args.dryRun : undefined;
+            resourceInputs["ipv6AddressType"] = args ? args.ipv6AddressType : undefined;
+            resourceInputs["loadBalancerBillingConfig"] = args ? args.loadBalancerBillingConfig : undefined;
+            resourceInputs["loadBalancerEdition"] = args ? args.loadBalancerEdition : undefined;
+            resourceInputs["loadBalancerName"] = args ? args.loadBalancerName : undefined;
+            resourceInputs["modificationProtectionConfig"] = args ? args.modificationProtectionConfig : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
+            resourceInputs["vpcId"] = args ? args.vpcId : undefined;
+            resourceInputs["zoneMappings"] = args ? args.zoneMappings : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["dnsName"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;

@@ -114,55 +114,55 @@ export class OssScanConfig extends pulumi.CustomResource {
     /**
      * Indicates whether the prefixes of all objects are matched.
      */
-    declare public readonly allKeyPrefix: pulumi.Output<boolean>;
+    public readonly allKeyPrefix!: pulumi.Output<boolean>;
     /**
      * The names of the buckets.
      */
-    declare public readonly bucketNameLists: pulumi.Output<string[]>;
+    public readonly bucketNameLists!: pulumi.Output<string[]>;
     /**
      * The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      */
-    declare public readonly decompressMaxFileCount: pulumi.Output<number | undefined>;
+    public readonly decompressMaxFileCount!: pulumi.Output<number | undefined>;
     /**
      * The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      */
-    declare public readonly decompressMaxLayer: pulumi.Output<number | undefined>;
+    public readonly decompressMaxLayer!: pulumi.Output<number | undefined>;
     /**
      * The decryption methods.
      */
-    declare public readonly decryptionLists: pulumi.Output<string[] | undefined>;
+    public readonly decryptionLists!: pulumi.Output<string[] | undefined>;
     /**
      * Indicates whether the check policy is enabled. Valid values:
      */
-    declare public readonly enable: pulumi.Output<number>;
+    public readonly enable!: pulumi.Output<number>;
     /**
      * The end time of the check. The time is in the HH:mm:ss format.
      */
-    declare public readonly endTime: pulumi.Output<string>;
+    public readonly endTime!: pulumi.Output<string>;
     /**
      * The prefixes of the objects.
      */
-    declare public readonly keyPrefixLists: pulumi.Output<string[] | undefined>;
+    public readonly keyPrefixLists!: pulumi.Output<string[] | undefined>;
     /**
      * The suffixes of the objects that are checked.
      */
-    declare public readonly keySuffixLists: pulumi.Output<string[]>;
+    public readonly keySuffixLists!: pulumi.Output<string[]>;
     /**
      * The timestamp when the object was last modified. The time must be later than the timestamp that you specify. Unit: milliseconds.
      */
-    declare public readonly lastModifiedStartTime: pulumi.Output<number | undefined>;
+    public readonly lastModifiedStartTime!: pulumi.Output<number | undefined>;
     /**
      * The policy name.
      */
-    declare public readonly ossScanConfigName: pulumi.Output<string | undefined>;
+    public readonly ossScanConfigName!: pulumi.Output<string | undefined>;
     /**
      * The days when the check is performed. The value indicates the days of the week.
      */
-    declare public readonly scanDayLists: pulumi.Output<number[]>;
+    public readonly scanDayLists!: pulumi.Output<number[]>;
     /**
      * The start time of the check. The time is in the HH:mm:ss format.
      */
-    declare public readonly startTime: pulumi.Output<string>;
+    public readonly startTime!: pulumi.Output<string>;
 
     /**
      * Create a OssScanConfig resource with the given unique name, arguments, and options.
@@ -177,52 +177,52 @@ export class OssScanConfig extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as OssScanConfigState | undefined;
-            resourceInputs["allKeyPrefix"] = state?.allKeyPrefix;
-            resourceInputs["bucketNameLists"] = state?.bucketNameLists;
-            resourceInputs["decompressMaxFileCount"] = state?.decompressMaxFileCount;
-            resourceInputs["decompressMaxLayer"] = state?.decompressMaxLayer;
-            resourceInputs["decryptionLists"] = state?.decryptionLists;
-            resourceInputs["enable"] = state?.enable;
-            resourceInputs["endTime"] = state?.endTime;
-            resourceInputs["keyPrefixLists"] = state?.keyPrefixLists;
-            resourceInputs["keySuffixLists"] = state?.keySuffixLists;
-            resourceInputs["lastModifiedStartTime"] = state?.lastModifiedStartTime;
-            resourceInputs["ossScanConfigName"] = state?.ossScanConfigName;
-            resourceInputs["scanDayLists"] = state?.scanDayLists;
-            resourceInputs["startTime"] = state?.startTime;
+            resourceInputs["allKeyPrefix"] = state ? state.allKeyPrefix : undefined;
+            resourceInputs["bucketNameLists"] = state ? state.bucketNameLists : undefined;
+            resourceInputs["decompressMaxFileCount"] = state ? state.decompressMaxFileCount : undefined;
+            resourceInputs["decompressMaxLayer"] = state ? state.decompressMaxLayer : undefined;
+            resourceInputs["decryptionLists"] = state ? state.decryptionLists : undefined;
+            resourceInputs["enable"] = state ? state.enable : undefined;
+            resourceInputs["endTime"] = state ? state.endTime : undefined;
+            resourceInputs["keyPrefixLists"] = state ? state.keyPrefixLists : undefined;
+            resourceInputs["keySuffixLists"] = state ? state.keySuffixLists : undefined;
+            resourceInputs["lastModifiedStartTime"] = state ? state.lastModifiedStartTime : undefined;
+            resourceInputs["ossScanConfigName"] = state ? state.ossScanConfigName : undefined;
+            resourceInputs["scanDayLists"] = state ? state.scanDayLists : undefined;
+            resourceInputs["startTime"] = state ? state.startTime : undefined;
         } else {
             const args = argsOrState as OssScanConfigArgs | undefined;
-            if (args?.bucketNameLists === undefined && !opts.urn) {
+            if ((!args || args.bucketNameLists === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'bucketNameLists'");
             }
-            if (args?.enable === undefined && !opts.urn) {
+            if ((!args || args.enable === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'enable'");
             }
-            if (args?.endTime === undefined && !opts.urn) {
+            if ((!args || args.endTime === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'endTime'");
             }
-            if (args?.keySuffixLists === undefined && !opts.urn) {
+            if ((!args || args.keySuffixLists === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'keySuffixLists'");
             }
-            if (args?.scanDayLists === undefined && !opts.urn) {
+            if ((!args || args.scanDayLists === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'scanDayLists'");
             }
-            if (args?.startTime === undefined && !opts.urn) {
+            if ((!args || args.startTime === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'startTime'");
             }
-            resourceInputs["allKeyPrefix"] = args?.allKeyPrefix;
-            resourceInputs["bucketNameLists"] = args?.bucketNameLists;
-            resourceInputs["decompressMaxFileCount"] = args?.decompressMaxFileCount;
-            resourceInputs["decompressMaxLayer"] = args?.decompressMaxLayer;
-            resourceInputs["decryptionLists"] = args?.decryptionLists;
-            resourceInputs["enable"] = args?.enable;
-            resourceInputs["endTime"] = args?.endTime;
-            resourceInputs["keyPrefixLists"] = args?.keyPrefixLists;
-            resourceInputs["keySuffixLists"] = args?.keySuffixLists;
-            resourceInputs["lastModifiedStartTime"] = args?.lastModifiedStartTime;
-            resourceInputs["ossScanConfigName"] = args?.ossScanConfigName;
-            resourceInputs["scanDayLists"] = args?.scanDayLists;
-            resourceInputs["startTime"] = args?.startTime;
+            resourceInputs["allKeyPrefix"] = args ? args.allKeyPrefix : undefined;
+            resourceInputs["bucketNameLists"] = args ? args.bucketNameLists : undefined;
+            resourceInputs["decompressMaxFileCount"] = args ? args.decompressMaxFileCount : undefined;
+            resourceInputs["decompressMaxLayer"] = args ? args.decompressMaxLayer : undefined;
+            resourceInputs["decryptionLists"] = args ? args.decryptionLists : undefined;
+            resourceInputs["enable"] = args ? args.enable : undefined;
+            resourceInputs["endTime"] = args ? args.endTime : undefined;
+            resourceInputs["keyPrefixLists"] = args ? args.keyPrefixLists : undefined;
+            resourceInputs["keySuffixLists"] = args ? args.keySuffixLists : undefined;
+            resourceInputs["lastModifiedStartTime"] = args ? args.lastModifiedStartTime : undefined;
+            resourceInputs["ossScanConfigName"] = args ? args.ossScanConfigName : undefined;
+            resourceInputs["scanDayLists"] = args ? args.scanDayLists : undefined;
+            resourceInputs["startTime"] = args ? args.startTime : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(OssScanConfig.__pulumiType, name, resourceInputs, opts);

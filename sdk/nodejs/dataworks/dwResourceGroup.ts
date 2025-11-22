@@ -97,55 +97,55 @@ export class DwResourceGroup extends pulumi.CustomResource {
     /**
      * Whether to automatically renew. The default value is false.
      */
-    declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
+    public readonly autoRenew!: pulumi.Output<boolean | undefined>;
     /**
      * Resource group creation time
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<number>;
+    public /*out*/ readonly createTime!: pulumi.Output<number>;
     /**
      * The VPC ID of the default network resource.
      */
-    declare public readonly defaultVpcId: pulumi.Output<string>;
+    public readonly defaultVpcId!: pulumi.Output<string>;
     /**
      * The ID of the vswitch bound to the network resource by default.
      */
-    declare public readonly defaultVswitchId: pulumi.Output<string>;
+    public readonly defaultVswitchId!: pulumi.Output<string>;
     /**
      * When the payment method is Prepaid, the unit is PaymentDurationUnit.
      */
-    declare public readonly paymentDuration: pulumi.Output<number | undefined>;
+    public readonly paymentDuration!: pulumi.Output<number | undefined>;
     /**
      * When the payment method is Prepaid, the payment duration unit, Month is Month, Year is Year, and there is no other optional value.
      */
-    declare public readonly paymentDurationUnit: pulumi.Output<string | undefined>;
+    public readonly paymentDurationUnit!: pulumi.Output<string | undefined>;
     /**
      * The billing type of the resource group. PrePaid is Subscription, and PostPaid is Pay-As-You-Go.
      */
-    declare public readonly paymentType: pulumi.Output<string>;
+    public readonly paymentType!: pulumi.Output<string>;
     /**
      * Resource Group Comments
      */
-    declare public readonly remark: pulumi.Output<string>;
+    public readonly remark!: pulumi.Output<string>;
     /**
      * The ID of the resource group
      */
-    declare public readonly resourceGroupId: pulumi.Output<string>;
+    public readonly resourceGroupId!: pulumi.Output<string>;
     /**
      * Resource group name
      */
-    declare public readonly resourceGroupName: pulumi.Output<string | undefined>;
+    public readonly resourceGroupName!: pulumi.Output<string | undefined>;
     /**
      * Package year and package month resource group specifications, unit CU
      */
-    declare public readonly specification: pulumi.Output<number | undefined>;
+    public readonly specification!: pulumi.Output<number | undefined>;
     /**
      * Resource group status:
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * The tag of the resource
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a DwResourceGroup resource with the given unique name, arguments, and options.
@@ -160,41 +160,41 @@ export class DwResourceGroup extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DwResourceGroupState | undefined;
-            resourceInputs["autoRenew"] = state?.autoRenew;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["defaultVpcId"] = state?.defaultVpcId;
-            resourceInputs["defaultVswitchId"] = state?.defaultVswitchId;
-            resourceInputs["paymentDuration"] = state?.paymentDuration;
-            resourceInputs["paymentDurationUnit"] = state?.paymentDurationUnit;
-            resourceInputs["paymentType"] = state?.paymentType;
-            resourceInputs["remark"] = state?.remark;
-            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
-            resourceInputs["resourceGroupName"] = state?.resourceGroupName;
-            resourceInputs["specification"] = state?.specification;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["autoRenew"] = state ? state.autoRenew : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["defaultVpcId"] = state ? state.defaultVpcId : undefined;
+            resourceInputs["defaultVswitchId"] = state ? state.defaultVswitchId : undefined;
+            resourceInputs["paymentDuration"] = state ? state.paymentDuration : undefined;
+            resourceInputs["paymentDurationUnit"] = state ? state.paymentDurationUnit : undefined;
+            resourceInputs["paymentType"] = state ? state.paymentType : undefined;
+            resourceInputs["remark"] = state ? state.remark : undefined;
+            resourceInputs["resourceGroupId"] = state ? state.resourceGroupId : undefined;
+            resourceInputs["resourceGroupName"] = state ? state.resourceGroupName : undefined;
+            resourceInputs["specification"] = state ? state.specification : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as DwResourceGroupArgs | undefined;
-            if (args?.defaultVpcId === undefined && !opts.urn) {
+            if ((!args || args.defaultVpcId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'defaultVpcId'");
             }
-            if (args?.defaultVswitchId === undefined && !opts.urn) {
+            if ((!args || args.defaultVswitchId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'defaultVswitchId'");
             }
-            if (args?.remark === undefined && !opts.urn) {
+            if ((!args || args.remark === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'remark'");
             }
-            resourceInputs["autoRenew"] = args?.autoRenew;
-            resourceInputs["defaultVpcId"] = args?.defaultVpcId;
-            resourceInputs["defaultVswitchId"] = args?.defaultVswitchId;
-            resourceInputs["paymentDuration"] = args?.paymentDuration;
-            resourceInputs["paymentDurationUnit"] = args?.paymentDurationUnit;
-            resourceInputs["paymentType"] = args?.paymentType;
-            resourceInputs["remark"] = args?.remark;
-            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
-            resourceInputs["resourceGroupName"] = args?.resourceGroupName;
-            resourceInputs["specification"] = args?.specification;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["autoRenew"] = args ? args.autoRenew : undefined;
+            resourceInputs["defaultVpcId"] = args ? args.defaultVpcId : undefined;
+            resourceInputs["defaultVswitchId"] = args ? args.defaultVswitchId : undefined;
+            resourceInputs["paymentDuration"] = args ? args.paymentDuration : undefined;
+            resourceInputs["paymentDurationUnit"] = args ? args.paymentDurationUnit : undefined;
+            resourceInputs["paymentType"] = args ? args.paymentType : undefined;
+            resourceInputs["remark"] = args ? args.remark : undefined;
+            resourceInputs["resourceGroupId"] = args ? args.resourceGroupId : undefined;
+            resourceInputs["resourceGroupName"] = args ? args.resourceGroupName : undefined;
+            resourceInputs["specification"] = args ? args.specification : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

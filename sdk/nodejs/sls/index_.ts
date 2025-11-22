@@ -117,35 +117,35 @@ export class Index extends pulumi.CustomResource {
     /**
      * Field index
      */
-    declare public readonly keys: pulumi.Output<string | undefined>;
+    public readonly keys!: pulumi.Output<string | undefined>;
     /**
      * Full-text index See `line` below.
      */
-    declare public readonly line: pulumi.Output<outputs.sls.IndexLine | undefined>;
+    public readonly line!: pulumi.Output<outputs.sls.IndexLine | undefined>;
     /**
      * Whether log clustering is enabled
      */
-    declare public readonly logReduce: pulumi.Output<boolean | undefined>;
+    public readonly logReduce!: pulumi.Output<boolean | undefined>;
     /**
      * The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
      */
-    declare public readonly logReduceBlackLists: pulumi.Output<string[] | undefined>;
+    public readonly logReduceBlackLists!: pulumi.Output<string[] | undefined>;
     /**
      * The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
      */
-    declare public readonly logReduceWhiteLists: pulumi.Output<string[] | undefined>;
+    public readonly logReduceWhiteLists!: pulumi.Output<string[] | undefined>;
     /**
      * Logstore name
      */
-    declare public readonly logstoreName: pulumi.Output<string>;
+    public readonly logstoreName!: pulumi.Output<string>;
     /**
      * Maximum length of statistical field
      */
-    declare public readonly maxTextLen: pulumi.Output<number | undefined>;
+    public readonly maxTextLen!: pulumi.Output<number | undefined>;
     /**
      * Project name
      */
-    declare public readonly projectName: pulumi.Output<string>;
+    public readonly projectName!: pulumi.Output<string>;
 
     /**
      * Create a Index resource with the given unique name, arguments, and options.
@@ -160,30 +160,30 @@ export class Index extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as IndexState | undefined;
-            resourceInputs["keys"] = state?.keys;
-            resourceInputs["line"] = state?.line;
-            resourceInputs["logReduce"] = state?.logReduce;
-            resourceInputs["logReduceBlackLists"] = state?.logReduceBlackLists;
-            resourceInputs["logReduceWhiteLists"] = state?.logReduceWhiteLists;
-            resourceInputs["logstoreName"] = state?.logstoreName;
-            resourceInputs["maxTextLen"] = state?.maxTextLen;
-            resourceInputs["projectName"] = state?.projectName;
+            resourceInputs["keys"] = state ? state.keys : undefined;
+            resourceInputs["line"] = state ? state.line : undefined;
+            resourceInputs["logReduce"] = state ? state.logReduce : undefined;
+            resourceInputs["logReduceBlackLists"] = state ? state.logReduceBlackLists : undefined;
+            resourceInputs["logReduceWhiteLists"] = state ? state.logReduceWhiteLists : undefined;
+            resourceInputs["logstoreName"] = state ? state.logstoreName : undefined;
+            resourceInputs["maxTextLen"] = state ? state.maxTextLen : undefined;
+            resourceInputs["projectName"] = state ? state.projectName : undefined;
         } else {
             const args = argsOrState as IndexArgs | undefined;
-            if (args?.logstoreName === undefined && !opts.urn) {
+            if ((!args || args.logstoreName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'logstoreName'");
             }
-            if (args?.projectName === undefined && !opts.urn) {
+            if ((!args || args.projectName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'projectName'");
             }
-            resourceInputs["keys"] = args?.keys;
-            resourceInputs["line"] = args?.line;
-            resourceInputs["logReduce"] = args?.logReduce;
-            resourceInputs["logReduceBlackLists"] = args?.logReduceBlackLists;
-            resourceInputs["logReduceWhiteLists"] = args?.logReduceWhiteLists;
-            resourceInputs["logstoreName"] = args?.logstoreName;
-            resourceInputs["maxTextLen"] = args?.maxTextLen;
-            resourceInputs["projectName"] = args?.projectName;
+            resourceInputs["keys"] = args ? args.keys : undefined;
+            resourceInputs["line"] = args ? args.line : undefined;
+            resourceInputs["logReduce"] = args ? args.logReduce : undefined;
+            resourceInputs["logReduceBlackLists"] = args ? args.logReduceBlackLists : undefined;
+            resourceInputs["logReduceWhiteLists"] = args ? args.logReduceWhiteLists : undefined;
+            resourceInputs["logstoreName"] = args ? args.logstoreName : undefined;
+            resourceInputs["maxTextLen"] = args ? args.maxTextLen : undefined;
+            resourceInputs["projectName"] = args ? args.projectName : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Index.__pulumiType, name, resourceInputs, opts);

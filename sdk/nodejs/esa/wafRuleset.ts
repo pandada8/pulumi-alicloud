@@ -73,27 +73,27 @@ export class WafRuleset extends pulumi.CustomResource {
     /**
      * The ruleset name.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
     /**
      * The WAF phase
      */
-    declare public readonly phase: pulumi.Output<string>;
+    public readonly phase!: pulumi.Output<string>;
     /**
      * waf rule set id
      */
-    declare public /*out*/ readonly rulesetId: pulumi.Output<number>;
+    public /*out*/ readonly rulesetId!: pulumi.Output<number>;
     /**
      * The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
     /**
      * The site version.
      */
-    declare public readonly siteVersion: pulumi.Output<number | undefined>;
+    public readonly siteVersion!: pulumi.Output<number | undefined>;
     /**
      * Rule Set Status
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
 
     /**
      * Create a WafRuleset resource with the given unique name, arguments, and options.
@@ -108,25 +108,25 @@ export class WafRuleset extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as WafRulesetState | undefined;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["phase"] = state?.phase;
-            resourceInputs["rulesetId"] = state?.rulesetId;
-            resourceInputs["siteId"] = state?.siteId;
-            resourceInputs["siteVersion"] = state?.siteVersion;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["phase"] = state ? state.phase : undefined;
+            resourceInputs["rulesetId"] = state ? state.rulesetId : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
+            resourceInputs["siteVersion"] = state ? state.siteVersion : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as WafRulesetArgs | undefined;
-            if (args?.phase === undefined && !opts.urn) {
+            if ((!args || args.phase === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'phase'");
             }
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            resourceInputs["name"] = args?.name;
-            resourceInputs["phase"] = args?.phase;
-            resourceInputs["siteId"] = args?.siteId;
-            resourceInputs["siteVersion"] = args?.siteVersion;
-            resourceInputs["status"] = args?.status;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["phase"] = args ? args.phase : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
+            resourceInputs["siteVersion"] = args ? args.siteVersion : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
             resourceInputs["rulesetId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

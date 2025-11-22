@@ -67,35 +67,35 @@ export class ResourceDirectory extends pulumi.CustomResource {
     /**
      * The time when the resource directory was created
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The ID of the master account
      */
-    declare public /*out*/ readonly masterAccountId: pulumi.Output<string>;
+    public /*out*/ readonly masterAccountId!: pulumi.Output<string>;
     /**
      * The name of the master account
      */
-    declare public /*out*/ readonly masterAccountName: pulumi.Output<string>;
+    public /*out*/ readonly masterAccountName!: pulumi.Output<string>;
     /**
      * The status of the Member Display Name Synchronization feature. Valid values:
      * - Enabled
      * - Disabled
      */
-    declare public readonly memberAccountDisplayNameSyncStatus: pulumi.Output<string>;
+    public readonly memberAccountDisplayNameSyncStatus!: pulumi.Output<string>;
     /**
      * The status of the member deletion feature. Valid values:
      * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
      * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
      */
-    declare public readonly memberDeletionStatus: pulumi.Output<string>;
+    public readonly memberDeletionStatus!: pulumi.Output<string>;
     /**
      * The ID of the root folder
      */
-    declare public /*out*/ readonly rootFolderId: pulumi.Output<string>;
+    public /*out*/ readonly rootFolderId!: pulumi.Output<string>;
     /**
      * ScpStatus
      */
-    declare public readonly status: pulumi.Output<string>;
+    public readonly status!: pulumi.Output<string>;
 
     /**
      * Create a ResourceDirectory resource with the given unique name, arguments, and options.
@@ -110,18 +110,18 @@ export class ResourceDirectory extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ResourceDirectoryState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["masterAccountId"] = state?.masterAccountId;
-            resourceInputs["masterAccountName"] = state?.masterAccountName;
-            resourceInputs["memberAccountDisplayNameSyncStatus"] = state?.memberAccountDisplayNameSyncStatus;
-            resourceInputs["memberDeletionStatus"] = state?.memberDeletionStatus;
-            resourceInputs["rootFolderId"] = state?.rootFolderId;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["masterAccountId"] = state ? state.masterAccountId : undefined;
+            resourceInputs["masterAccountName"] = state ? state.masterAccountName : undefined;
+            resourceInputs["memberAccountDisplayNameSyncStatus"] = state ? state.memberAccountDisplayNameSyncStatus : undefined;
+            resourceInputs["memberDeletionStatus"] = state ? state.memberDeletionStatus : undefined;
+            resourceInputs["rootFolderId"] = state ? state.rootFolderId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as ResourceDirectoryArgs | undefined;
-            resourceInputs["memberAccountDisplayNameSyncStatus"] = args?.memberAccountDisplayNameSyncStatus;
-            resourceInputs["memberDeletionStatus"] = args?.memberDeletionStatus;
-            resourceInputs["status"] = args?.status;
+            resourceInputs["memberAccountDisplayNameSyncStatus"] = args ? args.memberAccountDisplayNameSyncStatus : undefined;
+            resourceInputs["memberDeletionStatus"] = args ? args.memberDeletionStatus : undefined;
+            resourceInputs["status"] = args ? args.status : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["masterAccountId"] = undefined /*out*/;
             resourceInputs["masterAccountName"] = undefined /*out*/;

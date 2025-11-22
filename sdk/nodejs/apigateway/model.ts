@@ -70,19 +70,19 @@ export class Model extends pulumi.CustomResource {
     /**
      * The description of the model.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The group of the model belongs to.
      */
-    declare public readonly groupId: pulumi.Output<string>;
+    public readonly groupId!: pulumi.Output<string>;
     /**
      * The name of the model.
      */
-    declare public readonly modelName: pulumi.Output<string>;
+    public readonly modelName!: pulumi.Output<string>;
     /**
      * The schema of the model.
      */
-    declare public readonly schema: pulumi.Output<string>;
+    public readonly schema!: pulumi.Output<string>;
 
     /**
      * Create a Model resource with the given unique name, arguments, and options.
@@ -97,25 +97,25 @@ export class Model extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ModelState | undefined;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["groupId"] = state?.groupId;
-            resourceInputs["modelName"] = state?.modelName;
-            resourceInputs["schema"] = state?.schema;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["groupId"] = state ? state.groupId : undefined;
+            resourceInputs["modelName"] = state ? state.modelName : undefined;
+            resourceInputs["schema"] = state ? state.schema : undefined;
         } else {
             const args = argsOrState as ModelArgs | undefined;
-            if (args?.groupId === undefined && !opts.urn) {
+            if ((!args || args.groupId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'groupId'");
             }
-            if (args?.modelName === undefined && !opts.urn) {
+            if ((!args || args.modelName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'modelName'");
             }
-            if (args?.schema === undefined && !opts.urn) {
+            if ((!args || args.schema === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'schema'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["groupId"] = args?.groupId;
-            resourceInputs["modelName"] = args?.modelName;
-            resourceInputs["schema"] = args?.schema;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["groupId"] = args ? args.groupId : undefined;
+            resourceInputs["modelName"] = args ? args.modelName : undefined;
+            resourceInputs["schema"] = args ? args.schema : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Model.__pulumiType, name, resourceInputs, opts);

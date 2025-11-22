@@ -83,35 +83,35 @@ export class ImageEventOperation extends pulumi.CustomResource {
     /**
      * The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
      */
-    declare public readonly conditions: pulumi.Output<string>;
+    public readonly conditions!: pulumi.Output<string>;
     /**
      * The keyword of the alert item.
      */
-    declare public readonly eventKey: pulumi.Output<string | undefined>;
+    public readonly eventKey!: pulumi.Output<string | undefined>;
     /**
      * The name of the alert item.
      */
-    declare public readonly eventName: pulumi.Output<string | undefined>;
+    public readonly eventName!: pulumi.Output<string | undefined>;
     /**
      * The alert type.
      */
-    declare public readonly eventType: pulumi.Output<string>;
+    public readonly eventType!: pulumi.Output<string>;
     /**
      * The remarks.
      */
-    declare public readonly note: pulumi.Output<string | undefined>;
+    public readonly note!: pulumi.Output<string | undefined>;
     /**
      * The operation code.
      */
-    declare public readonly operationCode: pulumi.Output<string>;
+    public readonly operationCode!: pulumi.Output<string>;
     /**
      * The application scope of the rule.
      */
-    declare public readonly scenarios: pulumi.Output<string>;
+    public readonly scenarios!: pulumi.Output<string>;
     /**
      * The source of the whitelist. Valid values:
      */
-    declare public readonly source: pulumi.Output<string>;
+    public readonly source!: pulumi.Output<string>;
 
     /**
      * Create a ImageEventOperation resource with the given unique name, arguments, and options.
@@ -126,33 +126,33 @@ export class ImageEventOperation extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ImageEventOperationState | undefined;
-            resourceInputs["conditions"] = state?.conditions;
-            resourceInputs["eventKey"] = state?.eventKey;
-            resourceInputs["eventName"] = state?.eventName;
-            resourceInputs["eventType"] = state?.eventType;
-            resourceInputs["note"] = state?.note;
-            resourceInputs["operationCode"] = state?.operationCode;
-            resourceInputs["scenarios"] = state?.scenarios;
-            resourceInputs["source"] = state?.source;
+            resourceInputs["conditions"] = state ? state.conditions : undefined;
+            resourceInputs["eventKey"] = state ? state.eventKey : undefined;
+            resourceInputs["eventName"] = state ? state.eventName : undefined;
+            resourceInputs["eventType"] = state ? state.eventType : undefined;
+            resourceInputs["note"] = state ? state.note : undefined;
+            resourceInputs["operationCode"] = state ? state.operationCode : undefined;
+            resourceInputs["scenarios"] = state ? state.scenarios : undefined;
+            resourceInputs["source"] = state ? state.source : undefined;
         } else {
             const args = argsOrState as ImageEventOperationArgs | undefined;
-            if (args?.conditions === undefined && !opts.urn) {
+            if ((!args || args.conditions === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'conditions'");
             }
-            if (args?.eventType === undefined && !opts.urn) {
+            if ((!args || args.eventType === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'eventType'");
             }
-            if (args?.operationCode === undefined && !opts.urn) {
+            if ((!args || args.operationCode === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'operationCode'");
             }
-            resourceInputs["conditions"] = args?.conditions;
-            resourceInputs["eventKey"] = args?.eventKey;
-            resourceInputs["eventName"] = args?.eventName;
-            resourceInputs["eventType"] = args?.eventType;
-            resourceInputs["note"] = args?.note;
-            resourceInputs["operationCode"] = args?.operationCode;
-            resourceInputs["scenarios"] = args?.scenarios;
-            resourceInputs["source"] = args?.source;
+            resourceInputs["conditions"] = args ? args.conditions : undefined;
+            resourceInputs["eventKey"] = args ? args.eventKey : undefined;
+            resourceInputs["eventName"] = args ? args.eventName : undefined;
+            resourceInputs["eventType"] = args ? args.eventType : undefined;
+            resourceInputs["note"] = args ? args.note : undefined;
+            resourceInputs["operationCode"] = args ? args.operationCode : undefined;
+            resourceInputs["scenarios"] = args ? args.scenarios : undefined;
+            resourceInputs["source"] = args ? args.source : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ImageEventOperation.__pulumiType, name, resourceInputs, opts);

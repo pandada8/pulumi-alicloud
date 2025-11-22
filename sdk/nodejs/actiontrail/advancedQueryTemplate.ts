@@ -69,15 +69,15 @@ export class AdvancedQueryTemplate extends pulumi.CustomResource {
     /**
      * Distinguish whether the current template is a simple query
      */
-    declare public readonly simpleQuery: pulumi.Output<boolean>;
+    public readonly simpleQuery!: pulumi.Output<boolean>;
     /**
      * The name of the resource
      */
-    declare public readonly templateName: pulumi.Output<string | undefined>;
+    public readonly templateName!: pulumi.Output<string | undefined>;
     /**
      * SQL content saved on behalf of the current template
      */
-    declare public readonly templateSql: pulumi.Output<string>;
+    public readonly templateSql!: pulumi.Output<string>;
 
     /**
      * Create a AdvancedQueryTemplate resource with the given unique name, arguments, and options.
@@ -92,20 +92,20 @@ export class AdvancedQueryTemplate extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as AdvancedQueryTemplateState | undefined;
-            resourceInputs["simpleQuery"] = state?.simpleQuery;
-            resourceInputs["templateName"] = state?.templateName;
-            resourceInputs["templateSql"] = state?.templateSql;
+            resourceInputs["simpleQuery"] = state ? state.simpleQuery : undefined;
+            resourceInputs["templateName"] = state ? state.templateName : undefined;
+            resourceInputs["templateSql"] = state ? state.templateSql : undefined;
         } else {
             const args = argsOrState as AdvancedQueryTemplateArgs | undefined;
-            if (args?.simpleQuery === undefined && !opts.urn) {
+            if ((!args || args.simpleQuery === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'simpleQuery'");
             }
-            if (args?.templateSql === undefined && !opts.urn) {
+            if ((!args || args.templateSql === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'templateSql'");
             }
-            resourceInputs["simpleQuery"] = args?.simpleQuery;
-            resourceInputs["templateName"] = args?.templateName;
-            resourceInputs["templateSql"] = args?.templateSql;
+            resourceInputs["simpleQuery"] = args ? args.simpleQuery : undefined;
+            resourceInputs["templateName"] = args ? args.templateName : undefined;
+            resourceInputs["templateSql"] = args ? args.templateSql : undefined;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(AdvancedQueryTemplate.__pulumiType, name, resourceInputs, opts);

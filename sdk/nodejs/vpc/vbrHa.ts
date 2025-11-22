@@ -113,38 +113,38 @@ export class VbrHa extends pulumi.CustomResource {
     /**
      * The creation time of the VBR.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The description of the VBR switching group.
      * It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with 'http:// 'or 'https.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * Whether to PreCheck only this request. Value range:
      * - *true**: The check request is sent and the instance is not started. Check whether the required parameters, request format, and instance status are filled in. If the check does not pass, the corresponding error is returned. If the check passes, DRYRUN.SUCCESS is returned.
      * - *false** (default): Send a normal request and start the instance directly after passing the check.
      */
-    declare public readonly dryRun: pulumi.Output<boolean | undefined>;
+    public readonly dryRun!: pulumi.Output<boolean | undefined>;
     /**
      * The instance ID of another VBR in The VBR switching group.
      */
-    declare public readonly peerVbrId: pulumi.Output<string>;
+    public readonly peerVbrId!: pulumi.Output<string>;
     /**
      * The ID of the region to which the VBR belongs.
      */
-    declare public /*out*/ readonly regionId: pulumi.Output<string>;
+    public /*out*/ readonly regionId!: pulumi.Output<string>;
     /**
      * Status of VBR switching Group
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
     /**
      * VBR switch group name.
      */
-    declare public readonly vbrHaName: pulumi.Output<string | undefined>;
+    public readonly vbrHaName!: pulumi.Output<string | undefined>;
     /**
      * The VBR instance ID.
      */
-    declare public readonly vbrId: pulumi.Output<string>;
+    public readonly vbrId!: pulumi.Output<string>;
 
     /**
      * Create a VbrHa resource with the given unique name, arguments, and options.
@@ -159,27 +159,27 @@ export class VbrHa extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as VbrHaState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["dryRun"] = state?.dryRun;
-            resourceInputs["peerVbrId"] = state?.peerVbrId;
-            resourceInputs["regionId"] = state?.regionId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["vbrHaName"] = state?.vbrHaName;
-            resourceInputs["vbrId"] = state?.vbrId;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["dryRun"] = state ? state.dryRun : undefined;
+            resourceInputs["peerVbrId"] = state ? state.peerVbrId : undefined;
+            resourceInputs["regionId"] = state ? state.regionId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["vbrHaName"] = state ? state.vbrHaName : undefined;
+            resourceInputs["vbrId"] = state ? state.vbrId : undefined;
         } else {
             const args = argsOrState as VbrHaArgs | undefined;
-            if (args?.peerVbrId === undefined && !opts.urn) {
+            if ((!args || args.peerVbrId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'peerVbrId'");
             }
-            if (args?.vbrId === undefined && !opts.urn) {
+            if ((!args || args.vbrId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'vbrId'");
             }
-            resourceInputs["description"] = args?.description;
-            resourceInputs["dryRun"] = args?.dryRun;
-            resourceInputs["peerVbrId"] = args?.peerVbrId;
-            resourceInputs["vbrHaName"] = args?.vbrHaName;
-            resourceInputs["vbrId"] = args?.vbrId;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["dryRun"] = args ? args.dryRun : undefined;
+            resourceInputs["peerVbrId"] = args ? args.peerVbrId : undefined;
+            resourceInputs["vbrHaName"] = args ? args.vbrHaName : undefined;
+            resourceInputs["vbrId"] = args ? args.vbrId : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;

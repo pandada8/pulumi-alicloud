@@ -44,7 +44,7 @@ export class KvAccount extends pulumi.CustomResource {
     /**
      * The status of the resource.
      */
-    declare public /*out*/ readonly status: pulumi.Output<string>;
+    public /*out*/ readonly status!: pulumi.Output<string>;
 
     /**
      * Create a KvAccount resource with the given unique name, arguments, and options.
@@ -59,7 +59,7 @@ export class KvAccount extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as KvAccountState | undefined;
-            resourceInputs["status"] = state?.status;
+            resourceInputs["status"] = state ? state.status : undefined;
         } else {
             const args = argsOrState as KvAccountArgs | undefined;
             resourceInputs["status"] = undefined /*out*/;

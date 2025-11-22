@@ -62,35 +62,35 @@ export class CustomerGateway extends pulumi.CustomResource {
     /**
      * Asn.
      */
-    declare public readonly asn: pulumi.Output<string | undefined>;
+    public readonly asn!: pulumi.Output<string | undefined>;
     /**
      * The time when the customer gateway was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<number>;
+    public /*out*/ readonly createTime!: pulumi.Output<number>;
     /**
      * The name of the customer gateway.
      */
-    declare public readonly customerGatewayName: pulumi.Output<string>;
+    public readonly customerGatewayName!: pulumi.Output<string>;
     /**
      * The description of the customer gateway.
      */
-    declare public readonly description: pulumi.Output<string | undefined>;
+    public readonly description!: pulumi.Output<string | undefined>;
     /**
      * The IP address of the customer gateway.
      */
-    declare public readonly ipAddress: pulumi.Output<string>;
+    public readonly ipAddress!: pulumi.Output<string>;
     /**
      * . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.
      */
-    declare public readonly name: pulumi.Output<string>;
+    public readonly name!: pulumi.Output<string>;
     /**
      * tag.
      *
      * The following arguments will be discarded. Please use new fields as soon as possible:
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a CustomerGateway resource with the given unique name, arguments, and options.
@@ -105,24 +105,24 @@ export class CustomerGateway extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as CustomerGatewayState | undefined;
-            resourceInputs["asn"] = state?.asn;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["customerGatewayName"] = state?.customerGatewayName;
-            resourceInputs["description"] = state?.description;
-            resourceInputs["ipAddress"] = state?.ipAddress;
-            resourceInputs["name"] = state?.name;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["asn"] = state ? state.asn : undefined;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["customerGatewayName"] = state ? state.customerGatewayName : undefined;
+            resourceInputs["description"] = state ? state.description : undefined;
+            resourceInputs["ipAddress"] = state ? state.ipAddress : undefined;
+            resourceInputs["name"] = state ? state.name : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as CustomerGatewayArgs | undefined;
-            if (args?.ipAddress === undefined && !opts.urn) {
+            if ((!args || args.ipAddress === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'ipAddress'");
             }
-            resourceInputs["asn"] = args?.asn;
-            resourceInputs["customerGatewayName"] = args?.customerGatewayName;
-            resourceInputs["description"] = args?.description;
-            resourceInputs["ipAddress"] = args?.ipAddress;
-            resourceInputs["name"] = args?.name;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["asn"] = args ? args.asn : undefined;
+            resourceInputs["customerGatewayName"] = args ? args.customerGatewayName : undefined;
+            resourceInputs["description"] = args ? args.description : undefined;
+            resourceInputs["ipAddress"] = args ? args.ipAddress : undefined;
+            resourceInputs["name"] = args ? args.name : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

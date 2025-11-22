@@ -70,19 +70,19 @@ export class Folder extends pulumi.CustomResource {
     /**
      * (Available since v1.259.0) The time when the folder was created.
      */
-    declare public /*out*/ readonly createTime: pulumi.Output<string>;
+    public /*out*/ readonly createTime!: pulumi.Output<string>;
     /**
      * The name of the folder.
      */
-    declare public readonly folderName: pulumi.Output<string>;
+    public readonly folderName!: pulumi.Output<string>;
     /**
      * The ID of the parent folder.
      */
-    declare public readonly parentFolderId: pulumi.Output<string>;
+    public readonly parentFolderId!: pulumi.Output<string>;
     /**
      * The tag of the resource.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a Folder resource with the given unique name, arguments, and options.
@@ -97,18 +97,18 @@ export class Folder extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as FolderState | undefined;
-            resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["folderName"] = state?.folderName;
-            resourceInputs["parentFolderId"] = state?.parentFolderId;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["createTime"] = state ? state.createTime : undefined;
+            resourceInputs["folderName"] = state ? state.folderName : undefined;
+            resourceInputs["parentFolderId"] = state ? state.parentFolderId : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as FolderArgs | undefined;
-            if (args?.folderName === undefined && !opts.urn) {
+            if ((!args || args.folderName === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'folderName'");
             }
-            resourceInputs["folderName"] = args?.folderName;
-            resourceInputs["parentFolderId"] = args?.parentFolderId;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["folderName"] = args ? args.folderName : undefined;
+            resourceInputs["parentFolderId"] = args ? args.parentFolderId : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
             resourceInputs["createTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

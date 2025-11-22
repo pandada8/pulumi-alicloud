@@ -53,39 +53,39 @@ export class Domain extends pulumi.CustomResource {
      * The mode in which the domain name is added to WAF. Valid values:
      * share: CNAME record mode. This is the default value.
      */
-    declare public readonly accessType: pulumi.Output<string | undefined>;
+    public readonly accessType!: pulumi.Output<string | undefined>;
     /**
      * The name of the domain name to query.
      */
-    declare public readonly domain: pulumi.Output<string>;
+    public readonly domain!: pulumi.Output<string>;
     /**
      * The domain ID.
      */
-    declare public /*out*/ readonly domainId: pulumi.Output<string>;
+    public /*out*/ readonly domainId!: pulumi.Output<string>;
     /**
      * The ID of the Web Application Firewall (WAF) instance.
      */
-    declare public readonly instanceId: pulumi.Output<string>;
+    public readonly instanceId!: pulumi.Output<string>;
     /**
      * Configure listening information. See `listen` below.
      */
-    declare public readonly listen: pulumi.Output<outputs.wafv3.DomainListen>;
+    public readonly listen!: pulumi.Output<outputs.wafv3.DomainListen>;
     /**
      * Configure forwarding information. See `redirect` below.
      */
-    declare public readonly redirect: pulumi.Output<outputs.wafv3.DomainRedirect>;
+    public readonly redirect!: pulumi.Output<outputs.wafv3.DomainRedirect>;
     /**
      * The ID of the Alibaba Cloud resource group.
      */
-    declare public readonly resourceManagerResourceGroupId: pulumi.Output<string>;
+    public readonly resourceManagerResourceGroupId!: pulumi.Output<string>;
     /**
      * The status of the domain name.
      */
-    declare public /*out*/ readonly status: pulumi.Output<number>;
+    public /*out*/ readonly status!: pulumi.Output<number>;
     /**
      * The tags. You can specify up to 20 tags.
      */
-    declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
+    public readonly tags!: pulumi.Output<{[key: string]: string} | undefined>;
 
     /**
      * Create a Domain resource with the given unique name, arguments, and options.
@@ -100,36 +100,36 @@ export class Domain extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as DomainState | undefined;
-            resourceInputs["accessType"] = state?.accessType;
-            resourceInputs["domain"] = state?.domain;
-            resourceInputs["domainId"] = state?.domainId;
-            resourceInputs["instanceId"] = state?.instanceId;
-            resourceInputs["listen"] = state?.listen;
-            resourceInputs["redirect"] = state?.redirect;
-            resourceInputs["resourceManagerResourceGroupId"] = state?.resourceManagerResourceGroupId;
-            resourceInputs["status"] = state?.status;
-            resourceInputs["tags"] = state?.tags;
+            resourceInputs["accessType"] = state ? state.accessType : undefined;
+            resourceInputs["domain"] = state ? state.domain : undefined;
+            resourceInputs["domainId"] = state ? state.domainId : undefined;
+            resourceInputs["instanceId"] = state ? state.instanceId : undefined;
+            resourceInputs["listen"] = state ? state.listen : undefined;
+            resourceInputs["redirect"] = state ? state.redirect : undefined;
+            resourceInputs["resourceManagerResourceGroupId"] = state ? state.resourceManagerResourceGroupId : undefined;
+            resourceInputs["status"] = state ? state.status : undefined;
+            resourceInputs["tags"] = state ? state.tags : undefined;
         } else {
             const args = argsOrState as DomainArgs | undefined;
-            if (args?.domain === undefined && !opts.urn) {
+            if ((!args || args.domain === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'domain'");
             }
-            if (args?.instanceId === undefined && !opts.urn) {
+            if ((!args || args.instanceId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'instanceId'");
             }
-            if (args?.listen === undefined && !opts.urn) {
+            if ((!args || args.listen === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'listen'");
             }
-            if (args?.redirect === undefined && !opts.urn) {
+            if ((!args || args.redirect === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'redirect'");
             }
-            resourceInputs["accessType"] = args?.accessType;
-            resourceInputs["domain"] = args?.domain;
-            resourceInputs["instanceId"] = args?.instanceId;
-            resourceInputs["listen"] = args?.listen;
-            resourceInputs["redirect"] = args?.redirect;
-            resourceInputs["resourceManagerResourceGroupId"] = args?.resourceManagerResourceGroupId;
-            resourceInputs["tags"] = args?.tags;
+            resourceInputs["accessType"] = args ? args.accessType : undefined;
+            resourceInputs["domain"] = args ? args.domain : undefined;
+            resourceInputs["instanceId"] = args ? args.instanceId : undefined;
+            resourceInputs["listen"] = args ? args.listen : undefined;
+            resourceInputs["redirect"] = args ? args.redirect : undefined;
+            resourceInputs["resourceManagerResourceGroupId"] = args ? args.resourceManagerResourceGroupId : undefined;
+            resourceInputs["tags"] = args ? args.tags : undefined;
             resourceInputs["domainId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         }

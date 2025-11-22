@@ -77,97 +77,97 @@ export class OriginRule extends pulumi.CustomResource {
     /**
      * Back-to-source rule configuration ID
      */
-    declare public /*out*/ readonly configId: pulumi.Output<number>;
+    public /*out*/ readonly configId!: pulumi.Output<number>;
     /**
      * Overwrite the DNS resolution record of the origin request.
      */
-    declare public readonly dnsRecord: pulumi.Output<string | undefined>;
+    public readonly dnsRecord!: pulumi.Output<string | undefined>;
     /**
      * Return Source 302 follow switch. Value range:
      */
-    declare public readonly follow302Enable: pulumi.Output<string | undefined>;
+    public readonly follow302Enable!: pulumi.Output<string | undefined>;
     /**
      * 302 follows the upper limit of the number of times, with a value range of [1-5].
      */
-    declare public readonly follow302MaxTries: pulumi.Output<string | undefined>;
+    public readonly follow302MaxTries!: pulumi.Output<string | undefined>;
     /**
      * Retain the original request parameter switch. Value range:
      */
-    declare public readonly follow302RetainArgs: pulumi.Output<string | undefined>;
+    public readonly follow302RetainArgs!: pulumi.Output<string | undefined>;
     /**
      * Retain the original request header switch. Value range:
      */
-    declare public readonly follow302RetainHeader: pulumi.Output<string | undefined>;
+    public readonly follow302RetainHeader!: pulumi.Output<string | undefined>;
     /**
      * Modify the source host after 302.
      */
-    declare public readonly follow302TargetHost: pulumi.Output<string | undefined>;
+    public readonly follow302TargetHost!: pulumi.Output<string | undefined>;
     /**
      * The HOST carried in the back-to-origin request.
      */
-    declare public readonly originHost: pulumi.Output<string | undefined>;
+    public readonly originHost!: pulumi.Output<string | undefined>;
     /**
      * The port of the origin station accessed when the HTTP protocol is used to return to the origin.
      */
-    declare public readonly originHttpPort: pulumi.Output<string | undefined>;
+    public readonly originHttpPort!: pulumi.Output<string | undefined>;
     /**
      * The port of the origin station accessed when the HTTPS protocol is used to return to the origin.
      */
-    declare public readonly originHttpsPort: pulumi.Output<string | undefined>;
+    public readonly originHttpsPort!: pulumi.Output<string | undefined>;
     /**
      * The mtls switch. Value range:
      */
-    declare public readonly originMtls: pulumi.Output<string | undefined>;
+    public readonly originMtls!: pulumi.Output<string | undefined>;
     /**
      * Read timeout interval of the source station (s).
      */
-    declare public readonly originReadTimeout: pulumi.Output<string | undefined>;
+    public readonly originReadTimeout!: pulumi.Output<string | undefined>;
     /**
      * The protocol used by the back-to-origin request. Value range:
      */
-    declare public readonly originScheme: pulumi.Output<string | undefined>;
+    public readonly originScheme!: pulumi.Output<string | undefined>;
     /**
      * SNI carried in the back-to-origin request.
      */
-    declare public readonly originSni: pulumi.Output<string | undefined>;
+    public readonly originSni!: pulumi.Output<string | undefined>;
     /**
      * Source station certificate verification switch. Value range:
      */
-    declare public readonly originVerify: pulumi.Output<string | undefined>;
+    public readonly originVerify!: pulumi.Output<string | undefined>;
     /**
      * Use the range sharding method to download the file from the source. Value range:
      */
-    declare public readonly range: pulumi.Output<string | undefined>;
+    public readonly range!: pulumi.Output<string | undefined>;
     /**
      * range shard size.
      */
-    declare public readonly rangeChunkSize: pulumi.Output<string | undefined>;
+    public readonly rangeChunkSize!: pulumi.Output<string | undefined>;
     /**
      * Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
      * - Match all incoming requests: value set to true
      * - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
      */
-    declare public readonly rule: pulumi.Output<string | undefined>;
+    public readonly rule!: pulumi.Output<string | undefined>;
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
      */
-    declare public readonly ruleEnable: pulumi.Output<string | undefined>;
+    public readonly ruleEnable!: pulumi.Output<string | undefined>;
     /**
      * Rule name. When adding global configuration, this parameter does not need to be set.
      */
-    declare public readonly ruleName: pulumi.Output<string | undefined>;
+    public readonly ruleName!: pulumi.Output<string | undefined>;
     /**
      * The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
      */
-    declare public readonly sequence: pulumi.Output<number>;
+    public readonly sequence!: pulumi.Output<number>;
     /**
      * The site ID.
      */
-    declare public readonly siteId: pulumi.Output<number>;
+    public readonly siteId!: pulumi.Output<number>;
     /**
      * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
      */
-    declare public readonly siteVersion: pulumi.Output<number | undefined>;
+    public readonly siteVersion!: pulumi.Output<number | undefined>;
 
     /**
      * Create a OriginRule resource with the given unique name, arguments, and options.
@@ -182,56 +182,56 @@ export class OriginRule extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as OriginRuleState | undefined;
-            resourceInputs["configId"] = state?.configId;
-            resourceInputs["dnsRecord"] = state?.dnsRecord;
-            resourceInputs["follow302Enable"] = state?.follow302Enable;
-            resourceInputs["follow302MaxTries"] = state?.follow302MaxTries;
-            resourceInputs["follow302RetainArgs"] = state?.follow302RetainArgs;
-            resourceInputs["follow302RetainHeader"] = state?.follow302RetainHeader;
-            resourceInputs["follow302TargetHost"] = state?.follow302TargetHost;
-            resourceInputs["originHost"] = state?.originHost;
-            resourceInputs["originHttpPort"] = state?.originHttpPort;
-            resourceInputs["originHttpsPort"] = state?.originHttpsPort;
-            resourceInputs["originMtls"] = state?.originMtls;
-            resourceInputs["originReadTimeout"] = state?.originReadTimeout;
-            resourceInputs["originScheme"] = state?.originScheme;
-            resourceInputs["originSni"] = state?.originSni;
-            resourceInputs["originVerify"] = state?.originVerify;
-            resourceInputs["range"] = state?.range;
-            resourceInputs["rangeChunkSize"] = state?.rangeChunkSize;
-            resourceInputs["rule"] = state?.rule;
-            resourceInputs["ruleEnable"] = state?.ruleEnable;
-            resourceInputs["ruleName"] = state?.ruleName;
-            resourceInputs["sequence"] = state?.sequence;
-            resourceInputs["siteId"] = state?.siteId;
-            resourceInputs["siteVersion"] = state?.siteVersion;
+            resourceInputs["configId"] = state ? state.configId : undefined;
+            resourceInputs["dnsRecord"] = state ? state.dnsRecord : undefined;
+            resourceInputs["follow302Enable"] = state ? state.follow302Enable : undefined;
+            resourceInputs["follow302MaxTries"] = state ? state.follow302MaxTries : undefined;
+            resourceInputs["follow302RetainArgs"] = state ? state.follow302RetainArgs : undefined;
+            resourceInputs["follow302RetainHeader"] = state ? state.follow302RetainHeader : undefined;
+            resourceInputs["follow302TargetHost"] = state ? state.follow302TargetHost : undefined;
+            resourceInputs["originHost"] = state ? state.originHost : undefined;
+            resourceInputs["originHttpPort"] = state ? state.originHttpPort : undefined;
+            resourceInputs["originHttpsPort"] = state ? state.originHttpsPort : undefined;
+            resourceInputs["originMtls"] = state ? state.originMtls : undefined;
+            resourceInputs["originReadTimeout"] = state ? state.originReadTimeout : undefined;
+            resourceInputs["originScheme"] = state ? state.originScheme : undefined;
+            resourceInputs["originSni"] = state ? state.originSni : undefined;
+            resourceInputs["originVerify"] = state ? state.originVerify : undefined;
+            resourceInputs["range"] = state ? state.range : undefined;
+            resourceInputs["rangeChunkSize"] = state ? state.rangeChunkSize : undefined;
+            resourceInputs["rule"] = state ? state.rule : undefined;
+            resourceInputs["ruleEnable"] = state ? state.ruleEnable : undefined;
+            resourceInputs["ruleName"] = state ? state.ruleName : undefined;
+            resourceInputs["sequence"] = state ? state.sequence : undefined;
+            resourceInputs["siteId"] = state ? state.siteId : undefined;
+            resourceInputs["siteVersion"] = state ? state.siteVersion : undefined;
         } else {
             const args = argsOrState as OriginRuleArgs | undefined;
-            if (args?.siteId === undefined && !opts.urn) {
+            if ((!args || args.siteId === undefined) && !opts.urn) {
                 throw new Error("Missing required property 'siteId'");
             }
-            resourceInputs["dnsRecord"] = args?.dnsRecord;
-            resourceInputs["follow302Enable"] = args?.follow302Enable;
-            resourceInputs["follow302MaxTries"] = args?.follow302MaxTries;
-            resourceInputs["follow302RetainArgs"] = args?.follow302RetainArgs;
-            resourceInputs["follow302RetainHeader"] = args?.follow302RetainHeader;
-            resourceInputs["follow302TargetHost"] = args?.follow302TargetHost;
-            resourceInputs["originHost"] = args?.originHost;
-            resourceInputs["originHttpPort"] = args?.originHttpPort;
-            resourceInputs["originHttpsPort"] = args?.originHttpsPort;
-            resourceInputs["originMtls"] = args?.originMtls;
-            resourceInputs["originReadTimeout"] = args?.originReadTimeout;
-            resourceInputs["originScheme"] = args?.originScheme;
-            resourceInputs["originSni"] = args?.originSni;
-            resourceInputs["originVerify"] = args?.originVerify;
-            resourceInputs["range"] = args?.range;
-            resourceInputs["rangeChunkSize"] = args?.rangeChunkSize;
-            resourceInputs["rule"] = args?.rule;
-            resourceInputs["ruleEnable"] = args?.ruleEnable;
-            resourceInputs["ruleName"] = args?.ruleName;
-            resourceInputs["sequence"] = args?.sequence;
-            resourceInputs["siteId"] = args?.siteId;
-            resourceInputs["siteVersion"] = args?.siteVersion;
+            resourceInputs["dnsRecord"] = args ? args.dnsRecord : undefined;
+            resourceInputs["follow302Enable"] = args ? args.follow302Enable : undefined;
+            resourceInputs["follow302MaxTries"] = args ? args.follow302MaxTries : undefined;
+            resourceInputs["follow302RetainArgs"] = args ? args.follow302RetainArgs : undefined;
+            resourceInputs["follow302RetainHeader"] = args ? args.follow302RetainHeader : undefined;
+            resourceInputs["follow302TargetHost"] = args ? args.follow302TargetHost : undefined;
+            resourceInputs["originHost"] = args ? args.originHost : undefined;
+            resourceInputs["originHttpPort"] = args ? args.originHttpPort : undefined;
+            resourceInputs["originHttpsPort"] = args ? args.originHttpsPort : undefined;
+            resourceInputs["originMtls"] = args ? args.originMtls : undefined;
+            resourceInputs["originReadTimeout"] = args ? args.originReadTimeout : undefined;
+            resourceInputs["originScheme"] = args ? args.originScheme : undefined;
+            resourceInputs["originSni"] = args ? args.originSni : undefined;
+            resourceInputs["originVerify"] = args ? args.originVerify : undefined;
+            resourceInputs["range"] = args ? args.range : undefined;
+            resourceInputs["rangeChunkSize"] = args ? args.rangeChunkSize : undefined;
+            resourceInputs["rule"] = args ? args.rule : undefined;
+            resourceInputs["ruleEnable"] = args ? args.ruleEnable : undefined;
+            resourceInputs["ruleName"] = args ? args.ruleName : undefined;
+            resourceInputs["sequence"] = args ? args.sequence : undefined;
+            resourceInputs["siteId"] = args ? args.siteId : undefined;
+            resourceInputs["siteVersion"] = args ? args.siteVersion : undefined;
             resourceInputs["configId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
