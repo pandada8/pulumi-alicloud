@@ -156,12 +156,12 @@ def get_roles(ids: Optional[Sequence[_builtins.str]] = None,
     name = config.get("name")
     if name is None:
         name = "terraform-example"
-    default = random.index.Integer("default",
+    default = random.RandomInteger("default",
         min=10000,
         max=99999)
     default_role = alicloud.ram.Role("default",
-        role_name=f"{name}-{default['result']}",
-        description=f"{name}-{default['result']}",
+        role_name=default.result.apply(lambda result: f"{name}-{result}"),
+        description=default.result.apply(lambda result: f"{name}-{result}"),
         force=True,
         assume_role_policy_document=\"\"\"  {
         \\"Statement\\": [
@@ -239,12 +239,12 @@ def get_roles_output(ids: Optional[pulumi.Input[Optional[Sequence[_builtins.str]
     name = config.get("name")
     if name is None:
         name = "terraform-example"
-    default = random.index.Integer("default",
+    default = random.RandomInteger("default",
         min=10000,
         max=99999)
     default_role = alicloud.ram.Role("default",
-        role_name=f"{name}-{default['result']}",
-        description=f"{name}-{default['result']}",
+        role_name=default.result.apply(lambda result: f"{name}-{result}"),
+        description=default.result.apply(lambda result: f"{name}-{result}"),
         force=True,
         assume_role_policy_document=\"\"\"  {
         \\"Statement\\": [

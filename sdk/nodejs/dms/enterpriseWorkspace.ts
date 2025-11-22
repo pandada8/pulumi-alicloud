@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform_example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -30,11 +30,11 @@ import * as utilities from "../utilities";
  *     isDefault: false,
  *     description: "example vpc",
  *     cidrBlock: "192.168.0.0/16",
- *     vpcName: `${name}-${_default.result}`,
+ *     vpcName: pulumi.interpolate`${name}-${_default.result}`,
  * });
  * const defaultEnterpriseWorkspace = new alicloud.dms.EnterpriseWorkspace("default", {
  *     description: name,
- *     workspaceName: `${name}-${_default.result}`,
+ *     workspaceName: pulumi.interpolate`${name}-${_default.result}`,
  *     vpcId: vpcCreate.id,
  * });
  * ```

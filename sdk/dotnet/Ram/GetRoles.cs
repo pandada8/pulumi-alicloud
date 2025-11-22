@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Ram
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-example";
-        ///     var @default = new Random.Index.Integer("default", new()
+        ///     var @default = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -39,8 +39,8 @@ namespace Pulumi.AliCloud.Ram
         /// 
         ///     var defaultRole = new AliCloud.Ram.Role("default", new()
         ///     {
-        ///         RoleName = $"{name}-{@default.Result}",
-        ///         Description = $"{name}-{@default.Result}",
+        ///         RoleName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
+        ///         Description = @default.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         Force = true,
         ///         AssumeRolePolicyDocument = @"  {
         ///     \""Statement\"": [
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.Ram
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-example";
-        ///     var @default = new Random.Index.Integer("default", new()
+        ///     var @default = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -110,8 +110,8 @@ namespace Pulumi.AliCloud.Ram
         /// 
         ///     var defaultRole = new AliCloud.Ram.Role("default", new()
         ///     {
-        ///         RoleName = $"{name}-{@default.Result}",
-        ///         Description = $"{name}-{@default.Result}",
+        ///         RoleName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
+        ///         Description = @default.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         Force = true,
         ///         AssumeRolePolicyDocument = @"  {
         ///     \""Statement\"": [
@@ -173,7 +173,7 @@ namespace Pulumi.AliCloud.Ram
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-example";
-        ///     var @default = new Random.Index.Integer("default", new()
+        ///     var @default = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -181,8 +181,8 @@ namespace Pulumi.AliCloud.Ram
         /// 
         ///     var defaultRole = new AliCloud.Ram.Role("default", new()
         ///     {
-        ///         RoleName = $"{name}-{@default.Result}",
-        ///         Description = $"{name}-{@default.Result}",
+        ///         RoleName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
+        ///         Description = @default.Result.Apply(result =&gt; $"{name}-{result}"),
         ///         Force = true,
         ///         AssumeRolePolicyDocument = @"  {
         ///     \""Statement\"": [

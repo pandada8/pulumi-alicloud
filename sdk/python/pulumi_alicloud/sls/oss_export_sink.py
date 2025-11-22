@@ -258,7 +258,7 @@ class OssExportSink(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         defaultey_hjs_o = alicloud.log.Project("defaulteyHJsO",
@@ -266,7 +266,7 @@ class OssExportSink(pulumi.CustomResource):
             project_name=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         defaultxe_hf_xc = alicloud.log.Store("defaultxeHfXC",
             hot_ttl=8,
@@ -276,13 +276,13 @@ class OssExportSink(pulumi.CustomResource):
             logstore_name=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         defaultiwj0x_o = alicloud.oss.Bucket("defaultiwj0xO",
             bucket=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result,
             storage_class="Standard")
         default_oss_export_sink = alicloud.sls.OssExportSink("default",
@@ -356,7 +356,7 @@ class OssExportSink(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         defaultey_hjs_o = alicloud.log.Project("defaulteyHJsO",
@@ -364,7 +364,7 @@ class OssExportSink(pulumi.CustomResource):
             project_name=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         defaultxe_hf_xc = alicloud.log.Store("defaultxeHfXC",
             hot_ttl=8,
@@ -374,13 +374,13 @@ class OssExportSink(pulumi.CustomResource):
             logstore_name=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result)
         defaultiwj0x_o = alicloud.oss.Bucket("defaultiwj0xO",
             bucket=std.format(input="%s1%s",
                 args=[
                     name,
-                    default["result"],
+                    default.result,
                 ]).result,
             storage_class="Standard")
         default_oss_export_sink = alicloud.sls.OssExportSink("default",

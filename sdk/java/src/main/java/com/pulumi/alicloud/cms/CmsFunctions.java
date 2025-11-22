@@ -4417,8 +4417,8 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cms.SiteMonitor;
      * import com.pulumi.alicloud.cms.SiteMonitorArgs;
      * import com.pulumi.alicloud.cms.inputs.SiteMonitorIspCityArgs;
@@ -4439,14 +4439,14 @@ public final class CmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultSiteMonitor = new SiteMonitor("defaultSiteMonitor", SiteMonitorArgs.builder()
      *             .address("http://www.alibabacloud.com")
-     *             .taskName(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .taskName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .taskType("HTTP")
      *             .interval("5")
      *             .ispCities(SiteMonitorIspCityArgs.builder()
@@ -4501,8 +4501,8 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cms.SiteMonitor;
      * import com.pulumi.alicloud.cms.SiteMonitorArgs;
      * import com.pulumi.alicloud.cms.inputs.SiteMonitorIspCityArgs;
@@ -4523,14 +4523,14 @@ public final class CmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultSiteMonitor = new SiteMonitor("defaultSiteMonitor", SiteMonitorArgs.builder()
      *             .address("http://www.alibabacloud.com")
-     *             .taskName(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .taskName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .taskType("HTTP")
      *             .interval("5")
      *             .ispCities(SiteMonitorIspCityArgs.builder()
@@ -4585,8 +4585,8 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cms.SiteMonitor;
      * import com.pulumi.alicloud.cms.SiteMonitorArgs;
      * import com.pulumi.alicloud.cms.inputs.SiteMonitorIspCityArgs;
@@ -4607,14 +4607,14 @@ public final class CmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultSiteMonitor = new SiteMonitor("defaultSiteMonitor", SiteMonitorArgs.builder()
      *             .address("http://www.alibabacloud.com")
-     *             .taskName(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .taskName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .taskType("HTTP")
      *             .interval("5")
      *             .ispCities(SiteMonitorIspCityArgs.builder()
@@ -4669,8 +4669,8 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cms.SiteMonitor;
      * import com.pulumi.alicloud.cms.SiteMonitorArgs;
      * import com.pulumi.alicloud.cms.inputs.SiteMonitorIspCityArgs;
@@ -4691,14 +4691,14 @@ public final class CmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultSiteMonitor = new SiteMonitor("defaultSiteMonitor", SiteMonitorArgs.builder()
      *             .address("http://www.alibabacloud.com")
-     *             .taskName(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .taskName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .taskType("HTTP")
      *             .interval("5")
      *             .ispCities(SiteMonitorIspCityArgs.builder()
@@ -4753,8 +4753,8 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cms.SiteMonitor;
      * import com.pulumi.alicloud.cms.SiteMonitorArgs;
      * import com.pulumi.alicloud.cms.inputs.SiteMonitorIspCityArgs;
@@ -4775,14 +4775,14 @@ public final class CmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultSiteMonitor = new SiteMonitor("defaultSiteMonitor", SiteMonitorArgs.builder()
      *             .address("http://www.alibabacloud.com")
-     *             .taskName(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .taskName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .taskType("HTTP")
      *             .interval("5")
      *             .ispCities(SiteMonitorIspCityArgs.builder()
@@ -4837,8 +4837,8 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cms.SiteMonitor;
      * import com.pulumi.alicloud.cms.SiteMonitorArgs;
      * import com.pulumi.alicloud.cms.inputs.SiteMonitorIspCityArgs;
@@ -4859,14 +4859,14 @@ public final class CmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultSiteMonitor = new SiteMonitor("defaultSiteMonitor", SiteMonitorArgs.builder()
      *             .address("http://www.alibabacloud.com")
-     *             .taskName(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .taskName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .taskType("HTTP")
      *             .interval("5")
      *             .ispCities(SiteMonitorIspCityArgs.builder()
@@ -4921,8 +4921,8 @@ public final class CmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cms.SiteMonitor;
      * import com.pulumi.alicloud.cms.SiteMonitorArgs;
      * import com.pulumi.alicloud.cms.inputs.SiteMonitorIspCityArgs;
@@ -4943,14 +4943,14 @@ public final class CmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf_example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultSiteMonitor = new SiteMonitor("defaultSiteMonitor", SiteMonitorArgs.builder()
      *             .address("http://www.alibabacloud.com")
-     *             .taskName(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .taskName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .taskType("HTTP")
      *             .interval("5")
      *             .ispCities(SiteMonitorIspCityArgs.builder()

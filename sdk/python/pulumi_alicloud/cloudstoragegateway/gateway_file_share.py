@@ -1159,17 +1159,17 @@ class GatewayFileShare(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default_uuid = random.index.Uuid("default")
-        default_storage_bundle = alicloud.cloudstoragegateway.StorageBundle("default", storage_bundle_name=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                search='-',
-                replace='').result}",
+        default_random_uuid = random.RandomUuid("default")
+        default_storage_bundle = alicloud.cloudstoragegateway.StorageBundle("default", storage_bundle_name=std.replace_output(text=default_random_uuid.result,
+            search="-",
+            replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
             offset=0,
-            length=16).result)
-        default_bucket = alicloud.oss.Bucket("default", bucket=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                search='-',
-                replace='').result}",
+            length=16)).apply(lambda invoke: invoke.result))
+        default_bucket = alicloud.oss.Bucket("default", bucket=std.replace_output(text=default_random_uuid.result,
+            search="-",
+            replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
             offset=0,
-            length=16).result)
+            length=16)).apply(lambda invoke: invoke.result))
         default_network = alicloud.vpc.Network("default",
             vpc_name=name,
             cidr_block="172.16.0.0/12")
@@ -1281,17 +1281,17 @@ class GatewayFileShare(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default_uuid = random.index.Uuid("default")
-        default_storage_bundle = alicloud.cloudstoragegateway.StorageBundle("default", storage_bundle_name=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                search='-',
-                replace='').result}",
+        default_random_uuid = random.RandomUuid("default")
+        default_storage_bundle = alicloud.cloudstoragegateway.StorageBundle("default", storage_bundle_name=std.replace_output(text=default_random_uuid.result,
+            search="-",
+            replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
             offset=0,
-            length=16).result)
-        default_bucket = alicloud.oss.Bucket("default", bucket=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                search='-',
-                replace='').result}",
+            length=16)).apply(lambda invoke: invoke.result))
+        default_bucket = alicloud.oss.Bucket("default", bucket=std.replace_output(text=default_random_uuid.result,
+            search="-",
+            replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
             offset=0,
-            length=16).result)
+            length=16)).apply(lambda invoke: invoke.result))
         default_network = alicloud.vpc.Network("default",
             vpc_name=name,
             cidr_block="172.16.0.0/12")

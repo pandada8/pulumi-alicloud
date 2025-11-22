@@ -28,12 +28,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultCertificate = new alicloud.cas.Certificate("default", {
- *     name: `tf-example-${_default.result}`,
+ *     name: pulumi.interpolate`tf-example-${_default.result}`,
  *     cert: `-----BEGIN CERTIFICATE-----
  * MIIDeDCCAmCgAwIBAgIEN3ZT6zANBgkqhkiG9w0BAQsFADBVMQswCQYDVQQGEwJD
  * TjEVMBMGA1UEAwwMKi50ZnRlc3QudG9wMRAwDgYDVQQIDAdCZWlKaW5nMRAwDgYD

@@ -174,7 +174,7 @@ class LoadBalancerAccessLogConfigAttachment(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=100000,
             max=999999)
         alb_example_tf_vpc = alicloud.vpc.Network("alb_example_tf_vpc",
@@ -223,9 +223,9 @@ class LoadBalancerAccessLogConfigAttachment(pulumi.CustomResource):
                 },
             ])
         default_load_balancer_access_log_config_attachment = alicloud.alb.LoadBalancerAccessLogConfigAttachment("default",
-            log_store=f"{name}-{default['result']}",
+            log_store=default.result.apply(lambda result: f"{name}-{result}"),
             load_balancer_id=default_dysw_yo.id,
-            log_project=f"{name}-{default['result']}")
+            log_project=default.result.apply(lambda result: f"{name}-{result}"))
         ```
 
         ## Import
@@ -271,7 +271,7 @@ class LoadBalancerAccessLogConfigAttachment(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=100000,
             max=999999)
         alb_example_tf_vpc = alicloud.vpc.Network("alb_example_tf_vpc",
@@ -320,9 +320,9 @@ class LoadBalancerAccessLogConfigAttachment(pulumi.CustomResource):
                 },
             ])
         default_load_balancer_access_log_config_attachment = alicloud.alb.LoadBalancerAccessLogConfigAttachment("default",
-            log_store=f"{name}-{default['result']}",
+            log_store=default.result.apply(lambda result: f"{name}-{result}"),
             load_balancer_id=default_dysw_yo.id,
-            log_project=f"{name}-{default['result']}")
+            log_project=default.result.apply(lambda result: f"{name}-{result}"))
         ```
 
         ## Import

@@ -22,17 +22,17 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform_example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const workspace = new alicloud.pai.WorkspaceWorkspace("Workspace", {
  *     description: "156",
  *     displayName: name,
- *     workspaceName: `${name}_${_default.result}`,
+ *     workspaceName: pulumi.interpolate`${name}_${_default.result}`,
  *     envTypes: ["prod"],
  * });
- * const defaultUser = new alicloud.ram.User("default", {name: `${name}-${_default.result}`});
+ * const defaultUser = new alicloud.ram.User("default", {name: pulumi.interpolate`${name}-${_default.result}`});
  * const defaultWorkspaceMember = new alicloud.pai.WorkspaceMember("default", {
  *     userId: defaultUser.id,
  *     workspaceId: workspace.id,

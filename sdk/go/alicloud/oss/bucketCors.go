@@ -43,13 +43,15 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewUuid(ctx, "default", nil)
+//			_default, err := random.NewRandomUuid(ctx, "default", nil)
 //			if err != nil {
 //				return err
 //			}
 //			createBucket, err := oss.NewBucket(ctx, "CreateBucket", &oss.BucketArgs{
 //				StorageClass: pulumi.String("Standard"),
-//				Bucket:       pulumi.Sprintf("%v-%v", name, _default.Result),
+//				Bucket: _default.Result.ApplyT(func(result string) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err

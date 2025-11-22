@@ -55,15 +55,17 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			site, err := esa.NewSite(ctx, "site", &esa.SiteArgs{
-//				SiteName:   pulumi.Sprintf("gositecdn-%v.cn", _default.Result),
+//				SiteName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("gositecdn-%v.cn", result), nil
+//				}).(pulumi.StringOutput),
 //				InstanceId: instance.ID(),
 //				Coverage:   pulumi.String("overseas"),
 //				AccessType: pulumi.String("NS"),

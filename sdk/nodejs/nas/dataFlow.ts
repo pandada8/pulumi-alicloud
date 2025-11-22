@@ -48,12 +48,12 @@ import * as utilities from "../utilities";
  *     fileSystemId: exampleFileSystem.id,
  *     vswitchId: exampleSwitch.id,
  * });
- * const exampleInteger = new random.index.Integer("example", {
+ * const exampleRandomInteger = new random.RandomInteger("example", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const exampleBucket = new alicloud.oss.Bucket("example", {
- *     bucket: `example-value-${exampleInteger.result}`,
+ *     bucket: pulumi.interpolate`example-value-${exampleRandomInteger.result}`,
  *     acl: "private",
  *     tags: {
  *         "cpfs-dataflow": "true",

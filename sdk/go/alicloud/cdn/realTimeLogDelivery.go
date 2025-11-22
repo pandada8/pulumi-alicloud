@@ -41,17 +41,19 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultDomainNew, err := cdn.NewDomainNew(ctx, "default", &cdn.DomainNewArgs{
-//				Scope:      pulumi.String("overseas"),
-//				DomainName: pulumi.Sprintf("mycdndomain-%v.alicloud-provider.cn", defaultInteger.Result),
-//				CdnType:    pulumi.String("web"),
+//				Scope: pulumi.String("overseas"),
+//				DomainName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("mycdndomain-%v.alicloud-provider.cn", result), nil
+//				}).(pulumi.StringOutput),
+//				CdnType: pulumi.String("web"),
 //				Sources: cdn.DomainNewSourceArray{
 //					&cdn.DomainNewSourceArgs{
 //						Type:     pulumi.String("ipaddr"),
@@ -66,7 +68,9 @@ import (
 //				return err
 //			}
 //			defaultProject, err := log.NewProject(ctx, "default", &log.ProjectArgs{
-//				ProjectName: pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+//				ProjectName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Description: pulumi.String("terraform-example"),
 //			})
 //			if err != nil {

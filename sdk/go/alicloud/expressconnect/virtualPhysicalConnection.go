@@ -48,9 +48,9 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			vlanId, err := random.NewInteger(ctx, "vlan_id", &random.IntegerArgs{
-//				Max: 2999,
-//				Min: 1,
+//			vlanId, err := random.NewRandomInteger(ctx, "vlan_id", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(2999),
+//				Min: pulumi.Int(1),
 //			})
 //			if err != nil {
 //				return err
@@ -65,7 +65,7 @@ import (
 //				OrderMode:                     pulumi.String("PayByPhysicalConnectionOwner"),
 //				ParentPhysicalConnectionId:    pulumi.String(example.Ids[0]),
 //				Spec:                          pulumi.String("50M"),
-//				VlanId:                        vlanId.Id,
+//				VlanId:                        vlanId.ID(),
 //				VpconnAliUid:                  pulumi.String(_default.Id),
 //			})
 //			if err != nil {

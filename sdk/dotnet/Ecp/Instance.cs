@@ -35,7 +35,7 @@ namespace Pulumi.AliCloud.Ecp
     /// 
     ///     var defaultGetInstanceTypes = AliCloud.Ecp.GetInstanceTypes.Invoke();
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -43,13 +43,13 @@ namespace Pulumi.AliCloud.Ecp
     /// 
     ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
     ///     {
-    ///         VpcName = $"{name}-{defaultInteger.Result}",
+    ///         VpcName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         CidrBlock = "192.168.0.0/16",
     ///     });
     /// 
     ///     var defaultSwitch = new AliCloud.Vpc.Switch("default", new()
     ///     {
-    ///         VswitchName = $"{name}-{defaultInteger.Result}",
+    ///         VswitchName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         VpcId = defaultNetwork.Id,
     ///         CidrBlock = "192.168.192.0/24",
     ///         ZoneId = @default.Apply(@default =&gt; @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.ZoneId)),
@@ -57,13 +57,13 @@ namespace Pulumi.AliCloud.Ecp
     /// 
     ///     var defaultSecurityGroup = new AliCloud.Ecs.SecurityGroup("default", new()
     ///     {
-    ///         Name = $"{name}-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         VpcId = defaultNetwork.Id,
     ///     });
     /// 
     ///     var defaultKeyPair = new AliCloud.Ecp.KeyPair("default", new()
     ///     {
-    ///         KeyPairName = $"{name}-{defaultInteger.Result}",
+    ///         KeyPairName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         PublicKeyBody = "ssh-rsa AAAAB3Nza12345678qwertyuudsfsg",
     ///     });
     /// 
@@ -222,6 +222,7 @@ namespace Pulumi.AliCloud.Ecp
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "vncPassword",

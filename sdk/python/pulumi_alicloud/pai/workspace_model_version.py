@@ -646,13 +646,13 @@ class WorkspaceModelVersion(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform_example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_di9fs_l = alicloud.pai.WorkspaceWorkspace("defaultDI9fsL",
             description="802",
             display_name=name,
-            workspace_name=f"{name}_{default['result']}",
+            workspace_name=default.result.apply(lambda result: f"{name}_{result}"),
             env_types=["prod"])
         defaults_hpt_el = alicloud.pai.WorkspaceModel("defaultsHptEL",
             model_name=name,
@@ -773,13 +773,13 @@ class WorkspaceModelVersion(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform_example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_di9fs_l = alicloud.pai.WorkspaceWorkspace("defaultDI9fsL",
             description="802",
             display_name=name,
-            workspace_name=f"{name}_{default['result']}",
+            workspace_name=default.result.apply(lambda result: f"{name}_{result}"),
             env_types=["prod"])
         defaults_hpt_el = alicloud.pai.WorkspaceModel("defaultsHptEL",
             model_name=name,

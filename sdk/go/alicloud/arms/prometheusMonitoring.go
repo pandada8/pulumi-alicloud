@@ -128,15 +128,17 @@ import (
 // if err != nil {
 // return err
 // }
-// defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-// Max: 99999,
-// Min: 10000,
+// defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+// Max: pulumi.Int(99999),
+// Min: pulumi.Int(10000),
 // })
 // if err != nil {
 // return err
 // }
 // defaultKeyPair, err := ecs.NewKeyPair(ctx, "default", &ecs.KeyPairArgs{
-// KeyPairName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
+// KeyPairName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("%v-%v", name, result), nil
+// }).(pulumi.StringOutput),
 // })
 // if err != nil {
 // return err

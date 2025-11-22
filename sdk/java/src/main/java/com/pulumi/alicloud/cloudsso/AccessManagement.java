@@ -40,8 +40,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.cloudsso.inputs.GetDirectoriesArgs;
  * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
  * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceDirectoriesArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.cloudsso.Directory;
  * import com.pulumi.alicloud.cloudsso.DirectoryArgs;
  * import com.pulumi.std.StdFunctions;
@@ -74,7 +74,7 @@ import javax.annotation.Nullable;
  *         final var defaultGetResourceDirectories = ResourcemanagerFunctions.getResourceDirectories(GetResourceDirectoriesArgs.builder()
  *             .build());
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
@@ -94,12 +94,12 @@ import javax.annotation.Nullable;
  * 
  *         var defaultUser = new User("defaultUser", UserArgs.builder()
  *             .directoryId(directoryId)
- *             .userName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .userName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .build());
  * 
  *         var defaultAccessConfiguration = new AccessConfiguration("defaultAccessConfiguration", AccessConfigurationArgs.builder()
  *             .directoryId(directoryId)
- *             .accessConfigurationName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .accessConfigurationName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .build());
  * 
  *         var defaultAccessManagement = new AccessManagement("defaultAccessManagement", AccessManagementArgs.builder()
@@ -280,6 +280,7 @@ public class AccessManagement extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

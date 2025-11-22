@@ -23,12 +23,12 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const name = config.get("name") || "onsInstanceName";
  * const topic = config.get("topic") || "onsTopicName";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultInstance = new alicloud.rocketmq.Instance("default", {
- *     instanceName: `${name}-${_default.result}`,
+ *     instanceName: pulumi.interpolate`${name}-${_default.result}`,
  *     remark: "default_ons_instance_remark",
  * });
  * const defaultTopic = new alicloud.rocketmq.Topic("default", {

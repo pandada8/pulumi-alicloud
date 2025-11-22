@@ -32,13 +32,13 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf-example";
-    ///     var defaultUuid = new Random.Index.Uuid("default");
+    ///     var defaultRandomUuid = new Random.RandomUuid("default");
     /// 
     ///     var defaultStorageBundle = new AliCloud.CloudStorageGateway.StorageBundle("default", new()
     ///     {
     ///         StorageBundleName = Std.Replace.Invoke(new()
     ///         {
-    ///             Text = defaultUuid.Result,
+    ///             Text = defaultRandomUuid.Result,
     ///             Search = "-",
     ///             Replace = "",
     ///         }).Apply(invoke =&gt; Std.Substr.Invoke(new()
@@ -53,7 +53,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     ///     {
     ///         ProjectName = Std.Replace.Invoke(new()
     ///         {
-    ///             Text = defaultUuid.Result,
+    ///             Text = defaultRandomUuid.Result,
     ///             Search = "-",
     ///             Replace = "",
     ///         }).Apply(invoke =&gt; Std.Substr.Invoke(new()
@@ -176,6 +176,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

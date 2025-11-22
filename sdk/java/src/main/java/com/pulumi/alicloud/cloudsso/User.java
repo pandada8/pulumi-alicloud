@@ -36,8 +36,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.cloudsso.CloudssoFunctions;
  * import com.pulumi.alicloud.cloudsso.inputs.GetDirectoriesArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.cloudsso.Directory;
  * import com.pulumi.alicloud.cloudsso.DirectoryArgs;
  * import com.pulumi.std.StdFunctions;
@@ -63,7 +63,7 @@ import javax.annotation.Nullable;
  *         final var default = CloudssoFunctions.getDirectories(GetDirectoriesArgs.builder()
  *             .build());
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
@@ -83,7 +83,7 @@ import javax.annotation.Nullable;
  * 
  *         var defaultUser = new User("defaultUser", UserArgs.builder()
  *             .directoryId(directoryId)
- *             .userName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .userName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .build());
  * 
  *     }
@@ -324,6 +324,7 @@ public class User extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .additionalSecretOutputs(List.of(
                 "password"
             ))

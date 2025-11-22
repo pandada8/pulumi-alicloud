@@ -64,13 +64,13 @@ import * as utilities from "../utilities";
  *     instanceName: `${name}readonly`,
  *     vswitchId: exampleSwitch.id,
  * });
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const exampleReadWriteSplittingConnection = new alicloud.rds.ReadWriteSplittingConnection("example", {
  *     instanceId: exampleReadOnlyInstance.masterDbInstanceId,
- *     connectionPrefix: `example-con-${_default.result}`,
+ *     connectionPrefix: pulumi.interpolate`example-con-${_default.result}`,
  *     distributionType: "Standard",
  * });
  * ```

@@ -403,6 +403,7 @@ namespace Pulumi.AliCloud.Ecs
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "password",

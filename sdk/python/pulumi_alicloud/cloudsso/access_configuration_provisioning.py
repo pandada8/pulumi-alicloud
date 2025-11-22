@@ -233,14 +233,14 @@ class AccessConfigurationProvisioning(pulumi.CustomResource):
             [__item.id for __item in default_directory],
             [""],
         ]).result[0])
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_user = alicloud.cloudsso.User("default",
             directory_id=directory_id,
-            user_name=f"{name}-{default_integer['result']}")
+            user_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_access_configuration = alicloud.cloudsso.AccessConfiguration("default",
-            access_configuration_name=f"{name}-{default_integer['result']}",
+            access_configuration_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             directory_id=directory_id)
         default_access_configuration_provisioning = alicloud.cloudsso.AccessConfigurationProvisioning("default",
             directory_id=directory_id,
@@ -304,14 +304,14 @@ class AccessConfigurationProvisioning(pulumi.CustomResource):
             [__item.id for __item in default_directory],
             [""],
         ]).result[0])
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_user = alicloud.cloudsso.User("default",
             directory_id=directory_id,
-            user_name=f"{name}-{default_integer['result']}")
+            user_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_access_configuration = alicloud.cloudsso.AccessConfiguration("default",
-            access_configuration_name=f"{name}-{default_integer['result']}",
+            access_configuration_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             directory_id=directory_id)
         default_access_configuration_provisioning = alicloud.cloudsso.AccessConfigurationProvisioning("default",
             directory_id=directory_id,

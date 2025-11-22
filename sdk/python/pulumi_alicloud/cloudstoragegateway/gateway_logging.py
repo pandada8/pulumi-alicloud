@@ -189,18 +189,18 @@ class GatewayLogging(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default_uuid = random.index.Uuid("default")
-        default_storage_bundle = alicloud.cloudstoragegateway.StorageBundle("default", storage_bundle_name=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                search='-',
-                replace='').result}",
+        default_random_uuid = random.RandomUuid("default")
+        default_storage_bundle = alicloud.cloudstoragegateway.StorageBundle("default", storage_bundle_name=std.replace_output(text=default_random_uuid.result,
+            search="-",
+            replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
             offset=0,
-            length=16).result)
+            length=16)).apply(lambda invoke: invoke.result))
         default_project = alicloud.log.Project("default",
-            project_name=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                    search='-',
-                    replace='').result}",
+            project_name=std.replace_output(text=default_random_uuid.result,
+                search="-",
+                replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
                 offset=0,
-                length=16).result,
+                length=16)).apply(lambda invoke: invoke.result),
             description="terraform-example")
         default_store = alicloud.log.Store("default",
             project_name=default_project.project_name,
@@ -277,18 +277,18 @@ class GatewayLogging(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default_uuid = random.index.Uuid("default")
-        default_storage_bundle = alicloud.cloudstoragegateway.StorageBundle("default", storage_bundle_name=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                search='-',
-                replace='').result}",
+        default_random_uuid = random.RandomUuid("default")
+        default_storage_bundle = alicloud.cloudstoragegateway.StorageBundle("default", storage_bundle_name=std.replace_output(text=default_random_uuid.result,
+            search="-",
+            replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
             offset=0,
-            length=16).result)
+            length=16)).apply(lambda invoke: invoke.result))
         default_project = alicloud.log.Project("default",
-            project_name=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                    search='-',
-                    replace='').result}",
+            project_name=std.replace_output(text=default_random_uuid.result,
+                search="-",
+                replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
                 offset=0,
-                length=16).result,
+                length=16)).apply(lambda invoke: invoke.result),
             description="terraform-example")
         default_store = alicloud.log.Store("default",
             project_name=default_project.project_name,

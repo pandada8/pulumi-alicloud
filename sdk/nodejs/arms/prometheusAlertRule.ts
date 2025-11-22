@@ -24,13 +24,13 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultPrometheus = new alicloud.arms.Prometheus("default", {
  *     clusterType: "remote-write",
- *     clusterName: `${name}-${_default.result}`,
+ *     clusterName: pulumi.interpolate`${name}-${_default.result}`,
  *     grafanaInstanceId: "free",
  * });
  * const example = new alicloud.arms.PrometheusAlertRule("example", {

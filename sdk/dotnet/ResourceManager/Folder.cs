@@ -33,7 +33,7 @@ namespace Pulumi.AliCloud.ResourceManager
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -41,7 +41,7 @@ namespace Pulumi.AliCloud.ResourceManager
     /// 
     ///     var example = new AliCloud.ResourceManager.Folder("example", new()
     ///     {
-    ///         FolderName = $"{name}-{@default.Result}",
+    ///         FolderName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     /// });
@@ -105,6 +105,7 @@ namespace Pulumi.AliCloud.ResourceManager
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

@@ -45,15 +45,17 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultInstance, err := amqp.NewInstance(ctx, "default", &amqp.InstanceArgs{
-//				InstanceName:        pulumi.Sprintf("%v-%v", name, _default.Result),
+//				InstanceName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				InstanceType:        pulumi.String("enterprise"),
 //				MaxTps:              pulumi.String("3000"),
 //				MaxConnections:      pulumi.Int(2000),
@@ -68,8 +70,10 @@ import (
 //				return err
 //			}
 //			_, err = amqp.NewVirtualHost(ctx, "default", &amqp.VirtualHostArgs{
-//				InstanceId:      defaultInstance.ID(),
-//				VirtualHostName: pulumi.Sprintf("%v-%v", name, _default.Result),
+//				InstanceId: defaultInstance.ID(),
+//				VirtualHostName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
@@ -90,6 +94,7 @@ import (
 type VirtualHost struct {
 	pulumi.CustomResourceState
 
+	ForceDelete pulumi.BoolPtrOutput `pulumi:"forceDelete"`
 	// InstanceId.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// VirtualHostName.
@@ -132,6 +137,7 @@ func GetVirtualHost(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VirtualHost resources.
 type virtualHostState struct {
+	ForceDelete *bool `pulumi:"forceDelete"`
 	// InstanceId.
 	InstanceId *string `pulumi:"instanceId"`
 	// VirtualHostName.
@@ -139,6 +145,7 @@ type virtualHostState struct {
 }
 
 type VirtualHostState struct {
+	ForceDelete pulumi.BoolPtrInput
 	// InstanceId.
 	InstanceId pulumi.StringPtrInput
 	// VirtualHostName.
@@ -150,6 +157,7 @@ func (VirtualHostState) ElementType() reflect.Type {
 }
 
 type virtualHostArgs struct {
+	ForceDelete *bool `pulumi:"forceDelete"`
 	// InstanceId.
 	InstanceId string `pulumi:"instanceId"`
 	// VirtualHostName.
@@ -158,6 +166,7 @@ type virtualHostArgs struct {
 
 // The set of arguments for constructing a VirtualHost resource.
 type VirtualHostArgs struct {
+	ForceDelete pulumi.BoolPtrInput
 	// InstanceId.
 	InstanceId pulumi.StringInput
 	// VirtualHostName.
@@ -249,6 +258,10 @@ func (o VirtualHostOutput) ToVirtualHostOutput() VirtualHostOutput {
 
 func (o VirtualHostOutput) ToVirtualHostOutputWithContext(ctx context.Context) VirtualHostOutput {
 	return o
+}
+
+func (o VirtualHostOutput) ForceDelete() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *VirtualHost) pulumi.BoolPtrOutput { return v.ForceDelete }).(pulumi.BoolPtrOutput)
 }
 
 // InstanceId.

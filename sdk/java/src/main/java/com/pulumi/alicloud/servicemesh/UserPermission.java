@@ -33,8 +33,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.servicemesh.ServicemeshFunctions;
  * import com.pulumi.alicloud.servicemesh.inputs.GetVersionsArgs;
  * import com.pulumi.alicloud.AlicloudFunctions;
@@ -66,7 +66,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("tfexample");
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
@@ -93,7 +93,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var default1 = new ServiceMesh("default1", ServiceMeshArgs.builder()
- *             .serviceMeshName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .serviceMeshName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .edition("Default")
  *             .clusterSpec("standard")
  *             .version(default_.versions()[0].version())
@@ -201,6 +201,7 @@ public class UserPermission extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

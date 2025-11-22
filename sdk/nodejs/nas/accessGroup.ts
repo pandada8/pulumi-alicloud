@@ -21,12 +21,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const foo = new alicloud.nas.AccessGroup("foo", {
- *     accessGroupName: `terraform-example-${_default.result}`,
+ *     accessGroupName: pulumi.interpolate`terraform-example-${_default.result}`,
  *     accessGroupType: "Vpc",
  *     description: "terraform-example",
  *     fileSystemType: "extreme",

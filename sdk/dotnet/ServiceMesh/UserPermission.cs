@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.ServiceMesh
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tfexample";
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -65,7 +65,7 @@ namespace Pulumi.AliCloud.ServiceMesh
     /// 
     ///     var default1 = new AliCloud.ServiceMesh.ServiceMesh("default1", new()
     ///     {
-    ///         ServiceMeshName = $"{name}-{defaultInteger.Result}",
+    ///         ServiceMeshName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Edition = "Default",
     ///         ClusterSpec = "standard",
     ///         Version = @default.Apply(@default =&gt; @default.Apply(getVersionsResult =&gt; getVersionsResult.Versions[0]?.Version)),
@@ -148,6 +148,7 @@ namespace Pulumi.AliCloud.ServiceMesh
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

@@ -460,11 +460,11 @@ class RedirectRule(pulumi.CustomResource):
             coverage="overseas",
             auto_pay=True,
             plan_name="high")
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         resource_site_redirect_rule_example = alicloud.esa.Site("resource_Site_RedirectRule_example",
-            site_name=f"gositecdn-{default['result']}.cn",
+            site_name=default.result.apply(lambda result: f"gositecdn-{result}.cn"),
             instance_id=resource_redirect_rule_example.id,
             coverage="overseas",
             access_type="NS")
@@ -548,11 +548,11 @@ class RedirectRule(pulumi.CustomResource):
             coverage="overseas",
             auto_pay=True,
             plan_name="high")
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         resource_site_redirect_rule_example = alicloud.esa.Site("resource_Site_RedirectRule_example",
-            site_name=f"gositecdn-{default['result']}.cn",
+            site_name=default.result.apply(lambda result: f"gositecdn-{result}.cn"),
             instance_id=resource_redirect_rule_example.id,
             coverage="overseas",
             access_type="NS")

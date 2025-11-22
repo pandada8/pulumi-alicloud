@@ -33,7 +33,7 @@ namespace Pulumi.AliCloud.Pai
     ///     var name = config.Get("name") ?? "terraform_example";
     ///     var @default = AliCloud.GetAccount.Invoke();
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -53,13 +53,17 @@ namespace Pulumi.AliCloud.Pai
     ///     var defaultFlowPipeline = new AliCloud.Pai.FlowPipeline("default", new()
     ///     {
     ///         WorkspaceId = defaultWjQD1e.Id,
-    ///         Manifest = @default.Apply(@default =&gt; @$"apiVersion: \""core/v1\""
+    ///         Manifest = Output.Tuple(@default, defaultRandomInteger.Result).Apply(values =&gt;
+    ///         {
+    ///             var @default = values.Item1;
+    ///             var result = values.Item2;
+    ///             return @$"apiVersion: \""core/v1\""
     /// metadata:
     ///   provider: \""{@default.Apply(getAccountResult =&gt; getAccountResult.Id)}\""
     ///   version: \""v1\""
     ///   identifier: \""my_pipeline\""
     ///   name: \""source-transform\""
-    ///   uuid: \""terraformuuid{defaultInteger.Result}\""
+    ///   uuid: \""terraformuuid{result}\""
     ///   annotations: {{}}
     ///   labels: {{}}
     /// spec:
@@ -144,7 +148,8 @@ namespace Pulumi.AliCloud.Pai
     ///       pipelines: []
     ///       volumes: []
     ///   volumes: []
-    /// "),
+    /// ";
+    ///         }),
     ///     });
     /// 
     /// });
@@ -202,6 +207,7 @@ namespace Pulumi.AliCloud.Pai
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

@@ -287,7 +287,7 @@ class VbrHa(pulumi.CustomResource):
             name = "tf-example"
         default = alicloud.get_regions(current=True)
         example = alicloud.expressconnect.get_physical_connections(name_regex="^preserved-NODELETING")
-        vlan_id = random.index.Integer("vlan_id",
+        vlan_id = random.RandomInteger("vlan_id",
             max=2999,
             min=1)
         example_virtual_border_router = []
@@ -299,7 +299,7 @@ class VbrHa(pulumi.CustomResource):
                 physical_connection_id=example.connections[range["value"]].id,
                 virtual_border_router_name=std.format(input=f"{name}-%d",
                     args=[range["value"] + 1]).result,
-                vlan_id=vlan_id["id"] + range["value"],
+                vlan_id=vlan_id.id.apply(lambda id: id + range["value"]),
                 min_rx_interval=1000,
                 min_tx_interval=1000,
                 detect_multiplier=10))
@@ -371,7 +371,7 @@ class VbrHa(pulumi.CustomResource):
             name = "tf-example"
         default = alicloud.get_regions(current=True)
         example = alicloud.expressconnect.get_physical_connections(name_regex="^preserved-NODELETING")
-        vlan_id = random.index.Integer("vlan_id",
+        vlan_id = random.RandomInteger("vlan_id",
             max=2999,
             min=1)
         example_virtual_border_router = []
@@ -383,7 +383,7 @@ class VbrHa(pulumi.CustomResource):
                 physical_connection_id=example.connections[range["value"]].id,
                 virtual_border_router_name=std.format(input=f"{name}-%d",
                     args=[range["value"] + 1]).result,
-                vlan_id=vlan_id["id"] + range["value"],
+                vlan_id=vlan_id.id.apply(lambda id: id + range["value"]),
                 min_rx_interval=1000,
                 min_tx_interval=1000,
                 detect_multiplier=10))

@@ -405,11 +405,11 @@ class Domain(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_domain = alicloud.vod.Domain("default",
-            domain_name=f"example-{default['result']}.com",
+            domain_name=default.result.apply(lambda result: f"example-{result}.com"),
             scope="domestic",
             sources=[{
                 "source_type": "domain",
@@ -463,11 +463,11 @@ class Domain(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
         import pulumi_random as random
 
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_domain = alicloud.vod.Domain("default",
-            domain_name=f"example-{default['result']}.com",
+            domain_name=default.result.apply(lambda result: f"example-{result}.com"),
             scope="domestic",
             sources=[{
                 "source_type": "domain",

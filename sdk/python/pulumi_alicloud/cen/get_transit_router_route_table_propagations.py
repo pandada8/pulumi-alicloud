@@ -141,7 +141,7 @@ def get_transit_router_route_table_propagations(ids: Optional[Sequence[_builtins
     if name is None:
         name = "terraform-example"
     default = alicloud.expressconnect.get_physical_connections(name_regex="^preserved-NODELETING")
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=1,
         max=2999)
     default_instance = alicloud.cen.Instance("default",
@@ -154,7 +154,7 @@ def get_transit_router_route_table_propagations(ids: Optional[Sequence[_builtins
         peering_subnet_mask="255.255.255.252",
         physical_connection_id=default.connections[0].id,
         virtual_border_router_name=name,
-        vlan_id=default_integer["id"],
+        vlan_id=default_random_integer.id,
         min_rx_interval=1000,
         min_tx_interval=1000,
         detect_multiplier=10)
@@ -225,7 +225,7 @@ def get_transit_router_route_table_propagations_output(ids: Optional[pulumi.Inpu
     if name is None:
         name = "terraform-example"
     default = alicloud.expressconnect.get_physical_connections(name_regex="^preserved-NODELETING")
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=1,
         max=2999)
     default_instance = alicloud.cen.Instance("default",
@@ -238,7 +238,7 @@ def get_transit_router_route_table_propagations_output(ids: Optional[pulumi.Inpu
         peering_subnet_mask="255.255.255.252",
         physical_connection_id=default.connections[0].id,
         virtual_border_router_name=name,
-        vlan_id=default_integer["id"],
+        vlan_id=default_random_integer.id,
         min_rx_interval=1000,
         min_tx_interval=1000,
         detect_multiplier=10)

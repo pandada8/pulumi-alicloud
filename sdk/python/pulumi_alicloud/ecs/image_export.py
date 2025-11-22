@@ -177,14 +177,14 @@ class ImageExport(pulumi.CustomResource):
             instance_type=default_get_instance_types.ids[0],
             image_id=default_get_images.ids[0],
             internet_max_bandwidth_out=10)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_image = alicloud.ecs.Image("default",
             instance_id=default_instance.id,
-            image_name=f"terraform-example-{default_integer['result']}",
+            image_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"example-value-{default_integer['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default_random_integer.result.apply(lambda result: f"example-value-{result}"))
         default_image_export = alicloud.ecs.ImageExport("default",
             image_id=default_image.id,
             oss_bucket=default_bucket.id,
@@ -244,14 +244,14 @@ class ImageExport(pulumi.CustomResource):
             instance_type=default_get_instance_types.ids[0],
             image_id=default_get_images.ids[0],
             internet_max_bandwidth_out=10)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_image = alicloud.ecs.Image("default",
             instance_id=default_instance.id,
-            image_name=f"terraform-example-{default_integer['result']}",
+            image_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             description="terraform-example")
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"example-value-{default_integer['result']}")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default_random_integer.result.apply(lambda result: f"example-value-{result}"))
         default_image_export = alicloud.ecs.ImageExport("default",
             image_id=default_image.id,
             oss_bucket=default_bucket.id,

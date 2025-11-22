@@ -73,11 +73,11 @@ import * as utilities from "../utilities";
  *     podCidr: "10.95.0.0/16",
  *     workerVswitchIds: [vswitch.id],
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
- * const defaultKeyPair = new alicloud.ecs.KeyPair("default", {keyPairName: `${name}-${defaultInteger.result}`});
+ * const defaultKeyPair = new alicloud.ecs.KeyPair("default", {keyPairName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`});
  * const defaultNodePool = new alicloud.cs.NodePool("default", {
  *     nodePoolName: "desired_size",
  *     clusterId: defaultManagedKubernetes.id,

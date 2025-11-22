@@ -273,7 +273,7 @@ class Chain(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=100000,
             max=999999)
         default_registry_enterprise_instance = alicloud.cr.RegistryEnterpriseInstance("default",
@@ -282,16 +282,16 @@ class Chain(pulumi.CustomResource):
             renew_period=0,
             renewal_status="ManualRenewal",
             instance_type="Advanced",
-            instance_name=f"{name}-{default['result']}")
+            instance_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_registry_enterprise_namespace = alicloud.cs.RegistryEnterpriseNamespace("default",
             instance_id=default_registry_enterprise_instance.id,
-            name=f"{name}-{default['result']}",
+            name=default.result.apply(lambda result: f"{name}-{result}"),
             auto_create=False,
             default_visibility="PUBLIC")
         default_registry_enterprise_repo = alicloud.cs.RegistryEnterpriseRepo("default",
             instance_id=default_registry_enterprise_instance.id,
             namespace=default_registry_enterprise_namespace.name,
-            name=f"{name}-{default['result']}",
+            name=default.result.apply(lambda result: f"{name}-{result}"),
             summary="this is summary of my new repo",
             repo_type="PUBLIC",
             detail="this is a public repo")
@@ -404,7 +404,7 @@ class Chain(pulumi.CustomResource):
                     },
                 ],
             }],
-            chain_name=f"{name}-{default['result']}",
+            chain_name=default.result.apply(lambda result: f"{name}-{result}"),
             description=name,
             instance_id=default_registry_enterprise_namespace.instance_id,
             repo_name=default_registry_enterprise_repo.name,
@@ -454,7 +454,7 @@ class Chain(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=100000,
             max=999999)
         default_registry_enterprise_instance = alicloud.cr.RegistryEnterpriseInstance("default",
@@ -463,16 +463,16 @@ class Chain(pulumi.CustomResource):
             renew_period=0,
             renewal_status="ManualRenewal",
             instance_type="Advanced",
-            instance_name=f"{name}-{default['result']}")
+            instance_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_registry_enterprise_namespace = alicloud.cs.RegistryEnterpriseNamespace("default",
             instance_id=default_registry_enterprise_instance.id,
-            name=f"{name}-{default['result']}",
+            name=default.result.apply(lambda result: f"{name}-{result}"),
             auto_create=False,
             default_visibility="PUBLIC")
         default_registry_enterprise_repo = alicloud.cs.RegistryEnterpriseRepo("default",
             instance_id=default_registry_enterprise_instance.id,
             namespace=default_registry_enterprise_namespace.name,
-            name=f"{name}-{default['result']}",
+            name=default.result.apply(lambda result: f"{name}-{result}"),
             summary="this is summary of my new repo",
             repo_type="PUBLIC",
             detail="this is a public repo")
@@ -585,7 +585,7 @@ class Chain(pulumi.CustomResource):
                     },
                 ],
             }],
-            chain_name=f"{name}-{default['result']}",
+            chain_name=default.result.apply(lambda result: f"{name}-{result}"),
             description=name,
             instance_id=default_registry_enterprise_namespace.instance_id,
             repo_name=default_registry_enterprise_repo.name,

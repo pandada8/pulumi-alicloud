@@ -55,13 +55,13 @@ import * as utilities from "../utilities";
  *     imageId: defaultGetImages.then(defaultGetImages => defaultGetImages.ids?.[0]),
  *     internetMaxBandwidthOut: 10,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultImage = new alicloud.ecs.Image("default", {
  *     instanceId: defaultInstance.id,
- *     imageName: `terraform-example-${defaultInteger.result}`,
+ *     imageName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     description: "terraform-example",
  * });
  * const config = new pulumi.Config();

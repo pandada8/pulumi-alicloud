@@ -291,12 +291,12 @@ class HybridMonitorSlsTask(pulumi.CustomResource):
             name = "tf_example"
         default = alicloud.get_account()
         default_get_regions = alicloud.get_regions(current=True)
-        default_uuid = random.index.Uuid("default")
-        default_project = alicloud.log.Project("default", project_name=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                search='-',
-                replace='').result}",
+        default_random_uuid = random.RandomUuid("default")
+        default_project = alicloud.log.Project("default", project_name=std.replace_output(text=default_random_uuid.result,
+            search="-",
+            replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
             offset=0,
-            length=16).result)
+            length=16)).apply(lambda invoke: invoke.result))
         default_store = alicloud.log.Store("default",
             project_name=default_project.project_name,
             logstore_name=name,
@@ -314,11 +314,11 @@ class HybridMonitorSlsTask(pulumi.CustomResource):
             sls_group_description=name,
             sls_group_name=name)
         default_namespace = alicloud.cms.Namespace("default",
-            namespace=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                    search='-',
-                    replace='').result}",
+            namespace=std.replace_output(text=default_random_uuid.result,
+                search="-",
+                replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
                 offset=0,
-                length=16).result,
+                length=16)).apply(lambda invoke: invoke.result),
             specification="cms.s1.large")
         default_hybrid_monitor_sls_task = alicloud.cms.HybridMonitorSlsTask("default",
             task_name=name,
@@ -404,12 +404,12 @@ class HybridMonitorSlsTask(pulumi.CustomResource):
             name = "tf_example"
         default = alicloud.get_account()
         default_get_regions = alicloud.get_regions(current=True)
-        default_uuid = random.index.Uuid("default")
-        default_project = alicloud.log.Project("default", project_name=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                search='-',
-                replace='').result}",
+        default_random_uuid = random.RandomUuid("default")
+        default_project = alicloud.log.Project("default", project_name=std.replace_output(text=default_random_uuid.result,
+            search="-",
+            replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
             offset=0,
-            length=16).result)
+            length=16)).apply(lambda invoke: invoke.result))
         default_store = alicloud.log.Store("default",
             project_name=default_project.project_name,
             logstore_name=name,
@@ -427,11 +427,11 @@ class HybridMonitorSlsTask(pulumi.CustomResource):
             sls_group_description=name,
             sls_group_name=name)
         default_namespace = alicloud.cms.Namespace("default",
-            namespace=std.substr(input=f"tf-example-{std.replace(text=default_uuid['result'],
-                    search='-',
-                    replace='').result}",
+            namespace=std.replace_output(text=default_random_uuid.result,
+                search="-",
+                replace="").apply(lambda invoke: std.substr_output(input=f"tf-example-{invoke.result}",
                 offset=0,
-                length=16).result,
+                length=16)).apply(lambda invoke: invoke.result),
             specification="cms.s1.large")
         default_hybrid_monitor_sls_task = alicloud.cms.HybridMonitorSlsTask("default",
             task_name=name,

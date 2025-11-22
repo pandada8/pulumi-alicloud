@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Esa
     ///         PlanName = "basic",
     ///     });
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.Esa
     /// 
     ///     var defaultSite = new AliCloud.Esa.Site("default", new()
     ///     {
-    ///         SiteName = $"bcd{defaultInteger.Result}.com",
+    ///         SiteName = defaultRandomInteger.Result.Apply(result =&gt; $"bcd{result}.com"),
     ///         Coverage = "overseas",
     ///         AccessType = "NS",
     ///         InstanceId = defaultIEoDfU.Id,
@@ -244,6 +244,7 @@ namespace Pulumi.AliCloud.Esa
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

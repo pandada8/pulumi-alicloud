@@ -104,21 +104,10 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
-//			if err != nil {
-//				return err
-//			}
-//			invokeJoin, err := std.Join(ctx, &std.JoinArgs{
-//				Separator: "-",
-//				Input: []interface{}{
-//					name,
-//					defaultInteger.Result,
-//					0,
-//				},
-//			}, nil)
 //			if err != nil {
 //				return err
 //			}
@@ -147,7 +136,16 @@ import (
 // -----END CERTIFICATE-----
 // `),
 //
-//	CertificateName: pulumi.String(invokeJoin.Result),
+//	CertificateName: pulumi.String(std.JoinOutput(ctx, std.JoinOutputArgs{
+//		Separator: pulumi.String("-"),
+//		Input: pulumi.StringArray{
+//			pulumi.String(name),
+//			defaultRandomInteger.Result,
+//			pulumi.String("0"),
+//		},
+//	}, nil).ApplyT(func(invoke std.JoinResult) (*string, error) {
+//		return invoke.Result, nil
+//	}).(pulumi.StringPtrOutput)),
 //	Key: pulumi.String(`-----BEGIN RSA PRIVATE KEY-----
 //
 // MIIEogIBAAKCAQEArhS59fJ20ll5bqVf1VqFUiSJ9uVgJWQVwWh16sXYW0PkB4xk
@@ -197,17 +195,6 @@ import (
 //	if err != nil {
 //		return err
 //	}
-//	invokeJoin1, err := std.Join(ctx, &std.JoinArgs{
-//		Separator: "-",
-//		Input: []interface{}{
-//			name,
-//			defaultInteger.Result,
-//			1,
-//		},
-//	}, nil)
-//	if err != nil {
-//		return err
-//	}
 //	ssl, err := cas.NewServiceCertificate(ctx, "ssl", &cas.ServiceCertificateArgs{
 //		Cert: pulumi.String(`-----BEGIN CERTIFICATE-----
 //
@@ -232,7 +219,16 @@ import (
 // -----END CERTIFICATE-----
 // `),
 //
-//	CertificateName: pulumi.String(invokeJoin1.Result),
+//	CertificateName: pulumi.String(std.JoinOutput(ctx, std.JoinOutputArgs{
+//		Separator: pulumi.String("-"),
+//		Input: pulumi.StringArray{
+//			pulumi.String(name),
+//			defaultRandomInteger.Result,
+//			pulumi.String("1"),
+//		},
+//	}, nil).ApplyT(func(invoke std.JoinResult) (*string, error) {
+//		return invoke.Result, nil
+//	}).(pulumi.StringPtrOutput)),
 //	Key: pulumi.String(`-----BEGIN RSA PRIVATE KEY-----
 //
 // MIICXAIBAAKBgQDO0kt3vfjY9BygLEbiAzUrEt1Cum/utmEG9rroSq6dRzKzsetV

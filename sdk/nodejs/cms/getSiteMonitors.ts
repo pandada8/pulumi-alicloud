@@ -20,13 +20,13 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf_example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultSiteMonitor = new alicloud.cms.SiteMonitor("default", {
  *     address: "http://www.alibabacloud.com",
- *     taskName: `terraform-example-${defaultInteger.result}`,
+ *     taskName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     taskType: "HTTP",
  *     interval: "5",
  *     ispCities: [{
@@ -130,13 +130,13 @@ export interface GetSiteMonitorsResult {
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf_example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultSiteMonitor = new alicloud.cms.SiteMonitor("default", {
  *     address: "http://www.alibabacloud.com",
- *     taskName: `terraform-example-${defaultInteger.result}`,
+ *     taskName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     taskType: "HTTP",
  *     interval: "5",
  *     ispCities: [{

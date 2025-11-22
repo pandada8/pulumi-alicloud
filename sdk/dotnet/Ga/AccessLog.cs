@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Ga
     /// {
     ///     var config = new Config();
     ///     var region = config.Get("region") ?? "cn-hangzhou";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -39,7 +39,7 @@ namespace Pulumi.AliCloud.Ga
     /// 
     ///     var defaultProject = new AliCloud.Log.Project("default", new()
     ///     {
-    ///         Name = $"terraform-example-{@default.Result}",
+    ///         Name = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///     });
     /// 
     ///     var defaultStore = new AliCloud.Log.Store("default", new()
@@ -199,6 +199,7 @@ namespace Pulumi.AliCloud.Ga
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

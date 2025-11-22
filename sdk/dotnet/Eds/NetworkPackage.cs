@@ -29,7 +29,7 @@ namespace Pulumi.AliCloud.Eds
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -40,7 +40,7 @@ namespace Pulumi.AliCloud.Eds
     ///         CidrBlock = "172.16.0.0/12",
     ///         EnableAdminAccess = true,
     ///         DesktopAccessType = "Internet",
-    ///         OfficeSiteName = $"terraform-example-{@default.Result}",
+    ///         OfficeSiteName = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///     });
     /// 
     ///     var defaultNetworkPackage = new AliCloud.Eds.NetworkPackage("default", new()
@@ -110,6 +110,7 @@ namespace Pulumi.AliCloud.Eds
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

@@ -307,7 +307,7 @@ class AccessManagement(pulumi.CustomResource):
             name = "terraform-example"
         default = alicloud.cloudsso.get_directories()
         default_get_resource_directories = alicloud.resourcemanager.get_resource_directories()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_directory = []
@@ -322,10 +322,10 @@ class AccessManagement(pulumi.CustomResource):
         ]).result[0])
         default_user = alicloud.cloudsso.User("default",
             directory_id=directory_id,
-            user_name=f"{name}-{default_integer['result']}")
+            user_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_access_configuration = alicloud.cloudsso.AccessConfiguration("default",
             directory_id=directory_id,
-            access_configuration_name=f"{name}-{default_integer['result']}")
+            access_configuration_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_access_management = alicloud.cloudsso.AccessManagement("default",
             directory_id=directory_id,
             access_configuration_id=default_access_configuration.access_configuration_id,
@@ -387,7 +387,7 @@ class AccessManagement(pulumi.CustomResource):
             name = "terraform-example"
         default = alicloud.cloudsso.get_directories()
         default_get_resource_directories = alicloud.resourcemanager.get_resource_directories()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_directory = []
@@ -402,10 +402,10 @@ class AccessManagement(pulumi.CustomResource):
         ]).result[0])
         default_user = alicloud.cloudsso.User("default",
             directory_id=directory_id,
-            user_name=f"{name}-{default_integer['result']}")
+            user_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_access_configuration = alicloud.cloudsso.AccessConfiguration("default",
             directory_id=directory_id,
-            access_configuration_name=f"{name}-{default_integer['result']}")
+            access_configuration_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_access_management = alicloud.cloudsso.AccessManagement("default",
             directory_id=directory_id,
             access_configuration_id=default_access_configuration.access_configuration_id,

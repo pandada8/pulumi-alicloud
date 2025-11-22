@@ -24,11 +24,11 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const defaultVault = new alicloud.hbr.Vault("default", {vaultName: `terraform-example-${_default.result}`});
+ * const defaultVault = new alicloud.hbr.Vault("default", {vaultName: pulumi.interpolate`terraform-example-${_default.result}`});
  * const defaultFileSystem = new alicloud.nas.FileSystem("default", {
  *     protocolType: "NFS",
  *     storageType: "Performance",

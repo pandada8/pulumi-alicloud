@@ -22,15 +22,15 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const defaultQueue = new alicloud.mns.Queue("default", {name: `${name}-${_default.result}`});
- * const defaultEventBus = new alicloud.eventbridge.EventBus("default", {eventBusName: `${name}-${_default.result}`});
+ * const defaultQueue = new alicloud.mns.Queue("default", {name: pulumi.interpolate`${name}-${_default.result}`});
+ * const defaultEventBus = new alicloud.eventbridge.EventBus("default", {eventBusName: pulumi.interpolate`${name}-${_default.result}`});
  * const defaultEventSource = new alicloud.eventbridge.EventSource("default", {
  *     eventBusName: defaultEventBus.eventBusName,
- *     eventSourceName: `${name}-${_default.result}`,
+ *     eventSourceName: pulumi.interpolate`${name}-${_default.result}`,
  *     description: name,
  *     linkedExternalSource: true,
  *     externalSourceType: "MNS",

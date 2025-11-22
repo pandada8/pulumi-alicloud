@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf-example";
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -43,13 +43,13 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     ///         Current = true,
     ///     });
     /// 
-    ///     var defaultUuid = new Random.Index.Uuid("default");
+    ///     var defaultRandomUuid = new Random.RandomUuid("default");
     /// 
     ///     var defaultStorageBundle = new AliCloud.CloudStorageGateway.StorageBundle("default", new()
     ///     {
     ///         StorageBundleName = Std.Replace.Invoke(new()
     ///         {
-    ///             Text = defaultUuid.Result,
+    ///             Text = defaultRandomUuid.Result,
     ///             Search = "-",
     ///             Replace = "",
     ///         }).Apply(invoke =&gt; Std.Substr.Invoke(new()
@@ -64,7 +64,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     ///     {
     ///         BucketName = Std.Replace.Invoke(new()
     ///         {
-    ///             Text = defaultUuid.Result,
+    ///             Text = defaultRandomUuid.Result,
     ///             Search = "-",
     ///             Replace = "",
     ///         }).Apply(invoke =&gt; Std.Substr.Invoke(new()
@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
     ///         BucketName = defaultGatewayFileShare.OssBucketName,
     ///         BucketRegion = @default.Apply(@default =&gt; @default.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.Id)),
     ///         Description = name,
-    ///         ExpressSyncName = $"{name}-{defaultInteger.Result}",
+    ///         ExpressSyncName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///     });
     /// 
     ///     var defaultExpressSyncShareAttachment = new AliCloud.CloudStorageGateway.ExpressSyncShareAttachment("default", new()
@@ -207,6 +207,7 @@ namespace Pulumi.AliCloud.CloudStorageGateway
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

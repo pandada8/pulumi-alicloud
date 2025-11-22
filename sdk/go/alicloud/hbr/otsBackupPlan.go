@@ -44,22 +44,26 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Max: 99999,
-//				Min: 10000,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Max: pulumi.Int(99999),
+//				Min: pulumi.Int(10000),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultVault, err := hbr.NewVault(ctx, "default", &hbr.VaultArgs{
-//				VaultName: pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+//				VaultName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				VaultType: pulumi.String("STANDARD"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultInstance, err := ots.NewInstance(ctx, "default", &ots.InstanceArgs{
-//				Name:        pulumi.Sprintf("Example-%v", defaultInteger.Result),
+//				Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("Example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				Description: pulumi.String("terraform-example"),
 //				AccessedBy:  pulumi.String("Any"),
 //				Tags: pulumi.StringMap{
@@ -117,7 +121,9 @@ import (
 //				return err
 //			}
 //			_, err = hbr.NewOtsBackupPlan(ctx, "example", &hbr.OtsBackupPlanArgs{
-//				OtsBackupPlanName:    pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+//				OtsBackupPlanName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("terraform-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				VaultId:              defaultVault.ID(),
 //				BackupType:           pulumi.String("COMPLETE"),
 //				Retention:            pulumi.String("1"),

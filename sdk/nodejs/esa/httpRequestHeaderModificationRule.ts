@@ -33,12 +33,12 @@ import * as utilities from "../utilities";
  *     autoPay: true,
  *     planName: "high",
  * });
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const site = new alicloud.esa.Site("site", {
- *     siteName: `gositecdn-${_default.result}.cn`,
+ *     siteName: pulumi.interpolate`gositecdn-${_default.result}.cn`,
  *     instanceId: instance.id,
  *     coverage: "overseas",
  *     accessType: "NS",

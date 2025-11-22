@@ -356,11 +356,11 @@ class KeywordLib(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_mn8s_vk = alicloud.aligreen.BizType("defaultMn8sVK",
-            biz_type_name=f"{name}{default['result']}",
+            biz_type_name=default.result.apply(lambda result: f"{name}{result}"),
             cite_template=True,
             industry_info="社交-注册信息-昵称")
         default_keyword_lib = alicloud.aligreen.KeywordLib("default",
@@ -423,11 +423,11 @@ class KeywordLib(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_mn8s_vk = alicloud.aligreen.BizType("defaultMn8sVK",
-            biz_type_name=f"{name}{default['result']}",
+            biz_type_name=default.result.apply(lambda result: f"{name}{result}"),
             cite_template=True,
             industry_info="社交-注册信息-昵称")
         default_keyword_lib = alicloud.aligreen.KeywordLib("default",

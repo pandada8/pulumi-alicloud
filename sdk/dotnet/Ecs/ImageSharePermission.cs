@@ -81,7 +81,7 @@ namespace Pulumi.AliCloud.Ecs
     ///         InternetMaxBandwidthOut = 10,
     ///     });
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Ecs
     ///     var defaultImage = new AliCloud.Ecs.Image("default", new()
     ///     {
     ///         InstanceId = defaultInstance.Id,
-    ///         ImageName = $"terraform-example-{defaultInteger.Result}",
+    ///         ImageName = defaultRandomInteger.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         Description = "terraform-example",
     ///     });
     /// 
@@ -157,6 +157,7 @@ namespace Pulumi.AliCloud.Ecs
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

@@ -33,12 +33,12 @@ import * as utilities from "../utilities";
  *     zoneId: _default.then(_default => _default.ids?.[0]),
  *     vswitchName: name,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultAdConnectorDirectory = new alicloud.eds.AdConnectorDirectory("default", {
- *     directoryName: `${name}-${defaultInteger.result}`,
+ *     directoryName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     desktopAccessType: "INTERNET",
  *     dnsAddresses: ["127.0.0.2"],
  *     domainName: "corp.example.com",

@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.Vpc
     ///         NameRegex = "^preserved-NODELETING",
     ///     });
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 1,
     ///         Max = 2999,
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Vpc
     ///         PeeringSubnetMask = "255.255.255.252",
     ///         PhysicalConnectionId = @default.Apply(@default =&gt; @default.Apply(getPhysicalConnectionsResult =&gt; getPhysicalConnectionsResult.Connections[0]?.Id)),
     ///         VirtualBorderRouterName = name,
-    ///         VlanId = defaultInteger.Id,
+    ///         VlanId = defaultRandomInteger.Id,
     ///         MinRxInterval = 1000,
     ///         MinTxInterval = 1000,
     ///         DetectMultiplier = 10,
@@ -122,6 +122,7 @@ namespace Pulumi.AliCloud.Vpc
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

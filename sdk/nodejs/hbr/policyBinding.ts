@@ -24,16 +24,16 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const defaultyk84Hc = new alicloud.hbr.Vault("defaultyk84Hc", {
  *     vaultType: "STANDARD",
- *     vaultName: `example-value-${_default.result}`,
+ *     vaultName: pulumi.interpolate`example-value-${_default.result}`,
  * });
  * const defaultoqWvHQ = new alicloud.hbr.Policy("defaultoqWvHQ", {
- *     policyName: `example-value-${_default.result}`,
+ *     policyName: pulumi.interpolate`example-value-${_default.result}`,
  *     rules: [{
  *         ruleType: "BACKUP",
  *         backupType: "COMPLETE",
@@ -46,7 +46,7 @@ import * as utilities from "../utilities";
  * });
  * const defaultKtt2XY = new alicloud.oss.Bucket("defaultKtt2XY", {
  *     storageClass: "Standard",
- *     bucket: `example-value-${_default.result}`,
+ *     bucket: pulumi.interpolate`example-value-${_default.result}`,
  * });
  * const defaultPolicyBinding = new alicloud.hbr.PolicyBinding("default", {
  *     sourceType: "OSS",

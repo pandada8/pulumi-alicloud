@@ -173,14 +173,14 @@ class Image(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_simple_office_site = alicloud.eds.SimpleOfficeSite("default",
             cidr_block="172.16.0.0/12",
             enable_admin_access=True,
             desktop_access_type="Internet",
-            office_site_name=f"{name}-{default_integer['result']}")
+            office_site_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_ecd_policy_group = alicloud.eds.EcdPolicyGroup("default",
             policy_group_name=name,
             clipboard="read",
@@ -252,14 +252,14 @@ class Image(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_simple_office_site = alicloud.eds.SimpleOfficeSite("default",
             cidr_block="172.16.0.0/12",
             enable_admin_access=True,
             desktop_access_type="Internet",
-            office_site_name=f"{name}-{default_integer['result']}")
+            office_site_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_ecd_policy_group = alicloud.eds.EcdPolicyGroup("default",
             policy_group_name=name,
             clipboard="read",

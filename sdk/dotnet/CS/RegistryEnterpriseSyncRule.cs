@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.CS
     ///         Current = true,
     ///     });
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -51,7 +51,7 @@ namespace Pulumi.AliCloud.CS
     ///         RenewPeriod = 0,
     ///         RenewalStatus = "ManualRenewal",
     ///         InstanceType = "Advanced",
-    ///         InstanceName = $"{name}-source-{defaultInteger.Result}",
+    ///         InstanceName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-source-{result}"),
     ///     });
     /// 
     ///     var target = new AliCloud.CR.RegistryEnterpriseInstance("target", new()
@@ -61,13 +61,13 @@ namespace Pulumi.AliCloud.CS
     ///         RenewPeriod = 0,
     ///         RenewalStatus = "ManualRenewal",
     ///         InstanceType = "Advanced",
-    ///         InstanceName = $"{name}-target-{defaultInteger.Result}",
+    ///         InstanceName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-target-{result}"),
     ///     });
     /// 
     ///     var sourceRegistryEnterpriseNamespace = new AliCloud.CS.RegistryEnterpriseNamespace("source", new()
     ///     {
     ///         InstanceId = source.Id,
-    ///         Name = $"{name}-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         AutoCreate = false,
     ///         DefaultVisibility = "PUBLIC",
     ///     });
@@ -75,7 +75,7 @@ namespace Pulumi.AliCloud.CS
     ///     var targetRegistryEnterpriseNamespace = new AliCloud.CS.RegistryEnterpriseNamespace("target", new()
     ///     {
     ///         InstanceId = target.Id,
-    ///         Name = $"{name}-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         AutoCreate = false,
     ///         DefaultVisibility = "PUBLIC",
     ///     });
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.CS
     ///     {
     ///         InstanceId = source.Id,
     ///         Namespace = sourceRegistryEnterpriseNamespace.Name,
-    ///         Name = $"{name}-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Summary = "this is summary of my new repo",
     ///         RepoType = "PUBLIC",
     ///     });
@@ -93,7 +93,7 @@ namespace Pulumi.AliCloud.CS
     ///     {
     ///         InstanceId = target.Id,
     ///         Namespace = targetRegistryEnterpriseNamespace.Name,
-    ///         Name = $"{name}-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Summary = "this is summary of my new repo",
     ///         RepoType = "PUBLIC",
     ///     });
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.CS
     ///     {
     ///         InstanceId = source.Id,
     ///         NamespaceName = sourceRegistryEnterpriseNamespace.Name,
-    ///         SyncRuleName = $"{name}-{defaultInteger.Result}",
+    ///         SyncRuleName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         TargetInstanceId = target.Id,
     ///         TargetNamespaceName = targetRegistryEnterpriseNamespace.Name,
     ///         TargetRegionId = @default.Apply(@default =&gt; @default.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.Id)),
@@ -261,6 +261,7 @@ namespace Pulumi.AliCloud.CS
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

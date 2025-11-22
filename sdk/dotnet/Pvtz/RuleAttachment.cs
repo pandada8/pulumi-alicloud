@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.Pvtz
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "example_value";
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Pvtz
     /// 
     ///     var defaultEndpoint = new AliCloud.Pvtz.Endpoint("default", new()
     ///     {
-    ///         EndpointName = $"{name}-{defaultInteger.Result}",
+    ///         EndpointName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         SecurityGroupId = defaultSecurityGroup.Id,
     ///         VpcId = defaultNetwork[2].Id,
     ///         VpcRegionId = defaultGetRegions.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.Id),
@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.Pvtz
     ///     var defaultRule = new AliCloud.Pvtz.Rule("default", new()
     ///     {
     ///         EndpointId = defaultEndpoint.Id,
-    ///         RuleName = $"{name}-{defaultInteger.Result}",
+    ///         RuleName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Type = "OUTBOUND",
     ///         ZoneName = name,
     ///         ForwardIps = new[]
@@ -186,6 +186,7 @@ namespace Pulumi.AliCloud.Pvtz
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

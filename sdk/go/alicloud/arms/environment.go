@@ -41,9 +41,9 @@ import (
 // )
 // func main() {
 // pulumi.Run(func(ctx *pulumi.Context) error {
-// defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-// Max: 99999,
-// Min: 10000,
+// defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+// Max: pulumi.Int(99999),
+// Min: pulumi.Int(10000),
 // })
 // if err != nil {
 // return err
@@ -114,7 +114,9 @@ import (
 // }, nil))), nil
 // }).(ecs.GetInstanceTypesResultOutput)
 // defaultManagedKubernetes, err := cs.NewManagedKubernetes(ctx, "default", &cs.ManagedKubernetesArgs{
-// Name: pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+// Name: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("terraform-example-%v", result), nil
+// }).(pulumi.StringOutput),
 // ClusterSpec: pulumi.String("ack.pro.small"),
 // Version: pulumi.String("1.24.6-aliyun.1"),
 // NewNatGateway: pulumi.Bool(true),
@@ -130,7 +132,9 @@ import (
 // return err
 // }
 // defaultKeyPair, err := ecs.NewKeyPair(ctx, "default", &ecs.KeyPairArgs{
-// KeyPairName: pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+// KeyPairName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("terraform-example-%v", result), nil
+// }).(pulumi.StringOutput),
 // })
 // if err != nil {
 // return err
@@ -158,7 +162,9 @@ import (
 // BindResourceId: defaultNodePool.ClusterId,
 // EnvironmentSubType: pulumi.String("ManagedKubernetes"),
 // EnvironmentType: pulumi.String("CS"),
-// EnvironmentName: pulumi.Sprintf("terraform-example-%v", defaultInteger.Result),
+// EnvironmentName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+// return fmt.Sprintf("terraform-example-%v", result), nil
+// }).(pulumi.StringOutput),
 // })
 // if err != nil {
 // return err

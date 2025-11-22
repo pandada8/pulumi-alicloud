@@ -41,8 +41,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.vpc.VpcFunctions;
  * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
  * import com.pulumi.alicloud.ecs.EcsFunctions;
@@ -83,7 +83,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
@@ -113,7 +113,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
- *             .namePrefix(String.format("terraform-example-%s", default_.result()))
+ *             .namePrefix(default_.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .clusterSpec("ack.pro.small")
  *             .workerVswitchIds(defaultSwitch.id())
  *             .newNatGateway(true)
@@ -132,7 +132,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
- *             .keyPairName(String.format("terraform-example-%s", default_.result()))
+ *             .keyPairName(default_.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .build());
  * 
  *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -1530,6 +1530,7 @@ public class NodePool extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .additionalSecretOutputs(List.of(
                 "kmsEncryptedPassword",
                 "password"

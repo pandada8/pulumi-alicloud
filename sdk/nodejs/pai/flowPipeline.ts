@@ -23,7 +23,7 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform_example";
  * const _default = alicloud.getAccount({});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -35,13 +35,13 @@ import * as utilities from "../utilities";
  * });
  * const defaultFlowPipeline = new alicloud.pai.FlowPipeline("default", {
  *     workspaceId: defaultWjQD1e.id,
- *     manifest: _default.then(_default => `apiVersion: \"core/v1\"
+ *     manifest: pulumi.all([_default, defaultRandomInteger.result]).apply(([_default, result]) => `apiVersion: \"core/v1\"
  * metadata:
  *   provider: \"${_default.id}\"
  *   version: \"v1\"
  *   identifier: \"my_pipeline\"
  *   name: \"source-transform\"
- *   uuid: \"terraformuuid${defaultInteger.result}\"
+ *   uuid: \"terraformuuid${result}\"
  *   annotations: {}
  *   labels: {}
  * spec:

@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.Hbr
     ///         Status = "OK",
     ///     });
     /// 
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -44,13 +44,13 @@ namespace Pulumi.AliCloud.Hbr
     /// 
     ///     var exampleVault = new AliCloud.Hbr.Vault("example", new()
     ///     {
-    ///         VaultName = $"terraform-example-{@default.Result}",
+    ///         VaultName = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///     });
     /// 
     ///     var exampleHanaInstance = new AliCloud.Hbr.HanaInstance("example", new()
     ///     {
     ///         AlertSetting = "INHERITED",
-    ///         HanaName = $"terraform-example-{@default.Result}",
+    ///         HanaName = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         Host = "1.1.1.1",
     ///         InstanceNumber = 1,
     ///         Password = "YouPassword123",
@@ -183,6 +183,7 @@ namespace Pulumi.AliCloud.Hbr
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "password",

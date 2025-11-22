@@ -38,126 +38,130 @@ import (
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			cfg := config.New(ctx, "")
-//			name := "tf-example"
-//			if param := cfg.Get("name"); param != "" {
-//				name = param
-//			}
-//			defaultUuid, err := random.NewUuid(ctx, "default", nil)
-//			if err != nil {
-//				return err
-//			}
-//			invokeSubstr, err := std.Substr(ctx, &std.SubstrArgs{
-//				Input: fmt.Sprintf("tf-example-%v", std.Replace(ctx, &std.ReplaceArgs{
-//					Text:    defaultUuid.Result,
-//					Search:  "-",
-//					Replace: "",
-//				}, nil).Result),
-//				Offset: 0,
-//				Length: 16,
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			defaultStorageBundle, err := cloudstoragegateway.NewStorageBundle(ctx, "default", &cloudstoragegateway.StorageBundleArgs{
-//				StorageBundleName: pulumi.String(invokeSubstr.Result),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			invokeSubstr1, err := std.Substr(ctx, &std.SubstrArgs{
-//				Input: fmt.Sprintf("tf-example-%v", std.Replace(ctx, &std.ReplaceArgs{
-//					Text:    defaultUuid.Result,
-//					Search:  "-",
-//					Replace: "",
-//				}, nil).Result),
-//				Offset: 0,
-//				Length: 16,
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			defaultBucket, err := oss.NewBucket(ctx, "default", &oss.BucketArgs{
-//				Bucket: pulumi.String(invokeSubstr1.Result),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oss.NewBucketAcl(ctx, "default", &oss.BucketAclArgs{
-//				Bucket: defaultBucket.Bucket,
-//				Acl:    pulumi.String("public-read-write"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
-//				VpcName:   pulumi.String(name),
-//				CidrBlock: pulumi.String("172.16.0.0/12"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_default, err := cloudstoragegateway.GetStocks(ctx, &cloudstoragegateway.GetStocksArgs{
-//				GatewayClass: pulumi.StringRef("Standard"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
-//				VpcId:       defaultNetwork.ID(),
-//				CidrBlock:   pulumi.String("172.16.0.0/21"),
-//				ZoneId:      pulumi.String(_default.Stocks[0].ZoneId),
-//				VswitchName: pulumi.String(name),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			defaultGateway, err := cloudstoragegateway.NewGateway(ctx, "default", &cloudstoragegateway.GatewayArgs{
-//				GatewayName:            pulumi.String(name),
-//				Description:            pulumi.String(name),
-//				GatewayClass:           pulumi.String("Standard"),
-//				Type:                   pulumi.String("Iscsi"),
-//				PaymentType:            pulumi.String("PayAsYouGo"),
-//				VswitchId:              defaultSwitch.ID(),
-//				ReleaseAfterExpiration: pulumi.Bool(true),
-//				PublicNetworkBandwidth: pulumi.Int(40),
-//				StorageBundleId:        defaultStorageBundle.ID(),
-//				Location:               pulumi.String("Cloud"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			defaultGatewayCacheDisk, err := cloudstoragegateway.NewGatewayCacheDisk(ctx, "default", &cloudstoragegateway.GatewayCacheDiskArgs{
-//				CacheDiskCategory: pulumi.String("cloud_efficiency"),
-//				GatewayId:         defaultGateway.ID(),
-//				CacheDiskSizeInGb: pulumi.Int(50),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = cloudstoragegateway.NewGatewayBlockVolume(ctx, "default", &cloudstoragegateway.GatewayBlockVolumeArgs{
-//				CacheMode:              pulumi.String("Cache"),
-//				ChapEnabled:            pulumi.Bool(false),
-//				ChunkSize:              pulumi.Int(8192),
-//				GatewayBlockVolumeName: pulumi.String("example"),
-//				GatewayId:              defaultGateway.ID(),
-//				LocalPath:              defaultGatewayCacheDisk.LocalFilePath,
-//				OssBucketName:          defaultBucket.Bucket,
-//				OssBucketSsl:           pulumi.Bool(true),
-//				OssEndpoint:            defaultBucket.ExtranetEndpoint,
-//				Protocol:               pulumi.String("iSCSI"),
-//				Size:                   pulumi.Int(100),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
+// func main() {
+// pulumi.Run(func(ctx *pulumi.Context) error {
+// cfg := config.New(ctx, "")
+// name := "tf-example";
+// if param := cfg.Get("name"); param != ""{
+// name = param
+// }
+// defaultRandomUuid, err := random.NewRandomUuid(ctx, "default", nil)
+// if err != nil {
+// return err
+// }
+// invokeSubstr, err := std.Substr(ctx, &std.SubstrArgs{
+// Input: fmt.Sprintf("tf-example-%v", invoke.Result),
+// Offset: 0,
+// Length: 16,
+// }, nil)
+// if err != nil {
+// return err
+// }
+// defaultStorageBundle, err := cloudstoragegateway.NewStorageBundle(ctx, "default", &cloudstoragegateway.StorageBundleArgs{
+// StorageBundleName: pulumi.String(std.ReplaceOutput(ctx, std.ReplaceOutputArgs{
+// Text: defaultRandomUuid.Result,
+// Search: pulumi.String("-"),
+// Replace: pulumi.String(""),
+// }, nil).ApplyT(func(invoke std.ReplaceResult) (std.SubstrResult, error) {
+// %!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference)).(std.SubstrResultOutput).ApplyT(func(invoke std.SubstrResult) (*string, error) {
+// return invoke.Result, nil
+// }).(pulumi.StringPtrOutput)),
+// })
+// if err != nil {
+// return err
+// }
+// invokeSubstr1, err := std.Substr(ctx, &std.SubstrArgs{
+// Input: fmt.Sprintf("tf-example-%v", invoke.Result),
+// Offset: 0,
+// Length: 16,
+// }, nil)
+// if err != nil {
+// return err
+// }
+// defaultBucket, err := oss.NewBucket(ctx, "default", &oss.BucketArgs{
+// Bucket: pulumi.String(std.ReplaceOutput(ctx, std.ReplaceOutputArgs{
+// Text: defaultRandomUuid.Result,
+// Search: pulumi.String("-"),
+// Replace: pulumi.String(""),
+// }, nil).ApplyT(func(invoke std.ReplaceResult) (std.SubstrResult, error) {
+// %!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference)).(std.SubstrResultOutput).ApplyT(func(invoke std.SubstrResult) (*string, error) {
+// return invoke.Result, nil
+// }).(pulumi.StringPtrOutput)),
+// })
+// if err != nil {
+// return err
+// }
+// _, err = oss.NewBucketAcl(ctx, "default", &oss.BucketAclArgs{
+// Bucket: defaultBucket.Bucket,
+// Acl: pulumi.String("public-read-write"),
+// })
+// if err != nil {
+// return err
+// }
+// defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
+// VpcName: pulumi.String(name),
+// CidrBlock: pulumi.String("172.16.0.0/12"),
+// })
+// if err != nil {
+// return err
+// }
+// _default, err := cloudstoragegateway.GetStocks(ctx, &cloudstoragegateway.GetStocksArgs{
+// GatewayClass: pulumi.StringRef("Standard"),
+// }, nil);
+// if err != nil {
+// return err
+// }
+// defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
+// VpcId: defaultNetwork.ID(),
+// CidrBlock: pulumi.String("172.16.0.0/21"),
+// ZoneId: pulumi.String(_default.Stocks[0].ZoneId),
+// VswitchName: pulumi.String(name),
+// })
+// if err != nil {
+// return err
+// }
+// defaultGateway, err := cloudstoragegateway.NewGateway(ctx, "default", &cloudstoragegateway.GatewayArgs{
+// GatewayName: pulumi.String(name),
+// Description: pulumi.String(name),
+// GatewayClass: pulumi.String("Standard"),
+// Type: pulumi.String("Iscsi"),
+// PaymentType: pulumi.String("PayAsYouGo"),
+// VswitchId: defaultSwitch.ID(),
+// ReleaseAfterExpiration: pulumi.Bool(true),
+// PublicNetworkBandwidth: pulumi.Int(40),
+// StorageBundleId: defaultStorageBundle.ID(),
+// Location: pulumi.String("Cloud"),
+// })
+// if err != nil {
+// return err
+// }
+// defaultGatewayCacheDisk, err := cloudstoragegateway.NewGatewayCacheDisk(ctx, "default", &cloudstoragegateway.GatewayCacheDiskArgs{
+// CacheDiskCategory: pulumi.String("cloud_efficiency"),
+// GatewayId: defaultGateway.ID(),
+// CacheDiskSizeInGb: pulumi.Int(50),
+// })
+// if err != nil {
+// return err
+// }
+// _, err = cloudstoragegateway.NewGatewayBlockVolume(ctx, "default", &cloudstoragegateway.GatewayBlockVolumeArgs{
+// CacheMode: pulumi.String("Cache"),
+// ChapEnabled: pulumi.Bool(false),
+// ChunkSize: pulumi.Int(8192),
+// GatewayBlockVolumeName: pulumi.String("example"),
+// GatewayId: defaultGateway.ID(),
+// LocalPath: defaultGatewayCacheDisk.LocalFilePath,
+// OssBucketName: defaultBucket.Bucket,
+// OssBucketSsl: pulumi.Bool(true),
+// OssEndpoint: defaultBucket.ExtranetEndpoint,
+// Protocol: pulumi.String("iSCSI"),
+// Size: pulumi.Int(100),
+// })
+// if err != nil {
+// return err
+// }
+// return nil
+// })
+// }
 // ```
 //
 // ## Import

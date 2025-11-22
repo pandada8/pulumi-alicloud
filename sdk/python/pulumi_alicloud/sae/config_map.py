@@ -191,11 +191,11 @@ class ConfigMap(pulumi.CustomResource):
         if name is None:
             name = "tf-example"
         default = alicloud.get_regions(current=True)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_namespace = alicloud.sae.Namespace("default",
-            namespace_id=f"{default.regions[0].id}:example{default_integer['result']}",
+            namespace_id=default_random_integer.result.apply(lambda result: f"{default.regions[0].id}:example{result}"),
             namespace_name=name,
             namespace_description=name,
             enable_micro_registration=False)
@@ -251,11 +251,11 @@ class ConfigMap(pulumi.CustomResource):
         if name is None:
             name = "tf-example"
         default = alicloud.get_regions(current=True)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_namespace = alicloud.sae.Namespace("default",
-            namespace_id=f"{default.regions[0].id}:example{default_integer['result']}",
+            namespace_id=default_random_integer.result.apply(lambda result: f"{default.regions[0].id}:example{result}"),
             namespace_name=name,
             namespace_description=name,
             enable_micro_registration=False)

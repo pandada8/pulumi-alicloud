@@ -20,7 +20,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -28,7 +28,7 @@ import * as utilities from "../utilities";
  *     cidrBlock: "172.16.0.0/12",
  *     enableAdminAccess: true,
  *     desktopAccessType: "Internet",
- *     officeSiteName: `terraform-example-${_default.result}`,
+ *     officeSiteName: pulumi.interpolate`terraform-example-${_default.result}`,
  * });
  * ```
  *

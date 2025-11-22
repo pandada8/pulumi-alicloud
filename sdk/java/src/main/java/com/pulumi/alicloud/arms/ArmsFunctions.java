@@ -74,8 +74,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -116,7 +116,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -127,13 +127,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -143,7 +143,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -164,7 +164,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -176,7 +176,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -192,7 +192,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -240,8 +240,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -282,7 +282,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -293,13 +293,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -309,7 +309,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -330,7 +330,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -342,7 +342,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -358,7 +358,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -406,8 +406,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -448,7 +448,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -459,13 +459,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -475,7 +475,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -496,7 +496,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -508,7 +508,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -524,7 +524,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -572,8 +572,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -614,7 +614,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -625,13 +625,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -641,7 +641,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -662,7 +662,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -674,7 +674,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -690,7 +690,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -738,8 +738,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -780,7 +780,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -791,13 +791,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -807,7 +807,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -828,7 +828,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -840,7 +840,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -856,7 +856,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -2647,8 +2647,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
      * import com.pulumi.alicloud.arms.Environment;
@@ -2672,7 +2672,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -2685,7 +2685,7 @@ public final class ArmsFunctions {
      *             .bindResourceId(default_.ids()[0])
      *             .environmentSubType("ECS")
      *             .environmentType("ECS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .tags(Map.ofEntries(
      *                 Map.entry("Created", "TF"),
      *                 Map.entry("For", "Environment")
@@ -2695,7 +2695,7 @@ public final class ArmsFunctions {
      *         var defaultEnvCustomJob = new EnvCustomJob("defaultEnvCustomJob", EnvCustomJobArgs.builder()
      *             .status("run")
      *             .environmentId(defaultEnvironment.id())
-     *             .envCustomJobName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .envCustomJobName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .configYaml("""
      * scrape_configs:
      * - job_name: job-demo1
@@ -2740,8 +2740,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
      * import com.pulumi.alicloud.arms.Environment;
@@ -2765,7 +2765,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -2778,7 +2778,7 @@ public final class ArmsFunctions {
      *             .bindResourceId(default_.ids()[0])
      *             .environmentSubType("ECS")
      *             .environmentType("ECS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .tags(Map.ofEntries(
      *                 Map.entry("Created", "TF"),
      *                 Map.entry("For", "Environment")
@@ -2788,7 +2788,7 @@ public final class ArmsFunctions {
      *         var defaultEnvCustomJob = new EnvCustomJob("defaultEnvCustomJob", EnvCustomJobArgs.builder()
      *             .status("run")
      *             .environmentId(defaultEnvironment.id())
-     *             .envCustomJobName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .envCustomJobName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .configYaml("""
      * scrape_configs:
      * - job_name: job-demo1
@@ -2833,8 +2833,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
      * import com.pulumi.alicloud.arms.Environment;
@@ -2858,7 +2858,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -2871,7 +2871,7 @@ public final class ArmsFunctions {
      *             .bindResourceId(default_.ids()[0])
      *             .environmentSubType("ECS")
      *             .environmentType("ECS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .tags(Map.ofEntries(
      *                 Map.entry("Created", "TF"),
      *                 Map.entry("For", "Environment")
@@ -2881,7 +2881,7 @@ public final class ArmsFunctions {
      *         var defaultEnvCustomJob = new EnvCustomJob("defaultEnvCustomJob", EnvCustomJobArgs.builder()
      *             .status("run")
      *             .environmentId(defaultEnvironment.id())
-     *             .envCustomJobName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .envCustomJobName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .configYaml("""
      * scrape_configs:
      * - job_name: job-demo1
@@ -2926,8 +2926,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
      * import com.pulumi.alicloud.arms.Environment;
@@ -2951,7 +2951,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -2964,7 +2964,7 @@ public final class ArmsFunctions {
      *             .bindResourceId(default_.ids()[0])
      *             .environmentSubType("ECS")
      *             .environmentType("ECS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .tags(Map.ofEntries(
      *                 Map.entry("Created", "TF"),
      *                 Map.entry("For", "Environment")
@@ -2974,7 +2974,7 @@ public final class ArmsFunctions {
      *         var defaultEnvCustomJob = new EnvCustomJob("defaultEnvCustomJob", EnvCustomJobArgs.builder()
      *             .status("run")
      *             .environmentId(defaultEnvironment.id())
-     *             .envCustomJobName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .envCustomJobName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .configYaml("""
      * scrape_configs:
      * - job_name: job-demo1
@@ -3019,8 +3019,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
      * import com.pulumi.alicloud.arms.Environment;
@@ -3044,7 +3044,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -3057,7 +3057,7 @@ public final class ArmsFunctions {
      *             .bindResourceId(default_.ids()[0])
      *             .environmentSubType("ECS")
      *             .environmentType("ECS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .tags(Map.ofEntries(
      *                 Map.entry("Created", "TF"),
      *                 Map.entry("For", "Environment")
@@ -3067,7 +3067,7 @@ public final class ArmsFunctions {
      *         var defaultEnvCustomJob = new EnvCustomJob("defaultEnvCustomJob", EnvCustomJobArgs.builder()
      *             .status("run")
      *             .environmentId(defaultEnvironment.id())
-     *             .envCustomJobName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .envCustomJobName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .configYaml("""
      * scrape_configs:
      * - job_name: job-demo1
@@ -3114,8 +3114,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -3155,7 +3155,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -3166,13 +3166,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -3182,7 +3182,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -3203,7 +3203,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -3215,7 +3215,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -3231,7 +3231,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -3273,8 +3273,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -3314,7 +3314,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -3325,13 +3325,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -3341,7 +3341,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -3362,7 +3362,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -3374,7 +3374,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -3390,7 +3390,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -3432,8 +3432,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -3473,7 +3473,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -3484,13 +3484,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -3500,7 +3500,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -3521,7 +3521,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -3533,7 +3533,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -3549,7 +3549,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -3591,8 +3591,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -3632,7 +3632,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -3643,13 +3643,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -3659,7 +3659,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -3680,7 +3680,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -3692,7 +3692,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -3708,7 +3708,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -3750,8 +3750,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -3791,7 +3791,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -3802,13 +3802,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -3818,7 +3818,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -3839,7 +3839,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -3851,7 +3851,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -3867,7 +3867,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -3911,8 +3911,8 @@ public final class ArmsFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.Network;
      * import com.pulumi.alicloud.vpc.NetworkArgs;
      * import com.pulumi.alicloud.vpc.Switch;
@@ -3953,21 +3953,21 @@ public final class ArmsFunctions {
      *         final var enhanced = VpcFunctions.getEnhancedNatAvailableZones(GetEnhancedNatAvailableZonesArgs.builder()
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
      * 
      *         var vpc = new Network("vpc", NetworkArgs.builder()
-     *             .description(String.format("%s-%s", name,defaultInteger.result()))
+     *             .description(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
-     *             .description(String.format("%s-%s", name,defaultInteger.result()))
+     *             .description(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -3977,7 +3977,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -3998,7 +3998,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -4010,7 +4010,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -4026,7 +4026,7 @@ public final class ArmsFunctions {
      * 
      *         var environment_cs = new Environment("environment-cs", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -4095,8 +4095,8 @@ public final class ArmsFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.Network;
      * import com.pulumi.alicloud.vpc.NetworkArgs;
      * import com.pulumi.alicloud.vpc.Switch;
@@ -4137,21 +4137,21 @@ public final class ArmsFunctions {
      *         final var enhanced = VpcFunctions.getEnhancedNatAvailableZones(GetEnhancedNatAvailableZonesArgs.builder()
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
      * 
      *         var vpc = new Network("vpc", NetworkArgs.builder()
-     *             .description(String.format("%s-%s", name,defaultInteger.result()))
+     *             .description(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
-     *             .description(String.format("%s-%s", name,defaultInteger.result()))
+     *             .description(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -4161,7 +4161,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -4182,7 +4182,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -4194,7 +4194,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -4210,7 +4210,7 @@ public final class ArmsFunctions {
      * 
      *         var environment_cs = new Environment("environment-cs", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -4279,8 +4279,8 @@ public final class ArmsFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.Network;
      * import com.pulumi.alicloud.vpc.NetworkArgs;
      * import com.pulumi.alicloud.vpc.Switch;
@@ -4321,21 +4321,21 @@ public final class ArmsFunctions {
      *         final var enhanced = VpcFunctions.getEnhancedNatAvailableZones(GetEnhancedNatAvailableZonesArgs.builder()
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
      * 
      *         var vpc = new Network("vpc", NetworkArgs.builder()
-     *             .description(String.format("%s-%s", name,defaultInteger.result()))
+     *             .description(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
-     *             .description(String.format("%s-%s", name,defaultInteger.result()))
+     *             .description(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -4345,7 +4345,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -4366,7 +4366,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -4378,7 +4378,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -4394,7 +4394,7 @@ public final class ArmsFunctions {
      * 
      *         var environment_cs = new Environment("environment-cs", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -4463,8 +4463,8 @@ public final class ArmsFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.Network;
      * import com.pulumi.alicloud.vpc.NetworkArgs;
      * import com.pulumi.alicloud.vpc.Switch;
@@ -4505,21 +4505,21 @@ public final class ArmsFunctions {
      *         final var enhanced = VpcFunctions.getEnhancedNatAvailableZones(GetEnhancedNatAvailableZonesArgs.builder()
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
      * 
      *         var vpc = new Network("vpc", NetworkArgs.builder()
-     *             .description(String.format("%s-%s", name,defaultInteger.result()))
+     *             .description(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
-     *             .description(String.format("%s-%s", name,defaultInteger.result()))
+     *             .description(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -4529,7 +4529,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -4550,7 +4550,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -4562,7 +4562,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -4578,7 +4578,7 @@ public final class ArmsFunctions {
      * 
      *         var environment_cs = new Environment("environment-cs", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -4647,8 +4647,8 @@ public final class ArmsFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.Network;
      * import com.pulumi.alicloud.vpc.NetworkArgs;
      * import com.pulumi.alicloud.vpc.Switch;
@@ -4689,21 +4689,21 @@ public final class ArmsFunctions {
      *         final var enhanced = VpcFunctions.getEnhancedNatAvailableZones(GetEnhancedNatAvailableZonesArgs.builder()
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .max(99999)
      *             .min(10000)
      *             .build());
      * 
      *         var vpc = new Network("vpc", NetworkArgs.builder()
-     *             .description(String.format("%s-%s", name,defaultInteger.result()))
+     *             .description(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
-     *             .description(String.format("%s-%s", name,defaultInteger.result()))
+     *             .description(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -4713,7 +4713,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -4734,7 +4734,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -4746,7 +4746,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("terraform-example-%s", defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -4762,7 +4762,7 @@ public final class ArmsFunctions {
      * 
      *         var environment_cs = new Environment("environment-cs", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -4829,8 +4829,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -4870,7 +4870,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -4881,13 +4881,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -4897,7 +4897,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -4918,7 +4918,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -4930,7 +4930,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -4946,7 +4946,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -5012,8 +5012,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -5053,7 +5053,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -5064,13 +5064,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -5080,7 +5080,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -5101,7 +5101,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -5113,7 +5113,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -5129,7 +5129,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -5195,8 +5195,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -5236,7 +5236,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -5247,13 +5247,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -5263,7 +5263,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -5284,7 +5284,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -5296,7 +5296,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -5312,7 +5312,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -5378,8 +5378,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -5419,7 +5419,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -5430,13 +5430,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -5446,7 +5446,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -5467,7 +5467,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -5479,7 +5479,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -5495,7 +5495,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -5561,8 +5561,8 @@ public final class ArmsFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetEnhancedNatAvailableZonesArgs;
      * import com.pulumi.alicloud.vpc.Network;
@@ -5602,7 +5602,7 @@ public final class ArmsFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -5613,13 +5613,13 @@ public final class ArmsFunctions {
      *         var vpc = new Network("vpc", NetworkArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .cidrBlock("192.168.0.0/16")
-     *             .vpcName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vpcName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var vswitch = new Switch("vswitch", SwitchArgs.builder()
      *             .description("api-resource-test1-hz")
      *             .vpcId(vpc.id())
-     *             .vswitchName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .vswitchName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .zoneId(enhanced.zones()[0].zoneId())
      *             .cidrBlock(vpc.cidrBlock().applyValue(_cidrBlock -> StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
      *                 .input(_cidrBlock)
@@ -5629,7 +5629,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultSnapshotPolicy = new SnapshotPolicy("defaultSnapshotPolicy", SnapshotPolicyArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .repeatWeekdays(            
      *                 "1",
      *                 "2",
@@ -5650,7 +5650,7 @@ public final class ArmsFunctions {
      *             .build()));
      * 
      *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
-     *             .name(String.format("%s-%s", name,defaultInteger.result()))
+     *             .name(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .clusterSpec("ack.pro.small")
      *             .version("1.24.6-aliyun.1")
      *             .newNatGateway(true)
@@ -5662,7 +5662,7 @@ public final class ArmsFunctions {
      *             .build());
      * 
      *         var defaultKeyPair = new KeyPair("defaultKeyPair", KeyPairArgs.builder()
-     *             .keyPairName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .keyPairName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .build());
      * 
      *         var defaultNodePool = new NodePool("defaultNodePool", NodePoolArgs.builder()
@@ -5678,7 +5678,7 @@ public final class ArmsFunctions {
      * 
      *         var defaultEnvironment = new Environment("defaultEnvironment", EnvironmentArgs.builder()
      *             .environmentType("CS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .bindResourceId(defaultNodePool.clusterId())
      *             .environmentSubType("ManagedKubernetes")
      *             .build());
@@ -5748,8 +5748,8 @@ public final class ArmsFunctions {
      * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.arms.Environment;
      * import com.pulumi.alicloud.arms.EnvironmentArgs;
      * import com.pulumi.alicloud.arms.ArmsFunctions;
@@ -5777,7 +5777,7 @@ public final class ArmsFunctions {
      *             .nameRegex("^default-NODELETING$")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -5786,7 +5786,7 @@ public final class ArmsFunctions {
      *             .bindResourceId(defaultGetNetworks.ids()[0])
      *             .environmentSubType("ECS")
      *             .environmentType("ECS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .resourceGroupId(default_.ids()[1])
      *             .tags(Map.ofEntries(
      *                 Map.entry("Created", "TF"),
@@ -5828,8 +5828,8 @@ public final class ArmsFunctions {
      * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.arms.Environment;
      * import com.pulumi.alicloud.arms.EnvironmentArgs;
      * import com.pulumi.alicloud.arms.ArmsFunctions;
@@ -5857,7 +5857,7 @@ public final class ArmsFunctions {
      *             .nameRegex("^default-NODELETING$")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -5866,7 +5866,7 @@ public final class ArmsFunctions {
      *             .bindResourceId(defaultGetNetworks.ids()[0])
      *             .environmentSubType("ECS")
      *             .environmentType("ECS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .resourceGroupId(default_.ids()[1])
      *             .tags(Map.ofEntries(
      *                 Map.entry("Created", "TF"),
@@ -5908,8 +5908,8 @@ public final class ArmsFunctions {
      * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.arms.Environment;
      * import com.pulumi.alicloud.arms.EnvironmentArgs;
      * import com.pulumi.alicloud.arms.ArmsFunctions;
@@ -5937,7 +5937,7 @@ public final class ArmsFunctions {
      *             .nameRegex("^default-NODELETING$")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -5946,7 +5946,7 @@ public final class ArmsFunctions {
      *             .bindResourceId(defaultGetNetworks.ids()[0])
      *             .environmentSubType("ECS")
      *             .environmentType("ECS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .resourceGroupId(default_.ids()[1])
      *             .tags(Map.ofEntries(
      *                 Map.entry("Created", "TF"),
@@ -5988,8 +5988,8 @@ public final class ArmsFunctions {
      * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.arms.Environment;
      * import com.pulumi.alicloud.arms.EnvironmentArgs;
      * import com.pulumi.alicloud.arms.ArmsFunctions;
@@ -6017,7 +6017,7 @@ public final class ArmsFunctions {
      *             .nameRegex("^default-NODELETING$")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -6026,7 +6026,7 @@ public final class ArmsFunctions {
      *             .bindResourceId(defaultGetNetworks.ids()[0])
      *             .environmentSubType("ECS")
      *             .environmentType("ECS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .resourceGroupId(default_.ids()[1])
      *             .tags(Map.ofEntries(
      *                 Map.entry("Created", "TF"),
@@ -6068,8 +6068,8 @@ public final class ArmsFunctions {
      * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.arms.Environment;
      * import com.pulumi.alicloud.arms.EnvironmentArgs;
      * import com.pulumi.alicloud.arms.ArmsFunctions;
@@ -6097,7 +6097,7 @@ public final class ArmsFunctions {
      *             .nameRegex("^default-NODELETING$")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -6106,7 +6106,7 @@ public final class ArmsFunctions {
      *             .bindResourceId(defaultGetNetworks.ids()[0])
      *             .environmentSubType("ECS")
      *             .environmentType("ECS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .resourceGroupId(default_.ids()[1])
      *             .tags(Map.ofEntries(
      *                 Map.entry("Created", "TF"),
@@ -6148,8 +6148,8 @@ public final class ArmsFunctions {
      * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.arms.Environment;
      * import com.pulumi.alicloud.arms.EnvironmentArgs;
      * import com.pulumi.alicloud.arms.ArmsFunctions;
@@ -6177,7 +6177,7 @@ public final class ArmsFunctions {
      *             .nameRegex("^default-NODELETING$")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -6186,7 +6186,7 @@ public final class ArmsFunctions {
      *             .bindResourceId(defaultGetNetworks.ids()[0])
      *             .environmentSubType("ECS")
      *             .environmentType("ECS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .resourceGroupId(default_.ids()[1])
      *             .tags(Map.ofEntries(
      *                 Map.entry("Created", "TF"),
@@ -6228,8 +6228,8 @@ public final class ArmsFunctions {
      * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
      * import com.pulumi.alicloud.vpc.VpcFunctions;
      * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.arms.Environment;
      * import com.pulumi.alicloud.arms.EnvironmentArgs;
      * import com.pulumi.alicloud.arms.ArmsFunctions;
@@ -6257,7 +6257,7 @@ public final class ArmsFunctions {
      *             .nameRegex("^default-NODELETING$")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -6266,7 +6266,7 @@ public final class ArmsFunctions {
      *             .bindResourceId(defaultGetNetworks.ids()[0])
      *             .environmentSubType("ECS")
      *             .environmentType("ECS")
-     *             .environmentName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .environmentName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .resourceGroupId(default_.ids()[1])
      *             .tags(Map.ofEntries(
      *                 Map.entry("Created", "TF"),

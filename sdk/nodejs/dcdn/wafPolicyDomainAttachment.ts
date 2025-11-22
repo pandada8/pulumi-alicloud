@@ -23,12 +23,12 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const domainName = config.get("domainName") || "tf-example.com";
  * const name = config.get("name") || "tf_example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const example = new alicloud.dcdn.Domain("example", {
- *     domainName: `${domainName}-${_default.result}`,
+ *     domainName: pulumi.interpolate`${domainName}-${_default.result}`,
  *     scope: "overseas",
  *     sources: [{
  *         content: "1.1.1.1",
@@ -44,7 +44,7 @@ import * as utilities from "../utilities";
  * });
  * const exampleWafPolicy = new alicloud.dcdn.WafPolicy("example", {
  *     defenseScene: "waf_group",
- *     policyName: `${name}_${_default.result}`,
+ *     policyName: pulumi.interpolate`${name}_${_default.result}`,
  *     policyType: "custom",
  *     status: "on",
  * });

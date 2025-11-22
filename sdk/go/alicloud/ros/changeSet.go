@@ -37,16 +37,18 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = ros.NewChangeSet(ctx, "example", &ros.ChangeSetArgs{
 //				ChangeSetName: pulumi.String("example_value"),
-//				StackName:     pulumi.Sprintf("tf-example-%v", _default.Result),
+//				StackName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("tf-example-%v", result), nil
+//				}).(pulumi.StringOutput),
 //				ChangeSetType: pulumi.String("CREATE"),
 //				Description:   pulumi.String("Test From Terraform"),
 //				TemplateBody:  pulumi.String("{\"ROSTemplateFormatVersion\":\"2015-09-01\"}"),

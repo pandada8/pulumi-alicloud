@@ -23,7 +23,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -31,12 +31,12 @@ import * as utilities from "../utilities";
  * const vpc = new alicloud.vpc.Network("vpc", {
  *     description: "api-resource-test1-hz",
  *     cidrBlock: "192.168.0.0/16",
- *     vpcName: `${name}-${defaultInteger.result}`,
+ *     vpcName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * const vswitch = new alicloud.vpc.Switch("vswitch", {
  *     description: "api-resource-test1-hz",
  *     vpcId: vpc.id,
- *     vswitchName: `${name}-${defaultInteger.result}`,
+ *     vswitchName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     zoneId: enhanced.then(enhanced => enhanced.zones?.[0]?.zoneId),
  *     cidrBlock: vpc.cidrBlock.apply(cidrBlock => std.cidrsubnetOutput({
  *         input: cidrBlock,
@@ -45,7 +45,7 @@ import * as utilities from "../utilities";
  *     })).apply(invoke => invoke.result),
  * });
  * const defaultSnapshotPolicy = new alicloud.ecs.SnapshotPolicy("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     repeatWeekdays: [
  *         "1",
  *         "2",
@@ -66,7 +66,7 @@ import * as utilities from "../utilities";
  *     instanceTypeFamily: "ecs.sn1ne",
  * }));
  * const defaultManagedKubernetes = new alicloud.cs.ManagedKubernetes("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     clusterSpec: "ack.pro.small",
  *     version: "1.24.6-aliyun.1",
  *     newNatGateway: true,
@@ -76,7 +76,7 @@ import * as utilities from "../utilities";
  *     podCidr: "10.95.0.0/16",
  *     workerVswitchIds: [vswitch.id],
  * });
- * const defaultKeyPair = new alicloud.ecs.KeyPair("default", {keyPairName: `${name}-${defaultInteger.result}`});
+ * const defaultKeyPair = new alicloud.ecs.KeyPair("default", {keyPairName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`});
  * const defaultNodePool = new alicloud.cs.NodePool("default", {
  *     name: "desired_size",
  *     clusterId: defaultManagedKubernetes.id,
@@ -89,7 +89,7 @@ import * as utilities from "../utilities";
  * });
  * const defaultEnvironment = new alicloud.arms.Environment("default", {
  *     environmentType: "CS",
- *     environmentName: `${name}-${defaultInteger.result}`,
+ *     environmentName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     bindResourceId: defaultNodePool.clusterId,
  *     environmentSubType: "ManagedKubernetes",
  * });
@@ -178,7 +178,7 @@ export interface GetEnvFeaturesResult {
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -186,12 +186,12 @@ export interface GetEnvFeaturesResult {
  * const vpc = new alicloud.vpc.Network("vpc", {
  *     description: "api-resource-test1-hz",
  *     cidrBlock: "192.168.0.0/16",
- *     vpcName: `${name}-${defaultInteger.result}`,
+ *     vpcName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  * });
  * const vswitch = new alicloud.vpc.Switch("vswitch", {
  *     description: "api-resource-test1-hz",
  *     vpcId: vpc.id,
- *     vswitchName: `${name}-${defaultInteger.result}`,
+ *     vswitchName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     zoneId: enhanced.then(enhanced => enhanced.zones?.[0]?.zoneId),
  *     cidrBlock: vpc.cidrBlock.apply(cidrBlock => std.cidrsubnetOutput({
  *         input: cidrBlock,
@@ -200,7 +200,7 @@ export interface GetEnvFeaturesResult {
  *     })).apply(invoke => invoke.result),
  * });
  * const defaultSnapshotPolicy = new alicloud.ecs.SnapshotPolicy("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     repeatWeekdays: [
  *         "1",
  *         "2",
@@ -221,7 +221,7 @@ export interface GetEnvFeaturesResult {
  *     instanceTypeFamily: "ecs.sn1ne",
  * }));
  * const defaultManagedKubernetes = new alicloud.cs.ManagedKubernetes("default", {
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     clusterSpec: "ack.pro.small",
  *     version: "1.24.6-aliyun.1",
  *     newNatGateway: true,
@@ -231,7 +231,7 @@ export interface GetEnvFeaturesResult {
  *     podCidr: "10.95.0.0/16",
  *     workerVswitchIds: [vswitch.id],
  * });
- * const defaultKeyPair = new alicloud.ecs.KeyPair("default", {keyPairName: `${name}-${defaultInteger.result}`});
+ * const defaultKeyPair = new alicloud.ecs.KeyPair("default", {keyPairName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`});
  * const defaultNodePool = new alicloud.cs.NodePool("default", {
  *     name: "desired_size",
  *     clusterId: defaultManagedKubernetes.id,
@@ -244,7 +244,7 @@ export interface GetEnvFeaturesResult {
  * });
  * const defaultEnvironment = new alicloud.arms.Environment("default", {
  *     environmentType: "CS",
- *     environmentName: `${name}-${defaultInteger.result}`,
+ *     environmentName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     bindResourceId: defaultNodePool.clusterId,
  *     environmentSubType: "ManagedKubernetes",
  * });

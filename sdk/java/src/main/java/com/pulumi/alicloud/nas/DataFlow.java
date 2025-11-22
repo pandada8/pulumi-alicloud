@@ -44,8 +44,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.nas.FileSystemArgs;
  * import com.pulumi.alicloud.nas.MountTarget;
  * import com.pulumi.alicloud.nas.MountTargetArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.nas.Fileset;
@@ -99,13 +99,13 @@ import javax.annotation.Nullable;
  *             .vswitchId(exampleSwitch.id())
  *             .build());
  * 
- *         var exampleInteger = new Integer("exampleInteger", IntegerArgs.builder()
+ *         var exampleRandomInteger = new RandomInteger("exampleRandomInteger", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var exampleBucket = new Bucket("exampleBucket", BucketArgs.builder()
- *             .bucket(String.format("example-value-%s", exampleInteger.result()))
+ *             .bucket(exampleRandomInteger.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .acl("private")
  *             .tags(Map.of("cpfs-dataflow", "true"))
  *             .build());
@@ -322,6 +322,7 @@ public class DataFlow extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

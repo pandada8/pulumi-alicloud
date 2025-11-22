@@ -25,7 +25,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "example_value";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -56,7 +56,7 @@ import * as utilities from "../utilities";
  *     name: name,
  * });
  * const defaultEndpoint = new alicloud.pvtz.Endpoint("default", {
- *     endpointName: `${name}-${defaultInteger.result}`,
+ *     endpointName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     securityGroupId: defaultSecurityGroup.id,
  *     vpcId: defaultNetwork.id,
  *     vpcRegionId: defaultGetRegions.then(defaultGetRegions => defaultGetRegions.regions?.[0]?.id),
@@ -75,7 +75,7 @@ import * as utilities from "../utilities";
  * });
  * const defaultRule = new alicloud.pvtz.Rule("default", {
  *     endpointId: defaultEndpoint.id,
- *     ruleName: `${name}-${defaultInteger.result}`,
+ *     ruleName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     type: "OUTBOUND",
  *     zoneName: name,
  *     forwardIps: [{

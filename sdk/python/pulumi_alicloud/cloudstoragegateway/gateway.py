@@ -460,15 +460,15 @@ class Gateway(pulumi.CustomResource):
         if name is None:
             name = "terraform-example"
         default = alicloud.get_zones()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_storage_bundle = alicloud.cloudstoragegateway.StorageBundle("default", storage_bundle_name=f"{name}-{default_integer['result']}")
+        default_storage_bundle = alicloud.cloudstoragegateway.StorageBundle("default", storage_bundle_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_network = alicloud.vpc.Network("default",
-            vpc_name=f"{name}-{default_integer['result']}",
+            vpc_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             cidr_block="192.168.0.0/16")
         default_switch = alicloud.vpc.Switch("default",
-            vswitch_name=f"{name}-{default_integer['result']}",
+            vswitch_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             vpc_id=default_network.id,
             cidr_block="192.168.192.0/24",
             zone_id=default.zones[0].id)
@@ -533,15 +533,15 @@ class Gateway(pulumi.CustomResource):
         if name is None:
             name = "terraform-example"
         default = alicloud.get_zones()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_storage_bundle = alicloud.cloudstoragegateway.StorageBundle("default", storage_bundle_name=f"{name}-{default_integer['result']}")
+        default_storage_bundle = alicloud.cloudstoragegateway.StorageBundle("default", storage_bundle_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_network = alicloud.vpc.Network("default",
-            vpc_name=f"{name}-{default_integer['result']}",
+            vpc_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             cidr_block="192.168.0.0/16")
         default_switch = alicloud.vpc.Switch("default",
-            vswitch_name=f"{name}-{default_integer['result']}",
+            vswitch_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             vpc_id=default_network.id,
             cidr_block="192.168.192.0/24",
             zone_id=default.zones[0].id)

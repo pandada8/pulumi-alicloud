@@ -23,7 +23,7 @@ namespace Pulumi.AliCloud.FC
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Max = 99999,
     ///         Min = 10000,
@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.FC
     /// 
     ///     var defaultBucket = new AliCloud.Oss.Bucket("default", new()
     ///     {
-    ///         BucketName = $"terraform-example-{@default.Result}",
+    ///         BucketName = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///     });
     /// 
     ///     // If you upload the function by OSS Bucket, you need to specify path can't upload by content.
@@ -48,7 +48,7 @@ namespace Pulumi.AliCloud.FC
     /// 
     ///     var example = new AliCloud.FC.LayerVersion("example", new()
     ///     {
-    ///         LayerName = $"terraform-example-{@default.Result}",
+    ///         LayerName = @default.Result.Apply(result =&gt; $"terraform-example-{result}"),
     ///         CompatibleRuntimes = new[]
     ///         {
     ///             "python2.7",
@@ -162,6 +162,7 @@ namespace Pulumi.AliCloud.FC
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

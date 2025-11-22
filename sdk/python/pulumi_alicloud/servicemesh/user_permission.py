@@ -126,7 +126,7 @@ class UserPermission(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tfexample"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default = alicloud.servicemesh.get_versions(edition="Default")
@@ -136,7 +136,7 @@ class UserPermission(pulumi.CustomResource):
             zone_id=default_get_zones.zones[0].id)
         default_user = alicloud.ram.User("default", name=name)
         default1 = alicloud.servicemesh.ServiceMesh("default1",
-            service_mesh_name=f"{name}-{default_integer['result']}",
+            service_mesh_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             edition="Default",
             cluster_spec="standard",
             version=default.versions[0].version,
@@ -197,7 +197,7 @@ class UserPermission(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tfexample"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default = alicloud.servicemesh.get_versions(edition="Default")
@@ -207,7 +207,7 @@ class UserPermission(pulumi.CustomResource):
             zone_id=default_get_zones.zones[0].id)
         default_user = alicloud.ram.User("default", name=name)
         default1 = alicloud.servicemesh.ServiceMesh("default1",
-            service_mesh_name=f"{name}-{default_integer['result']}",
+            service_mesh_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             edition="Default",
             cluster_spec="standard",
             version=default.versions[0].version,

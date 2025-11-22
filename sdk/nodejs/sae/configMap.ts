@@ -25,12 +25,12 @@ import * as utilities from "../utilities";
  * const _default = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const defaultNamespace = new alicloud.sae.Namespace("default", {
- *     namespaceId: _default.then(_default => `${_default.regions?.[0]?.id}:example${defaultInteger.result}`),
+ *     namespaceId: pulumi.all([_default, defaultRandomInteger.result]).apply(([_default, result]) => `${_default.regions?.[0]?.id}:example${result}`),
  *     namespaceName: name,
  *     namespaceDescription: name,
  *     enableMicroRegistration: false,

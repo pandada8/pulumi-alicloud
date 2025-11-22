@@ -22,13 +22,13 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultRole = new alicloud.ram.Role("default", {
- *     roleName: `${name}-${_default.result}`,
- *     description: `${name}-${_default.result}`,
+ *     roleName: pulumi.interpolate`${name}-${_default.result}`,
+ *     description: pulumi.interpolate`${name}-${_default.result}`,
  *     force: true,
  *     assumeRolePolicyDocument: `  {
  *     \\"Statement\\": [
@@ -141,13 +141,13 @@ export interface GetRolesResult {
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultRole = new alicloud.ram.Role("default", {
- *     roleName: `${name}-${_default.result}`,
- *     description: `${name}-${_default.result}`,
+ *     roleName: pulumi.interpolate`${name}-${_default.result}`,
+ *     description: pulumi.interpolate`${name}-${_default.result}`,
  *     force: true,
  *     assumeRolePolicyDocument: `  {
  *     \\"Statement\\": [

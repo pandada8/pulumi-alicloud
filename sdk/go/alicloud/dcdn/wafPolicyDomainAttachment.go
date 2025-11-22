@@ -47,16 +47,18 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			example, err := dcdn.NewDomain(ctx, "example", &dcdn.DomainArgs{
-//				DomainName: pulumi.Sprintf("%v-%v", domainName, _default.Result),
-//				Scope:      pulumi.String("overseas"),
+//				DomainName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", domainName, result), nil
+//				}).(pulumi.StringOutput),
+//				Scope: pulumi.String("overseas"),
 //				Sources: dcdn.DomainSourceArray{
 //					&dcdn.DomainSourceArgs{
 //						Content:  pulumi.String("1.1.1.1"),
@@ -79,9 +81,11 @@ import (
 //			}
 //			exampleWafPolicy, err := dcdn.NewWafPolicy(ctx, "example", &dcdn.WafPolicyArgs{
 //				DefenseScene: pulumi.String("waf_group"),
-//				PolicyName:   pulumi.Sprintf("%v_%v", name, _default.Result),
-//				PolicyType:   pulumi.String("custom"),
-//				Status:       pulumi.String("on"),
+//				PolicyName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v_%v", name, result), nil
+//				}).(pulumi.StringOutput),
+//				PolicyType: pulumi.String("custom"),
+//				Status:     pulumi.String("on"),
 //			})
 //			if err != nil {
 //				return err

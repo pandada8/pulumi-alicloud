@@ -22,12 +22,12 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  * import * as random from "@pulumi/random";
  *
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const example = new alicloud.log.Project("example", {
- *     name: `terraform-example-${_default.result}`,
+ *     name: pulumi.interpolate`terraform-example-${_default.result}`,
  *     description: "terraform-example",
  * });
  * const exampleStore = new alicloud.log.Store("example", {
@@ -51,7 +51,7 @@ import * as utilities from "../utilities";
  * // The region of kms key.
  * const region = config.get("region") || "cn-hangzhou";
  * const example = alicloud.getAccount({});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -83,7 +83,7 @@ import * as utilities from "../utilities";
  *     dkmsInstanceId: defaultInstance.id,
  * });
  * const exampleProject = new alicloud.log.Project("example", {
- *     projectName: `terraform-example-${defaultInteger.result}`,
+ *     projectName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     description: "terraform-example",
  * });
  * const exampleStore = new alicloud.log.Store("example", {

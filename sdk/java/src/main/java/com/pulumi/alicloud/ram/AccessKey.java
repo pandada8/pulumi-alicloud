@@ -37,8 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.ram.User;
  * import com.pulumi.alicloud.ram.UserArgs;
  * import com.pulumi.alicloud.ram.AccessKey;
@@ -56,14 +56,14 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         // Create a new RAM access key for user.
  *         var user = new User("user", UserArgs.builder()
- *             .name(String.format("terraform-example-%s", default_.result()))
+ *             .name(default_.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .displayName("user_display_name")
  *             .mobile("86-18688888888")
  *             .email("hello.uuu}{@literal @}{@code aaa.com")
@@ -90,8 +90,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.ram.User;
  * import com.pulumi.alicloud.ram.UserArgs;
  * import com.pulumi.alicloud.ram.AccessKey;
@@ -109,14 +109,14 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
  * 
  *         // Create a new RAM access key for user.
  *         var user = new User("user", UserArgs.builder()
- *             .name(String.format("terraform-example-%s", default_.result()))
+ *             .name(default_.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .displayName("user_display_name")
  *             .mobile("86-18688888888")
  *             .email("hello.uuu}{@literal @}{@code aaa.com")
@@ -319,6 +319,7 @@ public class AccessKey extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .additionalSecretOutputs(List.of(
                 "secret"
             ))

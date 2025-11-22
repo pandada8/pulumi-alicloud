@@ -35,7 +35,7 @@ namespace Pulumi.AliCloud.DataWorks
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf_example";
-    ///     var randint = new Random.Index.Integer("randint", new()
+    ///     var randint = new Random.RandomInteger("randint", new()
     ///     {
     ///         Max = 999,
     ///         Min = 1,
@@ -183,6 +183,7 @@ namespace Pulumi.AliCloud.DataWorks
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

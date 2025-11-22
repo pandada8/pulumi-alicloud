@@ -583,11 +583,11 @@ class LoadBalancer(pulumi.CustomResource):
         if name is None:
             name = "terraform-example"
         default = alicloud.esa.get_sites(plan_subscribe_type="enterpriseplan")
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         resource_site_origin_pool = alicloud.esa.Site("resource_Site_OriginPool",
-            site_name=f"{name}{default_integer['result']}.com",
+            site_name=default_random_integer.result.apply(lambda result: f"{name}{result}.com"),
             instance_id=default.sites[0].instance_id,
             coverage="overseas",
             access_type="NS")
@@ -673,11 +673,11 @@ class LoadBalancer(pulumi.CustomResource):
         if name is None:
             name = "terraform-example"
         default = alicloud.esa.get_sites(plan_subscribe_type="enterpriseplan")
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         resource_site_origin_pool = alicloud.esa.Site("resource_Site_OriginPool",
-            site_name=f"{name}{default_integer['result']}.com",
+            site_name=default_random_integer.result.apply(lambda result: f"{name}{result}.com"),
             instance_id=default.sites[0].instance_id,
             coverage="overseas",
             access_type="NS")

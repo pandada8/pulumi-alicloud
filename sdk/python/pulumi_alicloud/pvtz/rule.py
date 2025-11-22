@@ -223,7 +223,7 @@ class Rule(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "example_value"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default = alicloud.pvtz.get_resolver_zones(status="NORMAL")
@@ -243,7 +243,7 @@ class Rule(pulumi.CustomResource):
             vpc_id=default_network.id,
             name=name)
         default_endpoint = alicloud.pvtz.Endpoint("default",
-            endpoint_name=f"{name}-{default_integer['result']}",
+            endpoint_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             security_group_id=default_security_group.id,
             vpc_id=default_network.id,
             vpc_region_id=default_get_regions.regions[0].id,
@@ -261,7 +261,7 @@ class Rule(pulumi.CustomResource):
             ])
         default_rule = alicloud.pvtz.Rule("default",
             endpoint_id=default_endpoint.id,
-            rule_name=f"{name}-{default_integer['result']}",
+            rule_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             type="OUTBOUND",
             zone_name=name,
             forward_ips=[{
@@ -313,7 +313,7 @@ class Rule(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "example_value"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default = alicloud.pvtz.get_resolver_zones(status="NORMAL")
@@ -333,7 +333,7 @@ class Rule(pulumi.CustomResource):
             vpc_id=default_network.id,
             name=name)
         default_endpoint = alicloud.pvtz.Endpoint("default",
-            endpoint_name=f"{name}-{default_integer['result']}",
+            endpoint_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             security_group_id=default_security_group.id,
             vpc_id=default_network.id,
             vpc_region_id=default_get_regions.regions[0].id,
@@ -351,7 +351,7 @@ class Rule(pulumi.CustomResource):
             ])
         default_rule = alicloud.pvtz.Rule("default",
             endpoint_id=default_endpoint.id,
-            rule_name=f"{name}-{default_integer['result']}",
+            rule_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             type="OUTBOUND",
             zone_name=name,
             forward_ips=[{

@@ -200,7 +200,7 @@ class RegistryEnterpriseNamespace(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_registry_enterprise_instance = alicloud.cr.RegistryEnterpriseInstance("default",
@@ -209,10 +209,10 @@ class RegistryEnterpriseNamespace(pulumi.CustomResource):
             renew_period=0,
             renewal_status="ManualRenewal",
             instance_type="Advanced",
-            instance_name=f"{name}-{default['result']}")
+            instance_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_registry_enterprise_namespace = alicloud.cs.RegistryEnterpriseNamespace("default",
             instance_id=default_registry_enterprise_instance.id,
-            name=f"{name}-{default['result']}",
+            name=default.result.apply(lambda result: f"{name}-{result}"),
             auto_create=False,
             default_visibility="PUBLIC")
         ```
@@ -262,7 +262,7 @@ class RegistryEnterpriseNamespace(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_registry_enterprise_instance = alicloud.cr.RegistryEnterpriseInstance("default",
@@ -271,10 +271,10 @@ class RegistryEnterpriseNamespace(pulumi.CustomResource):
             renew_period=0,
             renewal_status="ManualRenewal",
             instance_type="Advanced",
-            instance_name=f"{name}-{default['result']}")
+            instance_name=default.result.apply(lambda result: f"{name}-{result}"))
         default_registry_enterprise_namespace = alicloud.cs.RegistryEnterpriseNamespace("default",
             instance_id=default_registry_enterprise_instance.id,
-            name=f"{name}-{default['result']}",
+            name=default.result.apply(lambda result: f"{name}-{result}"),
             auto_create=False,
             default_visibility="PUBLIC")
         ```

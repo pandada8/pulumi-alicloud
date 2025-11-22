@@ -207,7 +207,7 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
             vpc_id=create_vpc.id,
             protocol="TCPSSL",
             server_group_name=name)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         ssl0 = alicloud.cas.ServiceCertificate("ssl0",
@@ -233,12 +233,12 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
         IX3OTy5aL4Ue8nBip3bVw+V/9L9xhmXbex6IMwwvrWI4OfMt6ECifQ==
         -----END CERTIFICATE-----
         \"\"\",
-            certificate_name=std.join(separator="-",
+            certificate_name=std.join_output(separator="-",
                 input=[
                     name,
-                    default_integer["result"],
-                    0,
-                ]).result,
+                    default_random_integer.result,
+                    "0",
+                ]).apply(lambda invoke: invoke.result),
             key=\"\"\"-----BEGIN RSA PRIVATE KEY-----
         MIIEogIBAAKCAQEArhS59fJ20ll5bqVf1VqFUiSJ9uVgJWQVwWh16sXYW0PkB4xk
         n6/5yEdztGJX5Ts/ejQXOT5yDs4v11IRgGvAcrj3ILBT8y/4j8qxLwaOtEw4+Nut
@@ -296,12 +296,12 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
         DUBTxOAvSYfXTtI90EAxEG/bJJyOm5LqoiA=
         -----END CERTIFICATE-----
         \"\"\",
-            certificate_name=std.join(separator="-",
+            certificate_name=std.join_output(separator="-",
                 input=[
                     name,
-                    default_integer["result"],
-                    1,
-                ]).result,
+                    default_random_integer.result,
+                    "1",
+                ]).apply(lambda invoke: invoke.result),
             key=\"\"\"-----BEGIN RSA PRIVATE KEY-----
         MIICXAIBAAKBgQDO0kt3vfjY9BygLEbiAzUrEt1Cum/utmEG9rroSq6dRzKzsetV
         kg0dqpAJwXKBtNFM9/BBPvQy2DVFUASu2koCz+TNQJOMK+BqhsgoI3o884dw7IVM
@@ -398,7 +398,7 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
             vpc_id=create_vpc.id,
             protocol="TCPSSL",
             server_group_name=name)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         ssl0 = alicloud.cas.ServiceCertificate("ssl0",
@@ -424,12 +424,12 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
         IX3OTy5aL4Ue8nBip3bVw+V/9L9xhmXbex6IMwwvrWI4OfMt6ECifQ==
         -----END CERTIFICATE-----
         \"\"\",
-            certificate_name=std.join(separator="-",
+            certificate_name=std.join_output(separator="-",
                 input=[
                     name,
-                    default_integer["result"],
-                    0,
-                ]).result,
+                    default_random_integer.result,
+                    "0",
+                ]).apply(lambda invoke: invoke.result),
             key=\"\"\"-----BEGIN RSA PRIVATE KEY-----
         MIIEogIBAAKCAQEArhS59fJ20ll5bqVf1VqFUiSJ9uVgJWQVwWh16sXYW0PkB4xk
         n6/5yEdztGJX5Ts/ejQXOT5yDs4v11IRgGvAcrj3ILBT8y/4j8qxLwaOtEw4+Nut
@@ -487,12 +487,12 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
         DUBTxOAvSYfXTtI90EAxEG/bJJyOm5LqoiA=
         -----END CERTIFICATE-----
         \"\"\",
-            certificate_name=std.join(separator="-",
+            certificate_name=std.join_output(separator="-",
                 input=[
                     name,
-                    default_integer["result"],
-                    1,
-                ]).result,
+                    default_random_integer.result,
+                    "1",
+                ]).apply(lambda invoke: invoke.result),
             key=\"\"\"-----BEGIN RSA PRIVATE KEY-----
         MIICXAIBAAKBgQDO0kt3vfjY9BygLEbiAzUrEt1Cum/utmEG9rroSq6dRzKzsetV
         kg0dqpAJwXKBtNFM9/BBPvQy2DVFUASu2koCz+TNQJOMK+BqhsgoI3o884dw7IVM

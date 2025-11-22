@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Governance
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform_example";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.Governance
         ///             },
         ///         },
         ///         Description = name,
-        ///         BaselineName = $"{name}-{defaultInteger.Result}",
+        ///         BaselineName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///     });
         /// 
         ///     var @default = AliCloud.Governance.GetBaselines.Invoke(new()
@@ -103,7 +103,7 @@ namespace Pulumi.AliCloud.Governance
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform_example";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -135,7 +135,7 @@ namespace Pulumi.AliCloud.Governance
         ///             },
         ///         },
         ///         Description = name,
-        ///         BaselineName = $"{name}-{defaultInteger.Result}",
+        ///         BaselineName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///     });
         /// 
         ///     var @default = AliCloud.Governance.GetBaselines.Invoke(new()
@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.Governance
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform_example";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.Governance
         ///             },
         ///         },
         ///         Description = name,
-        ///         BaselineName = $"{name}-{defaultInteger.Result}",
+        ///         BaselineName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
         ///     });
         /// 
         ///     var @default = AliCloud.Governance.GetBaselines.Invoke(new()

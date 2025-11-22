@@ -23,11 +23,11 @@ import * as utilities from "../utilities";
  * const config = new pulumi.Config();
  * const name = config.get("name") || "GID-tf-example";
  * const groupName = config.get("groupName") || "GID-tf-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
- * const defaultInstance = new alicloud.rocketmq.Instance("default", {instanceName: `${name}-${_default.result}`});
+ * const defaultInstance = new alicloud.rocketmq.Instance("default", {instanceName: pulumi.interpolate`${name}-${_default.result}`});
  * const defaultGroup = new alicloud.rocketmq.Group("default", {
  *     groupName: groupName,
  *     instanceId: defaultInstance.id,

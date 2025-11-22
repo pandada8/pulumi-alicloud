@@ -931,8 +931,8 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -960,7 +960,7 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -974,13 +974,13 @@ public final class CenFunctions {
      *             .build());
      * 
      *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
-     *             .projectName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .projectName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .description("terraform-example")
      *             .build());
      * 
      *         var defaultStore = new Store("defaultStore", StoreArgs.builder()
      *             .projectName(defaultProject.projectName())
-     *             .logstoreName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .logstoreName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .shardCount(3)
      *             .autoSplit(true)
      *             .maxSplitShardCount(60)
@@ -989,7 +989,7 @@ public final class CenFunctions {
      * 
      *         var defaultFlowLog = new FlowLog("defaultFlowLog", FlowLogArgs.builder()
      *             .projectName(defaultStore.projectName())
-     *             .flowLogName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .flowLogName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .logFormatString("${srcaddr}${dstaddr}${bytes}")
      *             .cenId(defaultc5kxyC.id())
      *             .logStoreName(defaultStore.logstoreName())
@@ -1029,8 +1029,8 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -1058,7 +1058,7 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -1072,13 +1072,13 @@ public final class CenFunctions {
      *             .build());
      * 
      *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
-     *             .projectName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .projectName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .description("terraform-example")
      *             .build());
      * 
      *         var defaultStore = new Store("defaultStore", StoreArgs.builder()
      *             .projectName(defaultProject.projectName())
-     *             .logstoreName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .logstoreName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .shardCount(3)
      *             .autoSplit(true)
      *             .maxSplitShardCount(60)
@@ -1087,7 +1087,7 @@ public final class CenFunctions {
      * 
      *         var defaultFlowLog = new FlowLog("defaultFlowLog", FlowLogArgs.builder()
      *             .projectName(defaultStore.projectName())
-     *             .flowLogName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .flowLogName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .logFormatString("${srcaddr}${dstaddr}${bytes}")
      *             .cenId(defaultc5kxyC.id())
      *             .logStoreName(defaultStore.logstoreName())
@@ -1127,8 +1127,8 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -1156,7 +1156,7 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -1170,13 +1170,13 @@ public final class CenFunctions {
      *             .build());
      * 
      *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
-     *             .projectName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .projectName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .description("terraform-example")
      *             .build());
      * 
      *         var defaultStore = new Store("defaultStore", StoreArgs.builder()
      *             .projectName(defaultProject.projectName())
-     *             .logstoreName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .logstoreName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .shardCount(3)
      *             .autoSplit(true)
      *             .maxSplitShardCount(60)
@@ -1185,7 +1185,7 @@ public final class CenFunctions {
      * 
      *         var defaultFlowLog = new FlowLog("defaultFlowLog", FlowLogArgs.builder()
      *             .projectName(defaultStore.projectName())
-     *             .flowLogName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .flowLogName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .logFormatString("${srcaddr}${dstaddr}${bytes}")
      *             .cenId(defaultc5kxyC.id())
      *             .logStoreName(defaultStore.logstoreName())
@@ -1225,8 +1225,8 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -1254,7 +1254,7 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -1268,13 +1268,13 @@ public final class CenFunctions {
      *             .build());
      * 
      *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
-     *             .projectName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .projectName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .description("terraform-example")
      *             .build());
      * 
      *         var defaultStore = new Store("defaultStore", StoreArgs.builder()
      *             .projectName(defaultProject.projectName())
-     *             .logstoreName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .logstoreName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .shardCount(3)
      *             .autoSplit(true)
      *             .maxSplitShardCount(60)
@@ -1283,7 +1283,7 @@ public final class CenFunctions {
      * 
      *         var defaultFlowLog = new FlowLog("defaultFlowLog", FlowLogArgs.builder()
      *             .projectName(defaultStore.projectName())
-     *             .flowLogName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .flowLogName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .logFormatString("${srcaddr}${dstaddr}${bytes}")
      *             .cenId(defaultc5kxyC.id())
      *             .logStoreName(defaultStore.logstoreName())
@@ -1323,8 +1323,8 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -1352,7 +1352,7 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -1366,13 +1366,13 @@ public final class CenFunctions {
      *             .build());
      * 
      *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
-     *             .projectName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .projectName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .description("terraform-example")
      *             .build());
      * 
      *         var defaultStore = new Store("defaultStore", StoreArgs.builder()
      *             .projectName(defaultProject.projectName())
-     *             .logstoreName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .logstoreName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .shardCount(3)
      *             .autoSplit(true)
      *             .maxSplitShardCount(60)
@@ -1381,7 +1381,7 @@ public final class CenFunctions {
      * 
      *         var defaultFlowLog = new FlowLog("defaultFlowLog", FlowLogArgs.builder()
      *             .projectName(defaultStore.projectName())
-     *             .flowLogName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .flowLogName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .logFormatString("${srcaddr}${dstaddr}${bytes}")
      *             .cenId(defaultc5kxyC.id())
      *             .logStoreName(defaultStore.logstoreName())
@@ -1421,8 +1421,8 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -1450,7 +1450,7 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -1464,13 +1464,13 @@ public final class CenFunctions {
      *             .build());
      * 
      *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
-     *             .projectName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .projectName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .description("terraform-example")
      *             .build());
      * 
      *         var defaultStore = new Store("defaultStore", StoreArgs.builder()
      *             .projectName(defaultProject.projectName())
-     *             .logstoreName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .logstoreName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .shardCount(3)
      *             .autoSplit(true)
      *             .maxSplitShardCount(60)
@@ -1479,7 +1479,7 @@ public final class CenFunctions {
      * 
      *         var defaultFlowLog = new FlowLog("defaultFlowLog", FlowLogArgs.builder()
      *             .projectName(defaultStore.projectName())
-     *             .flowLogName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .flowLogName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .logFormatString("${srcaddr}${dstaddr}${bytes}")
      *             .cenId(defaultc5kxyC.id())
      *             .logStoreName(defaultStore.logstoreName())
@@ -1519,8 +1519,8 @@ public final class CenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -1548,7 +1548,7 @@ public final class CenFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("tf-example");
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
@@ -1562,13 +1562,13 @@ public final class CenFunctions {
      *             .build());
      * 
      *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
-     *             .projectName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .projectName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .description("terraform-example")
      *             .build());
      * 
      *         var defaultStore = new Store("defaultStore", StoreArgs.builder()
      *             .projectName(defaultProject.projectName())
-     *             .logstoreName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .logstoreName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .shardCount(3)
      *             .autoSplit(true)
      *             .maxSplitShardCount(60)
@@ -1577,7 +1577,7 @@ public final class CenFunctions {
      * 
      *         var defaultFlowLog = new FlowLog("defaultFlowLog", FlowLogArgs.builder()
      *             .projectName(defaultStore.projectName())
-     *             .flowLogName(String.format("%s-%s", name,defaultInteger.result()))
+     *             .flowLogName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .logFormatString("${srcaddr}${dstaddr}${bytes}")
      *             .cenId(defaultc5kxyC.id())
      *             .logStoreName(defaultStore.logstoreName())
@@ -6784,8 +6784,8 @@ public final class CenFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
      * import com.pulumi.alicloud.expressconnect.inputs.GetPhysicalConnectionsArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -6819,7 +6819,7 @@ public final class CenFunctions {
      *             .nameRegex("^preserved-NODELETING")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(1)
      *             .max(2999)
      *             .build());
@@ -6839,7 +6839,7 @@ public final class CenFunctions {
      *             .peeringSubnetMask("255.255.255.252")
      *             .physicalConnectionId(default_.connections()[0].id())
      *             .virtualBorderRouterName(name)
-     *             .vlanId(defaultInteger.id())
+     *             .vlanId(defaultRandomInteger.id())
      *             .minRxInterval(1000)
      *             .minTxInterval(1000)
      *             .detectMultiplier(10)
@@ -6897,8 +6897,8 @@ public final class CenFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
      * import com.pulumi.alicloud.expressconnect.inputs.GetPhysicalConnectionsArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -6932,7 +6932,7 @@ public final class CenFunctions {
      *             .nameRegex("^preserved-NODELETING")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(1)
      *             .max(2999)
      *             .build());
@@ -6952,7 +6952,7 @@ public final class CenFunctions {
      *             .peeringSubnetMask("255.255.255.252")
      *             .physicalConnectionId(default_.connections()[0].id())
      *             .virtualBorderRouterName(name)
-     *             .vlanId(defaultInteger.id())
+     *             .vlanId(defaultRandomInteger.id())
      *             .minRxInterval(1000)
      *             .minTxInterval(1000)
      *             .detectMultiplier(10)
@@ -7010,8 +7010,8 @@ public final class CenFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
      * import com.pulumi.alicloud.expressconnect.inputs.GetPhysicalConnectionsArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -7045,7 +7045,7 @@ public final class CenFunctions {
      *             .nameRegex("^preserved-NODELETING")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(1)
      *             .max(2999)
      *             .build());
@@ -7065,7 +7065,7 @@ public final class CenFunctions {
      *             .peeringSubnetMask("255.255.255.252")
      *             .physicalConnectionId(default_.connections()[0].id())
      *             .virtualBorderRouterName(name)
-     *             .vlanId(defaultInteger.id())
+     *             .vlanId(defaultRandomInteger.id())
      *             .minRxInterval(1000)
      *             .minTxInterval(1000)
      *             .detectMultiplier(10)
@@ -7123,8 +7123,8 @@ public final class CenFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
      * import com.pulumi.alicloud.expressconnect.inputs.GetPhysicalConnectionsArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -7158,7 +7158,7 @@ public final class CenFunctions {
      *             .nameRegex("^preserved-NODELETING")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(1)
      *             .max(2999)
      *             .build());
@@ -7178,7 +7178,7 @@ public final class CenFunctions {
      *             .peeringSubnetMask("255.255.255.252")
      *             .physicalConnectionId(default_.connections()[0].id())
      *             .virtualBorderRouterName(name)
-     *             .vlanId(defaultInteger.id())
+     *             .vlanId(defaultRandomInteger.id())
      *             .minRxInterval(1000)
      *             .minTxInterval(1000)
      *             .detectMultiplier(10)
@@ -7236,8 +7236,8 @@ public final class CenFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.expressconnect.ExpressconnectFunctions;
      * import com.pulumi.alicloud.expressconnect.inputs.GetPhysicalConnectionsArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.cen.Instance;
      * import com.pulumi.alicloud.cen.InstanceArgs;
      * import com.pulumi.alicloud.cen.TransitRouter;
@@ -7271,7 +7271,7 @@ public final class CenFunctions {
      *             .nameRegex("^preserved-NODELETING")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(1)
      *             .max(2999)
      *             .build());
@@ -7291,7 +7291,7 @@ public final class CenFunctions {
      *             .peeringSubnetMask("255.255.255.252")
      *             .physicalConnectionId(default_.connections()[0].id())
      *             .virtualBorderRouterName(name)
-     *             .vlanId(defaultInteger.id())
+     *             .vlanId(defaultRandomInteger.id())
      *             .minRxInterval(1000)
      *             .minTxInterval(1000)
      *             .detectMultiplier(10)

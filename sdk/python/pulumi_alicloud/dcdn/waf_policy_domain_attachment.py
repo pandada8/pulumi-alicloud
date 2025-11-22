@@ -126,11 +126,11 @@ class WafPolicyDomainAttachment(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf_example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         example = alicloud.dcdn.Domain("example",
-            domain_name=f"{domain_name}-{default['result']}",
+            domain_name=default.result.apply(lambda result: f"{domain_name}-{result}"),
             scope="overseas",
             sources=[{
                 "content": "1.1.1.1",
@@ -144,7 +144,7 @@ class WafPolicyDomainAttachment(pulumi.CustomResource):
             client_ip_tag="X-Forwarded-For")
         example_waf_policy = alicloud.dcdn.WafPolicy("example",
             defense_scene="waf_group",
-            policy_name=f"{name}_{default['result']}",
+            policy_name=default.result.apply(lambda result: f"{name}_{result}"),
             policy_type="custom",
             status="on")
         example_waf_policy_domain_attachment = alicloud.dcdn.WafPolicyDomainAttachment("example",
@@ -194,11 +194,11 @@ class WafPolicyDomainAttachment(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "tf_example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         example = alicloud.dcdn.Domain("example",
-            domain_name=f"{domain_name}-{default['result']}",
+            domain_name=default.result.apply(lambda result: f"{domain_name}-{result}"),
             scope="overseas",
             sources=[{
                 "content": "1.1.1.1",
@@ -212,7 +212,7 @@ class WafPolicyDomainAttachment(pulumi.CustomResource):
             client_ip_tag="X-Forwarded-For")
         example_waf_policy = alicloud.dcdn.WafPolicy("example",
             defense_scene="waf_group",
-            policy_name=f"{name}_{default['result']}",
+            policy_name=default.result.apply(lambda result: f"{name}_{result}"),
             policy_type="custom",
             status="on")
         example_waf_policy_domain_attachment = alicloud.dcdn.WafPolicyDomainAttachment("example",

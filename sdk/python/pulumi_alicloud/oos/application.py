@@ -190,13 +190,13 @@ class Application(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default = alicloud.resourcemanager.get_resource_groups()
         default_application = alicloud.oos.Application("default",
             resource_group_id=default.groups[0].id,
-            application_name=f"{name}-{default_integer['result']}",
+            application_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             description=name,
             tags={
                 "Created": "TF",
@@ -244,13 +244,13 @@ class Application(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default = alicloud.resourcemanager.get_resource_groups()
         default_application = alicloud.oos.Application("default",
             resource_group_id=default.groups[0].id,
-            application_name=f"{name}-{default_integer['result']}",
+            application_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             description=name,
             tags={
                 "Created": "TF",

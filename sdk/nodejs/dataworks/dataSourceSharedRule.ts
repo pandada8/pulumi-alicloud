@@ -25,7 +25,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf_example";
- * const randint = new random.index.Integer("randint", {
+ * const randint = new random.RandomInteger("randint", {
  *     max: 999,
  *     min: 1,
  * });

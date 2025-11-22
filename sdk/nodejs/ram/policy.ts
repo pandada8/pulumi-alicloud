@@ -29,12 +29,12 @@ import * as utilities from "../utilities";
  * import * as random from "@pulumi/random";
  *
  * // Create a new RAM Policy.
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const policy = new alicloud.ram.Policy("policy", {
- *     policyName: `tf-example-${_default.result}`,
+ *     policyName: pulumi.interpolate`tf-example-${_default.result}`,
  *     policyDocument: `  {
  *     \\"Statement\\": [
  *       {

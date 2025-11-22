@@ -35,8 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.AlicloudFunctions;
  * import com.pulumi.alicloud.inputs.GetRegionsArgs;
  * import com.pulumi.alicloud.inputs.GetZonesArgs;
@@ -69,7 +69,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("tf-example");
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
@@ -99,7 +99,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultNamespace = new Namespace("defaultNamespace", NamespaceArgs.builder()
- *             .namespaceId(String.format("%s:example%s", default_.regions()[0].id(),defaultInteger.result()))
+ *             .namespaceId(defaultRandomInteger.result().applyValue(_result -> String.format("%s:example%s", default_.regions()[0].id(),_result)))
  *             .namespaceName(name)
  *             .namespaceDescription(name)
  *             .enableMicroRegistration(false)
@@ -107,7 +107,7 @@ import javax.annotation.Nullable;
  * 
  *         var defaultApplication = new Application("defaultApplication", ApplicationArgs.builder()
  *             .appDescription(name)
- *             .appName(String.format("%s-%s", name,defaultInteger.result()))
+ *             .appName(defaultRandomInteger.result().applyValue(_result -> String.format("%s-%s", name,_result)))
  *             .namespaceId(defaultNamespace.id())
  *             .imageUrl(String.format("registry-vpc.%s.aliyuncs.com/sae-demo-image/consumer:1.0", default_.regions()[0].id()))
  *             .packageType("Image")
@@ -277,6 +277,7 @@ public class GreyTagRoute extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

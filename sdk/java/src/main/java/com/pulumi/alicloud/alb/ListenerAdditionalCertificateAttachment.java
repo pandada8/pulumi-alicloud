@@ -49,8 +49,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.alb.ServerGroupArgs;
  * import com.pulumi.alicloud.alb.inputs.ServerGroupHealthCheckConfigArgs;
  * import com.pulumi.alicloud.alb.inputs.ServerGroupStickySessionConfigArgs;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.cas.ServiceCertificate;
  * import com.pulumi.alicloud.cas.ServiceCertificateArgs;
  * import com.pulumi.std.inputs.JoinArgs;
@@ -140,7 +140,7 @@ import javax.annotation.Nullable;
  *             .tags(Map.of("Created", "TF"))
  *             .build());
  * 
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .min(10000)
  *             .max(99999)
  *             .build());
@@ -151,9 +151,9 @@ import javax.annotation.Nullable;
  *                     .separator("-")
  *                     .input(                    
  *                         name,
- *                         defaultInteger.result(),
+ *                         defaultRandomInteger.result(),
  *                         range.value())
- *                     .build()).result())
+ *                     .build()).applyValue(_invoke -> _invoke.result()))
  *                 .cert("""
  * -----BEGIN CERTIFICATE-----
  * MIIDeDCCAmCgAwIBAgIEN3ZT6zANBgkqhkiG9w0BAQsFADBVMQswCQYDVQQGEwJD
@@ -356,6 +356,7 @@ public class ListenerAdditionalCertificateAttachment extends com.pulumi.resource
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

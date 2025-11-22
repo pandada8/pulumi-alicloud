@@ -323,7 +323,7 @@ class ApplicationScalingRule(pulumi.CustomResource):
         if name is None:
             name = "tf-example"
         default = alicloud.get_regions(current=True)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_get_zones = alicloud.get_zones(available_resource_creation="VSwitch")
@@ -337,13 +337,13 @@ class ApplicationScalingRule(pulumi.CustomResource):
             zone_id=default_get_zones.zones[0].id)
         default_security_group = alicloud.ecs.SecurityGroup("default", vpc_id=default_network.id)
         default_namespace = alicloud.sae.Namespace("default",
-            namespace_id=f"{default.regions[0].id}:example{default_integer['result']}",
+            namespace_id=default_random_integer.result.apply(lambda result: f"{default.regions[0].id}:example{result}"),
             namespace_name=name,
             namespace_description=name,
             enable_micro_registration=False)
         default_application = alicloud.sae.Application("default",
             app_description=name,
-            app_name=f"{name}-{default_integer['result']}",
+            app_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             namespace_id=default_namespace.id,
             image_url=f"registry-vpc.{default.regions[0].id}.aliyuncs.com/sae-demo-image/consumer:1.0",
             package_type="Image",
@@ -452,7 +452,7 @@ class ApplicationScalingRule(pulumi.CustomResource):
         if name is None:
             name = "tf-example"
         default = alicloud.get_regions(current=True)
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         default_get_zones = alicloud.get_zones(available_resource_creation="VSwitch")
@@ -466,13 +466,13 @@ class ApplicationScalingRule(pulumi.CustomResource):
             zone_id=default_get_zones.zones[0].id)
         default_security_group = alicloud.ecs.SecurityGroup("default", vpc_id=default_network.id)
         default_namespace = alicloud.sae.Namespace("default",
-            namespace_id=f"{default.regions[0].id}:example{default_integer['result']}",
+            namespace_id=default_random_integer.result.apply(lambda result: f"{default.regions[0].id}:example{result}"),
             namespace_name=name,
             namespace_description=name,
             enable_micro_registration=False)
         default_application = alicloud.sae.Application("default",
             app_description=name,
-            app_name=f"{name}-{default_integer['result']}",
+            app_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             namespace_id=default_namespace.id,
             image_url=f"registry-vpc.{default.regions[0].id}.aliyuncs.com/sae-demo-image/consumer:1.0",
             package_type="Image",

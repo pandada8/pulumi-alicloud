@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.DataWorks
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf_example";
-    ///     var randint = new Random.Index.Integer("randint", new()
+    ///     var randint = new Random.RandomInteger("randint", new()
     ///     {
     ///         Max = 999,
     ///         Min = 1,
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.DataWorks
     ///     {
     ///         Status = "Available",
     ///         Description = "tf_desc",
-    ///         ProjectName = $"{name}{randint.Id}",
+    ///         ProjectName = randint.Id.Apply(id =&gt; $"{name}{id}"),
     ///         PaiTaskEnabled = false,
     ///         DisplayName = "tf_new_api_display",
     ///         DevRoleDisabled = true,
@@ -192,6 +192,7 @@ namespace Pulumi.AliCloud.DataWorks
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
                 AdditionalSecretOutputs =
                 {
                     "connectionProperties",

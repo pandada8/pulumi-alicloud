@@ -192,12 +192,12 @@ def get_policies(enable_details: Optional[_builtins.bool] = None,
     name = config.get("name")
     if name is None:
         name = "terraform-example"
-    default = random.index.Integer("default",
+    default = random.RandomInteger("default",
         min=10000,
         max=99999)
     default_policy = alicloud.ram.Policy("default",
-        policy_name=f"{name}-{default['result']}",
-        description=f"{name}-{default['result']}",
+        policy_name=default.result.apply(lambda result: f"{name}-{result}"),
+        description=default.result.apply(lambda result: f"{name}-{result}"),
         force=True,
         policy_document=\"\"\"  {
         \\"Statement\\": [
@@ -283,12 +283,12 @@ def get_policies_output(enable_details: Optional[pulumi.Input[Optional[_builtins
     name = config.get("name")
     if name is None:
         name = "terraform-example"
-    default = random.index.Integer("default",
+    default = random.RandomInteger("default",
         min=10000,
         max=99999)
     default_policy = alicloud.ram.Policy("default",
-        policy_name=f"{name}-{default['result']}",
-        description=f"{name}-{default['result']}",
+        policy_name=default.result.apply(lambda result: f"{name}-{result}"),
+        description=default.result.apply(lambda result: f"{name}-{result}"),
         force=True,
         policy_document=\"\"\"  {
         \\"Statement\\": [

@@ -157,12 +157,12 @@ class BucketUserDefinedLogFields(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         create_bucket = alicloud.oss.Bucket("CreateBucket",
             storage_class="Standard",
-            bucket=f"{name}-{default['result']}")
+            bucket=default.result.apply(lambda result: f"{name}-{result}"))
         default_bucket_user_defined_log_fields = alicloud.oss.BucketUserDefinedLogFields("default",
             bucket=create_bucket.bucket,
             param_sets=[
@@ -216,12 +216,12 @@ class BucketUserDefinedLogFields(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         create_bucket = alicloud.oss.Bucket("CreateBucket",
             storage_class="Standard",
-            bucket=f"{name}-{default['result']}")
+            bucket=default.result.apply(lambda result: f"{name}-{result}"))
         default_bucket_user_defined_log_fields = alicloud.oss.BucketUserDefinedLogFields("default",
             bucket=create_bucket.bucket,
             param_sets=[

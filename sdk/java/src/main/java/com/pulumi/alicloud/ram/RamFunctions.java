@@ -695,8 +695,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Policy;
      * import com.pulumi.alicloud.ram.PolicyArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -716,14 +716,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
-     *             .policyName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .policyName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .policyDocument("""
      *   {
@@ -773,8 +773,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Policy;
      * import com.pulumi.alicloud.ram.PolicyArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -794,14 +794,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
-     *             .policyName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .policyName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .policyDocument("""
      *   {
@@ -851,8 +851,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Policy;
      * import com.pulumi.alicloud.ram.PolicyArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -872,14 +872,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
-     *             .policyName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .policyName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .policyDocument("""
      *   {
@@ -929,8 +929,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Policy;
      * import com.pulumi.alicloud.ram.PolicyArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -950,14 +950,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
-     *             .policyName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .policyName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .policyDocument("""
      *   {
@@ -1007,8 +1007,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Policy;
      * import com.pulumi.alicloud.ram.PolicyArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -1028,14 +1028,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
-     *             .policyName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .policyName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .policyDocument("""
      *   {
@@ -1085,8 +1085,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Policy;
      * import com.pulumi.alicloud.ram.PolicyArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -1106,14 +1106,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
-     *             .policyName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .policyName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .policyDocument("""
      *   {
@@ -1163,8 +1163,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Policy;
      * import com.pulumi.alicloud.ram.PolicyArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -1184,14 +1184,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
-     *             .policyName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .policyName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .policyDocument("""
      *   {
@@ -3313,8 +3313,8 @@ public final class RamFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.ram.Role;
      * import com.pulumi.alicloud.ram.RoleArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Policy;
      * import com.pulumi.alicloud.ram.PolicyArgs;
      * import com.pulumi.alicloud.ram.RolePolicyAttachment;
@@ -3358,13 +3358,13 @@ public final class RamFunctions {
      *             .description("this is a role test.")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var policy = new Policy("policy", PolicyArgs.builder()
-     *             .policyName(String.format("tf-example-%s", defaultInteger.result()))
+     *             .policyName(defaultRandomInteger.result().applyValue(_result -> String.format("tf-example-%s", _result)))
      *             .policyDocument("""
      *   {
      *     \"Statement\": [
@@ -3423,8 +3423,8 @@ public final class RamFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.ram.Role;
      * import com.pulumi.alicloud.ram.RoleArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Policy;
      * import com.pulumi.alicloud.ram.PolicyArgs;
      * import com.pulumi.alicloud.ram.RolePolicyAttachment;
@@ -3468,13 +3468,13 @@ public final class RamFunctions {
      *             .description("this is a role test.")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var policy = new Policy("policy", PolicyArgs.builder()
-     *             .policyName(String.format("tf-example-%s", defaultInteger.result()))
+     *             .policyName(defaultRandomInteger.result().applyValue(_result -> String.format("tf-example-%s", _result)))
      *             .policyDocument("""
      *   {
      *     \"Statement\": [
@@ -3533,8 +3533,8 @@ public final class RamFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.ram.Role;
      * import com.pulumi.alicloud.ram.RoleArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Policy;
      * import com.pulumi.alicloud.ram.PolicyArgs;
      * import com.pulumi.alicloud.ram.RolePolicyAttachment;
@@ -3578,13 +3578,13 @@ public final class RamFunctions {
      *             .description("this is a role test.")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var policy = new Policy("policy", PolicyArgs.builder()
-     *             .policyName(String.format("tf-example-%s", defaultInteger.result()))
+     *             .policyName(defaultRandomInteger.result().applyValue(_result -> String.format("tf-example-%s", _result)))
      *             .policyDocument("""
      *   {
      *     \"Statement\": [
@@ -3643,8 +3643,8 @@ public final class RamFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.ram.Role;
      * import com.pulumi.alicloud.ram.RoleArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Policy;
      * import com.pulumi.alicloud.ram.PolicyArgs;
      * import com.pulumi.alicloud.ram.RolePolicyAttachment;
@@ -3688,13 +3688,13 @@ public final class RamFunctions {
      *             .description("this is a role test.")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var policy = new Policy("policy", PolicyArgs.builder()
-     *             .policyName(String.format("tf-example-%s", defaultInteger.result()))
+     *             .policyName(defaultRandomInteger.result().applyValue(_result -> String.format("tf-example-%s", _result)))
      *             .policyDocument("""
      *   {
      *     \"Statement\": [
@@ -3753,8 +3753,8 @@ public final class RamFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.ram.Role;
      * import com.pulumi.alicloud.ram.RoleArgs;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Policy;
      * import com.pulumi.alicloud.ram.PolicyArgs;
      * import com.pulumi.alicloud.ram.RolePolicyAttachment;
@@ -3798,13 +3798,13 @@ public final class RamFunctions {
      *             .description("this is a role test.")
      *             .build());
      * 
-     *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+     *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var policy = new Policy("policy", PolicyArgs.builder()
-     *             .policyName(String.format("tf-example-%s", defaultInteger.result()))
+     *             .policyName(defaultRandomInteger.result().applyValue(_result -> String.format("tf-example-%s", _result)))
      *             .policyDocument("""
      *   {
      *     \"Statement\": [
@@ -3863,8 +3863,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Role;
      * import com.pulumi.alicloud.ram.RoleArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -3884,14 +3884,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
-     *             .roleName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .roleName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .assumeRolePolicyDocument("""
      *   {
@@ -3945,8 +3945,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Role;
      * import com.pulumi.alicloud.ram.RoleArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -3966,14 +3966,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
-     *             .roleName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .roleName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .assumeRolePolicyDocument("""
      *   {
@@ -4027,8 +4027,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Role;
      * import com.pulumi.alicloud.ram.RoleArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -4048,14 +4048,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
-     *             .roleName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .roleName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .assumeRolePolicyDocument("""
      *   {
@@ -4109,8 +4109,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Role;
      * import com.pulumi.alicloud.ram.RoleArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -4130,14 +4130,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
-     *             .roleName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .roleName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .assumeRolePolicyDocument("""
      *   {
@@ -4191,8 +4191,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Role;
      * import com.pulumi.alicloud.ram.RoleArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -4212,14 +4212,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
-     *             .roleName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .roleName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .assumeRolePolicyDocument("""
      *   {
@@ -4273,8 +4273,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Role;
      * import com.pulumi.alicloud.ram.RoleArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -4294,14 +4294,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
-     *             .roleName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .roleName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .assumeRolePolicyDocument("""
      *   {
@@ -4355,8 +4355,8 @@ public final class RamFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.random.Integer;
-     * import com.pulumi.random.IntegerArgs;
+     * import com.pulumi.random.RandomInteger;
+     * import com.pulumi.random.RandomIntegerArgs;
      * import com.pulumi.alicloud.ram.Role;
      * import com.pulumi.alicloud.ram.RoleArgs;
      * import com.pulumi.alicloud.ram.RamFunctions;
@@ -4376,14 +4376,14 @@ public final class RamFunctions {
      *     public static void stack(Context ctx) {
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
-     *         var default_ = new Integer("default", IntegerArgs.builder()
+     *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
      *             .min(10000)
      *             .max(99999)
      *             .build());
      * 
      *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
-     *             .roleName(String.format("%s-%s", name,default_.result()))
-     *             .description(String.format("%s-%s", name,default_.result()))
+     *             .roleName(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
+     *             .description(default_.result().applyValue(_result -> String.format("%s-%s", name,_result)))
      *             .force(true)
      *             .assumeRolePolicyDocument("""
      *   {

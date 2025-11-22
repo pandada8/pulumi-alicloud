@@ -22,17 +22,17 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const example = new alicloud.log.Project("example", {
- *     projectName: `${name}-${_default.result}`,
+ *     projectName: pulumi.interpolate`${name}-${_default.result}`,
  *     description: name,
  * });
  * const exampleStore = new alicloud.log.Store("example", {
  *     projectName: example.projectName,
- *     logstoreName: `${name}-${_default.result}`,
+ *     logstoreName: pulumi.interpolate`${name}-${_default.result}`,
  *     shardCount: 3,
  *     autoSplit: true,
  *     maxSplitShardCount: 60,

@@ -48,9 +48,9 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
@@ -68,7 +68,8 @@ import (
 //			}
 //			_, err = pai.NewFlowPipeline(ctx, "default", &pai.FlowPipelineArgs{
 //				WorkspaceId: defaultWjQD1e.ID(),
-//				Manifest: pulumi.Sprintf(`apiVersion: \"core/v1\"
+//				Manifest: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf(`apiVersion: \"core/v1\"
 //
 // metadata:
 //
@@ -164,8 +165,9 @@ import (
 //	    volumes: []
 //	volumes: []
 //
-// `, _default.Id, defaultInteger.Result),
+// `, _default.Id, result), nil
 //
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err

@@ -124,10 +124,10 @@ def get_scaling_groups(ids: Optional[Sequence[_builtins.str]] = None,
     name = config.get("name")
     if name is None:
         name = "terraform-example"
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
-    my_name = f"{name}-{default_integer['result']}"
+    my_name = default_random_integer.result.apply(lambda result: f"{name}-{result}")
     default = alicloud.get_zones(available_disk_category="cloud_efficiency",
         available_resource_creation="VSwitch")
     default_network = alicloud.vpc.Network("default",
@@ -191,10 +191,10 @@ def get_scaling_groups_output(ids: Optional[pulumi.Input[Optional[Sequence[_buil
     name = config.get("name")
     if name is None:
         name = "terraform-example"
-    default_integer = random.index.Integer("default",
+    default_random_integer = random.RandomInteger("default",
         min=10000,
         max=99999)
-    my_name = f"{name}-{default_integer['result']}"
+    my_name = default_random_integer.result.apply(lambda result: f"{name}-{result}")
     default = alicloud.get_zones(available_disk_category="cloud_efficiency",
         available_resource_creation="VSwitch")
     default_network = alicloud.vpc.Network("default",

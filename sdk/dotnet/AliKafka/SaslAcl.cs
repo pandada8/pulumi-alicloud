@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.AliKafka
     ///         VpcId = defaultNetwork.Id,
     ///     });
     /// 
-    ///     var defaultInteger = new Random.Index.Integer("default", new()
+    ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -64,7 +64,7 @@ namespace Pulumi.AliCloud.AliKafka
     /// 
     ///     var defaultInstance = new AliCloud.AliKafka.Instance("default", new()
     ///     {
-    ///         Name = $"{name}-{defaultInteger.Result}",
+    ///         Name = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         PartitionNum = 50,
     ///         DiskType = 1,
     ///         DiskSize = 500,
@@ -180,6 +180,7 @@ namespace Pulumi.AliCloud.AliKafka
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

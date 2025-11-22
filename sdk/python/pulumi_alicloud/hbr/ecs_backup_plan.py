@@ -651,10 +651,10 @@ class EcsBackupPlan(pulumi.CustomResource):
             instance_name="terraform-example",
             internet_charge_type="PayByBandwidth",
             vswitch_id=example_switch.id)
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        example_vault = alicloud.hbr.Vault("example", vault_name=f"terraform-example-{default['result']}")
+        example_vault = alicloud.hbr.Vault("example", vault_name=default.result.apply(lambda result: f"terraform-example-{result}"))
         example_ecs_backup_plan = alicloud.hbr.EcsBackupPlan("example",
             ecs_backup_plan_name="terraform-example",
             instance_id=example_instance.id,
@@ -769,10 +769,10 @@ class EcsBackupPlan(pulumi.CustomResource):
             instance_name="terraform-example",
             internet_charge_type="PayByBandwidth",
             vswitch_id=example_switch.id)
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
-        example_vault = alicloud.hbr.Vault("example", vault_name=f"terraform-example-{default['result']}")
+        example_vault = alicloud.hbr.Vault("example", vault_name=default.result.apply(lambda result: f"terraform-example-{result}"))
         example_ecs_backup_plan = alicloud.hbr.EcsBackupPlan("example",
             ecs_backup_plan_name="terraform-example",
             instance_id=example_instance.id,

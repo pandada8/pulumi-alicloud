@@ -62,13 +62,13 @@ import * as utilities from "../utilities";
  *     internetMaxBandwidthOut: 10,
  * });
  * const defaultGetResourceGroups = alicloud.resourcemanager.getResourceGroups({});
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultImage = new alicloud.ecs.Image("default", {
  *     instanceId: defaultInstance.id,
- *     imageName: `terraform-example-${defaultInteger.result}`,
+ *     imageName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     description: "terraform-example",
  *     architecture: "x86_64",
  *     resourceGroupId: defaultGetResourceGroups.then(defaultGetResourceGroups => defaultGetResourceGroups.ids?.[0]),

@@ -44,28 +44,34 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			_default, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultQueue, err := mns.NewQueue(ctx, "default", &mns.QueueArgs{
-//				Name: pulumi.Sprintf("%v-%v", name, _default.Result),
+//				Name: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			defaultEventBus, err := eventbridge.NewEventBus(ctx, "default", &eventbridge.EventBusArgs{
-//				EventBusName: pulumi.Sprintf("%v-%v", name, _default.Result),
+//				EventBusName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = eventbridge.NewEventSource(ctx, "default", &eventbridge.EventSourceArgs{
-//				EventBusName:         defaultEventBus.EventBusName,
-//				EventSourceName:      pulumi.Sprintf("%v-%v", name, _default.Result),
+//				EventBusName: defaultEventBus.EventBusName,
+//				EventSourceName: _default.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
 //				Description:          pulumi.String(name),
 //				LinkedExternalSource: pulumi.Bool(true),
 //				ExternalSourceType:   pulumi.String("MNS"),

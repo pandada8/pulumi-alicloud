@@ -614,11 +614,11 @@ class Trail(pulumi.CustomResource):
             name = "terraform-example"
         default = alicloud.get_regions(current=True)
         default_get_account = alicloud.get_account()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_project = alicloud.log.Project("default",
-            project_name=f"{name}-{default_integer['result']}",
+            project_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             description="tf actiontrail example")
         default_get_roles = alicloud.ram.get_roles(name_regex="AliyunServiceRoleForActionTrail")
         default_trail = alicloud.actiontrail.Trail("default",
@@ -683,11 +683,11 @@ class Trail(pulumi.CustomResource):
             name = "terraform-example"
         default = alicloud.get_regions(current=True)
         default_get_account = alicloud.get_account()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_project = alicloud.log.Project("default",
-            project_name=f"{name}-{default_integer['result']}",
+            project_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             description="tf actiontrail example")
         default_get_roles = alicloud.ram.get_roles(name_regex="AliyunServiceRoleForActionTrail")
         default_trail = alicloud.actiontrail.Trail("default",

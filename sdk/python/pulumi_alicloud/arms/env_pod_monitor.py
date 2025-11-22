@@ -201,7 +201,7 @@ class EnvPodMonitor(pulumi.CustomResource):
         import pulumi_random as random
         import pulumi_std as std
 
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         config = pulumi.Config()
@@ -240,7 +240,7 @@ class EnvPodMonitor(pulumi.CustomResource):
             kubernetes_node_role="Worker",
             instance_type_family="ecs.n1"))
         default_managed_kubernetes = alicloud.cs.ManagedKubernetes("default",
-            name=f"terraform-example-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             cluster_spec="ack.pro.small",
             version="1.24.6-aliyun.1",
             new_nat_gateway=True,
@@ -249,7 +249,7 @@ class EnvPodMonitor(pulumi.CustomResource):
             service_cidr="172.23.0.0/16",
             pod_cidr="10.95.0.0/16",
             worker_vswitch_ids=[vswitch.id])
-        default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=f"terraform-example-{default_integer['result']}")
+        default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
         default_node_pool = alicloud.cs.NodePool("default",
             name="desired_size",
             cluster_id=default_managed_kubernetes.id,
@@ -261,7 +261,7 @@ class EnvPodMonitor(pulumi.CustomResource):
             desired_size="2")
         environment_cs = alicloud.arms.Environment("environment-cs",
             environment_type="CS",
-            environment_name=f"terraform-example-{default_integer['result']}",
+            environment_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             bind_resource_id=default_node_pool.cluster_id,
             environment_sub_type="ACK")
         default_env_pod_monitor = alicloud.arms.EnvPodMonitor("default",
@@ -331,7 +331,7 @@ class EnvPodMonitor(pulumi.CustomResource):
         import pulumi_random as random
         import pulumi_std as std
 
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             max=99999,
             min=10000)
         config = pulumi.Config()
@@ -370,7 +370,7 @@ class EnvPodMonitor(pulumi.CustomResource):
             kubernetes_node_role="Worker",
             instance_type_family="ecs.n1"))
         default_managed_kubernetes = alicloud.cs.ManagedKubernetes("default",
-            name=f"terraform-example-{default_integer['result']}",
+            name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             cluster_spec="ack.pro.small",
             version="1.24.6-aliyun.1",
             new_nat_gateway=True,
@@ -379,7 +379,7 @@ class EnvPodMonitor(pulumi.CustomResource):
             service_cidr="172.23.0.0/16",
             pod_cidr="10.95.0.0/16",
             worker_vswitch_ids=[vswitch.id])
-        default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=f"terraform-example-{default_integer['result']}")
+        default_key_pair = alicloud.ecs.KeyPair("default", key_pair_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"))
         default_node_pool = alicloud.cs.NodePool("default",
             name="desired_size",
             cluster_id=default_managed_kubernetes.id,
@@ -391,7 +391,7 @@ class EnvPodMonitor(pulumi.CustomResource):
             desired_size="2")
         environment_cs = alicloud.arms.Environment("environment-cs",
             environment_type="CS",
-            environment_name=f"terraform-example-{default_integer['result']}",
+            environment_name=default_random_integer.result.apply(lambda result: f"terraform-example-{result}"),
             bind_resource_id=default_node_pool.cluster_id,
             environment_sub_type="ACK")
         default_env_pod_monitor = alicloud.arms.EnvPodMonitor("default",

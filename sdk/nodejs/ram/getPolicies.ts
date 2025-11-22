@@ -22,13 +22,13 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultPolicy = new alicloud.ram.Policy("default", {
- *     policyName: `${name}-${_default.result}`,
- *     description: `${name}-${_default.result}`,
+ *     policyName: pulumi.interpolate`${name}-${_default.result}`,
+ *     description: pulumi.interpolate`${name}-${_default.result}`,
  *     force: true,
  *     policyDocument: `  {
  *     \\"Statement\\": [
@@ -161,13 +161,13 @@ export interface GetPoliciesResult {
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const _default = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
  * const defaultPolicy = new alicloud.ram.Policy("default", {
- *     policyName: `${name}-${_default.result}`,
- *     description: `${name}-${_default.result}`,
+ *     policyName: pulumi.interpolate`${name}-${_default.result}`,
+ *     description: pulumi.interpolate`${name}-${_default.result}`,
  *     force: true,
  *     policyDocument: `  {
  *     \\"Statement\\": [

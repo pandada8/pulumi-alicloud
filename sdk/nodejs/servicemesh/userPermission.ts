@@ -24,7 +24,7 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tfexample";
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -43,7 +43,7 @@ import * as utilities from "../utilities";
  * }));
  * const defaultUser = new alicloud.ram.User("default", {name: name});
  * const default1 = new alicloud.servicemesh.ServiceMesh("default1", {
- *     serviceMeshName: `${name}-${defaultInteger.result}`,
+ *     serviceMeshName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     edition: "Default",
  *     clusterSpec: "standard",
  *     version: _default.then(_default => _default.versions?.[0]?.version),

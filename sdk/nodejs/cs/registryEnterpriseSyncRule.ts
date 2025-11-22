@@ -27,7 +27,7 @@ import * as utilities from "../utilities";
  * const _default = alicloud.getRegions({
  *     current: true,
  * });
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     min: 10000,
  *     max: 99999,
  * });
@@ -37,7 +37,7 @@ import * as utilities from "../utilities";
  *     renewPeriod: 0,
  *     renewalStatus: "ManualRenewal",
  *     instanceType: "Advanced",
- *     instanceName: `${name}-source-${defaultInteger.result}`,
+ *     instanceName: pulumi.interpolate`${name}-source-${defaultRandomInteger.result}`,
  * });
  * const target = new alicloud.cr.RegistryEnterpriseInstance("target", {
  *     paymentType: "Subscription",
@@ -45,38 +45,38 @@ import * as utilities from "../utilities";
  *     renewPeriod: 0,
  *     renewalStatus: "ManualRenewal",
  *     instanceType: "Advanced",
- *     instanceName: `${name}-target-${defaultInteger.result}`,
+ *     instanceName: pulumi.interpolate`${name}-target-${defaultRandomInteger.result}`,
  * });
  * const sourceRegistryEnterpriseNamespace = new alicloud.cs.RegistryEnterpriseNamespace("source", {
  *     instanceId: source.id,
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     autoCreate: false,
  *     defaultVisibility: "PUBLIC",
  * });
  * const targetRegistryEnterpriseNamespace = new alicloud.cs.RegistryEnterpriseNamespace("target", {
  *     instanceId: target.id,
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     autoCreate: false,
  *     defaultVisibility: "PUBLIC",
  * });
  * const sourceRegistryEnterpriseRepo = new alicloud.cs.RegistryEnterpriseRepo("source", {
  *     instanceId: source.id,
  *     namespace: sourceRegistryEnterpriseNamespace.name,
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     summary: "this is summary of my new repo",
  *     repoType: "PUBLIC",
  * });
  * const targetRegistryEnterpriseRepo = new alicloud.cs.RegistryEnterpriseRepo("target", {
  *     instanceId: target.id,
  *     namespace: targetRegistryEnterpriseNamespace.name,
- *     name: `${name}-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     summary: "this is summary of my new repo",
  *     repoType: "PUBLIC",
  * });
  * const defaultRegistryEnterpriseSyncRule = new alicloud.cs.RegistryEnterpriseSyncRule("default", {
  *     instanceId: source.id,
  *     namespaceName: sourceRegistryEnterpriseNamespace.name,
- *     syncRuleName: `${name}-${defaultInteger.result}`,
+ *     syncRuleName: pulumi.interpolate`${name}-${defaultRandomInteger.result}`,
  *     targetInstanceId: target.id,
  *     targetNamespaceName: targetRegistryEnterpriseNamespace.name,
  *     targetRegionId: _default.then(_default => _default.regions?.[0]?.id),

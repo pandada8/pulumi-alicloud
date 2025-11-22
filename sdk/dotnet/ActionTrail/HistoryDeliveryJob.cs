@@ -37,7 +37,7 @@ namespace Pulumi.AliCloud.ActionTrail
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf-example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -52,13 +52,13 @@ namespace Pulumi.AliCloud.ActionTrail
     /// 
     ///     var exampleProject = new AliCloud.Log.Project("example", new()
     ///     {
-    ///         ProjectName = $"{name}-{@default.Result}",
+    ///         ProjectName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         Description = "tf actiontrail example",
     ///     });
     /// 
     ///     var exampleTrail = new AliCloud.ActionTrail.Trail("example", new()
     ///     {
-    ///         TrailName = $"{name}-{@default.Result}",
+    ///         TrailName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         SlsProjectArn = Output.Tuple(example, exampleGetAccount, exampleProject.Name).Apply(values =&gt;
     ///         {
     ///             var example = values.Item1;
@@ -122,6 +122,7 @@ namespace Pulumi.AliCloud.ActionTrail
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

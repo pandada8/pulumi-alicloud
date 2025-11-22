@@ -43,16 +43,16 @@ import * as utilities from "../utilities";
  *     description: name,
  *     aggregatorType: "CUSTOM",
  * });
- * const defaultUuid = new random.index.Uuid("default", {});
- * const defaultProject = new alicloud.log.Project("default", {projectName: std.replace({
- *     text: defaultUuid.result,
+ * const defaultRandomUuid = new random.RandomUuid("default", {});
+ * const defaultProject = new alicloud.log.Project("default", {projectName: std.replaceOutput({
+ *     text: defaultRandomUuid.result,
  *     search: "-",
  *     replace: "",
- * }).then(invoke => std.substr({
+ * }).apply(invoke => std.substrOutput({
  *     input: `tf-example-${invoke.result}`,
  *     offset: 0,
  *     length: 16,
- * })).then(invoke => invoke.result)});
+ * })).apply(invoke => invoke.result)});
  * const defaultStore = new alicloud.log.Store("default", {
  *     logstoreName: name,
  *     projectName: defaultProject.projectName,

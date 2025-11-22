@@ -216,18 +216,18 @@ class SharedResource(pulumi.CustomResource):
         if name is None:
             name = "terraform-example"
         default = alicloud.get_zones(available_resource_creation="VSwitch")
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_network = alicloud.vpc.Network("default",
-            vpc_name=f"{name}-{default_integer['result']}",
+            vpc_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             cidr_block="192.168.0.0/16")
         default_switch = alicloud.vpc.Switch("default",
             zone_id=default.zones[0].id,
             cidr_block="192.168.0.0/16",
             vpc_id=default_network.id,
-            vswitch_name=f"{name}-{default_integer['result']}")
-        default_resource_share = alicloud.resourcemanager.ResourceShare("default", resource_share_name=f"{name}-{default_integer['result']}")
+            vswitch_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
+        default_resource_share = alicloud.resourcemanager.ResourceShare("default", resource_share_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_shared_resource = alicloud.resourcemanager.SharedResource("default",
             resource_share_id=default_resource_share.id,
             resource_id=default_switch.id,
@@ -282,18 +282,18 @@ class SharedResource(pulumi.CustomResource):
         if name is None:
             name = "terraform-example"
         default = alicloud.get_zones(available_resource_creation="VSwitch")
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
         default_network = alicloud.vpc.Network("default",
-            vpc_name=f"{name}-{default_integer['result']}",
+            vpc_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"),
             cidr_block="192.168.0.0/16")
         default_switch = alicloud.vpc.Switch("default",
             zone_id=default.zones[0].id,
             cidr_block="192.168.0.0/16",
             vpc_id=default_network.id,
-            vswitch_name=f"{name}-{default_integer['result']}")
-        default_resource_share = alicloud.resourcemanager.ResourceShare("default", resource_share_name=f"{name}-{default_integer['result']}")
+            vswitch_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
+        default_resource_share = alicloud.resourcemanager.ResourceShare("default", resource_share_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_shared_resource = alicloud.resourcemanager.SharedResource("default",
             resource_share_id=default_resource_share.id,
             resource_id=default_switch.id,

@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Slb
     /// {
     ///     var config = new Config();
     ///     var name = config.Get("name") ?? "tf-example";
-    ///     var @default = new Random.Index.Integer("default", new()
+    ///     var @default = new Random.RandomInteger("default", new()
     ///     {
     ///         Min = 10000,
     ///         Max = 99999,
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Slb
     /// 
     ///     var listener = new AliCloud.Slb.ApplicationLoadBalancer("listener", new()
     ///     {
-    ///         LoadBalancerName = $"{name}-{@default.Result}",
+    ///         LoadBalancerName = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         InternetChargeType = "PayByTraffic",
     ///         AddressType = "internet",
     ///         InstanceChargeType = "PayByCLCU",
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Slb
     /// 
     ///     var listenerAcl = new AliCloud.Slb.Acl("listener", new()
     ///     {
-    ///         Name = $"{name}-{@default.Result}",
+    ///         Name = @default.Result.Apply(result =&gt; $"{name}-{result}"),
     ///         IpVersion = "ipv4",
     ///     });
     /// 
@@ -280,6 +280,7 @@ namespace Pulumi.AliCloud.Slb
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                PluginDownloadURL = "github://api.github.com/pandada8/pulumi-alicloud",
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

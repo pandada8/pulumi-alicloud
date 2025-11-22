@@ -55,9 +55,9 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-//				Min: 10000,
-//				Max: 99999,
+//			defaultRandomInteger, err := random.NewRandomInteger(ctx, "default", &random.RandomIntegerArgs{
+//				Min: pulumi.Int(10000),
+//				Max: pulumi.Int(99999),
 //			})
 //			if err != nil {
 //				return err
@@ -79,8 +79,10 @@ import (
 //			}
 //			defaultBbc7ev, err := nas.NewAccessGroup(ctx, "defaultBbc7ev", &nas.AccessGroupArgs{
 //				AccessGroupType: pulumi.String("Vpc"),
-//				AccessGroupName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
-//				FileSystemType:  pulumi.String("standard"),
+//				AccessGroupName: defaultRandomInteger.Result.ApplyT(func(result int) (string, error) {
+//					return fmt.Sprintf("%v-%v", name, result), nil
+//				}).(pulumi.StringOutput),
+//				FileSystemType: pulumi.String("standard"),
 //			})
 //			if err != nil {
 //				return err

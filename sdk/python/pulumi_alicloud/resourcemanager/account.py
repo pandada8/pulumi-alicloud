@@ -519,12 +519,12 @@ class Account(pulumi.CustomResource):
         display_name = config.get("displayName")
         if display_name is None:
             display_name = "EAccount"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         example = alicloud.resourcemanager.get_folders()
         example_account = alicloud.resourcemanager.Account("example",
-            display_name=f"{display_name}-{default['result']}",
+            display_name=default.result.apply(lambda result: f"{display_name}-{result}"),
             folder_id=example.ids[0])
         ```
 
@@ -588,12 +588,12 @@ class Account(pulumi.CustomResource):
         display_name = config.get("displayName")
         if display_name is None:
             display_name = "EAccount"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         example = alicloud.resourcemanager.get_folders()
         example_account = alicloud.resourcemanager.Account("example",
-            display_name=f"{display_name}-{default['result']}",
+            display_name=default.result.apply(lambda result: f"{display_name}-{result}"),
             folder_id=example.ids[0])
         ```
 

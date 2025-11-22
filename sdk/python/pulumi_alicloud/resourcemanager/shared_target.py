@@ -156,10 +156,10 @@ class SharedTarget(pulumi.CustomResource):
         if name is None:
             name = "terraform-example"
         default = alicloud.resourcemanager.get_accounts()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_resource_share = alicloud.resourcemanager.ResourceShare("default", resource_share_name=f"{name}-{default_integer['result']}")
+        default_resource_share = alicloud.resourcemanager.ResourceShare("default", resource_share_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_shared_target = alicloud.resourcemanager.SharedTarget("default",
             resource_share_id=default_resource_share.id,
             target_id=default.ids[0])
@@ -205,10 +205,10 @@ class SharedTarget(pulumi.CustomResource):
         if name is None:
             name = "terraform-example"
         default = alicloud.resourcemanager.get_accounts()
-        default_integer = random.index.Integer("default",
+        default_random_integer = random.RandomInteger("default",
             min=10000,
             max=99999)
-        default_resource_share = alicloud.resourcemanager.ResourceShare("default", resource_share_name=f"{name}-{default_integer['result']}")
+        default_resource_share = alicloud.resourcemanager.ResourceShare("default", resource_share_name=default_random_integer.result.apply(lambda result: f"{name}-{result}"))
         default_shared_target = alicloud.resourcemanager.SharedTarget("default",
             resource_share_id=default_resource_share.id,
             target_id=default.ids[0])

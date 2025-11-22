@@ -44,8 +44,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.oss.BucketAcl;
@@ -63,13 +63,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var bucket_acl = new Bucket("bucket-acl", BucketArgs.builder()
- *             .bucket(String.format("example-value-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .build());
  * 
  *         var bucket_aclBucketAcl = new BucketAcl("bucket-aclBucketAcl", BucketAclArgs.builder()
@@ -91,8 +91,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.oss.inputs.BucketWebsiteArgs;
@@ -109,13 +109,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var bucket_website = new Bucket("bucket-website", BucketArgs.builder()
- *             .bucket(String.format("example-value-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .website(BucketWebsiteArgs.builder()
  *                 .indexDocument("index.html")
  *                 .errorDocument("error.html")
@@ -136,8 +136,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.oss.BucketAcl;
@@ -156,13 +156,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var bucket_target = new Bucket("bucket-target", BucketArgs.builder()
- *             .bucket(String.format("example-value-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .build());
  * 
  *         var bucket_targetBucketAcl = new BucketAcl("bucket-targetBucketAcl", BucketAclArgs.builder()
@@ -171,7 +171,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var bucket_logging = new Bucket("bucket-logging", BucketArgs.builder()
- *             .bucket(String.format("example-logging-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-logging-%s", _result)))
  *             .logging(BucketLoggingArgs.builder()
  *                 .targetBucket(bucket_target.id())
  *                 .targetPrefix("log/")
@@ -192,8 +192,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.oss.inputs.BucketRefererConfigArgs;
@@ -212,13 +212,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var bucket_referer = new Bucket("bucket-referer", BucketArgs.builder()
- *             .bucket(String.format("example-value-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-value-%s", _result)))
  *             .refererConfig(BucketRefererConfigArgs.builder()
  *                 .allowEmpty(false)
  *                 .referers(                
@@ -246,8 +246,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.oss.inputs.BucketLifecycleRuleArgs;
@@ -270,13 +270,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var bucket_lifecycle1 = new Bucket("bucket-lifecycle1", BucketArgs.builder()
- *             .bucket(String.format("example-lifecycle1-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-lifecycle1-%s", _result)))
  *             .lifecycleRules(            
  *                 BucketLifecycleRuleArgs.builder()
  *                     .id("rule-days")
@@ -302,7 +302,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var bucket_lifecycle2 = new Bucket("bucket-lifecycle2", BucketArgs.builder()
- *             .bucket(String.format("example-lifecycle2-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-lifecycle2-%s", _result)))
  *             .lifecycleRules(BucketLifecycleRuleArgs.builder()
  *                 .id("rule-days-transition")
  *                 .prefix("path3/")
@@ -325,7 +325,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var bucket_lifecycle3 = new Bucket("bucket-lifecycle3", BucketArgs.builder()
- *             .bucket(String.format("example-lifecycle3-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-lifecycle3-%s", _result)))
  *             .lifecycleRules(BucketLifecycleRuleArgs.builder()
  *                 .id("rule-days-transition")
  *                 .prefix("path3/")
@@ -348,7 +348,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var bucket_lifecycle4 = new Bucket("bucket-lifecycle4", BucketArgs.builder()
- *             .bucket(String.format("example-lifecycle4-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-lifecycle4-%s", _result)))
  *             .lifecycleRules(BucketLifecycleRuleArgs.builder()
  *                 .id("rule-abort-multipart-upload")
  *                 .prefix("path3/")
@@ -365,7 +365,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var bucket_versioning_lifecycle = new Bucket("bucket-versioning-lifecycle", BucketArgs.builder()
- *             .bucket(String.format("example-lifecycle5-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-lifecycle5-%s", _result)))
  *             .versioning(BucketVersioningArgs.builder()
  *                 .status("Enabled")
  *                 .build())
@@ -461,8 +461,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.oss.BucketAcl;
@@ -480,13 +480,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var bucket_policy = new Bucket("bucket-policy", BucketArgs.builder()
- *             .bucket(String.format("example-policy-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-policy-%s", _result)))
  *             .policy("""
  *   {\"Statement\":
  *       [{\"Action\":
@@ -517,8 +517,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import java.util.List;
@@ -534,13 +534,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var defaultBucket = new Bucket("defaultBucket", BucketArgs.builder()
- *             .bucket(String.format("example-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("example-%s", _result)))
  *             .storageClass("IA")
  *             .build());
  * 
@@ -558,8 +558,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.oss.inputs.BucketServerSideEncryptionRuleArgs;
@@ -580,13 +580,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var bucket_sserule = new Bucket("bucket-sserule", BucketArgs.builder()
- *             .bucket(String.format("terraform-example-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .serverSideEncryptionRule(BucketServerSideEncryptionRuleArgs.builder()
  *                 .sseAlgorithm("AES256")
  *                 .build())
@@ -604,7 +604,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var bucket_kms = new Bucket("bucket-kms", BucketArgs.builder()
- *             .bucket(String.format("terraform-example-kms-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("terraform-example-kms-%s", _result)))
  *             .serverSideEncryptionRule(BucketServerSideEncryptionRuleArgs.builder()
  *                 .sseAlgorithm("KMS")
  *                 .kmsMasterKeyId(kms.id())
@@ -630,8 +630,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.oss.BucketAcl;
@@ -649,13 +649,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var bucket_tags = new Bucket("bucket-tags", BucketArgs.builder()
- *             .bucket(String.format("terraform-example-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .tags(Map.ofEntries(
  *                 Map.entry("key1", "value1"),
  *                 Map.entry("key2", "value2")
@@ -681,8 +681,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.oss.inputs.BucketVersioningArgs;
@@ -701,13 +701,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var bucket_versioning = new Bucket("bucket-versioning", BucketArgs.builder()
- *             .bucket(String.format("terraform-example-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .versioning(BucketVersioningArgs.builder()
  *                 .status("Enabled")
  *                 .build())
@@ -732,8 +732,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import java.util.List;
@@ -749,13 +749,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var bucket_redundancytype = new Bucket("bucket-redundancytype", BucketArgs.builder()
- *             .bucket(String.format("terraform-example-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .redundancyType("ZRS")
  *             .build());
  * 
@@ -773,8 +773,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.oss.Bucket;
  * import com.pulumi.alicloud.oss.BucketArgs;
  * import com.pulumi.alicloud.oss.inputs.BucketTransferAccelerationArgs;
@@ -791,13 +791,13 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var default_ = new Integer("default", IntegerArgs.builder()
+ *         var default_ = new RandomInteger("default", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
  * 
  *         var bucket_accelerate = new Bucket("bucket-accelerate", BucketArgs.builder()
- *             .bucket(String.format("terraform-example-%s", default_.result()))
+ *             .bucket(default_.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .transferAcceleration(BucketTransferAccelerationArgs.builder()
  *                 .enabled(false)
  *                 .build())
@@ -817,8 +817,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.random.RandomInteger;
+ * import com.pulumi.random.RandomIntegerArgs;
  * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
  * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
  * import com.pulumi.alicloud.oss.Bucket;
@@ -836,7 +836,7 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var defaultInteger = new Integer("defaultInteger", IntegerArgs.builder()
+ *         var defaultRandomInteger = new RandomInteger("defaultRandomInteger", RandomIntegerArgs.builder()
  *             .max(99999)
  *             .min(10000)
  *             .build());
@@ -846,7 +846,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var bucket_accelerate = new Bucket("bucket-accelerate", BucketArgs.builder()
- *             .bucket(String.format("terraform-example-%s", defaultInteger.result()))
+ *             .bucket(defaultRandomInteger.result().applyValue(_result -> String.format("terraform-example-%s", _result)))
  *             .resourceGroupId(default_.groups()[0].id())
  *             .build());
  * 
@@ -1242,6 +1242,7 @@ public class Bucket extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .pluginDownloadURL("github://api.github.com/pandada8/pulumi-alicloud")
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

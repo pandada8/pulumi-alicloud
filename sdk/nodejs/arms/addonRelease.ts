@@ -21,7 +21,7 @@ import * as utilities from "../utilities";
  * import * as random from "@pulumi/random";
  * import * as std from "@pulumi/std";
  *
- * const defaultInteger = new random.index.Integer("default", {
+ * const defaultRandomInteger = new random.RandomInteger("default", {
  *     max: 99999,
  *     min: 10000,
  * });
@@ -66,7 +66,7 @@ import * as utilities from "../utilities";
  *     instanceTypeFamily: "ecs.sn1ne",
  * }));
  * const defaultManagedKubernetes = new alicloud.cs.ManagedKubernetes("default", {
- *     name: `terraform-example-${defaultInteger.result}`,
+ *     name: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  *     clusterSpec: "ack.pro.small",
  *     version: "1.24.6-aliyun.1",
  *     newNatGateway: true,
@@ -76,7 +76,7 @@ import * as utilities from "../utilities";
  *     podCidr: "10.95.0.0/16",
  *     workerVswitchIds: [vswitch.id],
  * });
- * const defaultKeyPair = new alicloud.ecs.KeyPair("default", {keyPairName: `terraform-example-${defaultInteger.result}`});
+ * const defaultKeyPair = new alicloud.ecs.KeyPair("default", {keyPairName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`});
  * const defaultNodePool = new alicloud.cs.NodePool("default", {
  *     nodePoolName: "desired_size",
  *     clusterId: defaultManagedKubernetes.id,
@@ -91,7 +91,7 @@ import * as utilities from "../utilities";
  *     bindResourceId: defaultNodePool.clusterId,
  *     environmentSubType: "ManagedKubernetes",
  *     environmentType: "CS",
- *     environmentName: `terraform-example-${defaultInteger.result}`,
+ *     environmentName: pulumi.interpolate`terraform-example-${defaultRandomInteger.result}`,
  * });
  * const defaultAddonRelease = new alicloud.arms.AddonRelease("default", {
  *     aliyunLang: "zh",

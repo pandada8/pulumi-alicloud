@@ -29,13 +29,13 @@ namespace Pulumi.AliCloud.Ess
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-ex";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
         ///     });
         /// 
-        ///     var myName = $"{name}-{defaultInteger.Result}";
+        ///     var myName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}");
         /// 
         ///     var @default = AliCloud.GetZones.Invoke(new()
         ///     {
@@ -119,13 +119,13 @@ namespace Pulumi.AliCloud.Ess
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-ex";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
         ///     });
         /// 
-        ///     var myName = $"{name}-{defaultInteger.Result}";
+        ///     var myName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}");
         /// 
         ///     var @default = AliCloud.GetZones.Invoke(new()
         ///     {
@@ -209,13 +209,13 @@ namespace Pulumi.AliCloud.Ess
         /// {
         ///     var config = new Config();
         ///     var name = config.Get("name") ?? "terraform-ex";
-        ///     var defaultInteger = new Random.Index.Integer("default", new()
+        ///     var defaultRandomInteger = new Random.RandomInteger("default", new()
         ///     {
         ///         Min = 10000,
         ///         Max = 99999,
         ///     });
         /// 
-        ///     var myName = $"{name}-{defaultInteger.Result}";
+        ///     var myName = defaultRandomInteger.Result.Apply(result =&gt; $"{name}-{result}");
         /// 
         ///     var @default = AliCloud.GetZones.Invoke(new()
         ///     {

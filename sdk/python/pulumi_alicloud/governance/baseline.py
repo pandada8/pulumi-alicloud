@@ -171,7 +171,7 @@ class Baseline(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         item_password_policy = config.get("itemPasswordPolicy")
@@ -206,7 +206,7 @@ class Baseline(pulumi.CustomResource):
                 }),
             }],
             description=name,
-            baseline_name=f"{name}-{default['result']}")
+            baseline_name=default.result.apply(lambda result: f"{name}-{result}"))
         ```
 
         ## Import
@@ -254,7 +254,7 @@ class Baseline(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Integer("default",
+        default = random.RandomInteger("default",
             min=10000,
             max=99999)
         item_password_policy = config.get("itemPasswordPolicy")
@@ -289,7 +289,7 @@ class Baseline(pulumi.CustomResource):
                 }),
             }],
             description=name,
-            baseline_name=f"{name}-{default['result']}")
+            baseline_name=default.result.apply(lambda result: f"{name}-{result}"))
         ```
 
         ## Import

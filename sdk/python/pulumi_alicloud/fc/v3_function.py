@@ -1210,8 +1210,8 @@ class V3Function(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Uuid("default")
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"{name}-{default['result']}")
+        default = random.RandomUuid("default")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default.result.apply(lambda result: f"{name}-{result}"))
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.bucket,
             key="FCV3Py39.zip",
@@ -1265,7 +1265,7 @@ class V3Function(pulumi.CustomResource):
             },
             cpu=0.5,
             instance_concurrency=2,
-            function_name=f"{name}-{default['result']}",
+            function_name=default.result.apply(lambda result: f"{name}-{result}"),
             environment_variables={
                 "EnvKey": "EnvVal",
             },
@@ -1340,8 +1340,8 @@ class V3Function(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = random.index.Uuid("default")
-        default_bucket = alicloud.oss.Bucket("default", bucket=f"{name}-{default['result']}")
+        default = random.RandomUuid("default")
+        default_bucket = alicloud.oss.Bucket("default", bucket=default.result.apply(lambda result: f"{name}-{result}"))
         default_bucket_object = alicloud.oss.BucketObject("default",
             bucket=default_bucket.bucket,
             key="FCV3Py39.zip",
@@ -1395,7 +1395,7 @@ class V3Function(pulumi.CustomResource):
             },
             cpu=0.5,
             instance_concurrency=2,
-            function_name=f"{name}-{default['result']}",
+            function_name=default.result.apply(lambda result: f"{name}-{result}"),
             environment_variables={
                 "EnvKey": "EnvVal",
             },
